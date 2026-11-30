@@ -6,12 +6,11 @@ private let storedKey = "serverURL"
 private let address = "https://todz.example.com"
 
 private struct FreshDomain {
-    let name = UUID().uuidString
+    let name = TestDomains.shared.newName()
     let defaults: UserDefaults
 
     init() throws {
         defaults = try #require(UserDefaults(suiteName: name))
-        defaults.removePersistentDomain(forName: name)
     }
 
     var preference: ServerPreference {

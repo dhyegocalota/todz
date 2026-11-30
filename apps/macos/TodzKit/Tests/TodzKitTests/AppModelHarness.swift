@@ -74,9 +74,8 @@ final class HarnessClock {
     ) throws {
         let timeZone = try #require(TimeZone(identifier: harnessTimeZoneIdentifier))
         let defaultURL = try ServerAddress.checked(text: defaultServer).get()
-        let defaultsName = UUID().uuidString
+        let defaultsName = TestDomains.shared.newName()
         let defaults = try #require(UserDefaults(suiteName: defaultsName))
-        defaults.removePersistentDomain(forName: defaultsName)
         if let storedServer { defaults.set(storedServer, forKey: harnessServerKey) }
         let preference = ServerPreference(defaults: defaults, domainName: defaultsName)
         lockPreference = WorkspaceLockPreference(defaults: defaults, domainName: defaultsName)

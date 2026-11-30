@@ -95,6 +95,8 @@ Both plans are reviewed by a sub-agent before building (`reviewer` role, lens: "
 - A change that folds or deletes tests is proven with **mutation checks**: break the behaviour the dropped test covered, confirm a surviving test goes red, restore. Record each mutation and the test that caught it.
 - Edge cases are hunted during execution, not only listed upfront. New ones found go into `test-plan.md` and get a regression test.
 - Any bug found returns to Build. The tester never fixes product code.
+- An agent never launches the owner's `/Applications/Todz.app` from a shell: macOS files its menu bar item under the terminal host, and the item vanishes when that host is not allowed in the menu bar. Finder launches it: `osascript -e 'tell application "Finder" to open POSIX file "/Applications/Todz.app"'` ([learning](../docs/learnings/2026-11-30-the-menu-bar-item-stays-hidden-while-its-switch-is-on.md)).
+- A Swift test that needs its own defaults domain names it with `TestDomains.shared.newName()`, which deletes the domain and its plist when the test process exits; a bare `UserDefaults(suiteName: UUID().uuidString)` leaves a file in `~/Library/Preferences` per test, forever.
 - A behaviour-preserving refactor lane needs no tester: the reviewer and `pnpm verify all` are the proof. A tooling change (class `tooling`) needs none either: the lead ticks the test plan with the gate output and the reviewer refutes it. A lane that changes anything the user sees always gets one.
 - `verification-before-completion` skill before anything is called done: run it, read the output, then claim it.
 

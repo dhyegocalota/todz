@@ -35,6 +35,7 @@ Every learning touched by a change gets a `Revisited` line appended.
 | 2026-11-25 | A public owner route that answers differently for an account that exists tells so through `Server-Timing` | [2026-11-25-server-timing-wraps-the-public-owner-routes.md](2026-11-25-server-timing-wraps-the-public-owner-routes.md) | 2026-11-25 |
 | 2026-11-25 | A signed-in route with no quota lets one tenant fill the directory every tenant shares | [2026-11-25-a-signed-in-route-with-no-quota-lets-one-tenant-fill-the-shared-directory.md](2026-11-25-a-signed-in-route-with-no-quota-lets-one-tenant-fill-the-shared-directory.md) | 2026-11-25 |
 | 2026-11-27 | Approve keeps loading and never leaves the consent page when the client's callback redirects again | [2026-11-27-form-action-blocks-a-client-callback-that-redirects-again.md](2026-11-27-form-action-blocks-a-client-callback-that-redirects-again.md) | 2026-11-27 |
+| 2026-11-30 | The todz menu bar item stays hidden while its switch in Allow in the Menu Bar is on | [2026-11-30-the-menu-bar-item-stays-hidden-while-its-switch-is-on.md](2026-11-30-the-menu-bar-item-stays-hidden-while-its-switch-is-on.md) | 2026-11-30 |
 
 ### tooling
 
