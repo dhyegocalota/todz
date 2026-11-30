@@ -53,7 +53,7 @@ private func serverTasks(of workspace: Workspace, session: String) async throws 
 
     init(vault: InMemorySessionVault = InMemorySessionVault(), store: InMemorySyncStore = InMemorySyncStore()) throws {
         let address = try ServerAddress.checked(text: try liveAddress().absoluteString).get()
-        let defaultsName = UUID().uuidString
+        let defaultsName = TestDomains.shared.newName()
         let defaults = try #require(UserDefaults(suiteName: defaultsName))
         let widgets = widgets
         vault.origin = address.origin

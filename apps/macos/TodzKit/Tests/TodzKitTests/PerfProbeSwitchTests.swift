@@ -13,7 +13,7 @@ import Testing
     }
 
     @Test func aDefaultsValueAloneNeverTurnsTheProbeOn() throws {
-        let name = UUID().uuidString
+        let name = TestDomains.shared.newName()
         let defaults = try #require(UserDefaults(suiteName: name))
         defaults.set("YES", forKey: "TodzPerfProbe")
         defer { defaults.removePersistentDomain(forName: name) }
