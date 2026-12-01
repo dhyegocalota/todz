@@ -95,6 +95,10 @@ function monthlyAfter({ base, day }: { base: CalendarDate; day: number }): Calen
   return clampedDayOf({ year, monthIndex: monthIndex + NEXT_MONTH, day });
 }
 
+export function isSameRecurrence({ left, right }: { left: Recurrence | null; right: Recurrence | null }): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
 // NB ADR 0132: the next due date is the first date the rule matches strictly after the later of the due date and today.
 export function nextDueDate({
   recurrence,
