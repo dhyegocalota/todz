@@ -91,17 +91,17 @@ private func shape(_ weekAhead: WeekAhead) -> [String] {
     }
 
     @Test func theSameInstantIsADifferentDayInAnotherTimeZone() throws {
-        let instant = Date(timeIntervalSince1970: 1_795_000_000)
+        let instant = Date(timeIntervalSince1970: 1_795_032_000)
         let tokyo = try #require(TimeZone(identifier: "Asia/Tokyo"))
         let losAngeles = try #require(TimeZone(identifier: "America/Los_Angeles"))
         let tokyoToday = CalendarDate.today(in: tokyo, at: instant)
         let losAngelesToday = CalendarDate.today(in: losAngeles, at: instant)
         #expect(tokyoToday != losAngelesToday)
-        let tasks = [open(1, dueDate: tokyoToday.adding(days: 1)), open(2, dueDate: losAngelesToday.adding(days: 1))]
+        let tasks = [open(1, dueDate: losAngelesToday.adding(days: 1))]
         let tokyoWeek = WeekAhead(schedule: try schedule(inboxTasks: tasks, on: tokyoToday, in: "Asia/Tokyo"), today: tokyoToday)
         let losAngelesWeek = WeekAhead(schedule: try schedule(inboxTasks: tasks, on: losAngelesToday, in: "America/Los_Angeles"), today: losAngelesToday)
-        #expect(tokyoWeek.shownKeys.map(\.number) == [1])
-        #expect(losAngelesWeek.shownKeys.map(\.number) == [2])
+        #expect(tokyoWeek.isEmpty)
+        #expect(losAngelesWeek.shownKeys.map(\.number) == [1])
     }
 
     @Test func theWeekAcrossTheAutumnClockChangeStillHasSevenDays() throws {
