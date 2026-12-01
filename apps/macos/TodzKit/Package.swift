@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "TodzKit", targets: ["TodzKit"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-cmark", exact: "0.8.0"),
+        .package(url: "https://github.com/swiftlang/swift-cmark", revision: "924936d0427cb25a61169739a7660230bffa6ea6"),
     ],
     targets: [
         .target(

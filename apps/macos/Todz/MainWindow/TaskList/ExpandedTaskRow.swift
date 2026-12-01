@@ -34,7 +34,6 @@ struct ExpandedTaskRow: View {
 
     private func endTitleEditing() {
         windowState.expansion.apply(.titleSubmitted)
-        focus.wrappedValue = .list
     }
 
     private func collapse() {

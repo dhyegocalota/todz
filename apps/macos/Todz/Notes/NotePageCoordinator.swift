@@ -6,6 +6,7 @@ import WebKit
 @MainActor final class NotePageCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
     var height: Binding<CGFloat>
     private(set) var loadedPage: String?
+    private var hasReloadedAfterCrash = false
     private let pageAddress = URL(string: NotePage.address)
 
     init(height: Binding<CGFloat>) {
@@ -13,6 +14,7 @@ import WebKit
     }
 
     func load(_ page: String, in webView: WKWebView) {
+        hasReloadedAfterCrash = false
         loadedPage = page
         webView.loadHTMLString(page, baseURL: pageAddress)
     }
@@ -30,8 +32,9 @@ import WebKit
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        guard let loadedPage else { return }
+        guard !hasReloadedAfterCrash, let loadedPage else { return }
         load(loadedPage, in: webView)
+        hasReloadedAfterCrash = true
     }
 
     private func openOutside(_ url: URL?) {

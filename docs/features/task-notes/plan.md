@@ -4,7 +4,7 @@
 **Tier:** 🟡
 **Seam:** `NotesEditor` and `NotesPreview` in the inspector, the list's `contextMenu(forSelectionType:primaryAction:)` in `TaskRows`, `MenuBarRow`, `WidgetSnapshotTask`, the Task menu, and the outbox's `.add`
 **Assumptions (decided, owner can override):**
-- swift-cmark is pinned `exact: "0.8.0"`, the tag of the Swift 6.4 toolchain releases.
+- swift-cmark is pinned by revision `924936d0` (its tag 0.8.0, the tag of the Swift 6.4 toolchain releases), since `Package.resolved` stays untracked.
 - Mermaid 12.3.0 (published 2026-11-03) and `@highlightjs/cdn-assets` 11.12.0 (2026-08-12) are vendored from their npm tarballs; the npm `integrity` of each tarball matched the registry before extraction.
 - The vendored files live in `apps/macos/Todz/Notes/NoteAssets/`, so only the app carries them, not the widget extension.
 

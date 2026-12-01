@@ -35,10 +35,10 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 
 ### Data flow
 
-1. Markdown to HTML happens in Swift: `NoteHTML.body(markdown:)` in TodzKit runs `cmark-gfm` (swift-cmark 0.8.0) with the table, strikethrough, autolink, tasklist and tagfilter extensions in its safe mode. `NotePage.html(markdown:)` wraps the body in a document whose first element is the CSP meta tag, then the stylesheet, then the scripts the body needs (`highlight.min.js` when it has a code block, `mermaid.min.js` when it has a Mermaid block, `note.js` always).
+1. Markdown to HTML happens in Swift: `NoteHTML.body(markdown:)` in TodzKit runs `cmark-gfm` (swift-cmark 0.8.0) with the table, strikethrough, autolink, tasklist and tagfilter extensions and footnotes, in its safe mode. `NotePage.html(markdown:)` wraps the body in a document whose first element is the CSP meta tag, then the stylesheet, then the scripts the body needs (`highlight.min.js` when it has a code block, `mermaid.min.js` when it has a Mermaid block, `note.js` always).
 2. `NoteView` (app) hosts one `WKWebView` per shown note with a non-persistent data store, a `todz-note:` scheme handler that serves only the bundled assets by name, a navigation delegate that allows only the page's own load and hands every link to `NSWorkspace` after `NoteLink.isOpenable`, and one script message, the page height, which sizes the view. Scrolling passes through to the list or inspector around it.
 3. `note.js` highlights code blocks, turns `language-mermaid` blocks into diagrams with `securityLevel: 'strict'` and the light or dark theme, reports the height on every resize, and re-renders the diagrams when the appearance changes.
-4. `NoteExcerpt.of(markdown:)` walks the same cmark tree and keeps text: headings, paragraphs, list items, table cells, image alt text and code; a Mermaid block becomes a `.diagram` part; raw HTML is dropped; whitespace collapses; the result stops at 160 characters. The widget snapshot carries the excerpt, so the extension never parses Markdown; views turn `.diagram` into the localized word.
+4. `NoteExcerpt.of(markdown:)` walks the same cmark tree and keeps text: headings, paragraphs, list items, table cells, image alt text and code; a Mermaid block becomes a `.diagram` part; raw HTML is dropped; footnote markers are dropped; whitespace collapses; its text stops at 160 characters, a diagram word not counted. The widget snapshot carries the excerpt, so the extension never parses Markdown; views turn `.diagram` into the localized word.
 5. `TaskExpansion` (TodzKit) is the open-in-place state: which task is open and whether its title is being edited, driven by events (opened, title submitted, escaped, selection changed). `MainWindowState` holds the window's; the popover holds its own.
 6. `TaskMarkdown.of(task:)` builds the clipboard text; `AppModel.duplicate(task:)` builds a `TaskDraft` from the board task and enqueues `.add` like the add field does.
 
@@ -58,7 +58,7 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 | A script, style, frame or fetch the page did not ship | The CSP blocks it; nothing loads. |
 | A link to `javascript:`, `file:` or `data:` | cmark empties it; the delegate would refuse it anyway. |
 | An image URL is unreachable | The image shows its broken state; the note renders. |
-| The web process crashes | `webViewWebContentProcessDidTerminate` reloads the page once. |
+| The web process crashes | `webViewWebContentProcessDidTerminate` reloads the page once per page, so a note that crashes it every time stays blank instead of looping. |
 | A duplicate fails to send | The outbox retries it like any add; a rule issue (title too long) shows like the add field's. |
 | ⌘C or ⌘D while a text field has focus | The field gets the command; the list's handlers run only while the list has focus. |
 

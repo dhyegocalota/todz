@@ -4,7 +4,7 @@ import cmark_gfm_extensions
 private let extensionNames = ["table", "strikethrough", "autolink", "tasklist", "tagfilter"]
 
 enum NoteParser {
-    static let options = CMARK_OPT_DEFAULT | CMARK_OPT_VALIDATE_UTF8
+    static let options = CMARK_OPT_DEFAULT | CMARK_OPT_VALIDATE_UTF8 | CMARK_OPT_FOOTNOTES
 
     static func parsed<Result>(
         markdown: String,

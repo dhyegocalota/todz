@@ -108,7 +108,7 @@ struct TaskRows: View {
     }
 
     private var isListFocused: Bool {
-        focus.wrappedValue == .list
+        focus.wrappedValue == .list && !FieldCaret.isInField
     }
 
     private func copiedSelection() -> [NSItemProvider] {
