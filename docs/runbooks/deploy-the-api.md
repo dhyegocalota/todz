@@ -846,3 +846,13 @@ The owner rotates the Keychain token after a run that went wrong, when it may ha
 | 2026-11-28 | 1b3086c | 14 | 5 grants, 5 scope rows, 0 grants without scopes; `/`, `/pt-br/`, `/ja/`, `/ar/` (`dir="rtl"`) and `/hi/` each carry eleven hreflang links; the OAuth authorization-server metadata 200; an unauthenticated `POST /mcp` 401; docs.todz.app `/ar/connect-an-agent`, `/hi/quickstart` and `/ja/releases` 200, and the Releases page names 0.2.9; `/download/latest` 302 to /download/0.2.8/Todz-0.2.8.dmg. |
 | 2026-11-28 | b0859f0 | 8 | #149 (HTML pages answer `no-store, no-transform`, so Cloudflare injects no beacon the CSP refuses): no migration pending; Current Version ID `1f163eef-076c-4cc3-ad19-70256395d717`, `server 2026.11.28+b0859f0`. |
 | 2026-11-28 | b0859f0 | 14 | In a browser, `todz.app/admin` and an `api.todz.app/oauth/authorize` sign-in page log no console error; the production walk of the landing in en, pt-BR, ja and ar, the footer menu, the theme, the OAuth and admin sign-in pages and the ten-language docs passed. |
+| 2026-12-01 | cab0d4d | 1 | `pnpm verify all` at cab0d4d5: doctor, format, secrets, typecheck, audit, shape and unit green; e2e one flaky `email-code.spec.ts` reduced-motion shake, 8/8 when re-run alone; `scripts/verify-macos.sh` 2242 tests and the build green. |
+| 2026-12-01 | cab0d4d | 5 | Bookmark `000003f0-00000000-00005134-fd5220113588bae34d3f168e2d12359d`. |
+| 2026-12-01 | cab0d4d | 6 | `before-cab0d4d5.sql` written (mode 600), then deleted after step 14. |
+| 2026-12-01 | cab0d4d | 7 | Nothing to apply. |
+| 2026-12-01 | cab0d4d | 8 | Current Version ID `6b3a44d4-5fbe-4d5c-9704-75492837cdc3`, `server 2026.12.01+cab0d4d`, accepts app 0.2.4 or later. |
+| 2026-12-01 | cab0d4d | 9 | One domain entry each for api, apex and www on `todz-api`; the version at 100%; `DIRECTORY` id `dc22b1c3-1869-44a0-b805-91bf92017f19`. |
+| 2026-12-01 | cab0d4d | 14 | All eighteen as expected; `/health` names `2026.12.01+cab0d4d`; the workers.dev host times out. |
+| 2026-12-01 | cab0d4d | 15 | Unsolved link 429 `sign_in_refused`; `/join` 404; admin post 429 with 0 unspent links before and after. |
+| 2026-12-01 | cab0d4d | 16 | 11 × 401 then 3 × 429 `retry-after: 60`; one request after 75 s 401. |
+| 2026-12-01 | b7e5da9 | 8 | #162 and #164 (release checks retry while the edge catches up), redeployed by `scripts/deploy-worker.sh` before each release attempt; `pnpm release:mac --version 0.3.2` deployed Version ID `6093498a-9f7c-4056-bede-9f15994a66c8`, `server 2026.12.01+b7e5da9`; `/download/latest` 302 to /download/0.3.2/Todz-0.3.2.dmg, the sum OK, the signature Good, the appcast 0.3.2. |
