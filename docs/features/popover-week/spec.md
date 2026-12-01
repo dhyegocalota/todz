@@ -1,6 +1,6 @@
 # Popover week
 
-**Status:** Approved
+**Status:** Shipped 2026-12-01
 **Tier:** 🟡 (one new pure model in TodzKit, one disclosure strip in the popover and the notch that hosts it; no server, no schema)
 **Owner approval:** approved 2026-12-01 (v1.3 item 15): "tambem no menu bar eu quero poder ver de forma minimzada/colapsada as upcoming tasks da semana, da? de forma friendly, sexy, seguihndo o padrao do app". Every pick below is the loop's call.
 **ADRs:** [0145](../../adr/0145-the-popover-shows-the-next-seven-days-as-a-collapsed-strip-capped-at-eight-rows.md)
