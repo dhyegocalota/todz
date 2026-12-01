@@ -40,6 +40,15 @@ private let blankNotes: [String?] = [nil, "", "   \n\n  "]
         #expect(excerpt.text(diagramWord: diagramWord) == "Hi there")
     }
 
+    @Test func keepsWordsApartAcrossInlineHTML() throws {
+        let excerpt = try #require(NoteExcerpt.of(markdown: "Call<br>the bank"))
+        #expect(excerpt.text(diagramWord: diagramWord) == "Call the bank")
+    }
+
+    @Test func isNilForInvisibleFormatCharactersAlone() {
+        #expect(NoteExcerpt.of(markdown: "\u{200B}\u{2060}") == nil)
+    }
+
     @Test func isNilWhenOnlyRawHTMLIsLeft() {
         #expect(NoteExcerpt.of(markdown: "<div>hidden</div>") == nil)
     }
