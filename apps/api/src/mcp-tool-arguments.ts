@@ -81,7 +81,13 @@ function placementOf(placement: PlacementArgument): Placement | null {
 }
 
 export function draftsOf({ tasks }: AddArguments): TaskDraft[] {
-  return tasks.map((task) => ({ title: task.title, notes: task.notes, dueDate: task.due_date, idempotencyKey: task.idempotency_key }));
+  return tasks.map((task) => ({
+    title: task.title,
+    notes: task.notes,
+    dueDate: task.due_date,
+    idempotencyKey: task.idempotency_key,
+    recurrence: null,
+  }));
 }
 
 export function taskNumbers(ids: string[]): number[] | null {

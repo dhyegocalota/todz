@@ -106,8 +106,20 @@ export class ProjectStore extends DurableObject<Env> {
     return this.runWrite(() => updateTask({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), number, patch }));
   }
 
-  completeTasks({ actor, numbers, note }: { actor: Actor; numbers: number[]; note: string | null }): ProjectResult<CompletedTask[]> {
-    return this.runWrite(() => completeTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers, note }));
+  completeTasks({
+    actor,
+    numbers,
+    note,
+    today,
+  }: {
+    actor: Actor;
+    numbers: number[];
+    note: string | null;
+    today: string;
+  }): ProjectResult<CompletedTask[]> {
+    return this.runWrite(() =>
+      completeTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers, note, today: trustedToday(today) }),
+    );
   }
 
   reopenTasks({ actor, numbers, openTasksMax }: { actor: Actor; numbers: number[]; openTasksMax: number }): ProjectResult<ReopenedTask[]> {

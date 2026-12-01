@@ -74,6 +74,8 @@ function planDraft({
     createdAt: now,
     updatedAt: now,
     completedAt: null,
+    recurrence: null,
+    nextOccurrenceNumber: null,
   };
   return {
     results: [...state.results, { task, replayed: false }],

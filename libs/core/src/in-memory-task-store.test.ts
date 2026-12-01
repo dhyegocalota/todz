@@ -20,6 +20,8 @@ function buildTask(overrides: Partial<Task>): Task {
     createdAt: CLOCK_NOW,
     updatedAt: CLOCK_NOW,
     completedAt: null,
+    recurrence: null,
+    nextOccurrenceNumber: null,
     ...overrides,
   };
 }

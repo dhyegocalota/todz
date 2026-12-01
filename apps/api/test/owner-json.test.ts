@@ -21,6 +21,8 @@ function openTask(overrides: Partial<Task> = {}): Task {
     createdAt: CLOCK_NOW,
     updatedAt: CLOCK_NOW + 1,
     completedAt: null,
+    recurrence: null,
+    nextOccurrenceNumber: null,
     ...overrides,
   };
 }
@@ -109,7 +111,7 @@ describe('taskJson', () => {
   });
 
   test('keeps absent notes, due date and idempotency key as null', () => {
-    expect(taskJson(openTask({ notes: null, dueDate: null, idempotencyKey: null }))).toMatchObject({
+    expect(taskJson(openTask({ notes: null, dueDate: null, idempotencyKey: null, recurrence: null }))).toMatchObject({
       notes: null,
       due_date: null,
       idempotency_key: null,

@@ -139,6 +139,8 @@ function taskOf(row: TaskRow): Task {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     completedAt: row.completed_at,
+    recurrence: null,
+    nextOccurrenceNumber: null,
   };
 }
 

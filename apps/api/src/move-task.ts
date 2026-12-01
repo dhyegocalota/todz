@@ -18,6 +18,7 @@ export async function moveTask({
   openTasksMax,
   actor,
   number,
+  today,
 }: {
   openTasksMax: number;
   source: DurableObjectStub<ProjectStore>;
@@ -27,12 +28,19 @@ export async function moveTask({
   isDestinationListed: () => Promise<boolean>;
   actor: Actor;
   number: number;
+  today: string;
 }): Promise<ProjectResult<MovedTask>> {
   const read = await source.readTask({ number });
   if (!read.ok) return read;
   const task = read.value;
   const drafts = [
-    { title: task.title, notes: task.notes, dueDate: task.dueDate, idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}` },
+    {
+      title: task.title,
+      notes: task.notes,
+      dueDate: task.dueDate,
+      idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}`,
+      recurrence: null,
+    },
   ];
   const added = await destination.addTasks({ actor, drafts, openTasksMax, arrivalNote: MCP_COPY.movedFrom(sourceProjectName) });
   if (!added.ok) return added;
@@ -45,7 +53,7 @@ export async function moveTask({
     await destination.wipe();
     return { ok: false, failure: { kind: ProjectFailureKind.RuleViolated, issue: RuleIssue.DestinationGone, index: null } };
   }
-  const arrival = await arrivedAs({ destination, actor, task, arrived: addition.task });
+  const arrival = await arrivedAs({ destination, actor, task, arrived: addition.task, today });
   if (!arrival.ok) return arrival;
   const deleted = await source.deleteTask({ number, confirmation: task.title, unchangedFrom: task });
   if (!deleted.ok && isEditedSource(deleted.failure)) {
@@ -64,15 +72,17 @@ async function arrivedAs({
   actor,
   task,
   arrived,
+  today,
 }: {
   destination: DurableObjectStub<ProjectStore>;
   actor: Actor;
   task: Task;
   arrived: Task;
+  today: string;
 }): Promise<ProjectResult<Task>> {
   const isInItsState = task.state === TaskState.Open || arrived.state === TaskState.Done;
   if (isInItsState) return { ok: true, value: arrived };
-  const completed = await destination.completeTasks({ actor, numbers: [arrived.number], note: null });
+  const completed = await destination.completeTasks({ actor, numbers: [arrived.number], note: null, today });
   if (!completed.ok) return completed;
   const [completion] = completed.value;
   if (completion === undefined) throw new Error('completing one task answers one task');

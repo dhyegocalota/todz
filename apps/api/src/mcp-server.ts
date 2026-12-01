@@ -294,6 +294,7 @@ async function moveRun({
         isDestinationListed: async () => (await scope.workspace.openSibling(destinationId)) !== null,
         actor,
         number,
+        today: scope.today,
       });
       return resultAnswer({ result, answer: (moved) => movedAnswer({ moved, projectName: sibling.record.name }) });
     },
@@ -368,7 +369,7 @@ function registerWriteTools({ server, access }: { server: McpServer; access: Tas
     access,
     name: McpToolName.Done,
     schema: DoneArgumentsSchema,
-    run: async ({ scope: { project, clientNameOf, refusalTextOf }, args: { ids, note }, ctx }) => {
+    run: async ({ scope: { project, today, clientNameOf, refusalTextOf }, args: { ids, note }, ctx }) => {
       const numbers = taskNumbers(ids);
       if (numbers === null) return errorAnswer(MCP_COPY.taskIdInvalid);
       return asAgent({
@@ -379,7 +380,7 @@ function registerWriteTools({ server, access }: { server: McpServer; access: Tas
           if (completionFailure !== null) return errorAnswer(failureText(completionFailure));
           const refusal = await refusedAnswer({ refusalTextOf, writes: numbers.length, bytes: textBytesOf([note]) });
           if (refusal !== null) return refusal;
-          return resultAnswer({ result: await project.completeTasks({ actor, numbers, note }), answer: completedAnswer });
+          return resultAnswer({ result: await project.completeTasks({ actor, numbers, note, today }), answer: completedAnswer });
         },
       });
     },

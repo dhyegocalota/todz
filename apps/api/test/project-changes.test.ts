@@ -3,7 +3,7 @@ import { ActorKind, HistoryAction, PROJECT_OPEN_TASKS_MAX, TASK_BATCH_MAX_SIZE, 
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
 import { CHANGE_PAGE_SIZE } from '../src/project-store';
-import { AGENT_ACTOR, draftOf, newProjectStub, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, draftOf, newProjectStub, TODAY, unwrap } from './task-fixtures';
 
 const MISSING_NUMBER = 9;
 const BEYOND_LAST_CHANGE = 4;
@@ -162,7 +162,7 @@ describe('ProjectStore socket broadcast', () => {
     await addOne({ stub, title: 'First' });
     const probe = await openSocket(stub);
     unwrap(await stub.updateTask({ actor: AGENT_ACTOR, number: 1, patch: { title: 'Renamed' } }));
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     unwrap(await stub.reopenTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, numbers: [1] }));
     expect(await settled({ stub, probe, count: 3 })).toEqual([CHANGED, CHANGED, CHANGED]);
   });
@@ -218,7 +218,7 @@ describe('ProjectStore readHistory', () => {
   test('a task created and then completed has two entries', async () => {
     const stub = newProjectStub();
     await addTitled({ stub, count: 1 });
-    unwrap(await stub.completeTasks({ actor: OWNER_ACTOR, numbers: [1], note: null }));
+    unwrap(await stub.completeTasks({ actor: OWNER_ACTOR, numbers: [1], note: null, today: TODAY }));
     const history = unwrap(await stub.readHistory({ number: 1 }));
     expect(history.map((entry) => ({ action: entry.action, actorKind: entry.actor.kind }))).toEqual([
       { action: HistoryAction.Created, actorKind: ActorKind.Agent },

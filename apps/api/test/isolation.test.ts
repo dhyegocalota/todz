@@ -94,7 +94,7 @@ describe('a token of project A', () => {
     const stubB = await openToken(world.tokens.b);
     const historyBefore = await historyLength({ stub: stubB, number: 2 });
     const expected = { ok: false, failure: { kind: ProjectFailureKind.TaskNotFound, number: 2 } };
-    expect(await stubA.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null })).toEqual(expected);
+    expect(await stubA.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null, today: TODAY })).toEqual(expected);
     expect(await stubA.reopenTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, numbers: [2] })).toEqual(expected);
     expect(await openTitles(stubB)).toContain('B two');
     expect(await historyLength({ stub: stubB, number: 2 })).toBe(historyBefore);
@@ -132,7 +132,7 @@ describe('a token of project A', () => {
 
   test('completing T-1 leaves T-1 of B open', async () => {
     const world = await seedWorld();
-    unwrap(await (await openToken(world.tokens.a)).completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
+    unwrap(await (await openToken(world.tokens.a)).completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     expect(await openTitles(await openToken(world.tokens.b))).toContain('B secret alpha');
   });
 
@@ -151,7 +151,7 @@ describe('a token of project A', () => {
   test('a batch mixing its own T-1 with T-2 of B fails as not found and T-1 stays open', async () => {
     const world = await seedWorld();
     const stubA = await openToken(world.tokens.a);
-    expect(await stubA.completeTasks({ actor: AGENT_ACTOR, numbers: [1, 2], note: null })).toEqual({
+    expect(await stubA.completeTasks({ actor: AGENT_ACTOR, numbers: [1, 2], note: null, today: TODAY })).toEqual({
       ok: false,
       failure: { kind: ProjectFailureKind.TaskNotFound, number: 2 },
     });

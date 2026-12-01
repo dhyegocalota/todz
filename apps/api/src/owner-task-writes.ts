@@ -6,7 +6,8 @@ import { HttpStatus } from './http-status';
 import { AddArgumentsSchema, draftsOf } from './mcp-tool-arguments';
 import { OwnerErrorCode, errorResponse, failureResponse } from './owner-errors';
 import { historyEntryJson, taskJson } from './owner-json';
-import { ownedProjectOf } from './owner-project';
+import { ownedGrantProjectOf, ownedProjectOf } from './owner-project';
+import { calendarDateInTimeZone } from './owner-today';
 import { type SessionContext, parsedBody, routeParam } from './owner-request';
 import { RouteParam } from './owner-routes';
 import { fieldPatchOf } from './task-field-patch';
@@ -91,13 +92,14 @@ export async function deleteTask(context: SessionContext): Promise<Response> {
 export async function completeTasks(context: SessionContext): Promise<Response> {
   const body = await parsedBody({ request: context.request, schema: CompleteBodySchema });
   if (body === null) return errorResponse(OwnerErrorCode.InvalidRequest);
-  const project = await ownedProjectOf(context);
-  if (project === null) return errorResponse(OwnerErrorCode.NotFound);
+  const grantProject = await ownedGrantProjectOf(context);
+  if (grantProject === null) return errorResponse(OwnerErrorCode.NotFound);
   const completionFailure = completionFailureOf({ size: body.numbers.length, note: body.note });
   if (completionFailure !== null) return failureResponse(completionFailure);
   const refusal = await refusalOf({ context, writes: body.numbers.length, bytes: textBytesOf([body.note]) });
   if (refusal !== null) return refusal;
-  const result = await project.completeTasks({ actor: OWNER_ACTOR, numbers: body.numbers, note: body.note });
+  const today = calendarDateInTimeZone({ timeZone: grantProject.timeZone, now: context.now });
+  const result = await grantProject.project.completeTasks({ actor: OWNER_ACTOR, numbers: body.numbers, note: body.note, today });
   if (!result.ok) return failureResponse(result.failure);
   const tasks = result.value.map(({ task, alreadyDone }) => ({ task: taskJson(task), already_done: alreadyDone }));
   return Response.json({ tasks });

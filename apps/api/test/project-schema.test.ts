@@ -100,7 +100,7 @@ function scenarioAnswers(store: SqliteTaskStore): unknown {
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 4, patch: { placement: { kind: TaskPlacement.First } } });
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 1, patch: { placement: { kind: TaskPlacement.After, anchor: 3 } } });
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 2, patch: { placement: { kind: TaskPlacement.Before, anchor: 4 } } });
-  completeTasks({ store, clock: SCENARIO_CLOCK, actor, numbers: [3], note: null });
+  completeTasks({ store, clock: SCENARIO_CLOCK, actor, numbers: [3], note: null, today: calendarDate(TODAY) });
   const today = calendarDate(TODAY);
   return {
     open: listTasks({ store, today, filter: openTasksFilter() }),
