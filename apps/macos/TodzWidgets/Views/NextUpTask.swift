@@ -7,6 +7,7 @@ private let titleLineLimit = 3
 struct NextUpTask: View {
     let task: WidgetSnapshotTask
     let widgetDay: WidgetDay
+    let openCount: Int
     let isWashShown: Bool
 
     var body: some View {
@@ -15,52 +16,54 @@ struct NextUpTask: View {
     }
 
     private var content: some View {
-        HStack(alignment: .firstTextBaseline) {
-            marker
+        VStack(alignment: .leading) {
             VStack(alignment: .leading) {
                 Text(task.title)
                     .font(.title3)
                     .fontWeight(.semibold)
                     .lineLimit(titleLineLimit)
                     .truncationMode(.tail)
-                if let dueLine {
-                    Text(dueLine)
-                        .font(.subheadline)
-                        .foregroundStyle(task.isOverdue ? Color.red : Color.secondary)
-                }
-                if task.isProjectTagShown {
-                    Text(task.projectName)
-                        .background(.fill.quaternary)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-                if let creatorLabel = task.creatorLabel {
-                    Text(TaskRowCopy.via(client: creatorLabel))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
+                dueLine
             }
             .accessibilityElement(children: .combine)
             .accessibilityHint(AccessibilityCopy.rowOpensWindow)
+            Spacer()
+            HStack {
+                marker
+                Spacer()
+                Text(MenuBarCopy.left(count: openCount))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .todzCountTransition()
+                    .invalidatableContent()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    @ViewBuilder private var dueLine: some View {
+        switch (task.key, widgetDay.dueText(of: task)) {
+        case (.none, _):
+            Text(TaskRowCopy.pending)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        case let (.some, .some(dueText)) where task.isOverdue:
+            WidgetOverdueLabel(text: dueText)
+        case let (.some, .some(dueText)):
+            Text(dueText)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        case (.some, .none):
+            EmptyView()
         }
     }
 
     @ViewBuilder private var marker: some View {
         switch task.key {
         case let .some(key):
-            WidgetCheckbox(task: task, key: key)
-                .widgetAccentable()
+            NextUpDoneButton(task: task, key: key)
         case .none:
             PendingMarker()
         }
-    }
-
-    private var dueLine: String? {
-        guard task.key != nil else { return TaskRowCopy.pending }
-        return widgetDay.dueText(of: task)
     }
 }

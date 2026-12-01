@@ -1,8 +1,8 @@
 import SwiftUI
 import TodzKit
 
-private let ringDiameter: CGFloat = 54
-private let ringLineWidth: CGFloat = 6
+private let ringDiameter: CGFloat = 72
+private let ringLineWidth: CGFloat = 8
 private let ringStart = Angle.degrees(-90)
 private let emptyProgress = 0.0
 
@@ -12,20 +12,20 @@ struct TodayRing: View {
     var body: some View {
         switch content {
         case .prompt:
-            WidgetPrompt(title: MainWindowCopy.today) { ring(progress: emptyProgress) }
+            WidgetPrompt(title: MainWindowCopy.today) { ring(progress: emptyProgress, openCount: nil) }
         case let .empty(workspaceName):
-            layout(progress: emptyProgress, caption: AttributedString(MainWindowCopy.todayEmptyTitle))
+            layout(progress: emptyProgress, openCount: nil, caption: AttributedString(WidgetCopy.clearDay))
                 .accessibilityLabel(AccessibilityCopy.todayIn(workspace: workspaceName))
-                .accessibilityValue(MainWindowCopy.todayEmptyTitle)
+                .accessibilityValue(WidgetCopy.clearDay)
         case let .today(today):
             let progress = WidgetCopy.progress(done: today.doneCount, total: today.totalCount)
-            layout(progress: today.progress, caption: strongInPrimary(progress))
+            layout(progress: today.progress, openCount: today.openCount, caption: strongInPrimary(progress))
                 .accessibilityLabel(AccessibilityCopy.todayIn(workspace: today.workspaceName))
                 .accessibilityValue(String(progress.characters))
         }
     }
 
-    private func layout(progress: Double, caption: AttributedString) -> some View {
+    private func layout(progress: Double, openCount: Int?, caption: AttributedString) -> some View {
         VStack(alignment: .leading) {
             HStack {
                 WidgetBrandGlyph()
@@ -34,11 +34,11 @@ struct TodayRing: View {
                     .unredacted()
             }
             Spacer()
-            ring(progress: progress)
+            ring(progress: progress, openCount: openCount)
                 .frame(maxWidth: .infinity)
             Spacer()
             Text(caption)
-                .font(.subheadline)
+                .font(.callout)
                 .foregroundStyle(.secondary)
                 .todzCountTransition()
                 .invalidatableContent()
@@ -48,8 +48,15 @@ struct TodayRing: View {
         .accessibilityElement(children: .ignore)
     }
 
-    private func ring(progress: Double) -> some View {
+    private func ring(progress: Double, openCount: Int?) -> some View {
         ZStack {
+            if let openCount {
+                Text(openCount.formatted())
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                    .monospacedDigit()
+                    .todzCountTransition()
+            }
             Circle()
                 .stroke(.fill.tertiary, lineWidth: ringLineWidth)
             if progress > emptyProgress {
