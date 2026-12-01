@@ -8,8 +8,11 @@ public struct MenuBarRowMeta: Equatable, Sendable {
     public let agentName: String?
 
     public init(task: BoardTask, today: CalendarDate, wallTime: WallTime, shownWorkspaceCount: Int) {
-        due = nil
-        hasReminders = false
+        let record = task.task
+        let isOverdue = DueRule.isOverdue(dueDate: record.dueDate, dueTime: record.dueTime, today: today, wallTime: wallTime)
+        let isSaid = isOverdue || record.dueTime != nil
+        due = isSaid ? record.dueDate.map { DuePhrase(dueDate: $0, dueTime: record.dueTime, today: today, wallTime: wallTime, isDayShown: true) } : nil
+        hasReminders = !record.reminders.isEmpty
         projectName = task.project.isInbox ? nil : task.project.name
         workspaceName = shownWorkspaceCount >= fewestWorkspacesToTag ? task.workspaceName : nil
         agentName = Self.agentName(of: task)

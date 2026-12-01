@@ -42,8 +42,42 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         self.hasReminders = hasReminders
     }
 
+    enum CodingKeys: String, CodingKey {
+        case projectIdentifier
+        case projectName
+        case number
+        case title
+        case dueDate
+        case creatorLabel
+        case isOverdue
+        case state
+        case workspaceIdentifier
+        case workspaceName
+        case dueTime
+        case hasReminders
+    }
+
+    // NB ADR 0143: a snapshot written by an app without due times has no due_time and no has_reminders.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            projectIdentifier: try container.decode(String.self, forKey: .projectIdentifier),
+            projectName: try container.decode(String.self, forKey: .projectName),
+            number: try container.decodeIfPresent(Int.self, forKey: .number),
+            title: try container.decode(String.self, forKey: .title),
+            dueDate: try container.decodeIfPresent(CalendarDate.self, forKey: .dueDate),
+            creatorLabel: try container.decodeIfPresent(String.self, forKey: .creatorLabel),
+            isOverdue: try container.decode(Bool.self, forKey: .isOverdue),
+            state: try container.decode(TaskState.self, forKey: .state),
+            workspaceIdentifier: try container.decodeIfPresent(String.self, forKey: .workspaceIdentifier),
+            workspaceName: try container.decodeIfPresent(String.self, forKey: .workspaceName),
+            dueTime: try container.decodeIfPresent(WallTime.self, forKey: .dueTime),
+            hasReminders: try container.contains(.hasReminders) ? container.decode(Bool.self, forKey: .hasReminders) : false
+        )
+    }
+
     public func isPastDue(on day: CalendarDate, at wallTime: WallTime) -> Bool {
-        false
+        DueRule.isOverdue(dueDate: dueDate, dueTime: dueTime, today: day, wallTime: wallTime)
     }
 
     public var isProjectTagShown: Bool {
@@ -62,7 +96,9 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue(dueDate: task.dueDate, day: day),
             state: task.state,
             workspaceIdentifier: workspace.identifier,
-            workspaceName: workspace.name
+            workspaceName: workspace.name,
+            dueTime: task.dueTime,
+            hasReminders: !task.reminders.isEmpty
         )
     }
 
@@ -92,7 +128,9 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue,
             state: state,
             workspaceIdentifier: workspaceIdentifier,
-            workspaceName: workspaceName
+            workspaceName: workspaceName,
+            dueTime: dueTime,
+            hasReminders: hasReminders
         )
     }
 

@@ -1,3 +1,5 @@
+private let tomorrowOffset = 1
+
 public enum DueDay: Equatable, Sendable {
     case today
     case tomorrow
@@ -11,9 +13,15 @@ public struct DuePhrase: Equatable, Sendable {
     public let today: CalendarDate
 
     public init(dueDate: CalendarDate, dueTime: WallTime?, today: CalendarDate, wallTime: WallTime, isDayShown: Bool) {
-        day = .today
-        time = nil
-        isOverdue = false
+        day = isDayShown ? Self.day(of: dueDate, today: today) : nil
+        time = dueTime
+        isOverdue = DueRule.isOverdue(dueDate: dueDate, dueTime: dueTime, today: today, wallTime: wallTime)
         self.today = today
+    }
+
+    private static func day(of dueDate: CalendarDate, today: CalendarDate) -> DueDay {
+        guard dueDate != today else { return .today }
+        guard dueDate != today.adding(days: tomorrowOffset) else { return .tomorrow }
+        return .other(dueDate)
     }
 }
