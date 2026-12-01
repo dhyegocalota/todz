@@ -60,7 +60,7 @@ struct MenuBarLabel: View {
     private func content(badgeText: String?, countOpacity: Double) -> some View {
         switch ribbon.presentation {
         case let presentation?:
-            MenuBarRibbonLabel(presentation: presentation, displayScale: displayScale, strips: ribbonStrips)
+            MenuBarRibbonLabel(presentation: presentation, displayScale: displayScale, isContrastIncreased: isContrastIncreased, strips: ribbonStrips)
                 .equatable()
         case nil:
             countContent(badgeText: badgeText, countOpacity: countOpacity)

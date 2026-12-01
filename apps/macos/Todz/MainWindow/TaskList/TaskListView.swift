@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let newTaskSymbol = "plus"
+
 struct TaskListView: View {
     let workspace: Workspace
     let item: SidebarItem
@@ -44,6 +46,12 @@ struct TaskListView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    windowState.requestNewTask(model: model)
+                } label: {
+                    Label(MainWindowCopy.newTask, systemImage: newTaskSymbol)
+                }
+                .help(MainWindowCopy.newTask)
                 SyncStatusItem(announcesChanges: true)
                 RefreshButton()
                 InspectorToggle()

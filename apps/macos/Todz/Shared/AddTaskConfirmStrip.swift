@@ -2,9 +2,6 @@ import SwiftUI
 import TodzKit
 
 private let pendingSymbol = "circle.dashed"
-private let stripSpacing: CGFloat = 8
-private let previewLineSpacing: CGFloat = 4
-private let stripPadding: CGFloat = 12
 
 struct AddTaskConfirmStrip: View {
     let flow: AddFlow
@@ -12,11 +9,11 @@ struct AddTaskConfirmStrip: View {
     let onConfirm: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: stripSpacing) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.small) {
             if flow.titles.count > 1 {
                 preview
             }
-            HStack(spacing: stripSpacing) {
+            HStack(spacing: ComfortMetrics.Spacing.small) {
                 if let list = flow.list, let highlighted = list.highlighted {
                     Text(AddFlowCopy.destinationHeader)
                         .font(.callout)
@@ -30,14 +27,14 @@ struct AddTaskConfirmStrip: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .padding(stripPadding)
+        .padding(ComfortMetrics.Spacing.medium)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(GlassSurface(cornerRadius: FormMetrics.panelCornerRadius))
+        .modifier(GlassSurface(cornerRadius: ComfortMetrics.Radius.panel))
     }
 
     private var preview: some View {
         let preview = AddPreview(titles: flow.titles)
-        return VStack(alignment: .leading, spacing: previewLineSpacing) {
+        return VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.extraSmall) {
             ForEach(Array(preview.shown.enumerated()), id: \.offset) { _, title in
                 HStack {
                     Image(systemName: pendingSymbol)

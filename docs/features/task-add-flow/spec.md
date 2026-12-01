@@ -1,6 +1,6 @@
 # Task add flow
 
-**Status:** In review
+**Status:** Shipped 2026-12-01
 **Tier:** 🟡 (app-side logic over the owner API; no schema, no server change; a destination memory and a two-step move that deletes a source)
 **Owner approval:** approved 2026-12-01 in the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW), items 2, 3 and 7
 **ADRs:** [0137](../../adr/0137-adding-a-task-asks-for-its-workspace-and-project-when-several-workspaces-are-visible-and-remembers-the-answer-per-surface.md), [0138](../../adr/0138-several-lines-in-quick-add-become-several-tasks-after-a-preview.md), [0139](../../adr/0139-a-task-moves-to-another-project-from-the-app-through-the-owner-move-route-between-the-projects-of-the-visible-workspaces.md)

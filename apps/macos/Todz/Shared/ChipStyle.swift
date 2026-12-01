@@ -1,7 +1,5 @@
 import SwiftUI
-
-private let chipMinimumHeight: CGFloat = 28
-private let chipHorizontalPadding: CGFloat = 10
+import TodzKit
 
 struct ChipStyle: ViewModifier {
     @State private var isHovered = false
@@ -9,8 +7,8 @@ struct ChipStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(.callout)
-            .padding(.horizontal, chipHorizontalPadding)
-            .frame(minHeight: chipMinimumHeight)
+            .padding(.horizontal, ComfortMetrics.Spacing.medium)
+            .frame(minHeight: ComfortMetrics.HitTarget.window)
             .background(isHovered ? AnyShapeStyle(.fill.tertiary) : AnyShapeStyle(.fill.quaternary), in: Capsule())
             .contentShape(Capsule())
             .onHover { isHovered = $0 }

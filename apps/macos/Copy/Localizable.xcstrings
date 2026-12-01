@@ -2500,6 +2500,71 @@
         }
       }
     },
+    "A clear day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A clear day"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um dia livre"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un día despejado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein freier Tag"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une journée dégagée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日はすっきり"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여유로운 하루"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清爽的一天"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم هادئ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज का दिन खाली है"
+          }
+        }
+      }
+    },
     "A project groups tasks, and agents connect to it with their own keys.": {
       "extractionState": "manual",
       "localizations": {
@@ -3914,67 +3979,132 @@
         }
       }
     },
-    "Add a task with ⌘N.": {
+    "Add a task above, or ask an agent to plan your day.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a task with ⌘N."
+            "value": "Add a task above, or ask an agent to plan your day."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicione uma tarefa com ⌘N."
+            "value": "Adicione uma tarefa acima ou peça a um agente para planejar o seu dia."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade una tarea con ⌘N."
+            "value": "Añade una tarea arriba o pide a un agente que planifique tu día."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Füge mit ⌘N eine Aufgabe hinzu."
+            "value": "Füge oben eine Aufgabe hinzu oder lass einen Agenten deinen Tag planen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoutez une tâche avec ⌘N."
+            "value": "Ajoutez une tâche ci-dessus ou demandez à un agent de planifier votre journée."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⌘Nでタスクを追加します。"
+            "value": "上からタスクを追加するか、エージェントに今日の計画を頼んでみましょう。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "⌘N으로 작업을 추가하세요."
+            "value": "위에서 작업을 추가하거나 에이전트에게 하루 계획을 맡겨 보세요."
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 ⌘N 添加任务。"
+            "value": "在上方添加任务，或让智能体帮你规划一天。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف مهمة بـ ⁦⌘N⁩."
+            "value": "أضف مهمة في الأعلى، أو اطلب من وكيل أن يخطط يومك."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "⌘N से टास्क जोड़ें।"
+            "value": "ऊपर टास्क जोड़ें, या किसी एजेंट से अपना दिन प्लान करवाएँ।"
+          }
+        }
+      }
+    },
+    "Add a task in todz, or ask an agent to plan your day.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a task in todz, or ask an agent to plan your day."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione uma tarefa no todz ou peça a um agente para planejar o seu dia."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade una tarea en todz o pide a un agente que planifique tu día."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge in todz eine Aufgabe hinzu oder lass einen Agenten deinen Tag planen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez une tâche dans todz ou demandez à un agent de planifier votre journée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todzでタスクを追加するか、エージェントに今日の計画を頼んでみましょう。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todz에서 작업을 추가하거나 에이전트에게 하루 계획을 맡겨 보세요."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 todz 中添加任务，或让智能体帮你规划一天。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف مهمة في todz، أو اطلب من وكيل أن يخطط يومك."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todz में टास्क जोड़ें, या किसी एजेंट से अपना दिन प्लान करवाएँ।"
           }
         }
       }
@@ -5080,6 +5210,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "सभी वर्कस्पेस"
+          }
+        }
+      }
+    },
+    "All clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All clear"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo em ordem"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo despejado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles erledigt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est dégagé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 정리됨"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切就绪"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء على ما يرام"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब साफ़ है"
           }
         }
       }
@@ -6904,6 +7099,71 @@
         }
       }
     },
+    "Check a task off and it lands here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check a task off and it lands here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conclua uma tarefa e ela vai parar aqui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca una tarea como hecha y llegará aquí."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hake eine Aufgabe ab, und sie landet hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochez une tâche et elle atterrit ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクを完了にすると、ここに入ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업을 완료하면 여기에 쌓여요."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勾选一个任务，它就会出现在这里。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل مهمة وستجدها هنا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई टास्क पूरा करें, वह यहाँ आ जाएगा।"
+          }
+        }
+      }
+    },
     "Check for Updates…": {
       "extractionState": "manual",
       "localizations": {
@@ -8326,71 +8586,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "पूरा हुआ"
-          }
-        }
-      }
-    },
-    "Completed tasks show up here.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Completed tasks show up here."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As tarefas concluídas aparecem aqui."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las tareas completadas aparecen aquí."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erledigte Aufgaben erscheinen hier."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les tâches terminées apparaissent ici."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完了したタスクがここに表示されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "완료한 작업이 여기에 나타나요."
-          }
-        },
-        "zh": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成的任务会显示在这里。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تظهر المهام المكتملة هنا."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूरे हुए टास्क यहाँ दिखते हैं।"
           }
         }
       }
@@ -13071,6 +13266,71 @@
         }
       }
     },
+    "Give a task a due date and it shows up here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give a task a due date and it shows up here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defina uma data de vencimento para uma tarefa e ela aparece aqui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponle fecha de vencimiento a una tarea y aparecerá aquí."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib einer Aufgabe ein Fälligkeitsdatum, dann erscheint sie hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donnez une échéance à une tâche et elle apparaît ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タスクに期限を設定すると、ここに表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업에 기한을 정하면 여기에 나타나요."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "给任务设置到期日期，它就会显示在这里。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدّد تاريخ استحقاق لمهمة وستظهر هنا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी टास्क की देय तारीख़ तय करें, वह यहाँ दिखेगा।"
+          }
+        }
+      }
+    },
     "Hide Inspector": {
       "extractionState": "manual",
       "localizations": {
@@ -13656,67 +13916,67 @@
         }
       }
     },
-    "Inbox is empty": {
+    "Inbox zero": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inbox is empty"
+            "value": "Inbox zero"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Caixa de entrada está vazia"
+            "value": "Caixa de entrada zerada"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El Inbox está vacío"
+            "value": "Inbox a cero"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Inbox ist leer"
+            "value": "Inbox Zero"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La Boîte de réception est vide"
+            "value": "Boîte de réception à zéro"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "インボックスは空です"
+            "value": "インボックスゼロ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inbox가 비어 있어요"
+            "value": "Inbox 제로"
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "收件箱是空的"
+            "value": "收件箱清零"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inbox فارغ"
+            "value": "Inbox فارغ تمامًا"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इनबॉक्स खाली है"
+            "value": "इनबॉक्स ज़ीरो"
           }
         }
       }
@@ -17036,71 +17296,6 @@
         }
       }
     },
-    "No open tasks": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No open tasks"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhuma tarefa aberta"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay tareas abiertas"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine offenen Aufgaben"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune tâche ouverte"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未完了のタスクはありません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "열린 작업 없음"
-          }
-        },
-        "zh": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有未完成的任务"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا مهام مفتوحة"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई खुला टास्क नहीं"
-          }
-        }
-      }
-    },
     "No task selected": {
       "extractionState": "manual",
       "localizations": {
@@ -17751,71 +17946,6 @@
         }
       }
     },
-    "Nothing due today": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing due today"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada vence hoje"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada vence hoy"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Heute ist nichts fällig"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien pour aujourd’hui"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今日が期限のタスクはありません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘 마감인 작업이 없어요"
-          }
-        },
-        "zh": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今天没有到期的任务"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا شيء يستحق اليوم"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आज कुछ देय नहीं"
-          }
-        }
-      }
-    },
     "Nothing left for today.": {
       "extractionState": "manual",
       "localizations": {
@@ -18011,67 +18141,67 @@
         }
       }
     },
-    "Nothing upcoming": {
+    "Nothing scheduled": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing upcoming"
+            "value": "Nothing scheduled"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada em breve"
+            "value": "Nada agendado"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada próximo"
+            "value": "Nada programado"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nichts steht an"
+            "value": "Nichts geplant"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien à venir"
+            "value": "Rien de prévu"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今後の予定はありません"
+            "value": "予定はありません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "예정된 작업이 없어요"
+            "value": "예정된 작업 없음"
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有即将到来的任务"
+            "value": "没有安排"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا شيء قادم"
+            "value": "لا شيء مجدول"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कुछ आगामी नहीं"
+            "value": "कुछ निर्धारित नहीं"
           }
         }
       }
@@ -19823,6 +19953,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "नया शॉर्टकट दबाएँ, या पुराना रखने के लिए Esc।"
+          }
+        }
+      }
+    },
+    "Press ⌘N to add the next task.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press ⌘N to add the next task."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione ⌘N para adicionar a próxima tarefa."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa ⌘N para añadir la siguiente tarea."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke ⌘N, um die nächste Aufgabe hinzuzufügen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur ⌘N pour ajouter la tâche suivante."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Nを押して次のタスクを追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘N을 눌러 다음 작업을 추가하세요."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 ⌘N 添加下一个任务。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط ⁦⌘N⁩ لإضافة المهمة التالية."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगला टास्क जोड़ने के लिए ⌘N दबाएँ।"
           }
         }
       }
@@ -25604,132 +25799,67 @@
         }
       }
     },
-    "Tasks due today or earlier show up here.": {
+    "Tasks from you and your agents land here first.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tasks due today or earlier show up here."
+            "value": "Tasks from you and your agents land here first."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As tarefas que vencem hoje ou antes aparecem aqui."
+            "value": "As tarefas suas e dos seus agentes chegam primeiro aqui."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las tareas que vencen hoy o antes aparecen aquí."
+            "value": "Las tareas tuyas y de tus agentes llegan primero aquí."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aufgaben, die heute oder früher fällig sind, erscheinen hier."
+            "value": "Aufgaben von dir und deinen Agenten landen zuerst hier."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les tâches dues aujourd’hui ou avant apparaissent ici."
+            "value": "Les tâches de vos agents et les vôtres arrivent d’abord ici."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日以前が期限のタスクがここに表示されます。"
+            "value": "あなたとエージェントのタスクは、まずここに届きます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘 또는 그 이전이 기한인 작업이 여기에 나타나요."
+            "value": "나와 에이전트의 작업은 먼저 여기에 도착해요."
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天或更早到期的任务会显示在这里。"
+            "value": "你和智能体的任务会先出现在这里。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تظهر هنا المهام المستحقة اليوم أو قبله."
+            "value": "تصل مهامك ومهام وكلائك إلى هنا أولًا."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज या उससे पहले देय टास्क यहाँ दिखते हैं।"
-          }
-        }
-      }
-    },
-    "Tasks with a future due date show up here.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tasks with a future due date show up here."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As tarefas com data de vencimento futura aparecem aqui."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las tareas con fecha de vencimiento futura aparecen aquí."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aufgaben mit einem Fälligkeitsdatum in der Zukunft erscheinen hier."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les tâches avec une échéance future apparaissent ici."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今後が期限のタスクがここに表示されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "기한이 아직 남은 작업이 여기에 나타나요."
-          }
-        },
-        "zh": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "到期日期在未来的任务会显示在这里。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تظهر هنا المهام ذات تاريخ الاستحقاق المستقبلي."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आगे की देय तारीख़ वाले टास्क यहाँ दिखते हैं।"
+            "value": "आपके और आपके एजेंटों के टास्क सबसे पहले यहीं आते हैं।"
           }
         }
       }
@@ -26250,6 +26380,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "वह टास्क अब इस वर्कस्पेस में नहीं है।"
+          }
+        }
+      }
+    },
+    "That's everything for today. Nice work.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's everything for today. Nice work."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso é tudo por hoje. Bom trabalho."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eso es todo por hoy. Buen trabajo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das war alles für heute. Gut gemacht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est tout pour aujourd’hui. Beau travail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日はここまでです。おつかれさまでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 할 일은 여기까지예요. 수고했어요."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天的任务就到这里。干得漂亮。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا كل شيء لهذا اليوم. عمل رائع."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आज के लिए बस इतना ही। बढ़िया काम!"
           }
         }
       }

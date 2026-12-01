@@ -1,13 +1,15 @@
 import SwiftUI
 import TodzKit
 
+private let projectSymbol = "folder"
+
 struct ProjectRow: View {
     let project: Project
     @Environment(AppModel.self) private var model
     @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
-        Text(label)
+        Label(label, systemImage: projectSymbol)
             .lineLimit(1)
             .truncationMode(.tail)
             .help(label)

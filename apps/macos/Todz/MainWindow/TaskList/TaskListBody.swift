@@ -6,20 +6,40 @@ struct TaskListBody: View {
     let item: SidebarItem
     let arriving: Set<RowIdentity>
     let focus: FocusState<MainWindowFocus?>.Binding
+    @Environment(AppModel.self) private var model
+    @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
         switch state {
         case .loading:
-            ProgressView(MainWindowCopy.loading)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            SkeletonRows()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         case let .failed(loadFailure):
             FailureView(banner: loadFailure)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .empty:
-            ContentUnavailableView(item.emptyTitle, systemImage: item.symbol, description: Text(item.emptyBody))
+            emptyState
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case let .rows(sections):
             TaskRows(sections: sections, item: item, arriving: arriving, focus: focus)
+        }
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label {
+                Text(item.emptyTitle)
+            } icon: {
+                Image(systemName: item.symbol)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.accentColor)
+            }
+        } description: {
+            Text(item.emptyBody)
+        } actions: {
+            if item != .done {
+                Button(MainWindowCopy.newTask) { windowState.requestNewTask(model: model) }
+            }
         }
     }
 }

@@ -16,12 +16,13 @@ struct AddTaskField<Focus: Hashable>: View {
     @State private var title = clearedTitle
     @State private var localIssue: RuleIssue?
     @State private var flow: AddFlow?
+    @State private var isHovered = false
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
                 Text(Image(systemName: addSymbol))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.accentColor)
                     .accessibilityHidden(true)
                 TextField(MainWindowCopy.addPlaceholder, text: $title)
                     .textFieldStyle(.plain)
@@ -40,15 +41,18 @@ struct AddTaskField<Focus: Hashable>: View {
                     }
                 if !isFocused {
                     Text(MenuBarCopy.newTaskKeycap)
-                        .font(.subheadline)
+                        .font(.callout)
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
                 }
             }
+            .font(.title3)
             .padding(.horizontal, FormMetrics.fieldHorizontalPadding)
             .padding(.vertical, FormMetrics.fieldVerticalPadding)
+            .frame(minHeight: ComfortMetrics.RowHeight.composer)
             .modifier(GlassSurface(cornerRadius: FormMetrics.panelCornerRadius))
             .overlay { ring }
+            .onHover { isHovered = $0 }
             if let flow {
                 AddTaskConfirmStrip(flow: flow, onSelect: { self.flow = flow.selecting($0) }, onConfirm: confirm)
                     .transition(.opacity)
@@ -64,8 +68,14 @@ struct AddTaskField<Focus: Hashable>: View {
 
     private var ring: some View {
         RoundedRectangle(cornerRadius: FormMetrics.panelCornerRadius, style: .continuous)
-            .strokeBorder(isFocused ? Color.accentColor : Color(nsColor: .separatorColor), lineWidth: isFocused ? FormMetrics.focusRingWidth : FormMetrics.restRingWidth)
+            .strokeBorder(ringColor, lineWidth: isFocused ? FormMetrics.focusRingWidth : FormMetrics.restRingWidth)
             .todzAnimation(.snap, value: isFocused)
+            .todzAnimation(.snap, value: isHovered)
+    }
+
+    private var ringColor: Color {
+        guard !isFocused else { return Color.accentColor }
+        return isHovered ? Color.secondary : Color(nsColor: .separatorColor)
     }
 
     private var isFocused: Bool {

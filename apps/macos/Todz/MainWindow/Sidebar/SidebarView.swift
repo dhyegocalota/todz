@@ -4,6 +4,7 @@ import TodzKit
 struct SidebarView: View {
     let workspace: Workspace
     @Environment(AppModel.self) private var model
+    @Environment(\.sidebarRowSize) private var systemRowSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -39,6 +40,7 @@ struct SidebarView: View {
             }
         }
         .listStyle(.sidebar)
+        .environment(\.sidebarRowSize, SidebarRowSize.comfortable(from: systemRowSize))
     }
 
     private var inboxIdentifier: String? {

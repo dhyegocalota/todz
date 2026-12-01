@@ -18,7 +18,11 @@ extension AppDelegate {
             isPopoverVisible: { [panel] in panel.isShown },
             isMotionReduced: { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion },
             textWidth: { [ribbonStrips] in
-                ribbonStrips.strip(content: $0, isMotionReduced: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion).textWidth
+                ribbonStrips.strip(
+                    content: $0,
+                    isMotionReduced: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
+                    isContrastIncreased: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+                ).textWidth
             }
         )
     }

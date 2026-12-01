@@ -30,11 +30,11 @@ struct MenuBarMoreMenu: View {
             MenuBarQuitButton()
         } label: {
             Image(systemName: moreSymbol)
+                .modifier(MenuBarHeaderButton(isPressed: false))
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        .foregroundStyle(.secondary)
         .overlay(alignment: .topTrailing) { updateDot }
         .help(MenuBarCopy.more)
         .accessibilityLabel(MenuBarCopy.more)

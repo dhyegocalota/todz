@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let emptySymbol = "sun.max"
+
 struct MenuBarTodayBody: View {
     let state: TaskListState
     let day: MenuBarDay
@@ -13,13 +15,13 @@ struct MenuBarTodayBody: View {
         Group {
             switch day.screen {
             case .loading:
-                MenuBarSkeleton()
+                SkeletonRows(hitTarget: ComfortMetrics.HitTarget.popover, rowHeight: ComfortMetrics.RowHeight.popoverRow)
             case .failed:
                 failure
             case .dayClosed:
                 centeredLines(title: MenuBarCopy.dayClosedTitle, detail: MenuBarCopy.dayClosedBody)
             case .empty:
-                centeredLines(title: MainWindowCopy.todayEmptyTitle, detail: MainWindowCopy.todayEmptyBody)
+                empty
             case .closingDay, .allDone, .active:
                 MenuBarTodayRows(day: day, pendingTasks: pendingTasks, focus: focus, isDoneTodayExpanded: $isDoneTodayExpanded, navigate: navigate, maximumHeight: maximumHeight)
             }
@@ -34,6 +36,21 @@ struct MenuBarTodayBody: View {
         }
     }
 
+    private var empty: some View {
+        ContentUnavailableView {
+            Label {
+                Text(MainWindowCopy.todayEmptyTitle)
+            } icon: {
+                Image(systemName: emptySymbol)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.accentColor)
+            }
+        } description: {
+            Text(MainWindowCopy.todayEmptyBody)
+        }
+        .padding(.vertical)
+    }
+
     private var pendingTasks: [PendingTask] {
         guard case let .rows(sections) = state else { return [] }
         return sections.flatMap(\.pendingTasks)
@@ -42,8 +59,9 @@ struct MenuBarTodayBody: View {
     private func centeredLines(title: String, detail: String) -> some View {
         VStack {
             Text(title)
+                .font(.title3)
             Text(detail)
-                .font(.subheadline)
+                .font(.callout)
         }
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity)
