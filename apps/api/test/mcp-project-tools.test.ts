@@ -212,7 +212,15 @@ describe('the move tool', () => {
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: AGENT_ACTOR,
       drafts: [
-        { title: 'Carry', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1`, recurrence: null },
+        {
+          title: 'Carry',
+          notes: null,
+          dueDate: null,
+          dueTime: null,
+          reminders: [],
+          idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1`,
+          recurrence: null,
+        },
       ],
     });
     expect(stopped.ok).toBe(true);
@@ -249,7 +257,15 @@ describe('the move tool', () => {
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: AGENT_ACTOR,
       drafts: [
-        { title: 'Other', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1`, recurrence: null },
+        {
+          title: 'Other',
+          notes: null,
+          dueDate: null,
+          dueTime: null,
+          reminders: [],
+          idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1`,
+          recurrence: null,
+        },
       ],
     });
     expect(await callTool({ client, name: McpToolName.Move, args: { id: 'T-1', project: siblingId } })).toEqual({

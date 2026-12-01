@@ -258,7 +258,15 @@ describe('the open task cap and the undo of a recurring completion', () => {
         openTasksMax,
         actor: AGENT_ACTOR,
         drafts: [
-          { title: 'Water', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: { kind: RecurrenceKind.Daily } },
+          {
+            title: 'Water',
+            notes: null,
+            dueDate: null,
+            dueTime: null,
+            reminders: [],
+            idempotencyKey: null,
+            recurrence: { kind: RecurrenceKind.Daily },
+          },
           { title: 'Other', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
         ],
       }),
