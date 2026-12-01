@@ -4,12 +4,16 @@ public enum TaskPatch: Codable, Sendable, Equatable {
     case title(String)
     case notes(String?)
     case dueDate(CalendarDate?)
+    case dueTime(WallTime?)
+    case reminders([ReminderPreset])
     case placement(TaskPlacement)
 
     enum CodingKeys: String, CodingKey {
         case title
         case notes
         case dueDate
+        case dueTime
+        case reminders
         case placement
     }
 
@@ -25,6 +29,10 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             self = .notes(try container.decodeIfPresent(String.self, forKey: .notes))
         case .dueDate:
             self = .dueDate(try container.decodeIfPresent(CalendarDate.self, forKey: .dueDate))
+        case .dueTime:
+            self = .dueTime(try container.decodeIfPresent(WallTime.self, forKey: .dueTime))
+        case .reminders:
+            self = .reminders(try container.decode([ReminderPreset].self, forKey: .reminders))
         case .placement:
             self = .placement(try container.decode(TaskPlacement.self, forKey: .placement))
         }
@@ -39,6 +47,10 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             try container.encode(notes, forKey: .notes)
         case let .dueDate(dueDate):
             try container.encode(dueDate, forKey: .dueDate)
+        case let .dueTime(dueTime):
+            try container.encode(dueTime, forKey: .dueTime)
+        case let .reminders(reminders):
+            try container.encode(reminders, forKey: .reminders)
         case let .placement(placement):
             try container.encode(placement, forKey: .placement)
         }
@@ -49,6 +61,8 @@ public enum TaskPatch: Codable, Sendable, Equatable {
         case .title: .title
         case .notes: .notes
         case .dueDate: .dueDate
+        case .dueTime: .dueTime
+        case .reminders: .reminders
         case .placement: .order
         }
     }

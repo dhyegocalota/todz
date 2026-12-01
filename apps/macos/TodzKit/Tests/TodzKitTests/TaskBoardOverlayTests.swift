@@ -52,6 +52,8 @@ private func lettered(_ number: Int, title: String) -> TaskRecord {
         case let .title(title): expected.title = title
         case let .notes(notes): expected.notes = notes
         case let .dueDate(dueDate): expected.dueDate = dueDate
+        case let .dueTime(dueTime): expected.dueTime = dueTime
+        case let .reminders(reminders): expected.reminders = reminders
         case .placement: Issue.record("a placement is not a field of the task")
         }
         let applied = board([held.record]).applying(outbox([.field(key(1), patch)]))

@@ -189,6 +189,8 @@ private extension TaskRecord {
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
         case let .dueDate(dueDate):
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+        case .dueTime, .reminders:
+            self
         case .placement:
             self
         }
@@ -208,6 +210,8 @@ private extension TaskRecord {
             title: title,
             notes: notes,
             dueDate: dueDate,
+            dueTime: dueTime,
+            reminders: reminders,
             state: state,
             orderKey: orderKey,
             idempotencyKey: idempotencyKey,

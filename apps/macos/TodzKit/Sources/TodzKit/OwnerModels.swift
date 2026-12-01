@@ -104,6 +104,8 @@ public struct TaskRecord: Codable, Sendable, Equatable {
     public let title: String
     public let notes: String?
     public let dueDate: CalendarDate?
+    public let dueTime: WallTime?
+    public let reminders: [ReminderPreset]
     public let state: TaskState
     public let orderKey: String
     public let idempotencyKey: String?
@@ -111,6 +113,44 @@ public struct TaskRecord: Codable, Sendable, Equatable {
     public let createdAt: Date
     public let updatedAt: Date
     public let completedAt: Date?
+}
+
+extension TaskRecord {
+    enum CodingKeys: String, CodingKey {
+        case number
+        case title
+        case notes
+        case dueDate
+        case dueTime
+        case reminders
+        case state
+        case orderKey
+        case idempotencyKey
+        case createdBy
+        case createdAt
+        case updatedAt
+        case completedAt
+    }
+
+    // NB ADR 0143: a task without due_time and reminders comes from a server that has neither.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            number: try container.decode(Int.self, forKey: .number),
+            title: try container.decode(String.self, forKey: .title),
+            notes: try container.decodeIfPresent(String.self, forKey: .notes),
+            dueDate: try container.decodeIfPresent(CalendarDate.self, forKey: .dueDate),
+            dueTime: nil,
+            reminders: [],
+            state: try container.decode(TaskState.self, forKey: .state),
+            orderKey: try container.decode(String.self, forKey: .orderKey),
+            idempotencyKey: try container.decodeIfPresent(String.self, forKey: .idempotencyKey),
+            createdBy: try container.decode(ChangeActor.self, forKey: .createdBy),
+            createdAt: try container.decode(Date.self, forKey: .createdAt),
+            updatedAt: try container.decode(Date.self, forKey: .updatedAt),
+            completedAt: try container.decodeIfPresent(Date.self, forKey: .completedAt)
+        )
+    }
 }
 
 public struct HistoryEntry: Decodable, Sendable, Equatable {
