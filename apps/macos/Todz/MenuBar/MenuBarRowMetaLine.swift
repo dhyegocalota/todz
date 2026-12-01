@@ -52,7 +52,6 @@ extension MenuBarRowMeta {
     @MainActor func spokenValue(state: String) -> String {
         let dueText = due.map(TaskRowCopy.due)
         let reminderText = hasReminders ? ReminderChipCopy.reminderSet : nil
-        let agentLine = agentName.map { TaskRowCopy.via(client: $0) }
-        return [state, tag, dueText, reminderText, agentLine].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, tag, dueText, reminderText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

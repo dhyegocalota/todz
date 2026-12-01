@@ -1,12 +1,14 @@
 import {
   HistoryAction,
   ORDER_KEY_MAX_LENGTH,
+  RecurrenceKind,
   ReminderPreset,
   RuleIssue,
   TASK_TITLE_MAX_LENGTH,
   TaskField,
   TaskPlacement,
   TaskState,
+  Weekday,
 } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR, agentActor } from './actor';
@@ -325,6 +327,34 @@ describe('updateTask placement', () => {
     const writesBefore = store.writeCount;
     const violation = captureViolation(() => update({ number: 1, patch: { placement: { kind: TaskPlacement.After, anchor: 1 } } }));
     expect(violation.issue).toBe(RuleIssue.PlacementAnchorInvalid);
+    expect(store.writeCount).toBe(writesBefore);
+  });
+
+  test('a recurrence sets with one line naming it, and null clears it', () => {
+    const { store, update } = setup(1);
+    const daily = { kind: RecurrenceKind.Daily } as const;
+    expect(update({ number: 1, patch: { recurrence: daily } }).recurrence).toEqual(daily);
+    expect(store.historyOf(1).at(-1)?.fields).toEqual([TaskField.Recurrence]);
+    expect(update({ number: 1, patch: { recurrence: null } }).recurrence).toBeNull();
+    expect(store.historyOf(1)).toHaveLength(3);
+  });
+
+  test('an equal recurrence in another day order writes nothing', () => {
+    const { store, update } = setup(1);
+    update({ number: 1, patch: { recurrence: { kind: RecurrenceKind.Weekly, days: [Weekday.Monday, Weekday.Friday] } } });
+    expectNoWrite({
+      store,
+      run: () => update({ number: 1, patch: { recurrence: { kind: RecurrenceKind.Weekly, days: [Weekday.Friday, Weekday.Monday] } } }),
+    });
+  });
+
+  test('a broken recurrence is RecurrenceInvalid and nothing is written', () => {
+    const { store, update } = setup(1);
+    const writesBefore = store.writeCount;
+    const violation = captureViolation(() =>
+      update({ number: 1, patch: { recurrence: { kind: RecurrenceKind.EveryNDays, interval: 0 } } }),
+    );
+    expect(violation.issue).toBe(RuleIssue.RecurrenceInvalid);
     expect(store.writeCount).toBe(writesBefore);
   });
 });

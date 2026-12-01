@@ -6,12 +6,13 @@ import { atBatchIndex } from './errors';
 import { orderKeyBetween } from './order-key';
 import type { Clock, TaskStore } from './ports';
 import { FIRST_TASK_NUMBER, NO_EXCLUDED_TASK_NUMBER } from './project-tasks';
+import { normalizeRecurrence } from './recurrence';
 import type { Actor, Task, TaskDraft } from './task';
 import { normalizeIdempotencyKey, normalizeNotes, normalizeTitle } from './task-text';
 
 export type AddedTask = { task: Task; replayed: boolean };
 
-type ValidatedDraft = Pick<Task, 'title' | 'notes' | 'dueDate' | 'dueTime' | 'reminders' | 'idempotencyKey'>;
+type ValidatedDraft = Pick<Task, 'title' | 'notes' | 'dueDate' | 'dueTime' | 'reminders' | 'idempotencyKey' | 'recurrence'>;
 type BatchState = {
   results: AddedTask[];
   createdTasks: Task[];
@@ -29,6 +30,7 @@ function validatedDraftOf(draft: TaskDraft): ValidatedDraft {
     dueTime,
     reminders: normalizeReminders({ reminders: draft.reminders, dueDate, dueTime }),
     idempotencyKey: normalizeIdempotencyKey(draft.idempotencyKey),
+    recurrence: normalizeRecurrence(draft.recurrence),
   };
 }
 
@@ -80,6 +82,7 @@ function planDraft({
     createdAt: now,
     updatedAt: now,
     completedAt: null,
+    nextOccurrenceNumber: null,
   };
   return {
     results: [...state.results, { task, replayed: false }],

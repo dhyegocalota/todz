@@ -2,29 +2,28 @@ import SwiftUI
 import TodzKit
 
 private let spokenSeparator = ", "
+private let excerptSeparator = "  "
 
 struct WidgetTaskRow: View {
     let task: WidgetSnapshotTask
     let key: TaskKey
     let showsTag: Bool
     let widgetDay: WidgetDay
+    let minimumHeight: Double
 
     var body: some View {
-        HStack {
+        HStack(spacing: ComfortMetrics.Spacing.small) {
             WidgetCheckbox(task: task, key: key)
                 .widgetAccentable(task.isDone)
             Link(destination: WidgetLink.task(key).url(scheme: AppLinkScheme.required(bundle: .main))) {
                 HStack {
-                    Text(task.title)
+                    titleText
                         .lineLimit(1)
                         .truncationMode(.tail)
-                        .strikethrough(task.isDone)
-                        .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
+                        .layoutPriority(1)
                     Spacer()
                     if let overdueText {
-                        Text(overdueText)
-                            .font(.callout)
-                            .foregroundStyle(.red)
+                        WidgetOverdueLabel(text: overdueText, showsText: task.dueTime != nil)
                     }
                     if let timeText {
                         Text(timeText)
@@ -39,8 +38,9 @@ struct WidgetTaskRow: View {
                     if let tagText {
                         Text(tagText)
                             .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .background(.fill.quaternary)
+                            .foregroundStyle(Color.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
                     }
                 }
             }
@@ -49,6 +49,21 @@ struct WidgetTaskRow: View {
             .accessibilityValue(accessibilityValue)
             .accessibilityHint(AccessibilityCopy.rowOpensWindow)
         }
+        .frame(minHeight: minimumHeight)
+    }
+
+    private var titleText: Text {
+        let title = Text(task.title)
+            .font(.title3)
+            .strikethrough(task.isDone)
+            .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
+        guard let excerptText else { return title }
+        return title + Text(excerptSeparator + excerptText).font(.callout).foregroundStyle(Color.secondary)
+    }
+
+    private var excerptText: String? {
+        guard !task.isDone else { return nil }
+        return task.notesExcerpt?.text(diagramWord: NotesCopy.diagram)
     }
 
     private var isOpen: Bool {
@@ -84,6 +99,6 @@ struct WidgetTaskRow: View {
     private var accessibilityValue: String {
         let state = task.isDone ? AccessibilityCopy.rowValueDone : AccessibilityCopy.rowValueOpen
         let reminderText = showsReminder ? ReminderChipCopy.reminderSet : nil
-        return [state, overdueSpokenText, timeText, reminderText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, excerptText, overdueSpokenText, timeText, reminderText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

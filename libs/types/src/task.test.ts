@@ -13,7 +13,10 @@ import {
   ReminderKind,
   ReminderPreset,
   TASK_REMINDERS_MAX,
+  MONTH_DAY_MAX,
   NAME_MAX_LENGTH,
+  RECURRENCE_INTERVAL_MAX,
+  RecurrenceKind,
   RuleIssue,
   SEARCH_TEXT_MAX_LENGTH,
   TASK_BATCH_MAX_SIZE,
@@ -23,6 +26,7 @@ import {
   TaskField,
   TaskPlacement,
   TaskState,
+  Weekday,
 } from './index';
 
 describe('task enums', () => {
@@ -42,6 +46,7 @@ describe('task enums', () => {
       DueTime: 'due_time',
       Reminders: 'reminders',
       Order: 'order',
+      Recurrence: 'recurrence',
     });
   });
 
@@ -118,7 +123,22 @@ describe('task enums', () => {
       MoveConflict: 'move_conflict',
       TaskChanged: 'task_changed',
       DestinationGone: 'destination_gone',
+      RecurrenceInvalid: 'recurrence_invalid',
     });
+  });
+
+  test('RecurrenceKind', () => {
+    expect({ ...RecurrenceKind }).toEqual({
+      Daily: 'daily',
+      Weekdays: 'weekdays',
+      Weekly: 'weekly',
+      Monthly: 'monthly',
+      EveryNDays: 'every_n_days',
+    });
+  });
+
+  test('Weekday, Monday first', () => {
+    expect(Object.values(Weekday)).toEqual(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
   });
 });
 
@@ -139,6 +159,8 @@ describe('task constants', () => {
       ORDER_KEY_MAX_LENGTH,
       TASK_REMINDERS_MAX,
       REMINDER_ALL_DAY_TIME,
+      RECURRENCE_INTERVAL_MAX,
+      MONTH_DAY_MAX,
     }).toEqual({
       TASK_SHORT_ID_PREFIX: 'T-',
       TASK_TITLE_MAX_LENGTH: 500,
@@ -154,6 +176,8 @@ describe('task constants', () => {
       ORDER_KEY_MAX_LENGTH: 1_024,
       TASK_REMINDERS_MAX: 2,
       REMINDER_ALL_DAY_TIME: '09:00',
+      RECURRENCE_INTERVAL_MAX: 365,
+      MONTH_DAY_MAX: 31,
     });
   });
 });

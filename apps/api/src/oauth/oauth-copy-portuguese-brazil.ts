@@ -30,6 +30,8 @@ export const OAUTH_COPY_PORTUGUESE_BRAZIL: OAuthCopy = {
     redirectOf: (host: string) => `Depois da sua resposta, o todz leva você de volta a ${host}.`,
     loopbackRedirectOf: (host: string) => `Depois da sua resposta, o todz leva você de volta a ${host}, um app neste computador.`,
     legend: 'A que ele pode ter acesso?',
+    chooseTitle: 'Escolher workspaces e projetos',
+    chooseBody: 'Só o que você marcar abaixo.',
     ownerLabel: 'Sua conta inteira (escopo de proprietário)',
     ownerWarning: 'Ele pode ler e alterar todas as tarefas, e criar, renomear e excluir todos os workspaces e projetos.',
     noProjects: 'Você ainda não tem projetos. Crie um no app do todz e volte aqui.',

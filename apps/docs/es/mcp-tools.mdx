@@ -9,7 +9,7 @@ Un cliente MCP se conecta al servidor de todz solo con OAuth: añade la URL a tu
 - Un **ámbito de propietario** contiene toda la cuenta: sus espacios de trabajo, sus proyectos y cada tarea, así que una conexión expone todo lo que puede hacer la app. Nunca viene preseleccionado en la pantalla de consentimiento, y se desconecta en **Ajustes** › **Apps conectadas**. No llega a ninguna otra cuenta.
 - Una **selección** contiene los espacios de trabajo y proyectos que marcaste, y cada proyecto de un espacio de trabajo marcado, también los nuevos. Recibe las herramientas de tareas y la herramienta de espacios de trabajo, que lista solo lo que cubre, y ninguna de las herramientas que crean, renombran o eliminan un espacio de trabajo o un proyecto, ni las que cambian ajustes. Puedes reducir una selección en **Ajustes** › **Apps conectadas**.
 
-En un ámbito de propietario y en una selección, cada herramienta de tareas recibe un argumento `project` obligatorio: el id del proyecto en el que trabaja, tomado de `workspaces`. No hay un proyecto por defecto. Un proyecto de otra cuenta, o fuera de una selección, responde exactamente igual que un proyecto que no existe, y un movimiento necesita ambos proyectos dentro de la selección y en un mismo espacio de trabajo. Un ámbito de proyecto no tiene argumento `project`, salvo que `move` recibe ahí el destino.
+En un ámbito de propietario y en una selección, cada herramienta de tareas recibe un argumento `project` obligatorio: el id del proyecto en el que trabaja, tomado de `workspaces`. No hay un proyecto por defecto. Un proyecto de otra cuenta, o fuera de una selección, responde exactamente igual que un proyecto que no existe. Un ámbito de proyecto mueve dentro del espacio de trabajo de su proyecto, un ámbito de propietario mueve a cualquier proyecto de la cuenta, y una selección mueve a cualquier proyecto que cubre, entre espacios de trabajo, con ambos extremos dentro de la selección. Un ámbito de proyecto no tiene argumento `project`, salvo que `move` recibe ahí el destino.
 
 Cada eliminación pide un argumento `confirm` con el nombre actual (el título actual, en el caso de una tarea); cuando difiere, no se elimina nada.
 
@@ -38,6 +38,7 @@ Añade una o más tareas. Da a cada una una idempotency_key para que reintentar 
 | `due_date`        | texto o null   | Fecha de calendario, YYYY-MM-DD.                                             |
 | `due_time` | texto o null | Hora del reloj, HH:MM, junto a la fecha de vencimiento; necesita una fecha de vencimiento. |
 | `reminders` | lista de texto | Hasta dos opciones de recordatorio; los nombres están en [Horas de vencimiento y recordatorios](/es/due-times-and-reminders). |
+| `recurrence`      | objeto o null  | Cómo se repite la tarea, o null: daily, weekdays, weekly con days (monday a sunday), monthly con day (1 a 31) o every_n_days con interval (1 a 365). Consulta [Tareas recurrentes](/es/recurring-tasks). |
 | `idempotency_key` | texto o null   | Cualquier cadena única para esta tarea; repetirla devuelve la tarea ya añadida. |
 
 ## list
@@ -60,7 +61,7 @@ Muestra la hora de vencimiento y los recordatorios junto con la fecha de vencimi
 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
-Muestra una tarea con su estado, fecha de vencimiento y notas.
+Muestra una tarea con su estado, fecha de vencimiento, recurrencia y notas.
 
 Muestra la hora de vencimiento y los recordatorios junto con la fecha de vencimiento.
 
@@ -84,7 +85,7 @@ Muestra lo que le ocurrió a una tarea, de la más antigua a la más reciente: q
 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
-Cambia el título, las notas, la fecha de vencimiento o el lugar en el orden de una tarea. null borra las notas o la fecha de vencimiento.
+Cambia el título, las notas, la fecha de vencimiento, la recurrencia o el lugar en el orden de una tarea. null borra las notas, la fecha de vencimiento o la recurrencia.
 
 | Argumento   | Tipo           | Descripción                                                                |
 | ----------- | -------------- | -------------------------------------------------------------------------- |
@@ -95,6 +96,7 @@ Cambia el título, las notas, la fecha de vencimiento o el lugar en el orden de 
 | `due_date`  | texto o null   | Fecha de calendario, YYYY-MM-DD.                                           |
 | `due_time` | texto o null | Hora del reloj, HH:MM, junto a la fecha de vencimiento; null la borra. |
 | `reminders` | lista de texto | Hasta dos opciones de recordatorio; una lista vacía las borra. Nombres en [Horas de vencimiento y recordatorios](/es/due-times-and-reminders). |
+| `recurrence` | objeto o null  | Cómo se repite la tarea, o null: daily, weekdays, weekly con days (monday a sunday), monthly con day (1 a 31) o every_n_days con interval (1 a 365). Consulta [Tareas recurrentes](/es/recurring-tasks). |
 | `placement` | objeto         | Adónde mover la tarea: `first`, `last`, o `before` o `after` un ancla.     |
 | `kind`      | texto          | Dentro de `placement`: `first`, `last`, `before` o `after`.                |
 | `anchor`    | texto          | Dentro de `placement`, con `before` y `after`: el id de la otra tarea.     |
@@ -103,7 +105,7 @@ Cambia el título, las notas, la fecha de vencimiento o el lugar en el orden de 
 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
-Completa una o más tareas, con una nota opcional de lo que se hizo.
+Completa una o más tareas, con una nota opcional de lo que se hizo. Una tarea recurrente recibe su siguiente ocurrencia, que la respuesta nombra.
 
 | Argumento | Tipo            | Descripción                                                                  |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -115,7 +117,7 @@ Completa una o más tareas, con una nota opcional de lo que se hizo.
 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
-Reabre una o más tareas hechas.
+Reabre una o más tareas hechas. Reabrir una tarea recurrente recupera su siguiente ocurrencia mientras esa siga sin tocar.
 
 | Argumento | Tipo            | Descripción                                                                  |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -138,7 +140,7 @@ Elimina una tarea para siempre. Da su título actual como confirm; no se elimina
 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
-Mueve una tarea a otro proyecto del mismo espacio de trabajo. La tarea recibe allí un id nuevo. Encuentra los ids de proyecto con projects. El Mac del propietario muestra el movimiento tras su próxima actualización.
+Mueve una tarea a otro proyecto: de su propio espacio de trabajo en una conexión de proyecto, de cualquier espacio de trabajo que la conexión alcance en los demás casos. La tarea recibe allí un id nuevo y conserva sus notas, fecha de vencimiento y recurrencia. Encuentra los ids de proyecto con projects o workspaces. El Mac del propietario muestra el movimiento tras su próxima actualización.
 
 | Argumento     | Tipo   | Descripción                                                                                         |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |

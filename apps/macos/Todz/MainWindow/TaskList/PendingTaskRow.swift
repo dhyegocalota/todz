@@ -9,17 +9,24 @@ struct PendingTaskRow: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        HStack(alignment: .firstTextBaseline, spacing: ComfortMetrics.Spacing.small) {
             Image(systemName: pendingSymbol)
+                .font(.title3)
+                .imageScale(.large)
                 .foregroundStyle(.secondary)
+                .frame(width: ComfortMetrics.HitTarget.window, height: ComfortMetrics.HitTarget.window)
             VStack(alignment: .leading) {
                 TaskRowTitle(title: task.title, isDone: false)
+                    .font(.title3)
                 if !details.isEmpty {
                     TaskRowSubline(details: details)
                 }
             }
             Spacer()
         }
+        .padding(.horizontal, ComfortMetrics.Spacing.medium)
+        .padding(.vertical, ComfortMetrics.Spacing.small)
+        .frame(minHeight: ComfortMetrics.RowHeight.windowRow)
         .help(TaskRowCopy.pendingHelp)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.title)

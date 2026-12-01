@@ -13,3 +13,4 @@ test-results
 *.sql
 .agents/skills
 .claude/worktrees
+apps/macos/Todz/Notes/NoteAssets/*.min.js

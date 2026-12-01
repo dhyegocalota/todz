@@ -11,7 +11,7 @@ struct MenuBarLoading: View {
                     .padding()
             }
             if model.banner == nil {
-                MenuBarSkeleton()
+                SkeletonRows(hitTarget: ComfortMetrics.HitTarget.popover, rowHeight: ComfortMetrics.RowHeight.popoverRow)
             }
         }
         .frame(maxWidth: .infinity)

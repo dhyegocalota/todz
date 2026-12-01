@@ -18,6 +18,7 @@ Every learning touched by a change gets a `Revisited` line appended.
 |------|-------|------|----------------|
 | 2026-11-07 | A test that asserts no timing fails with a 5 s timeout and then later tests fail on leftover state | [2026-11-07-default-test-timeout-measures-the-machine-under-load.md](2026-11-07-default-test-timeout-measures-the-machine-under-load.md) | 2026-11-23 |
 | 2026-11-23 | A test that catches an error thrown across Durable Object RPC still fails the whole Vitest run | [2026-11-23-an-error-thrown-across-durable-object-rpc-fails-the-vitest-run.md](2026-11-23-an-error-thrown-across-durable-object-rpc-fails-the-vitest-run.md) | 2026-11-23 |
+| 2026-12-01 | An offscreen render shows a web view as a blank hole, and a web view sized from its page never shrinks | [2026-12-01-an-offscreen-render-shows-a-web-view-as-a-blank-hole.md](2026-12-01-an-offscreen-render-shows-a-web-view-as-a-blank-hole.md) | 2026-12-01 |
 
 ### runtime
 

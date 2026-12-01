@@ -99,7 +99,7 @@ export async function addTask({ projectId, title, dueDate }: { projectId: string
   await project.addTasks({
     openTasksMax: PROJECT_OPEN_TASKS_MAX,
     actor: OWNER_ACTOR,
-    drafts: [{ title, notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null }],
+    drafts: [{ title, notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null }],
   });
 }
 

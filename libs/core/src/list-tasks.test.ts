@@ -12,7 +12,7 @@ const DEFAULT_LIMIT = 50;
 const PADDING_LENGTH = 100_000;
 
 function draftOf(overrides: Partial<TaskDraft>): TaskDraft {
-  return { title: 'Task', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, ...overrides };
+  return { title: 'Task', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null, ...overrides };
 }
 
 function filterOf(overrides: Partial<TaskFilter>): TaskFilter {

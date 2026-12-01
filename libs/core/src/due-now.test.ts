@@ -11,7 +11,7 @@ function timedSetup(dueTimes: Array<string | null>) {
     store,
     clock: fixedClock(CLOCK_NOW),
     actor: OWNER_ACTOR,
-    drafts: dueTimes.map((dueTime) => ({ title: 'Task', notes: null, dueDate: TODAY, dueTime, reminders: [], idempotencyKey: null })),
+    drafts: dueTimes.map((dueTime) => ({ title: 'Task', notes: null, dueDate: TODAY, dueTime, reminders: [], idempotencyKey: null, recurrence: null })),
   });
   return store;
 }
@@ -22,7 +22,7 @@ function setup(dueDates: Array<string | null>) {
     store,
     clock: fixedClock(CLOCK_NOW),
     actor: OWNER_ACTOR,
-    drafts: dueDates.map((dueDate) => ({ title: 'Task', notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null })),
+    drafts: dueDates.map((dueDate) => ({ title: 'Task', notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null })),
   });
   return store;
 }

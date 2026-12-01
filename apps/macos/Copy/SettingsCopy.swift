@@ -3,6 +3,9 @@ import TodzKit
 enum SettingsCopy {
     static var showPendingCount: String { Localized.text("Show pending count in the menu bar") }
     static var showPendingCountDetail: String { Localized.text("Today's open tasks in the active workspace. Hidden when none are left.") }
+    static var notchPopover: String { Localized.text("Notch popover") }
+    static var notchPopoverDetail: String { Localized.text("Rest the pointer on the notch to peek at Today. Click it to add or check off tasks.") }
+    static var notchPopoverUnavailable: String { Localized.text("None of this Mac's displays has a notch.") }
     static var keepInMenuBar: String { Localized.text("Keep todz in the menu bar when closed") }
     static var keepInMenuBarDetail: String { Localized.text("With no window open, todz leaves the Dock and ⌘Tab. The menu bar, widgets and Siri keep working.") }
     static var agentNudge: String { Localized.text("Let agents mention today's tasks") }

@@ -1,7 +1,7 @@
 import SwiftUI
 import TodzKit
 
-private let maximumPopoverHeight: CGFloat = 520
+private let maximumPopoverHeight: CGFloat = ComfortMetrics.Popover.maximumHeight
 private let dayClosedLinger: Duration = .seconds(2)
 
 struct MenuBarToday: View {
@@ -79,11 +79,12 @@ struct MenuBarToday: View {
         case .offline:
             SyncStatusItem(announcesChanges: false)
                 .buttonStyle(.borderless)
+                .font(.callout)
                 .padding(.horizontal)
-                .padding(.vertical, FormMetrics.fieldVerticalPadding)
+                .frame(minHeight: ComfortMetrics.RowHeight.strip)
                 .background(.fill.quaternary, in: Capsule())
                 .padding(.horizontal)
-                .padding(.bottom, FormMetrics.fieldVerticalPadding)
+                .padding(.bottom, ComfortMetrics.Spacing.small)
         case .none:
             EmptyView()
         }
@@ -157,7 +158,7 @@ struct MenuBarToday: View {
     }
 }
 
-private extension TaskListState {
+extension TaskListState {
     var todaySections: [TaskSection] {
         guard case let .rows(sections) = self else { return [] }
         return sections

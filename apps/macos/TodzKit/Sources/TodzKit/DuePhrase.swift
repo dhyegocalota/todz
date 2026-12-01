@@ -1,12 +1,12 @@
 private let tomorrowOffset = 1
 
-public enum DueDay: Equatable, Sendable {
+public enum DueDay: Hashable, Sendable {
     case today
     case tomorrow
     case other(CalendarDate)
 }
 
-public struct DuePhrase: Equatable, Sendable {
+public struct DuePhrase: Hashable, Sendable {
     public let day: DueDay?
     public let time: WallTime?
     public let isOverdue: Bool

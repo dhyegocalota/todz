@@ -27,7 +27,7 @@ export function unwrap<Value>(result: ProjectResult<Value>): Value {
 }
 
 export function draftOf(title: string): TaskDraft {
-  return { title, notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null };
+  return { title, notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null };
 }
 
 export function openTasksFilter(): TaskFilter {
@@ -83,6 +83,8 @@ export function buildTask(overrides: Partial<Task> = {}): Task {
     createdAt: CLOCK_NOW,
     updatedAt: CLOCK_NOW,
     completedAt: null,
+    recurrence: null,
+    nextOccurrenceNumber: null,
     ...overrides,
   };
 }

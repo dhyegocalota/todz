@@ -1,0 +1,31 @@
+---
+title: Add many tasks
+description: Paste a list to add several tasks at once, from the app or an agent.
+---
+
+Add a whole list in one go instead of one task at a time.
+
+## In the app
+
+Type or paste several lines into quick add: in the menu bar, or with ⌘N in the window. Each non-empty line becomes a task, and list markers are trimmed: `-`, `*`, `1.` and `[ ]`. A preview says how many tasks it will add, like "Add 5 tasks".
+
+When more than one workspace is shown, a destination step (workspace › project) comes first, preselected with your last choice, so Return confirms.
+
+## Limits
+
+An add takes at most 50 tasks. Each task counts as one write toward [fair use](/fair-use), and the open-task cap holds for the whole batch: a batch that would pass it adds nothing.
+
+## For agents
+
+Call `add` with `tasks`, a list of up to 50 tasks, and give each an `idempotency_key` so a retry is safe.
+
+```json
+{
+  "tasks": [
+    { "title": "Book the venue", "idempotency_key": "launch-1" },
+    { "title": "Send the invitations", "idempotency_key": "launch-2" }
+  ]
+}
+```
+
+All the arguments are in [MCP tools](/mcp-tools).

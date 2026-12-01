@@ -48,6 +48,10 @@ private func resting(_ moment: MotionMoment) -> RestingMotion {
     case .press: RestingMotion(.press, .scale(0.97))
     case .hover: RestingMotion(.snap)
     case .focus: RestingMotion(.snap)
+    case .notchPeek: RestingMotion(.settle)
+    case .notchOpen: RestingMotion(.reveal)
+    case .notchClose: RestingMotion(.snap)
+    case .expand: RestingMotion(.reveal)
     }
 }
 

@@ -2,12 +2,13 @@ import {
   type AddedTask,
   type CompletedTask,
   type HistoryEntry,
+  type Recurrence,
   type ReopenedTask,
   type Task,
   type TaskList,
   formatShortId,
 } from '@todz/core';
-import { ActorKind, type TaskState } from '@todz/types';
+import { ActorKind, RecurrenceKind, type TaskState } from '@todz/types';
 import { FAIR_USE_COPY } from './fair-use-copy';
 import { MCP_COPY } from './mcp-copy';
 import type { MovedTask } from './move-task';
@@ -17,6 +18,7 @@ import { type ProjectFailure, ProjectFailureKind } from './project-result';
 const LINE_BREAK = '\n';
 const PARAGRAPH_BREAK = '\n\n';
 const NO_OVERDUE = 0;
+const LIST_SEPARATOR = ', ';
 
 function escapedMarkup(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -35,9 +37,11 @@ function addedLine({ task, replayed }: AddedTask): string {
   return `${MCP_COPY.added} ${taskLine(task)}`;
 }
 
-function completedLine({ task, alreadyDone }: CompletedTask): string {
+function completedLine({ task, alreadyDone, nextOccurrence }: CompletedTask): string {
   if (alreadyDone) return `${MCP_COPY.alreadyDone} ${taskLine(task)}`;
-  return `${MCP_COPY.done} ${taskLine(task)}`;
+  const doneLine = `${MCP_COPY.done} ${taskLine(task)}`;
+  if (nextOccurrence === null) return doneLine;
+  return lines([doneLine, `${MCP_COPY.nextOccurrence} ${taskLine(nextOccurrence)}`]);
 }
 
 function reopenedLine({ task, alreadyOpen }: ReopenedTask): string {
@@ -56,8 +60,17 @@ function remindersText(task: Task): string {
   return MCP_COPY.remindersOn(task.reminders.map((preset) => MCP_COPY.reminderLabel[preset]));
 }
 
+function recurrencePhrase(recurrence: Recurrence): string {
+  if (recurrence.kind === RecurrenceKind.Daily) return MCP_COPY.repeatsDaily;
+  if (recurrence.kind === RecurrenceKind.Weekdays) return MCP_COPY.repeatsWeekdays;
+  if (recurrence.kind === RecurrenceKind.Weekly) return MCP_COPY.repeatsWeekly(recurrence.days.join(LIST_SEPARATOR));
+  if (recurrence.kind === RecurrenceKind.Monthly) return MCP_COPY.repeatsMonthly(recurrence.day);
+  return MCP_COPY.repeatsEveryNDays(recurrence.interval);
+}
+
 export function taskLine(task: Task): string {
-  return `${formatShortId(task.number)} ${task.title}${dueText(task)}${remindersText(task)}`;
+  const repeats = task.recurrence === null ? '' : MCP_COPY.repeats(recurrencePhrase(task.recurrence));
+  return `${formatShortId(task.number)} ${task.title}${dueText(task)}${remindersText(task)}${repeats}`;
 }
 
 export function taskBlock(task: Task): string {

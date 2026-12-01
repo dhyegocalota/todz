@@ -1,4 +1,4 @@
-import { HistoryAction, ReminderPreset, RuleIssue, TASK_BATCH_MAX_SIZE, TaskState } from '@todz/types';
+import { HistoryAction, RecurrenceKind, ReminderPreset, RuleIssue, TASK_BATCH_MAX_SIZE, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR, agentActor } from './actor';
 import { addTasks } from './add-tasks';
@@ -17,7 +17,7 @@ const SECOND_INDEX = 1;
 const THIRD_INDEX = 2;
 
 function draftOf(overrides: Partial<TaskDraft>): TaskDraft {
-  return { title: 'Fix the login', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, ...overrides };
+  return { title: 'Fix the login', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null, ...overrides };
 }
 
 function setup() {
@@ -56,6 +56,8 @@ describe('addTasks', () => {
         createdAt: CLOCK_NOW,
         updatedAt: CLOCK_NOW,
         completedAt: null,
+        recurrence: null,
+        nextOccurrenceNumber: null,
       },
     });
     expect(store.findTask(1)).toEqual(added.task);
@@ -229,6 +231,21 @@ describe('addTasks', () => {
     };
     addTasks({ store: new InMemoryTaskStore(), clock, actor: OWNER_ACTOR, drafts: [draftOf({}), draftOf({})] });
     expect(readCount).toBe(1);
+  });
+
+  test('a draft keeps its recurrence, with weekly days distinct and Monday first', () => {
+    const { add } = setup();
+    const [added] = add([draftOf({ recurrence: { kind: RecurrenceKind.Weekly, days: [Weekday.Friday, Weekday.Monday, Weekday.Friday] } })]);
+    expect(added?.task.recurrence).toEqual({ kind: RecurrenceKind.Weekly, days: [Weekday.Monday, Weekday.Friday] });
+    expect(added?.task.nextOccurrenceNumber).toBeNull();
+  });
+
+  test('a broken recurrence is RecurrenceInvalid at its position and nothing is written', () => {
+    const { store, add } = setup();
+    const violation = captureViolation(() => add([draftOf({}), draftOf({ recurrence: { kind: RecurrenceKind.Monthly, day: 32 } })]));
+    expect(violation.issue).toBe(RuleIssue.RecurrenceInvalid);
+    expect(violation.index).toBe(SECOND_INDEX);
+    expect(store.allTasks()).toEqual([]);
   });
 });
 

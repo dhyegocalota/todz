@@ -1,8 +1,13 @@
 import Observation
 
+private struct Burst {
+    let origin: String?
+}
+
 @MainActor @Observable public final class CountRollCoordinator {
     public private(set) var presentation: CountRollPresentation?
     @ObservationIgnored var running: Task<Void, Never>?
+    @ObservationIgnored private var burst: Burst?
     @ObservationIgnored private let pause: (Duration) async throws -> Void
     @ObservationIgnored private let isMotionReduced: () -> Bool
 
@@ -12,31 +17,47 @@ import Observation
     }
 
     public func roll(from previous: String?, to next: String?) {
-        end()
-        guard CountRoll.isRolling(from: previous, to: next), let previous, let next else { return }
-        let frames = CountRoll.frames(isMotionReduced: isMotionReduced())
+        let current = currentBurst(startingAt: previous)
+        running?.cancel()
+        running = nil
+        guard CountRoll.isRolling(from: current.origin, to: next) else {
+            end()
+            return
+        }
+        burst = current
+        let outgoing = CountRoll.text(of: current.origin)
+        let incoming = CountRoll.text(of: next)
+        presentation = CountRollPresentation(outgoing: outgoing, incoming: incoming, frame: .holding)
+        let direction = CountRoll.direction(from: current.origin, to: next)
         running = Task { [weak self] in
-            await self?.play(frames, outgoing: previous, incoming: next)
+            await self?.play(direction: direction, outgoing: outgoing, incoming: incoming)
         }
     }
 
     public func end() {
         running?.cancel()
         running = nil
+        burst = nil
         presentation = nil
     }
 
-    private func play(_ frames: [CountRollFrame], outgoing: String, incoming: String) async {
-        for frame in frames {
-            presentation = CountRollPresentation(outgoing: outgoing, incoming: incoming, frame: frame)
-            do {
+    private func currentBurst(startingAt previous: String?) -> Burst {
+        guard let burst else { return Burst(origin: previous) }
+        return burst
+    }
+
+    private func play(direction: CountDirection, outgoing: String, incoming: String) async {
+        let frames = CountRoll.frames(direction: direction, isMotionReduced: isMotionReduced())
+        do {
+            try await pause(CountRoll.coalescingWindow)
+            for frame in frames {
+                presentation = CountRollPresentation(outgoing: outgoing, incoming: incoming, frame: frame)
                 try await pause(frame.duration)
                 try Task.checkCancellation()
-            } catch {
-                return
             }
+        } catch {
+            return
         }
-        presentation = nil
-        running = nil
+        end()
     }
 }

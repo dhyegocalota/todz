@@ -4,8 +4,8 @@ import SwiftUI
 enum FormMetrics {
     static let fieldCornerRadius: CGFloat = 8
     static let panelCornerRadius: CGFloat = 18
-    static let fieldHorizontalPadding: CGFloat = 10
-    static let fieldVerticalPadding: CGFloat = 7
+    static let fieldHorizontalPadding: CGFloat = 12
+    static let fieldVerticalPadding: CGFloat = 9
     static let restRingWidth: CGFloat = 1
     static let focusRingWidth: CGFloat = 2
     static let increasedContrastRingWidth: CGFloat = 1

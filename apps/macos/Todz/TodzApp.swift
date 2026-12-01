@@ -3,7 +3,7 @@ import TodzKit
 
 private let defaultWidth: CGFloat = 1100
 private let defaultHeight: CGFloat = 700
-private let popoverWidth: CGFloat = 360
+private let popoverWidth: CGFloat = ComfortMetrics.Popover.width
 private let settingsWidth: CGFloat = 520
 private let settingsMinimumWidth: CGFloat = 460
 private let settingsHeight: CGFloat = 640
@@ -20,6 +20,7 @@ struct TodzApp: App {
         DayTemperaturePreference.registerDefaults(in: .standard)
         UsageSharingPreference.registerDefaults(in: .standard)
         RibbonPreference.registerDefaults(in: .standard)
+        NotchPreference.registerDefaults(in: .standard)
         MenuBarOnlyPreference.registerDefaults(in: .standard)
         RespectFocusPreference.registerDefaults(in: .standard)
         WorkspaceShortcutsPreference.registerDefaults(in: .standard)

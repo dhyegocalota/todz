@@ -18,6 +18,7 @@ enum MenuBarCopy {
     static var noDateHelp: String { Localized.text("Removes the due date. The task stays open. (N)") }
     static var upNext: String { Localized.text("Up next") }
     static var allDoneTitle: String { Localized.text("All done") }
+    static var allDoneBody: String { Localized.text("That's everything for today. Nice work.") }
     static var more: String { Localized.text("More") }
     static var openWindowHelp: String { Localized.text("Open todz (⌘O)") }
     static var upNextHelp: String { Localized.text("Mark the next task done (⌘↩)") }
@@ -58,6 +59,10 @@ enum MenuBarCopy {
 
     static func ribbonLast(next: String) -> String {
         Localized.text("Last one: \(next)")
+    }
+
+    static func peekNext(title: String) -> String {
+        Localized.text("Next: \(title)")
     }
 
     static func ribbonTask(_ task: RibbonTask) -> String {

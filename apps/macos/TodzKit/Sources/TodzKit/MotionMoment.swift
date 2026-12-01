@@ -18,4 +18,8 @@ public enum MotionMoment: CaseIterable, Sendable {
     case press
     case hover
     case focus
+    case notchPeek
+    case notchOpen
+    case notchClose
+    case expand
 }

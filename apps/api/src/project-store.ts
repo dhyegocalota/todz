@@ -28,7 +28,7 @@ import {
   reopenTasks,
   updateTask,
 } from '@todz/core';
-import { ActorKind, FairUseLimit, LAST_INDEX } from '@todz/types';
+import { ActorKind, FairUseLimit, LAST_INDEX, TaskState } from '@todz/types';
 import { DurableObject } from 'cloudflare:workers';
 import { touchWorkspaceActivity } from './directory-workspaces';
 import type { Env } from './env';
@@ -78,6 +78,10 @@ function trustedTime(time: string): WallTime {
   return wallTime;
 }
 
+function isRecurringOpenTask(task: Task | null): task is Task {
+  return task !== null && task.state === TaskState.Open && task.recurrence !== null;
+}
+
 function trustedToday(today: string): CalendarDate {
   const calendarDate = parseCalendarDate(today);
   if (calendarDate === null) throw new Error('today is not a calendar date');
@@ -114,19 +118,36 @@ export class ProjectStore extends DurableObject<Env> {
     return this.runWrite(() => updateTask({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), number, patch }));
   }
 
-  completeTasks({ actor, numbers, note }: { actor: Actor; numbers: number[]; note: string | null }): ProjectResult<CompletedTask[]> {
-    return this.runWrite(() => completeTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers, note }));
+  completeTasks({
+    actor,
+    numbers,
+    note,
+    today,
+  }: {
+    actor: Actor;
+    numbers: number[];
+    note: string | null;
+    today: string;
+  }): ProjectResult<CompletedTask[]> {
+    return this.runWrite(() =>
+      completeTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers, note, today: trustedToday(today) }),
+    );
   }
 
   reopenTasks({ actor, numbers, openTasksMax }: { actor: Actor; numbers: number[]; openTasksMax: number }): ProjectResult<ReopenedTask[]> {
     return this.runWrite(() => {
-      this.requireOpenTaskRoom({ incoming: numbers.length, openTasksMax });
-      return reopenTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers });
+      const reopened = reopenTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers });
+      this.requireOpenTasksWithin(openTasksMax);
+      return reopened;
     });
   }
 
   deleteTask({ number, confirmation, unchangedFrom }: { number: number; confirmation: string; unchangedFrom?: Task }): ProjectResult<Task> {
     return this.runWrite(() => deleteTask({ store: this.store, clock: SYSTEM_CLOCK, number, confirmation, unchangedFrom }));
+  }
+
+  readRecurringOpenTasks({ numbers }: { numbers: number[] }): Task[] {
+    return [...new Set(numbers)].map((number) => this.store.findTask(number)).filter(isRecurringOpenTask);
   }
 
   readTask({ number }: { number: number }): ProjectResult<Task> {
@@ -203,6 +224,11 @@ export class ProjectStore extends DurableObject<Env> {
   private requireOpenTaskRoom({ incoming, openTasksMax }: { incoming: number; openTasksMax: number }): void {
     if (this.store.countOpenTasks() + incoming > openTasksMax)
       throw new LimitViolation({ limit: FairUseLimit.OpenTasks, max: openTasksMax });
+  }
+
+  // NB ADR 0132: an undo that takes its occurrence back never trips the open-task cap.
+  private requireOpenTasksWithin(openTasksMax: number): void {
+    if (this.store.countOpenTasks() > openTasksMax) throw new LimitViolation({ limit: FairUseLimit.OpenTasks, max: openTasksMax });
   }
 
   private run<Value>(useCase: () => Value): ProjectResult<Value> {

@@ -15,6 +15,7 @@ export enum TaskField {
   DueTime = 'due_time',
   Reminders = 'reminders',
   Order = 'order',
+  Recurrence = 'recurrence',
 }
 
 export enum HistoryAction {
@@ -88,6 +89,25 @@ export enum RuleIssue {
   MoveConflict = 'move_conflict',
   TaskChanged = 'task_changed',
   DestinationGone = 'destination_gone',
+  RecurrenceInvalid = 'recurrence_invalid',
+}
+
+export enum RecurrenceKind {
+  Daily = 'daily',
+  Weekdays = 'weekdays',
+  Weekly = 'weekly',
+  Monthly = 'monthly',
+  EveryNDays = 'every_n_days',
+}
+
+export enum Weekday {
+  Monday = 'monday',
+  Tuesday = 'tuesday',
+  Wednesday = 'wednesday',
+  Thursday = 'thursday',
+  Friday = 'friday',
+  Saturday = 'saturday',
+  Sunday = 'sunday',
 }
 
 export const TASK_SHORT_ID_PREFIX = 'T-';
@@ -104,3 +124,5 @@ export const INBOX_PROJECT_NAME = 'Inbox';
 export const ORDER_KEY_MAX_LENGTH = 1_024;
 export const TASK_REMINDERS_MAX = 2;
 export const REMINDER_ALL_DAY_TIME = '09:00';
+export const RECURRENCE_INTERVAL_MAX = 365;
+export const MONTH_DAY_MAX = 31;

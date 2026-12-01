@@ -4,6 +4,7 @@ import TodzKit
 struct MenuBarPopover: View {
     @Environment(AppModel.self) private var model
     @Environment(MenuBarPanel.self) private var panel
+    @Environment(MainWindowState.self) private var windowState
     @Environment(DayCloseCoordinator.self) private var dayClose
     @Environment(MorningGlanceCoordinator.self) private var morningGlance
     @Environment(RibbonCoordinator.self) private var ribbon
@@ -36,6 +37,7 @@ struct MenuBarPopover: View {
         bloomCount += 1
         panel.onShown?()
         panel.onOpened?()
+        NotificationCenter.default.post(name: MenuBarPanel.didOpenNotification, object: panel)
         dayClose.popoverShown()
         morningGlance.popoverShown()
         ribbon.end()
@@ -44,6 +46,7 @@ struct MenuBarPopover: View {
     private func endDayClose() {
         panel.forgetApplicationBeforeEngaging()
         dayClose.end()
+        windowState.menuBarExpansion.apply(.escaped)
     }
 
     private func switchWorkspace(number: Int) {

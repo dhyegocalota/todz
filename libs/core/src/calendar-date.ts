@@ -11,7 +11,7 @@ const LAST_MONTH = 12;
 const LAST_DAY_OF_PREVIOUS_MONTH = 0;
 const FIRST_DAY = 1;
 
-function daysInMonth({ year, month }: { year: number; month: number }): number {
+export function daysInMonth({ year, month }: { year: number; month: number }): number {
   const lastDayOfMonth = new Date(0);
   lastDayOfMonth.setUTCFullYear(year, month, LAST_DAY_OF_PREVIOUS_MONTH);
   return lastDayOfMonth.getUTCDate();

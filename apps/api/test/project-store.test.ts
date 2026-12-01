@@ -127,18 +127,18 @@ describe('ProjectStore updateTask', () => {
 describe('ProjectStore completeTasks and reopenTasks', () => {
   test('completing two tasks marks both done, and completing one again says it was already done', async () => {
     const stub = await seededStub('One', 'Two');
-    const completed = unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1, 2], note: COMPLETION_NOTE }));
+    const completed = unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1, 2], note: COMPLETION_NOTE, today: TODAY }));
     expect(completed.map(({ task, alreadyDone }) => ({ state: task.state, alreadyDone }))).toEqual([
       { state: TaskState.Done, alreadyDone: false },
       { state: TaskState.Done, alreadyDone: false },
     ]);
-    const again = unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
+    const again = unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     expect(again.map(({ alreadyDone }) => alreadyDone)).toEqual([true]);
   });
 
   test('a missing number fails the whole batch and leaves the other task open', async () => {
     const stub = await seededStub('One');
-    expect(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1, MISSING_NUMBER], note: null })).toEqual(
+    expect(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1, MISSING_NUMBER], note: null, today: TODAY })).toEqual(
       taskNotFound(MISSING_NUMBER),
     );
     expect(await openTaskCount(stub)).toBe(1);
@@ -146,7 +146,7 @@ describe('ProjectStore completeTasks and reopenTasks', () => {
 
   test('reopening a completed task opens it and clears its completion', async () => {
     const stub = await seededStub('One');
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     const reopened = unwrap(await stub.reopenTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, numbers: [1] }));
     expect(reopened.map(({ task, alreadyOpen }) => ({ state: task.state, completedAt: task.completedAt, alreadyOpen }))).toEqual([
       { state: TaskState.Open, completedAt: null, alreadyOpen: false },
@@ -223,7 +223,7 @@ describe('ProjectStore when the store fails', () => {
     });
     const writeMessage = await rejectionMessageOf({
       stub,
-      call: (instance) => instance.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }),
+      call: (instance) => instance.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }),
     });
     expect(readMessage).toBe(UNMAPPED_ROW_MESSAGE);
     expect(writeMessage).toBe(UNMAPPED_ROW_MESSAGE);

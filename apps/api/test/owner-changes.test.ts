@@ -153,6 +153,7 @@ describe('GET /owner/projects/:projectId/changes', () => {
         'notes',
         'number',
         'order_key',
+        'recurrence',
         'reminders',
         'state',
         'title',

@@ -1,4 +1,4 @@
-import type { TaskPatch } from '@todz/core';
+import type { Recurrence, TaskPatch } from '@todz/core';
 import type { ReminderPreset } from '@todz/types';
 
 type FieldArguments = {
@@ -7,6 +7,7 @@ type FieldArguments = {
   due_date?: string | null;
   due_time?: string | null;
   reminders?: ReminderPreset[];
+  recurrence?: Recurrence | null;
 };
 
 export function fieldPatchOf(fields: FieldArguments): TaskPatch {
@@ -16,5 +17,6 @@ export function fieldPatchOf(fields: FieldArguments): TaskPatch {
     ...('due_date' in fields && { dueDate: fields.due_date }),
     ...('due_time' in fields && { dueTime: fields.due_time }),
     ...('reminders' in fields && { reminders: fields.reminders }),
+    ...('recurrence' in fields && { recurrence: fields.recurrence }),
   };
 }

@@ -13,6 +13,7 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
     public let workspaceName: String?
     public let dueTime: WallTime?
     public let hasReminders: Bool
+    public let notesExcerpt: NoteExcerpt?
 
     public init(
         projectIdentifier: String,
@@ -26,7 +27,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         workspaceIdentifier: String? = nil,
         workspaceName: String? = nil,
         dueTime: WallTime? = nil,
-        hasReminders: Bool = false
+        hasReminders: Bool = false,
+        notesExcerpt: NoteExcerpt? = nil
     ) {
         self.projectIdentifier = projectIdentifier
         self.projectName = projectName
@@ -40,6 +42,7 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         self.workspaceName = workspaceName
         self.dueTime = dueTime
         self.hasReminders = hasReminders
+        self.notesExcerpt = notesExcerpt
     }
 
     enum CodingKeys: String, CodingKey {
@@ -55,6 +58,7 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         case workspaceName
         case dueTime
         case hasReminders
+        case notesExcerpt
     }
 
     // NB ADR 0143: a snapshot written by an app without due times has no due_time and no has_reminders.
@@ -72,7 +76,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             workspaceIdentifier: try container.decodeIfPresent(String.self, forKey: .workspaceIdentifier),
             workspaceName: try container.decodeIfPresent(String.self, forKey: .workspaceName),
             dueTime: try container.decodeIfPresent(WallTime.self, forKey: .dueTime),
-            hasReminders: try container.contains(.hasReminders) ? container.decode(Bool.self, forKey: .hasReminders) : false
+            hasReminders: try container.contains(.hasReminders) ? container.decode(Bool.self, forKey: .hasReminders) : false,
+            notesExcerpt: try container.decodeIfPresent(NoteExcerpt.self, forKey: .notesExcerpt)
         )
     }
 
@@ -98,7 +103,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             workspaceIdentifier: workspace.identifier,
             workspaceName: workspace.name,
             dueTime: task.dueTime,
-            hasReminders: !task.reminders.isEmpty
+            hasReminders: !task.reminders.isEmpty,
+            notesExcerpt: NoteExcerpt.of(markdown: task.notes)
         )
     }
 
@@ -130,7 +136,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             workspaceIdentifier: workspaceIdentifier,
             workspaceName: workspaceName,
             dueTime: dueTime,
-            hasReminders: hasReminders
+            hasReminders: hasReminders,
+            notesExcerpt: notesExcerpt
         )
     }
 

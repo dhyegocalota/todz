@@ -19,6 +19,17 @@ struct TaskMenuItems: View {
             .keyboardShortcut(.downArrow, modifiers: [.command, .option])
             .disabled(!canMove(.down))
         Divider()
+        Button(TaskActionCopy.copyAsMarkdown) {
+            guard let selectedBoardTask = model.selectedBoardTask else { return }
+            Pasteboard.copy(markdown: TaskMarkdown.of(selectedBoardTask))
+        }
+        .disabled(!isTaskSelected)
+        Button(TaskActionCopy.duplicate) {
+            guard let selectedTask = model.selectedTask else { return }
+            Task { await model.duplicate(task: selectedTask) }
+        }
+        .disabled(!isTaskSelected)
+        Divider()
         if let selectedBoardTask = model.selectedBoardTask {
             TaskScheduleMenus(task: selectedBoardTask, model: model)
             Divider()

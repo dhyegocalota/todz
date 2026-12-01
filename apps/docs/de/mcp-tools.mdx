@@ -9,7 +9,7 @@ Ein MCP-Client verbindet sich nur per OAuth mit dem todz-Server: Füge die URL i
 - Ein **Owner-Scope** umfasst das ganze Konto: seine Workspaces, seine Projekte und jede Aufgabe, sodass eine Verbindung alles offenlegt, was die App kann. Er ist auf dem Zustimmungsbildschirm nie vorausgewählt, und du trennst ihn unter **Einstellungen** › **Verbundene Apps**. Er erreicht kein anderes Konto.
 - Eine **Auswahl** umfasst die Workspaces und Projekte, die du angehakt hast, und jedes Projekt eines angehakten Workspace, auch neue. Sie bekommt die Aufgaben-Tools und das Tool für Workspaces, das nur auflistet, was sie abdeckt, und keines der Tools, die einen Workspace oder ein Projekt anlegen, umbenennen oder löschen oder Einstellungen ändern. Du kannst eine Auswahl unter **Einstellungen** › **Verbundene Apps** einschränken.
 
-Bei einem Owner-Scope und bei einer Auswahl nimmt jedes Aufgaben-Tool ein erforderliches Argument `project`: die ID des Projekts, an dem es arbeitet, aus `workspaces`. Es gibt kein Standardprojekt. Ein Projekt eines anderen Kontos oder außerhalb einer Auswahl wird genauso beantwortet wie ein Projekt, das es nicht gibt, und ein Verschieben braucht beide Projekte innerhalb der Auswahl und in einem Workspace. Ein Projekt-Scope hat kein Argument `project`, außer dass `move` dort das Ziel nimmt.
+Bei einem Owner-Scope und bei einer Auswahl nimmt jedes Aufgaben-Tool ein erforderliches Argument `project`: die ID des Projekts, an dem es arbeitet, aus `workspaces`. Es gibt kein Standardprojekt. Ein Projekt eines anderen Kontos oder außerhalb einer Auswahl wird genauso beantwortet wie ein Projekt, das es nicht gibt. Ein Projekt-Scope verschiebt innerhalb des Workspace seines Projekts, ein Owner-Scope verschiebt in jedes Projekt des Kontos, und eine Auswahl verschiebt in jedes Projekt, das sie abdeckt, über Workspaces hinweg, wobei beide Enden innerhalb der Auswahl liegen. Ein Projekt-Scope hat kein Argument `project`, außer dass `move` dort das Ziel nimmt.
 
 Jedes Löschen verlangt ein Argument `confirm` mit dem aktuellen Namen (bei einer Aufgabe dem aktuellen Titel); weicht er ab, wird nichts gelöscht.
 
@@ -38,6 +38,7 @@ Eine oder mehrere Aufgaben hinzufügen. Gib jeder einen idempotency_key, damit e
 | `due_date`        | Text oder null   | Kalenderdatum, YYYY-MM-DD.                                                   |
 | `due_time` | Text oder null | Uhrzeit, HH:MM, neben dem Fälligkeitsdatum; braucht ein Fälligkeitsdatum. |
 | `reminders` | Liste von Text | Bis zu zwei Erinnerungsvorgaben; die Namen stehen unter [Fälligkeitszeiten und Erinnerungen](/de/due-times-and-reminders). |
+| `recurrence`      | Objekt oder null | Wie sich die Aufgabe wiederholt, oder null: daily, weekdays, weekly mit days (monday bis sunday), monthly mit day (1 bis 31) oder every_n_days mit interval (1 bis 365). Siehe [Wiederkehrende Aufgaben](/de/recurring-tasks). |
 | `idempotency_key` | Text oder null   | Ein beliebiger, für diese Aufgabe eindeutiger String; wiederholst du ihn, kommt die bereits hinzugefügte Aufgabe zurück. |
 
 ## list
@@ -60,7 +61,7 @@ Gibt die Fälligkeitszeit und die Erinnerungen zusammen mit dem Fälligkeitsdatu
 
 **Scope:** Projekt-Scope und Owner-Scope.
 
-Eine Aufgabe mit Status, Fälligkeitsdatum und Notizen anzeigen.
+Eine Aufgabe mit Status, Fälligkeitsdatum, Wiederholung und Notizen anzeigen.
 
 Gibt die Fälligkeitszeit und die Erinnerungen zusammen mit dem Fälligkeitsdatum aus.
 
@@ -84,7 +85,7 @@ Zeigen, was mit einer Aufgabe geschah, älteste zuerst: wer was wann getan hat.
 
 **Scope:** Projekt-Scope und Owner-Scope.
 
-Titel, Notizen, Fälligkeitsdatum oder Platz in der Reihenfolge einer Aufgabe ändern. null löscht Notizen oder das Fälligkeitsdatum.
+Titel, Notizen, Fälligkeitsdatum, Wiederholung oder Platz in der Reihenfolge einer Aufgabe ändern. null löscht Notizen, das Fälligkeitsdatum oder die Wiederholung.
 
 | Argument    | Typ              | Beschreibung                                                               |
 | ----------- | ---------------- | -------------------------------------------------------------------------- |
@@ -95,6 +96,7 @@ Titel, Notizen, Fälligkeitsdatum oder Platz in der Reihenfolge einer Aufgabe ä
 | `due_date`  | Text oder null   | Kalenderdatum, YYYY-MM-DD.                                                 |
 | `due_time` | Text oder null | Uhrzeit, HH:MM, neben dem Fälligkeitsdatum; null löscht sie. |
 | `reminders` | Liste von Text | Bis zu zwei Erinnerungsvorgaben; eine leere Liste löscht sie. Namen unter [Fälligkeitszeiten und Erinnerungen](/de/due-times-and-reminders). |
+| `recurrence` | Objekt oder null | Wie sich die Aufgabe wiederholt, oder null: daily, weekdays, weekly mit days (monday bis sunday), monthly mit day (1 bis 31) oder every_n_days mit interval (1 bis 365). Siehe [Wiederkehrende Aufgaben](/de/recurring-tasks). |
 | `placement` | Objekt           | Wohin die Aufgabe verschoben wird: `first`, `last`, oder `before` oder `after` einen Anker. |
 | `kind`      | Text             | Innerhalb von `placement`: `first`, `last`, `before` oder `after`.         |
 | `anchor`    | Text             | Innerhalb von `placement`, bei `before` und `after`: die ID der anderen Aufgabe. |
@@ -103,7 +105,7 @@ Titel, Notizen, Fälligkeitsdatum oder Platz in der Reihenfolge einer Aufgabe ä
 
 **Scope:** Projekt-Scope und Owner-Scope.
 
-Eine oder mehrere Aufgaben erledigen, optional mit einer Notiz dazu, was getan wurde.
+Eine oder mehrere Aufgaben erledigen, optional mit einer Notiz dazu, was getan wurde. Eine wiederkehrende Aufgabe bekommt ihr nächstes Vorkommen, das die Antwort nennt.
 
 | Argument  | Typ              | Beschreibung                                                                 |
 | --------- | ---------------- | ---------------------------------------------------------------------------- |
@@ -115,7 +117,7 @@ Eine oder mehrere Aufgaben erledigen, optional mit einer Notiz dazu, was getan w
 
 **Scope:** Projekt-Scope und Owner-Scope.
 
-Eine oder mehrere erledigte Aufgaben wieder öffnen.
+Eine oder mehrere erledigte Aufgaben wieder öffnen. Beim Wiederöffnen einer wiederkehrenden Aufgabe wird ihr nächstes Vorkommen zurückgenommen, solange es unangetastet ist.
 
 | Argument  | Typ              | Beschreibung                                                                 |
 | --------- | ---------------- | ---------------------------------------------------------------------------- |
@@ -138,7 +140,7 @@ Eine Aufgabe endgültig löschen. Gib ihren aktuellen Titel als confirm an; weic
 
 **Scope:** Projekt-Scope und Owner-Scope.
 
-Eine Aufgabe in ein anderes Projekt desselben Workspace verschieben. Die Aufgabe bekommt dort eine neue ID. Projekt-IDs findest du mit projects. Der Mac des Owners zeigt das Verschieben nach seinem nächsten Update.
+Eine Aufgabe in ein anderes Projekt verschieben: des eigenen Workspace bei einer Projektverbindung, sonst eines beliebigen Workspace, den die Verbindung erreicht. Die Aufgabe bekommt dort eine neue ID und behält ihre Notizen, ihr Fälligkeitsdatum und ihre Wiederholung. Projekt-IDs findest du mit projects oder workspaces. Der Mac des Owners zeigt das Verschieben nach seinem nächsten Update.
 
 | Argument      | Typ    | Beschreibung                                                                                        |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |

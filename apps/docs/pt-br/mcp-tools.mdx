@@ -9,7 +9,7 @@ Um cliente MCP se conecta ao servidor do todz apenas com OAuth: adicione a URL a
 - Um **escopo de proprietário** guarda a conta inteira: seus workspaces, seus projetos e todas as tarefas, então uma conexão expõe tudo o que o app pode fazer. Ele nunca vem selecionado na tela de consentimento, e você o desconecta em **Ajustes** › **Apps conectados**. Ele não alcança nenhuma outra conta.
 - Uma **seleção** guarda os workspaces e projetos que você marcou, e todo projeto de um workspace marcado, os novos também. Ela recebe as ferramentas de tarefa e a ferramenta de workspaces, que lista só o que ela cobre, e nenhuma das ferramentas que criam, renomeiam ou excluem um workspace ou um projeto, nem as que alteram ajustes. Você pode reduzir uma seleção em **Ajustes** › **Apps conectados**.
 
-Em um escopo de proprietário e em uma seleção, toda ferramenta de tarefa recebe um argumento `project` obrigatório: o id do projeto em que ela trabalha, vindo de `workspaces`. Não existe projeto padrão. Um projeto de outra conta, ou fora de uma seleção, responde exatamente como um projeto que não existe, e uma movimentação precisa dos dois projetos dentro da seleção e em um mesmo workspace. Um escopo de projeto não tem o argumento `project`, exceto que `move` recebe o destino ali.
+Em um escopo de proprietário e em uma seleção, toda ferramenta de tarefa recebe um argumento `project` obrigatório: o id do projeto em que ela trabalha, vindo de `workspaces`. Não existe projeto padrão. Um projeto de outra conta, ou fora de uma seleção, responde exatamente como um projeto que não existe. Um escopo de projeto move dentro do workspace do seu projeto, um escopo de proprietário move para qualquer projeto da conta, e uma seleção move para qualquer projeto que ela cobre, entre workspaces, com as duas pontas dentro da seleção. Um escopo de projeto não tem o argumento `project`, exceto que `move` recebe o destino ali.
 
 Toda exclusão pede um argumento `confirm` com o nome atual (o título atual, no caso de uma tarefa); quando ele é diferente, nada é excluído.
 
@@ -38,6 +38,7 @@ Adiciona uma ou mais tarefas. Dê a cada uma uma idempotency_key para tornar uma
 | `due_date`        | texto ou null  | Data do calendário, YYYY-MM-DD.                                              |
 | `due_time` | texto ou null | Horário de relógio, HH:MM, ao lado da data de vencimento; precisa de uma data de vencimento. |
 | `reminders` | lista de texto | Até duas opções de lembrete; os nomes estão em [Horários de vencimento e lembretes](/pt-br/due-times-and-reminders). |
+| `recurrence`      | objeto ou null | Como a tarefa se repete, ou null: daily, weekdays, weekly com days (monday a sunday), monthly com day (1 a 31) ou every_n_days com interval (1 a 365). Veja [Tarefas recorrentes](/pt-br/recurring-tasks). |
 | `idempotency_key` | texto ou null  | Qualquer texto único para esta tarefa; repeti-lo devolve a tarefa já adicionada. |
 
 ## list
@@ -60,7 +61,7 @@ Mostra o horário de vencimento e os lembretes junto com a data de vencimento.
 
 **Escopo:** escopo de projeto e escopo de proprietário.
 
-Mostra uma tarefa com o estado, a data de vencimento e as notas.
+Mostra uma tarefa com o estado, a data de vencimento, a recorrência e as notas.
 
 Mostra o horário de vencimento e os lembretes junto com a data de vencimento.
 
@@ -84,7 +85,7 @@ Mostra o que aconteceu com uma tarefa, da mais antiga para a mais nova: quem fez
 
 **Escopo:** escopo de projeto e escopo de proprietário.
 
-Muda o título, as notas, a data de vencimento ou a posição de uma tarefa na ordem. null limpa as notas ou a data de vencimento.
+Muda o título, as notas, a data de vencimento, a recorrência ou a posição de uma tarefa na ordem. null limpa as notas, a data de vencimento ou a recorrência.
 
 | Argumento   | Tipo           | Descrição                                                                  |
 | ----------- | -------------- | -------------------------------------------------------------------------- |
@@ -95,6 +96,7 @@ Muda o título, as notas, a data de vencimento ou a posição de uma tarefa na o
 | `due_date`  | texto ou null  | Data do calendário, YYYY-MM-DD.                                            |
 | `due_time` | texto ou null | Horário de relógio, HH:MM, ao lado da data de vencimento; null o limpa. |
 | `reminders` | lista de texto | Até duas opções de lembrete; uma lista vazia os limpa. Nomes em [Horários de vencimento e lembretes](/pt-br/due-times-and-reminders). |
+| `recurrence` | objeto ou null | Como a tarefa se repete, ou null: daily, weekdays, weekly com days (monday a sunday), monthly com day (1 a 31) ou every_n_days com interval (1 a 365). Veja [Tarefas recorrentes](/pt-br/recurring-tasks). |
 | `placement` | objeto         | Para onde mover a tarefa: `first`, `last`, ou `before` ou `after` uma âncora. |
 | `kind`      | texto          | Dentro de `placement`: `first`, `last`, `before` ou `after`.               |
 | `anchor`    | texto          | Dentro de `placement`, com `before` e `after`: o id da outra tarefa.       |
@@ -103,7 +105,7 @@ Muda o título, as notas, a data de vencimento ou a posição de uma tarefa na o
 
 **Escopo:** escopo de projeto e escopo de proprietário.
 
-Conclui uma ou mais tarefas, com uma nota opcional do que foi feito.
+Conclui uma ou mais tarefas, com uma nota opcional do que foi feito. Uma tarefa recorrente recebe a próxima ocorrência, que a resposta nomeia.
 
 | Argumento | Tipo            | Descrição                                                                    |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -115,7 +117,7 @@ Conclui uma ou mais tarefas, com uma nota opcional do que foi feito.
 
 **Escopo:** escopo de projeto e escopo de proprietário.
 
-Reabre uma ou mais tarefas concluídas.
+Reabre uma ou mais tarefas concluídas. Reabrir uma tarefa recorrente leva de volta a próxima ocorrência enquanto ela não foi alterada.
 
 | Argumento | Tipo            | Descrição                                                                    |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -138,7 +140,7 @@ Exclui uma tarefa em definitivo. Informe o título atual dela como confirm; nada
 
 **Escopo:** escopo de projeto e escopo de proprietário.
 
-Move uma tarefa para outro projeto do mesmo workspace. A tarefa recebe um novo id lá. Encontre os ids de projeto com projects. O Mac do proprietário mostra a mudança após a próxima atualização.
+Move uma tarefa para outro projeto: do próprio workspace em uma conexão de projeto, de qualquer workspace que a conexão alcança nos demais casos. A tarefa recebe um novo id lá e mantém as notas, a data de vencimento e a recorrência. Encontre os ids de projeto com projects ou workspaces. O Mac do proprietário mostra a mudança após a próxima atualização.
 
 | Argumento     | Tipo   | Descrição                                                                                           |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |

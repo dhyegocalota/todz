@@ -7,8 +7,8 @@ import { SqliteTaskStore } from '../src/sqlite-task-store';
 import { CLOCK_NOW, TIME_NOW, TODAY, buildTask, calendarDate, draftOf, newProjectStub, openTasksFilter, wallTime } from './task-fixtures';
 
 const LIST_LIMIT = 10;
-const LATEST_VERSION = 6;
-const VERSION_FIVE = 5;
+const LATEST_VERSION = 7;
+const VERSION_SIX = 6;
 const VERSION_TWO = 2;
 const VERSION_ONE = 1;
 const VERSION_TWO_MIGRATIONS = MIGRATIONS.filter(({ version }) => version <= VERSION_TWO);
@@ -101,7 +101,7 @@ function scenarioAnswers(store: SqliteTaskStore): unknown {
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 4, patch: { placement: { kind: TaskPlacement.First } } });
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 1, patch: { placement: { kind: TaskPlacement.After, anchor: 3 } } });
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 2, patch: { placement: { kind: TaskPlacement.Before, anchor: 4 } } });
-  completeTasks({ store, clock: SCENARIO_CLOCK, actor, numbers: [3], note: null });
+  completeTasks({ store, clock: SCENARIO_CLOCK, actor, numbers: [3], note: null, today: calendarDate(TODAY) });
   const today = calendarDate(TODAY);
   const time = wallTime(TIME_NOW);
   return {
@@ -137,7 +137,7 @@ describe('applyProjectSchema', () => {
     expect(openCount).toBe(2);
   });
 
-  test('a new store is at the latest version with a change number, deleted_at, due_time and reminders columns and an empty counter', async () => {
+  test('a new store is at the latest version with a change number, deleted_at, recurrence, next occurrence, due_time and reminders columns and an empty counter', async () => {
     const observed = await runInDurableObject(newProjectStub(), (_instance, state) => ({
       versions: state.storage.sql.exec<{ version: number }>('SELECT version FROM schema_version').toArray(),
       columns: state.storage.sql
@@ -149,6 +149,8 @@ describe('applyProjectSchema', () => {
     expect(observed.versions).toEqual([{ version: LATEST_VERSION }]);
     expect(observed.columns).toContain('change_number');
     expect(observed.columns).toContain('deleted_at');
+    expect(observed.columns).toContain('recurrence');
+    expect(observed.columns).toContain('next_occurrence_number');
     expect(observed.columns).toContain('due_time');
     expect(observed.columns).toContain('reminders');
     expect(observed.counter).toEqual([]);
@@ -198,10 +200,10 @@ describe('applyProjectSchema', () => {
     expect(counter).toEqual([]);
   });
 
-  test('a version 5 task reads no due time and no reminders after the upgrade', async () => {
+  test('a version 6 task reads no due time and no reminders after the upgrade', async () => {
     const task = await runInDurableObject(newProjectStub(), (_instance, state) => {
       versionOneStore({ sql: state.storage.sql, taskCount: 1 });
-      applyMigrations({ storage: state.storage, migrations: MIGRATIONS.filter(({ version }) => version <= VERSION_FIVE) });
+      applyMigrations({ storage: state.storage, migrations: MIGRATIONS.filter(({ version }) => version <= VERSION_SIX) });
       applyProjectSchema(state.storage);
       return new SqliteTaskStore(state.storage.sql).findTask(1);
     });
@@ -314,7 +316,14 @@ describe('applyProjectSchema', () => {
     expect(observed.versions).toEqual([LATEST_VERSION]);
     expect(observed.indexes).toEqual(expect.arrayContaining(VERSION_THREE_INDEXES));
     expect(observed.tasks).toEqual(
-      observed.before.tasks.map((task) => ({ ...(task as object), deleted_at: null, due_time: null, reminders: '[]' })),
+      observed.before.tasks.map((task) => ({
+        ...(task as object),
+        deleted_at: null,
+        recurrence: null,
+        next_occurrence_number: null,
+        due_time: null,
+        reminders: '[]',
+      })),
     );
     expect(observed.history).toEqual(observed.before.history);
   });

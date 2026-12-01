@@ -5,7 +5,6 @@ public struct MenuBarRowMeta: Equatable, Sendable {
     public let hasReminders: Bool
     public let projectName: String?
     public let workspaceName: String?
-    public let agentName: String?
 
     public init(task: BoardTask, today: CalendarDate, wallTime: WallTime, shownWorkspaceCount: Int) {
         let record = task.task
@@ -15,7 +14,6 @@ public struct MenuBarRowMeta: Equatable, Sendable {
         hasReminders = !record.reminders.isEmpty
         projectName = task.project.isInbox ? nil : task.project.name
         workspaceName = shownWorkspaceCount >= fewestWorkspacesToTag ? task.workspaceName : nil
-        agentName = Self.agentName(of: task)
     }
 
     public var hasSubline: Bool {
@@ -23,11 +21,6 @@ public struct MenuBarRowMeta: Equatable, Sendable {
     }
 
     public var isEmpty: Bool {
-        !hasSubline && agentName == nil
-    }
-
-    private static func agentName(of task: BoardTask) -> String? {
-        guard case let .agent(clientName) = task.task.createdBy else { return nil }
-        return clientName
+        !hasSubline
     }
 }

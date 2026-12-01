@@ -1,0 +1,49 @@
+---
+title: Wiederkehrende Aufgaben
+description: Wiederhole eine Aufgabe täglich, an Werktagen, wöchentlich, monatlich oder alle paar Tage, und was passiert, wenn du sie erledigst oder rückgängig machst.
+---
+
+Eine wiederkehrende Aufgabe kommt wieder, nachdem du sie erledigt hast. Gib einer Aufgabe eine Wiederholung, und todz legt die nächste für dich an.
+
+## Die Wiederholungen
+
+| Wiederholung | Wann | Ein Agent sendet |
+| --- | --- | --- |
+| Täglich | Jeden Tag | `{"kind":"daily"}` |
+| Werktage | Montag bis Freitag | `{"kind":"weekdays"}` |
+| Wöchentlich | An den Tagen, die du wählst | `{"kind":"weekly","days":["monday","thursday"]}` |
+| Monatlich | An einem Tag von 1 bis 31 | `{"kind":"monthly","day":31}` |
+| Alle N Tage | Alle N Tage, N von 1 bis 365 | `{"kind":"every_n_days","interval":3}` |
+
+Ein Monat, der kürzer ist als der gewählte Tag, nimmt seinen letzten Tag, und der nächste lange Monat kehrt zum gewählten Tag zurück, der 31. bleibt also der 31. Die Wochentage heißen `monday` bis `sunday`.
+
+## Eine erledigen
+
+Wenn du eine wiederkehrende Aufgabe erledigst, wird sie als erledigt markiert, und die nächste wird im selben Projekt angelegt, an derselben Stelle der Liste, mit demselben Titel, denselben Notizen und derselben Wiederholung, fällig am nächsten Datum.
+
+Das nächste Datum ist das erste Datum, auf das die Wiederholung nach dem späteren von Fälligkeitsdatum der Aufgabe und heute zutrifft. Heute richtet sich nach der Zeitzone deines Kontos in den Einstellungen.
+
+| Wiederholung | Fällig | Erledigt | Nächste fällig |
+| --- | --- | --- | --- |
+| Täglich | Heute | Heute | Morgen |
+| Täglich | Vor drei Tagen | Heute | Morgen |
+| Wöchentlich montags und donnerstags | Montag | Montag | Donnerstag |
+| Täglich | Freitag | Mittwoch, früh | Samstag |
+
+Eine überfällige Aufgabe hinterlässt nie einen Rückstau verpasster Tage. Eine Aufgabe ohne Fälligkeitsdatum bekommt ihr erstes Fälligkeitsdatum an dem Tag, an dem du sie erledigst.
+
+## Rückgängig machen
+
+Wenn du die erledigte Aufgabe wieder öffnest, mit dem Rückgängig der App oder dem `reopen` eines Agenten, nimmt das die nächste zurück, solange du sie nicht angefasst hast. Sobald du die nächste bearbeitet, umsortiert oder erledigt hast, bleibt sie, und die wieder geöffnete Aufgabe wiederholt sich nicht mehr. Du hast nie zwei sich wiederholende Kopien.
+
+## Nicht mehr wiederholen
+
+Entferne die Wiederholung der Aufgabe. Ein Agent sendet `"recurrence": null` mit `update`.
+
+## In der App
+
+Eine wiederkehrende Aufgabe zeigt in ihrer Zeile ein Wiederholungssymbol, und du legst die Wiederholung dort fest, wo du die Aufgabe bearbeitest. Widgets und die Menüleiste zeigen wiederkehrende Aufgaben wie jede andere.
+
+## Für Agenten
+
+`add` (bei jeder Aufgabe) und `update` nehmen `recurrence` in den Formen der Tabelle oben. `show` und `list` geben sie aus, und `done` nennt das nächste Vorkommen. Ein ungültiger Bereich (keine Tage, ein Tag außerhalb von 1 bis 31, ein Intervall außerhalb von 1 bis 365) wird abgelehnt, und nichts wird geschrieben. Die Tools stehen unter [MCP-Tools](/de/mcp-tools).

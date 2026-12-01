@@ -10,7 +10,7 @@ struct TaskListHeader: View {
         HStack(alignment: .firstTextBaseline) {
             if let title = item.title(in: workspace) {
                 Text(title)
-                    .font(.title)
+                    .font(.largeTitle)
                     .bold()
                     .lineLimit(1)
                     .titleFlightDestination(item: item)
@@ -18,9 +18,11 @@ struct TaskListHeader: View {
             Spacer()
             if item == .today {
                 Text(DayFormat.full(day: model.today, timeZone: model.timeZone))
+                    .font(.title3)
                     .foregroundStyle(.secondary)
             }
         }
-        .padding()
+        .padding(.horizontal, ComfortMetrics.Spacing.large)
+        .padding(.bottom, ComfortMetrics.Spacing.medium)
     }
 }

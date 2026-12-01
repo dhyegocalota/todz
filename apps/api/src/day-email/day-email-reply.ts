@@ -155,7 +155,7 @@ async function addReplyTask({
   const dueDate = calendarDateInTimeZone({ timeZone, now });
   const result = await inbox.addTasks({
     actor: OWNER_ACTOR,
-    drafts: [{ title, notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: `${MAIL_KEY_PREFIX}${messageDigest}` }],
+    drafts: [{ title, notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: `${MAIL_KEY_PREFIX}${messageDigest}`, recurrence: null }],
     openTasksMax: fairUseLimitsOf(env)[FairUseLimit.OpenTasks],
   });
   if (!result.ok) throw new Error(FAILURE_MESSAGE);
