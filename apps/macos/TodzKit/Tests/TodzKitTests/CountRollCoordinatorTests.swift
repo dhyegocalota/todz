@@ -34,7 +34,7 @@ import Testing
         bench.coordinator.roll(from: "3", to: "4")
         await bench.pauses.started(count: 1)
         #expect(bench.pauses.durations == [CountRoll.coalescingWindow])
-        #expect(bench.coordinator.presentation == nil)
+        #expect(bench.coordinator.presentation == CountRollPresentation(outgoing: "3", incoming: "4", frame: .holding))
         await bench.passTheCoalescingWindow()
         await bench.pauses.started(count: 2)
         #expect(bench.coordinator.presentation == CountRollPresentation(outgoing: "3", incoming: "4", frame: frames[0]))

@@ -48,6 +48,7 @@ private func resting(_ moment: MotionMoment) -> RestingMotion {
     case .press: RestingMotion(.press, .scale(0.97))
     case .hover: RestingMotion(.snap)
     case .focus: RestingMotion(.snap)
+    case .expand: RestingMotion(.reveal)
     }
 }
 

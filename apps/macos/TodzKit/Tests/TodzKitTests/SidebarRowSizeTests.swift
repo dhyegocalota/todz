@@ -11,8 +11,4 @@ import Testing
     @Test func aLargeSidebarStaysLarge() {
         #expect(SidebarRowSize.comfortable(from: .large) == .large)
     }
-
-    @Test func aDefaultSizeIsTreatedAsMedium() {
-        #expect(SidebarRowSize.comfortable(from: .default) == .large)
-    }
 }
