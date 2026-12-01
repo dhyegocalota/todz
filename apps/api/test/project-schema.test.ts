@@ -1,13 +1,14 @@
-import { OWNER_ACTOR, addTasks, completeTasks, listTasks, updateTask } from '@todz/core';
-import { TaskPlacement, TaskState } from '@todz/types';
+import { OWNER_ACTOR, addTasks, completeTasks, listTasks, parseWallTime, updateTask } from '@todz/core';
+import { ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { MIGRATIONS, PROJECT_SCHEMA_VERSION, VERSION_ONE_STATEMENTS, applyMigrations, applyProjectSchema } from '../src/project-schema';
 import { SqliteTaskStore } from '../src/sqlite-task-store';
-import { CLOCK_NOW, TODAY, buildTask, calendarDate, draftOf, newProjectStub, openTasksFilter } from './task-fixtures';
+import { CLOCK_NOW, TIME_NOW, TODAY, buildTask, calendarDate, draftOf, newProjectStub, openTasksFilter, wallTime } from './task-fixtures';
 
 const LIST_LIMIT = 10;
-const LATEST_VERSION = 5;
+const LATEST_VERSION = 6;
+const VERSION_FIVE = 5;
 const VERSION_TWO = 2;
 const VERSION_ONE = 1;
 const VERSION_TWO_MIGRATIONS = MIGRATIONS.filter(({ version }) => version <= VERSION_TWO);
@@ -102,9 +103,10 @@ function scenarioAnswers(store: SqliteTaskStore): unknown {
   updateTask({ store, clock: SCENARIO_CLOCK, actor, number: 2, patch: { placement: { kind: TaskPlacement.Before, anchor: 4 } } });
   completeTasks({ store, clock: SCENARIO_CLOCK, actor, numbers: [3], note: null });
   const today = calendarDate(TODAY);
+  const time = wallTime(TIME_NOW);
   return {
-    open: listTasks({ store, today, filter: openTasksFilter() }),
-    done: listTasks({ store, today, filter: { ...openTasksFilter(), state: TaskState.Done } }),
+    open: listTasks({ store, today, time, filter: openTasksFilter() }),
+    done: listTasks({ store, today, time, filter: { ...openTasksFilter(), state: TaskState.Done } }),
     history: [1, 2, 3, 4].map((number) => store.listHistory(number)),
     changes: store.listChangesSince({ cursor: 0, limit: LIST_LIMIT }),
   };
@@ -122,7 +124,7 @@ function changeCounterRows(sql: SqlStorage): number[] {
 }
 
 describe('applyProjectSchema', () => {
-  test('the schema version is 5', () => {
+  test('the schema version is 6', () => {
     expect(PROJECT_SCHEMA_VERSION).toBe(LATEST_VERSION);
   });
 
@@ -135,7 +137,7 @@ describe('applyProjectSchema', () => {
     expect(openCount).toBe(2);
   });
 
-  test('a new store is at version 5 with a change number column, a deleted_at column and an empty counter', async () => {
+  test('a new store is at the latest version with a change number, deleted_at, due_time and reminders columns and an empty counter', async () => {
     const observed = await runInDurableObject(newProjectStub(), (_instance, state) => ({
       versions: state.storage.sql.exec<{ version: number }>('SELECT version FROM schema_version').toArray(),
       columns: state.storage.sql
@@ -147,10 +149,12 @@ describe('applyProjectSchema', () => {
     expect(observed.versions).toEqual([{ version: LATEST_VERSION }]);
     expect(observed.columns).toContain('change_number');
     expect(observed.columns).toContain('deleted_at');
+    expect(observed.columns).toContain('due_time');
+    expect(observed.columns).toContain('reminders');
     expect(observed.counter).toEqual([]);
   });
 
-  test('a version 1 store with tasks 1 and 2 upgrades to version 5 numbered by task number', async () => {
+  test('a version 1 store with tasks 1 and 2 upgrades to the latest version numbered by task number', async () => {
     const observed = await runInDurableObject(newProjectStub(), (_instance, state) => {
       versionOneStore({ sql: state.storage.sql, taskCount: 2 });
       applyProjectSchema(state.storage);
@@ -192,6 +196,43 @@ describe('applyProjectSchema', () => {
       return changeCounterRows(state.storage.sql);
     });
     expect(counter).toEqual([]);
+  });
+
+  test('a version 5 task reads no due time and no reminders after the upgrade', async () => {
+    const task = await runInDurableObject(newProjectStub(), (_instance, state) => {
+      versionOneStore({ sql: state.storage.sql, taskCount: 1 });
+      applyMigrations({ storage: state.storage, migrations: MIGRATIONS.filter(({ version }) => version <= VERSION_FIVE) });
+      applyProjectSchema(state.storage);
+      return new SqliteTaskStore(state.storage.sql).findTask(1);
+    });
+    expect(task).toMatchObject({ dueTime: null, reminders: [] });
+  });
+
+  test('a task keeps its due time and reminders through the store', async () => {
+    const task = await runInDurableObject(newProjectStub(), (_instance, state) => {
+      const store = new SqliteTaskStore(state.storage.sql);
+      store.insertTask(
+        buildTask({ dueDate: calendarDate('2026-12-04'), dueTime: parseWallTime('14:30'), reminders: [ReminderPreset.AtTime] }),
+      );
+      return store.findTask(1);
+    });
+    expect(task).toMatchObject({ dueTime: '14:30', reminders: [ReminderPreset.AtTime] });
+  });
+
+  test('a stored reminder list that does not parse throws like any corrupt column', async () => {
+    const message = await runInDurableObject(newProjectStub(), (_instance, state) => {
+      const store = new SqliteTaskStore(state.storage.sql);
+      store.insertTask(buildTask());
+      state.storage.sql.exec(`UPDATE tasks SET reminders = '["3_minutes_before"]' WHERE number = 1`);
+      try {
+        store.findTask(1);
+      } catch (error) {
+        if (error instanceof Error) return error.message;
+        throw error;
+      }
+      throw new Error('expected the read to throw');
+    });
+    expect(message).toBe('tasks.reminders of task 1 is not valid');
   });
 
   test('applying the schema twice changes nothing', async () => {

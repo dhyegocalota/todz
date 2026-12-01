@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { moveTask } from '../src/move-task';
 import { ProjectFailureKind } from '../src/project-result';
 import type { ProjectStore } from '../src/project-store';
-import { AGENT_ACTOR, TODAY, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, TIME_NOW, TODAY, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
 
 type ProjectStub = DurableObjectStub<ProjectStore>;
 
@@ -74,7 +74,7 @@ function move({
 }
 
 async function openTitles(stub: ProjectStub): Promise<string[]> {
-  return unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() })).tasks.map((task) => task.title);
+  return unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks.map((task) => task.title);
 }
 
 describe('moveTask and a concurrent edit', () => {
@@ -87,7 +87,9 @@ describe('moveTask and a concurrent edit', () => {
     expect(await openTitles(destination)).toEqual([]);
     unwrap(await move({ source, destination }));
     expect(await openTitles(source)).toEqual([]);
-    expect(unwrap(await destination.listTasks({ today: TODAY, filter: openTasksFilter() })).tasks).toMatchObject([{ notes: EDITED_NOTES }]);
+    expect(unwrap(await destination.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks).toMatchObject([
+      { notes: EDITED_NOTES },
+    ]);
   });
 });
 

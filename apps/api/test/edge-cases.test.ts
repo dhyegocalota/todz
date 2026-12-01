@@ -9,7 +9,17 @@ import { ProjectFailureKind } from '../src/project-result';
 import { openOAuthAccess, openOwnedProject, resolveSessionOwner } from '../src/project-routing';
 import { countingEnv } from './counting-namespace';
 import { seedLiveOwner, seedOwner, seedProject, seedProjectToken, seedSession } from './directory-seed';
-import { AGENT_ACTOR, CLOCK_NOW, TODAY, draftOf, newProjectStub, openTasksFilter, rejectionMessageOf, unwrap } from './task-fixtures';
+import {
+  AGENT_ACTOR,
+  CLOCK_NOW,
+  TIME_NOW,
+  TODAY,
+  draftOf,
+  newProjectStub,
+  openTasksFilter,
+  rejectionMessageOf,
+  unwrap,
+} from './task-fixtures';
 
 const LONG_SECRET_LENGTH = 1_000_000;
 const SQL_PROJECT_ID = "x' OR '1'='1";
@@ -131,9 +141,9 @@ describe('a token of one project reaches nothing of another', () => {
     const texts = ['SECRET', 'secret', '%', '_', 'alpha'];
     const matches = await Promise.all(
       texts.map(async (text) =>
-        unwrap(await stubA.listTasks({ today: TODAY, filter: { ...openTasksFilter(), state: TaskState.Open, text } })).tasks.map(
-          (task) => task.title,
-        ),
+        unwrap(
+          await stubA.listTasks({ today: TODAY, time: TIME_NOW, filter: { ...openTasksFilter(), state: TaskState.Open, text } }),
+        ).tasks.map((task) => task.title),
       ),
     );
     expect(matches.flat()).not.toContain('B secret alpha');

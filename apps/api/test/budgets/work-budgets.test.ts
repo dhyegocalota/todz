@@ -14,7 +14,7 @@ import { seedProjectWithToken, seedNudgedProjectWithToken } from '../directory-s
 import { recordingBinding } from '../email-sign-in-client';
 import { ClientEra, callTool, connectClient } from '../mcp-client';
 import { createOwnedProject, serveOwnerCall, signInOwner } from '../owner-client';
-import { AGENT_ACTOR, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from '../task-fixtures';
+import { AGENT_ACTOR, TIME_NOW, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from '../task-fixtures';
 import {
   DAY_EMAIL_OWNER_BUDGET,
   DAY_EMAIL_REPLY_BUDGET,
@@ -57,9 +57,9 @@ const USE_CASE_OF_ROWS_READ: Record<RowsReadUseCase, (instance: ProjectStore) =>
       number: MIDDLE_TASK,
       patch: { placement: { kind: TaskPlacement.After, anchor: ANCHOR_TASK } },
     }),
-  [RowsReadUseCase.ListOpen]: (instance) => instance.listTasks({ today: TODAY, filter: openTasksFilter() }),
-  [RowsReadUseCase.Next]: (instance) => instance.nextTask({ today: TODAY }),
-  [RowsReadUseCase.DueNow]: (instance) => instance.dueNow({ today: TODAY }),
+  [RowsReadUseCase.ListOpen]: (instance) => instance.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }),
+  [RowsReadUseCase.Next]: (instance) => instance.nextTask({ today: TODAY, time: TIME_NOW }),
+  [RowsReadUseCase.DueNow]: (instance) => instance.dueNow({ today: TODAY, time: TIME_NOW }),
   [RowsReadUseCase.ReadChanges]: (instance) => instance.readChanges({ cursor: 0 }),
   [RowsReadUseCase.ReadHistory]: (instance) => instance.readHistory({ number: MIDDLE_TASK }),
 };

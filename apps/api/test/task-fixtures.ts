@@ -7,7 +7,9 @@ import {
   type TaskDraft,
   type TaskFilter,
   agentActor,
+  type WallTime,
   parseCalendarDate,
+  parseWallTime,
 } from '@todz/core';
 import { LIST_LIMIT_MAX, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
@@ -16,6 +18,7 @@ import type { ProjectStore } from '../src/project-store';
 
 export const CLOCK_NOW = 1_795_446_000_000;
 export const TODAY = '2026-11-23';
+export const TIME_NOW = '12:00';
 export const AGENT_ACTOR: Actor = agentActor('Claude Code');
 
 export function unwrap<Value>(result: ProjectResult<Value>): Value {
@@ -24,7 +27,7 @@ export function unwrap<Value>(result: ProjectResult<Value>): Value {
 }
 
 export function draftOf(title: string): TaskDraft {
-  return { title, notes: null, dueDate: null, idempotencyKey: null };
+  return { title, notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null };
 }
 
 export function openTasksFilter(): TaskFilter {
@@ -71,6 +74,8 @@ export function buildTask(overrides: Partial<Task> = {}): Task {
     title: 'Write the spec',
     notes: null,
     dueDate: null,
+    dueTime: null,
+    reminders: [],
     state: TaskState.Open,
     orderKey: 'a0',
     idempotencyKey: null,
@@ -80,4 +85,10 @@ export function buildTask(overrides: Partial<Task> = {}): Task {
     completedAt: null,
     ...overrides,
   };
+}
+
+export function wallTime(text: string): WallTime {
+  const time = parseWallTime(text);
+  if (time === null) throw new Error(`${text} is not a wall-clock time`);
+  return time;
 }

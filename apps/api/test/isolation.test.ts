@@ -9,7 +9,7 @@ import type { ProjectStore } from '../src/project-store';
 import { SqliteTaskStore } from '../src/sqlite-task-store';
 import { countingEnv } from './counting-namespace';
 import { revokeToken, seedOwner, seedProject, seedProjectToken, seedSession } from './directory-seed';
-import { AGENT_ACTOR, CLOCK_NOW, TODAY, draftOf, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, CLOCK_NOW, TIME_NOW, TODAY, draftOf, openTasksFilter, unwrap } from './task-fixtures';
 
 type Stub = DurableObjectStub<ProjectStore>;
 
@@ -70,7 +70,7 @@ async function seedWorld(): Promise<World> {
 }
 
 async function openTitles(stub: Stub): Promise<string[]> {
-  return unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() })).tasks.map((task) => task.title);
+  return unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks.map((task) => task.title);
 }
 
 async function historyLength({ stub, number }: { stub: Stub; number: number }): Promise<number> {
@@ -114,7 +114,7 @@ describe('a token of project A', () => {
     const stubA = await openToken(world.tokens.a);
     const searches = await Promise.all(
       [TaskState.Open, TaskState.Done].map(async (state) =>
-        unwrap(await stubA.listTasks({ today: TODAY, filter: { ...openTasksFilter(), state, text: SECRET_TEXT } })),
+        unwrap(await stubA.listTasks({ today: TODAY, time: TIME_NOW, filter: { ...openTasksFilter(), state, text: SECRET_TEXT } })),
       ),
     );
     expect(searches.map((search) => ({ tasks: search.tasks.length, totalMatched: search.totalMatched }))).toEqual([
@@ -126,7 +126,7 @@ describe('a token of project A', () => {
 
   test('the next task is its own, never one of B', async () => {
     const world = await seedWorld();
-    const next = unwrap(await (await openToken(world.tokens.a)).nextTask({ today: TODAY }));
+    const next = unwrap(await (await openToken(world.tokens.a)).nextTask({ today: TODAY, time: TIME_NOW }));
     expect(next?.title).toBe('A one');
   });
 

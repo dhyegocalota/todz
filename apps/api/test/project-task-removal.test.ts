@@ -3,7 +3,7 @@ import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
 import { SqliteTaskStore } from '../src/sqlite-task-store';
-import { AGENT_ACTOR, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, TIME_NOW, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
 
 type ProjectStub = ReturnType<typeof newProjectStub>;
 
@@ -19,7 +19,7 @@ async function projectWith({ titles }: { titles: string[] }): Promise<ProjectStu
 }
 
 async function openTitles(stub: ProjectStub): Promise<string[]> {
-  const list = unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() }));
+  const list = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }));
   return list.tasks.map((task) => task.title);
 }
 
@@ -56,7 +56,7 @@ describe('ProjectStore deleteTask', () => {
   test('the next task skips a removed first task and a placement ignores its order key', async () => {
     const stub = await projectWith({ titles: ['First', 'Second', 'Third'] });
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'First' }));
-    expect(unwrap(await stub.nextTask({ today: TODAY }))).toMatchObject({ number: 2 });
+    expect(unwrap(await stub.nextTask({ today: TODAY, time: TIME_NOW }))).toMatchObject({ number: 2 });
     unwrap(await stub.updateTask({ actor: AGENT_ACTOR, number: 3, patch: { placement: { kind: TaskPlacement.First } } }));
     expect(await openTitles(stub)).toEqual(['Third', 'Second']);
   });
@@ -117,7 +117,7 @@ describe('ProjectStore deleteTask', () => {
     const stub = await projectWith({ titles: ['Done one'] });
     unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Done one' }));
-    const list = unwrap(await stub.listTasks({ today: TODAY, filter: { ...openTasksFilter(), state: TaskState.Done } }));
+    const list = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: { ...openTasksFilter(), state: TaskState.Done } }));
     expect(list.tasks).toEqual([]);
   });
 });

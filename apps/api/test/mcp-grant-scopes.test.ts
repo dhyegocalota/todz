@@ -22,6 +22,7 @@ const TASK_CALLS: [McpToolName, Record<string, unknown>][] = [
   [McpToolName.History, { id: 'T-1' }],
   [McpToolName.Add, { tasks: [{ title: 'Planted' }] }],
   [McpToolName.Update, { id: 'T-1', title: 'Planted' }],
+  [McpToolName.Update, { id: 'T-1', due_date: '2027-01-02', due_time: '14:30', reminders: ['at_time'] }],
   [McpToolName.Done, { ids: ['T-1'] }],
   [McpToolName.Reopen, { ids: ['T-1'] }],
   [McpToolName.Delete, { id: 'T-1', confirm: 'Private' }],

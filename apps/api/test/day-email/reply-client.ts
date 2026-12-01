@@ -7,7 +7,7 @@ import type { ProjectStore } from '../../src/project-store';
 import { enableDayEmail, seedEmailIdentity, seedOwner } from '../directory-seed';
 import { CLOUDFLARE_SETTINGS, type RecordingBinding, freshAddress, recordingLimiter } from '../email-sign-in-client';
 import { workerEnvWith } from '../owner-client';
-import { openTasksFilter, unwrap } from '../task-fixtures';
+import { TIME_NOW, openTasksFilter, unwrap } from '../task-fixtures';
 import { DAY_EMAIL_MINUTES, type SeededDayOwner, seedDayOwner } from './day-email-client';
 
 export const REPLY_SUBJECT = 'Re: Your day, Wednesday';
@@ -171,7 +171,7 @@ export function deliverReply({
 
 export async function inboxTasks(inboxId: string): Promise<RepliedTask[]> {
   const stub = env.PROJECT_STORE.get(env.PROJECT_STORE.idFromName(inboxId));
-  const { tasks } = unwrap(await stub.listTasks({ today: '2026-11-25', filter: openTasksFilter() }));
+  const { tasks } = unwrap(await stub.listTasks({ today: '2026-11-25', time: TIME_NOW, filter: openTasksFilter() }));
   return tasks.map(({ title, dueDate, createdBy }) => ({ title, dueDate, createdBy }));
 }
 

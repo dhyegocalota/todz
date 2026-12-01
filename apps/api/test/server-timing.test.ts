@@ -8,7 +8,7 @@ import { timedEnv } from '../src/server-timing';
 import { seedProjectWithToken } from './directory-seed';
 import { ClientEra, callTool, connectClient } from './mcp-client';
 import { createOwnedProject, ownerCall, projectCall } from './owner-client';
-import { CLOCK_NOW, TODAY, openTasksFilter, unwrap } from './task-fixtures';
+import { CLOCK_NOW, TIME_NOW, TODAY, openTasksFilter, unwrap } from './task-fixtures';
 
 const SERVER_TIMING_PATTERN = /^directory;dur=\d+(\.\d+)?, project;dur=\d+(\.\d+)?$/;
 const PROJECT_DURATION_PATTERN = /project;dur=(\d+(\.\d+)?)/;
@@ -60,7 +60,7 @@ describe('timedEnv', () => {
     expect(timings.projectMs).toBe(0);
     const directoryAfterBatch = timings.directoryMs;
     const stub = observedEnv.PROJECT_STORE.get(observedEnv.PROJECT_STORE.idFromName(crypto.randomUUID()));
-    const list = unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() }));
+    const list = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }));
     expect(list.tasks).toEqual([]);
     expect(timings.directoryMs).toBe(directoryAfterBatch);
     expect(timings.projectMs).toBeGreaterThan(0);
