@@ -1,0 +1,56 @@
+---
+title: Due times and reminders
+description: Give a task a due time and up to two reminders, and what the Mac and your agent do with them.
+---
+
+A task can be due at a time of day as well as on a day, and it can remind you before it is due.
+
+## Due time
+
+A due time sits beside the due date: a 24-hour time such as 14:30. It floats with you, so 14:30 means 14:30 wherever you are, and a trip to another time zone never moves the task. A time needs a date: clear the date and the time and the reminders go with it. A timed task turns overdue once its minute has passed; a task with only a date stays due for the whole day.
+
+## Reminders
+
+A task carries up to two reminders, picked from the same ready-made lists as in Calendar.
+
+| Task | Reminders |
+| --- | --- |
+| With a time | At time of event, 5, 10, 15 or 30 minutes before, 1 hour before, 2 hours before, 1 day before, 2 days before |
+| With a date only | On the day at 09:00, 1 day before at 09:00, 2 days before at 09:00, 1 week before at 09:00 |
+
+Adding or removing the time clears the reminders, because no preset fits both kinds; pick new ones in the same change to keep some. Moving the date or the time keeps them.
+
+## On the Mac
+
+- A time chip and a bell chip on a task set the time and the reminders, and the context menu of a task has the same entries.
+- The time shows on the rows, in the popover and in the widgets.
+- A reminder arrives as a notification with **Done** and **Snooze**; Snooze brings it back in 10 minutes.
+- todz asks for permission to notify the first time you set a reminder in the app, never before.
+- The menu bar ribbon announces the task when its reminder comes, and a one-line peek drops from the notch for 4 seconds when the notch popover is on.
+- During a Focus, the system decides about the notification, and the ribbon and the peek stay quiet when **Respect Focus** is on.
+
+## For agents
+
+The `add` and `update` tools take `due_time`, a time as `HH:MM`, and `reminders`, a list of preset names. `show` and `list` print the time with the due date. The names:
+
+```text
+at_time, 5_minutes_before, 10_minutes_before, 15_minutes_before, 30_minutes_before, 1_hour_before, 2_hours_before, 1_day_before, 2_days_before
+on_the_day_at_9, 1_day_before_at_9, 2_days_before_at_9, 1_week_before_at_9
+```
+
+Ask your agent:
+
+> Remind me 15 minutes before the 14:30 call with the bank tomorrow
+
+It sends fields like these:
+
+```json
+{
+  "title": "Call with the bank",
+  "due_date": "2026-12-02",
+  "due_time": "14:30",
+  "reminders": ["15_minutes_before"]
+}
+```
+
+Every tool and argument is in [MCP tools](/mcp-tools).

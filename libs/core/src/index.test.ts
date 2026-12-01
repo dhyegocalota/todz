@@ -27,6 +27,7 @@ const PUBLIC_EXPORTS = [
   'orderKeyBetween',
   'parseCalendarDate',
   'parseShortId',
+  'parseWallTime',
   'reopenTasks',
   'textMatches',
   'updateTask',

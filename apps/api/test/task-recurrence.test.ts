@@ -258,8 +258,8 @@ describe('the open task cap and the undo of a recurring completion', () => {
         openTasksMax,
         actor: AGENT_ACTOR,
         drafts: [
-          { title: 'Water', notes: null, dueDate: null, idempotencyKey: null, recurrence: { kind: RecurrenceKind.Daily } },
-          { title: 'Other', notes: null, dueDate: null, idempotencyKey: null, recurrence: null },
+          { title: 'Water', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: { kind: RecurrenceKind.Daily } },
+          { title: 'Other', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
         ],
       }),
     );
@@ -271,7 +271,7 @@ describe('the open task cap and the undo of a recurring completion', () => {
   test('a reopen that adds an open task is still refused at the cap', async () => {
     const stub = newProjectStub();
     const openTasksMax = 1;
-    const draft = { notes: null, dueDate: null, idempotencyKey: null, recurrence: null };
+    const draft = { notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null };
     unwrap(await stub.addTasks({ openTasksMax, actor: AGENT_ACTOR, drafts: [{ title: 'Done', ...draft }] }));
     unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     unwrap(await stub.addTasks({ openTasksMax, actor: AGENT_ACTOR, drafts: [{ title: 'Open', ...draft }] }));

@@ -15,6 +15,7 @@ const SIDEBAR_TITLES = [
   'Add many tasks',
   'Workspaces',
   'Workspace privacy',
+  'Due times and reminders',
   'Keyboard shortcuts',
   'Updates',
   'Privacy',

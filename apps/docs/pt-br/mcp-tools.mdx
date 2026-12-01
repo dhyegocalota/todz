@@ -36,6 +36,8 @@ Adiciona uma ou mais tarefas. Dê a cada uma uma idempotency_key para tornar uma
 | `title`           | texto          | Título curto.                                                                |
 | `notes`           | texto ou null  | Notas em Markdown.                                                           |
 | `due_date`        | texto ou null  | Data do calendário, YYYY-MM-DD.                                              |
+| `due_time` | texto ou null | Horário de relógio, HH:MM, ao lado da data de vencimento; precisa de uma data de vencimento. |
+| `reminders` | lista de texto | Até duas opções de lembrete; os nomes estão em [Horários de vencimento e lembretes](/pt-br/due-times-and-reminders). |
 | `recurrence`      | objeto ou null | Como a tarefa se repete, ou null: daily, weekdays, weekly com days (monday a sunday), monthly com day (1 a 31) ou every_n_days com interval (1 a 365). Veja [Tarefas recorrentes](/pt-br/recurring-tasks). |
 | `idempotency_key` | texto ou null  | Qualquer texto único para esta tarefa; repeti-lo devolve a tarefa já adicionada. |
 
@@ -44,6 +46,8 @@ Adiciona uma ou mais tarefas. Dê a cada uma uma idempotency_key para tornar uma
 **Escopo:** escopo de projeto e escopo de proprietário.
 
 Lista tarefas por estado, janela de vencimento e texto, na ordem manual (concluídas: as mais novas primeiro).
+
+Mostra o horário de vencimento e os lembretes junto com a data de vencimento.
 
 | Argumento | Tipo            | Descrição                                                                              |
 | --------- | --------------- | -------------------------------------------------------------------------------------- |
@@ -58,6 +62,8 @@ Lista tarefas por estado, janela de vencimento e texto, na ordem manual (conclu�
 **Escopo:** escopo de projeto e escopo de proprietário.
 
 Mostra uma tarefa com o estado, a data de vencimento, a recorrência e as notas.
+
+Mostra o horário de vencimento e os lembretes junto com a data de vencimento.
 
 | Argumento | Tipo   | Descrição                                                                    |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -88,6 +94,8 @@ Muda o título, as notas, a data de vencimento, a recorrência ou a posição de
 | `title`     | texto          | Título curto.                                                              |
 | `notes`     | texto ou null  | Notas em Markdown.                                                         |
 | `due_date`  | texto ou null  | Data do calendário, YYYY-MM-DD.                                            |
+| `due_time` | texto ou null | Horário de relógio, HH:MM, ao lado da data de vencimento; null o limpa. |
+| `reminders` | lista de texto | Até duas opções de lembrete; uma lista vazia os limpa. Nomes em [Horários de vencimento e lembretes](/pt-br/due-times-and-reminders). |
 | `recurrence` | objeto ou null | Como a tarefa se repete, ou null: daily, weekdays, weekly com days (monday a sunday), monthly com day (1 a 31) ou every_n_days com interval (1 a 365). Veja [Tarefas recorrentes](/pt-br/recurring-tasks). |
 | `placement` | objeto         | Para onde mover a tarefa: `first`, `last`, ou `before` ou `after` uma âncora. |
 | `kind`      | texto          | Dentro de `placement`: `first`, `last`, `before` ou `after`.               |

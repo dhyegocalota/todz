@@ -5,14 +5,14 @@ import { addTasks } from './add-tasks';
 import { InMemoryTaskStore } from './in-memory-task-store';
 import { listTasks } from './list-tasks';
 import type { TaskDraft, TaskFilter } from './task';
-import { CLOCK_NOW, TODAY, captureViolation, fixedClock } from './test-support';
+import { CLOCK_NOW, TIME_NOW, TODAY, captureViolation, fixedClock } from './test-support';
 
 const SENTINEL = 'SENTINEL-CONTENT';
 const DEFAULT_LIMIT = 50;
 const PADDING_LENGTH = 100_000;
 
 function draftOf(overrides: Partial<TaskDraft>): TaskDraft {
-  return { title: 'Task', notes: null, dueDate: null, idempotencyKey: null, recurrence: null, ...overrides };
+  return { title: 'Task', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null, ...overrides };
 }
 
 function filterOf(overrides: Partial<TaskFilter>): TaskFilter {
@@ -28,7 +28,7 @@ function setup(drafts: TaskDraft[]) {
     store.replaceTask({ ...task, state: TaskState.Done, completedAt });
   }
   function list(filter: Partial<TaskFilter>) {
-    return listTasks({ store, today: TODAY, filter: filterOf(filter) });
+    return listTasks({ store, today: TODAY, time: TIME_NOW, filter: filterOf(filter) });
   }
   function listNumbers(filter: Partial<TaskFilter>) {
     return list(filter).tasks.map((task) => task.number);
@@ -67,6 +67,16 @@ describe('listTasks', () => {
     expect(listNumbers({ dueWindows: [DueWindow.Overdue, DueWindow.Today] })).toEqual([1, 2]);
     expect(listNumbers({ dueWindows: [DueWindow.Undated] })).toEqual([4]);
     expect(listNumbers({ dueWindows: [DueWindow.Upcoming] })).toEqual([3]);
+  });
+
+  test('a task due today at a minute already past is in the overdue window', () => {
+    const { listNumbers } = setup([
+      draftOf({ dueDate: '2026-11-23', dueTime: '11:59' }),
+      draftOf({ dueDate: '2026-11-23', dueTime: '12:30' }),
+      draftOf({ dueDate: '2026-11-23' }),
+    ]);
+    expect(listNumbers({ dueWindows: [DueWindow.Overdue] })).toEqual([1]);
+    expect(listNumbers({ dueWindows: [DueWindow.Today] })).toEqual([2, 3]);
   });
 
   test('text matches titles and notes without case or accents', () => {

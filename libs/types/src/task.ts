@@ -12,6 +12,8 @@ export enum TaskField {
   Title = 'title',
   Notes = 'notes',
   DueDate = 'due_date',
+  DueTime = 'due_time',
+  Reminders = 'reminders',
   Order = 'order',
   Recurrence = 'recurrence',
 }
@@ -30,6 +32,28 @@ export enum DueWindow {
   Undated = 'undated',
 }
 
+// NB ADR 0143: reminders are Calendar's presets, the timed ones first, then the all-day ones at REMINDER_ALL_DAY_TIME.
+export enum ReminderPreset {
+  AtTime = 'at_time',
+  FiveMinutesBefore = '5_minutes_before',
+  TenMinutesBefore = '10_minutes_before',
+  FifteenMinutesBefore = '15_minutes_before',
+  ThirtyMinutesBefore = '30_minutes_before',
+  OneHourBefore = '1_hour_before',
+  TwoHoursBefore = '2_hours_before',
+  OneDayBefore = '1_day_before',
+  TwoDaysBefore = '2_days_before',
+  OnTheDayAtNine = 'on_the_day_at_9',
+  OneDayBeforeAtNine = '1_day_before_at_9',
+  TwoDaysBeforeAtNine = '2_days_before_at_9',
+  OneWeekBeforeAtNine = '1_week_before_at_9',
+}
+
+export enum ReminderKind {
+  Timed = 'timed',
+  AllDay = 'all_day',
+}
+
 export enum TaskPlacement {
   First = 'first',
   Last = 'last',
@@ -43,6 +67,8 @@ export enum RuleIssue {
   NotesTooLong = 'notes_too_long',
   CompletionNoteTooLong = 'completion_note_too_long',
   DueDateInvalid = 'due_date_invalid',
+  DueTimeInvalid = 'due_time_invalid',
+  RemindersInvalid = 'reminders_invalid',
   BatchEmpty = 'batch_empty',
   BatchTooLarge = 'batch_too_large',
   IdempotencyKeyInvalid = 'idempotency_key_invalid',
@@ -96,5 +122,7 @@ export const SEARCH_TEXT_MAX_LENGTH = 200;
 export const NAME_MAX_LENGTH = 80;
 export const INBOX_PROJECT_NAME = 'Inbox';
 export const ORDER_KEY_MAX_LENGTH = 1_024;
+export const TASK_REMINDERS_MAX = 2;
+export const REMINDER_ALL_DAY_TIME = '09:00';
 export const RECURRENCE_INTERVAL_MAX = 365;
 export const MONTH_DAY_MAX = 31;

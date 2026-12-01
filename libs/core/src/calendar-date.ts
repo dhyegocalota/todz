@@ -1,6 +1,6 @@
 import { DueWindow, RuleIssue } from '@todz/types';
 import { RuleViolation } from './errors';
-import type { CalendarDate } from './task';
+import type { CalendarDate, WallTime } from './task';
 
 const CALENDAR_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const YEAR_GROUP = 1;
@@ -37,9 +37,22 @@ export function normalizeDueDate(text: string | null): CalendarDate | null {
   return dueDate;
 }
 
-export function dueWindowOf({ dueDate, today }: { dueDate: CalendarDate | null; today: CalendarDate }): DueWindow {
+// NB ADR 0143: a timed task is overdue once its minute has passed in the owner's zone.
+export function dueWindowOf({
+  dueDate,
+  dueTime,
+  today,
+  time,
+}: {
+  dueDate: CalendarDate | null;
+  dueTime: WallTime | null;
+  today: CalendarDate;
+  time: WallTime;
+}): DueWindow {
   if (dueDate === null) return DueWindow.Undated;
   if (dueDate < today) return DueWindow.Overdue;
-  if (dueDate === today) return DueWindow.Today;
-  return DueWindow.Upcoming;
+  if (dueDate > today) return DueWindow.Upcoming;
+  const isPastItsMinute = dueTime !== null && dueTime < time;
+  if (isPastItsMinute) return DueWindow.Overdue;
+  return DueWindow.Today;
 }

@@ -62,6 +62,17 @@ extension AppModel {
         enqueue(.field(key, .dueDate(dueDate)))
     }
 
+    public func updateDueTime(task key: TaskKey, dueTime: WallTime?) async {
+        enqueue(.field(key, .dueTime(dueTime)))
+    }
+
+    // NB ADR 0144: notification permission is asked when the owner sets a reminder in the app, never before.
+    public func updateReminders(task key: TaskKey, reminders: [ReminderPreset]) async {
+        enqueue(.field(key, .reminders(reminders)))
+        guard !reminders.isEmpty else { return }
+        remindersSetCount += 1
+    }
+
     public func updateRecurrence(task key: TaskKey, recurrence: TaskRecurrence?) async {
         let issue = recurrence.flatMap { $0.isValid ? nil : RuleIssue.recurrenceInvalid }
         ruleIssues[.taskField(key, .recurrence)] = issue

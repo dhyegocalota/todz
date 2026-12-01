@@ -37,6 +37,8 @@ export function taskJson(task: Task) {
     title: task.title,
     notes: task.notes,
     due_date: task.dueDate,
+    due_time: task.dueTime,
+    reminders: task.reminders,
     state: task.state,
     order_key: task.orderKey,
     idempotency_key: task.idempotencyKey,

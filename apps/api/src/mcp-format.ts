@@ -49,6 +49,17 @@ function reopenedLine({ task, alreadyOpen }: ReopenedTask): string {
   return `${MCP_COPY.reopened} ${taskLine(task)}`;
 }
 
+function dueText(task: Task): string {
+  if (task.dueDate === null) return '';
+  if (task.dueTime === null) return MCP_COPY.dueOn(task.dueDate);
+  return MCP_COPY.dueAt({ dueDate: task.dueDate, dueTime: task.dueTime });
+}
+
+function remindersText(task: Task): string {
+  if (task.reminders.length === 0) return '';
+  return MCP_COPY.remindersOn(task.reminders.map((preset) => MCP_COPY.reminderLabel[preset]));
+}
+
 function recurrencePhrase(recurrence: Recurrence): string {
   if (recurrence.kind === RecurrenceKind.Daily) return MCP_COPY.repeatsDaily;
   if (recurrence.kind === RecurrenceKind.Weekdays) return MCP_COPY.repeatsWeekdays;
@@ -58,9 +69,8 @@ function recurrencePhrase(recurrence: Recurrence): string {
 }
 
 export function taskLine(task: Task): string {
-  const due = task.dueDate === null ? '' : MCP_COPY.dueOn(task.dueDate);
   const repeats = task.recurrence === null ? '' : MCP_COPY.repeats(recurrencePhrase(task.recurrence));
-  return `${formatShortId(task.number)} ${task.title}${due}${repeats}`;
+  return `${formatShortId(task.number)} ${task.title}${dueText(task)}${remindersText(task)}${repeats}`;
 }
 
 export function taskBlock(task: Task): string {

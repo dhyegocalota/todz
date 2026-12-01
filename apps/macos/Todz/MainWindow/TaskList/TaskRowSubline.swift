@@ -5,12 +5,14 @@ private let partSeparator = "·"
 
 private enum SublinePart: Hashable {
     case projectTag(String)
-    case dueDate(CalendarDate)
+    case due(DuePhrase)
+    case reminder
     case actor(String)
 }
 
 struct TaskRowSubline: View {
     let details: TaskRowDetails
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         HStack(spacing: ComfortMetrics.Spacing.extraSmall) {
@@ -30,12 +32,15 @@ struct TaskRowSubline: View {
     @ViewBuilder private func view(of part: SublinePart) -> some View {
         switch part {
         case let .projectTag(tag): Text(tag)
-        case let .dueDate(dueDate): DueLabel(dueDate: dueDate)
+        case let .due(phrase): DueLabel(phrase: phrase)
+        case .reminder: ReminderGlyph()
         case let .actor(actor): Text(actor)
         }
     }
 
     private var parts: [SublinePart] {
-        [details.projectTag.map(SublinePart.projectTag), details.dueDate.map(SublinePart.dueDate), details.actor.map(SublinePart.actor)].compactMap(\.self)
+        let duePart = details.phrase(today: model.today, wallTime: model.wallTime).map(SublinePart.due)
+        let reminderPart: SublinePart? = details.hasReminders ? .reminder : nil
+        return [details.projectTag.map(SublinePart.projectTag), duePart, reminderPart, details.actor.map(SublinePart.actor)].compactMap(\.self)
     }
 }

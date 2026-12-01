@@ -9,10 +9,13 @@ extension RuleIssue {
         case .nameEmpty: ErrorCopy.nameEmpty
         case .nameTooLong: ErrorCopy.nameTooLong
         case .dueDateInvalid: ErrorCopy.dueDateInvalid
+        case .dueTimeInvalid: ErrorCopy.dueTimeInvalid
+        case .remindersInvalid: ErrorCopy.remindersInvalid
         case .batchTooLarge: ErrorCopy.batchTooLarge
         case .completionNoteTooLong, .batchEmpty, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
             .nothingToUpdate, .placementAnchorInvalid, .searchTextTooLong, .limitInvalid, .titleInvalid, .notesInvalid,
-            .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch, .recurrenceInvalid:
+            .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch, .moveConflict, .taskChanged, .destinationGone,
+            .recurrenceInvalid:
             ErrorCopy.ruleUnexpected
         }
     }

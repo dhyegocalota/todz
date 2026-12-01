@@ -23,7 +23,7 @@ import {
   seedSession,
   seedWorkspace,
 } from './directory-seed';
-import { AGENT_ACTOR, CLOCK_NOW, TODAY, draftOf, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, CLOCK_NOW, TIME_NOW, TODAY, draftOf, openTasksFilter, unwrap } from './task-fixtures';
 
 const EMPTY_SECRET = '';
 const BLANK_SECRET = '   ';
@@ -49,7 +49,7 @@ describe('openOAuthAccess', () => {
     );
     const ownerStub = await openOwnedProject({ env, owner: await seedLiveOwner({ ownerId }), projectId });
     if (ownerStub === null) throw new Error('the owner should open the project');
-    const listed = unwrap(await ownerStub.listTasks({ today: TODAY, filter: openTasksFilter() }));
+    const listed = unwrap(await ownerStub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }));
     expect(listed.tasks.map((task) => task.title)).toEqual(['Through the token']);
   });
 

@@ -1,4 +1,4 @@
-import { HistoryAction, RecurrenceKind, RuleIssue, TASK_BATCH_MAX_SIZE, TaskState, Weekday } from '@todz/types';
+import { HistoryAction, RecurrenceKind, ReminderPreset, RuleIssue, TASK_BATCH_MAX_SIZE, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR, agentActor } from './actor';
 import { addTasks } from './add-tasks';
@@ -17,7 +17,7 @@ const SECOND_INDEX = 1;
 const THIRD_INDEX = 2;
 
 function draftOf(overrides: Partial<TaskDraft>): TaskDraft {
-  return { title: 'Fix the login', notes: null, dueDate: null, idempotencyKey: null, recurrence: null, ...overrides };
+  return { title: 'Fix the login', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null, ...overrides };
 }
 
 function setup() {
@@ -47,6 +47,8 @@ describe('addTasks', () => {
         title: 'Fix the login',
         notes: 'a\nb',
         dueDate: '2026-11-24',
+        dueTime: null,
+        reminders: [],
         state: TaskState.Open,
         orderKey: expect.any(String),
         idempotencyKey: 'k1',
@@ -244,5 +246,46 @@ describe('addTasks', () => {
     expect(violation.issue).toBe(RuleIssue.RecurrenceInvalid);
     expect(violation.index).toBe(SECOND_INDEX);
     expect(store.allTasks()).toEqual([]);
+  });
+});
+
+describe('addTasks due time and reminders', () => {
+  test('a timed draft keeps its time and its reminders in the preset order', () => {
+    const { add } = setup();
+    const [added] = add([
+      draftOf({ dueDate: '2026-12-04', dueTime: '14:30', reminders: [ReminderPreset.OneDayBefore, ReminderPreset.FifteenMinutesBefore] }),
+    ]);
+    expect(added?.task).toMatchObject({
+      dueDate: '2026-12-04',
+      dueTime: '14:30',
+      reminders: [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore],
+    });
+  });
+
+  test('a dated draft takes the all-day presets', () => {
+    const { add } = setup();
+    const [added] = add([draftOf({ dueDate: '2026-12-04', reminders: [ReminderPreset.OnTheDayAtNine] })]);
+    expect(added?.task).toMatchObject({ dueTime: null, reminders: [ReminderPreset.OnTheDayAtNine] });
+  });
+
+  test.each([
+    { name: 'a time without a date', overrides: { dueTime: '14:30' }, issue: RuleIssue.DueTimeInvalid },
+    { name: 'a time that is not HH:MM', overrides: { dueDate: '2026-12-04', dueTime: '2pm' }, issue: RuleIssue.DueTimeInvalid },
+    {
+      name: 'an all-day preset on a timed draft',
+      overrides: { dueDate: '2026-12-04', dueTime: '14:30', reminders: [ReminderPreset.OnTheDayAtNine] },
+      issue: RuleIssue.RemindersInvalid,
+    },
+    {
+      name: 'a reminder on an undated draft',
+      overrides: { reminders: [ReminderPreset.OneDayBeforeAtNine] },
+      issue: RuleIssue.RemindersInvalid,
+    },
+  ])('$name is refused at the draft index and nothing is written', ({ overrides, issue }) => {
+    const { store, add } = setup();
+    const violation = captureViolation(() => add([draftOf({}), draftOf(overrides)]));
+    expect(violation.issue).toBe(issue);
+    expect(violation.index).toBe(SECOND_INDEX);
+    expect(store.writeCount).toBe(0);
   });
 });

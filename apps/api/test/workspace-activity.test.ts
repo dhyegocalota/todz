@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { HttpStatus } from '../src/http-status';
 import { ACTIVITY_WRITTEN_AT_KEY, isActivityWriteDue } from '../src/workspace-activity';
 import { type OwnedProject, createOwnedProject, ownerCall, projectCall } from './owner-client';
-import { CLOCK_NOW, TODAY, draftOf, openTasksFilter } from './task-fixtures';
+import { CLOCK_NOW, TIME_NOW, TODAY, draftOf, openTasksFilter } from './task-fixtures';
 
 type ListedWorkspace = { id: string; last_activity_at: number | null };
 type WorkspaceRow = { last_activity_at: number | null };
@@ -104,7 +104,7 @@ describe('workspace last activity', () => {
       try {
         instance.addTasks({ actor: OWNER_ACTOR, drafts: [draftOf('Nameless')], openTasksMax: PROJECT_OPEN_TASKS_MAX });
       } catch (refusal) {
-        const listed = instance.listTasks({ today: TODAY, filter: openTasksFilter() });
+        const listed = instance.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() });
         return { message: String(refusal), committed: listed.ok ? listed.value.totalMatched : null };
       }
       throw new Error('the nameless store accepted the write');

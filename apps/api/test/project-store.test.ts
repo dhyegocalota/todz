@@ -4,7 +4,17 @@ import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind, type ProjectResult } from '../src/project-result';
 import type { ProjectStore } from '../src/project-store';
-import { AGENT_ACTOR, TODAY, draftOf, execInside, newProjectStub, openTasksFilter, rejectionMessageOf, unwrap } from './task-fixtures';
+import {
+  AGENT_ACTOR,
+  TIME_NOW,
+  TODAY,
+  draftOf,
+  execInside,
+  newProjectStub,
+  openTasksFilter,
+  rejectionMessageOf,
+  unwrap,
+} from './task-fixtures';
 
 const MISSING_NUMBER = 9;
 const INVALID_TASK_NUMBER = 0;
@@ -24,7 +34,7 @@ function taskNotFound(number: number): ProjectResult<never> {
 }
 
 async function openTaskCount(stub: ReturnType<typeof newProjectStub>): Promise<number> {
-  return unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() })).totalMatched;
+  return unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).totalMatched;
 }
 
 async function seededStub(...titles: string[]): Promise<ReturnType<typeof newProjectStub>> {
@@ -43,7 +53,7 @@ describe('ProjectStore addTasks', () => {
       { number: 1, replayed: false },
       { number: 2, replayed: false },
     ]);
-    const listed = unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() }));
+    const listed = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }));
     expect(listed.tasks.map((task) => task.number)).toEqual([1, 2]);
     expect(listed.totalMatched).toBe(2);
   });
@@ -149,24 +159,27 @@ describe('ProjectStore reads', () => {
     const stub = newProjectStub();
     const dueToday: TaskDraft = { ...draftOf('Due today'), dueDate: TODAY };
     unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draftOf('Undated'), dueToday] }));
-    const next = unwrap(await stub.nextTask({ today: TODAY }));
+    const next = unwrap(await stub.nextTask({ today: TODAY, time: TIME_NOW }));
     expect(next?.number).toBe(2);
   });
 
   test('nextTask on an empty project is ok with a null value', async () => {
-    expect(await newProjectStub().nextTask({ today: TODAY })).toEqual({ ok: true, value: null });
+    expect(await newProjectStub().nextTask({ today: TODAY, time: TIME_NOW })).toEqual({ ok: true, value: null });
   });
 
   test('a limit of 0 fails as an invalid limit', async () => {
     const filter = { state: TaskState.Open, dueWindows: [DueWindow.Today], text: null, limit: INVALID_LIMIT };
-    expect(await newProjectStub().listTasks({ today: TODAY, filter })).toEqual(
+    expect(await newProjectStub().listTasks({ today: TODAY, time: TIME_NOW, filter })).toEqual(
       ruleViolated({ issue: RuleIssue.LimitInvalid, index: null }),
     );
   });
 
   test.each([
-    { name: 'listTasks', call: (instance: ProjectStore) => instance.listTasks({ today: INVALID_TODAY, filter: openTasksFilter() }) },
-    { name: 'nextTask', call: (instance: ProjectStore) => instance.nextTask({ today: INVALID_TODAY }) },
+    {
+      name: 'listTasks',
+      call: (instance: ProjectStore) => instance.listTasks({ today: INVALID_TODAY, time: TIME_NOW, filter: openTasksFilter() }),
+    },
+    { name: 'nextTask', call: (instance: ProjectStore) => instance.nextTask({ today: INVALID_TODAY, time: TIME_NOW }) },
   ])('$name throws for a today that is not a calendar date', async ({ call }) => {
     expect(await rejectionMessageOf({ stub: newProjectStub(), call })).toBe('today is not a calendar date');
   });
@@ -206,7 +219,7 @@ describe('ProjectStore when the store fails', () => {
     await execInside({ stub, statement: "UPDATE tasks SET created_by_kind = 'agent', created_by_client = NULL" });
     const readMessage = await rejectionMessageOf({
       stub,
-      call: (instance) => instance.listTasks({ today: TODAY, filter: openTasksFilter() }),
+      call: (instance) => instance.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }),
     });
     const writeMessage = await rejectionMessageOf({
       stub,

@@ -1,0 +1,56 @@
+---
+title: Fälligkeitszeiten und Erinnerungen
+description: Gib einer Aufgabe eine Fälligkeitszeit und bis zu zwei Erinnerungen, und was der Mac und dein Agent damit tun.
+---
+
+Eine Aufgabe kann nicht nur an einem Tag, sondern auch zu einer Uhrzeit fällig sein, und sie kann dich vor der Fälligkeit erinnern.
+
+## Fälligkeitszeit
+
+Die Fälligkeitszeit steht neben dem Fälligkeitsdatum: eine 24-Stunden-Zeit wie 14:30. Sie reist mit dir, 14:30 heißt also 14:30, wo immer du bist, und eine Reise in eine andere Zeitzone verschiebt die Aufgabe nie. Eine Zeit braucht ein Datum: Löschst du das Datum, gehen Zeit und Erinnerungen mit. Eine Aufgabe mit Zeit ist überfällig, sobald ihre Minute vorbei ist; eine Aufgabe nur mit Datum bleibt den ganzen Tag fällig.
+
+## Erinnerungen
+
+Eine Aufgabe trägt bis zu zwei Erinnerungen, gewählt aus denselben vorgefertigten Listen wie im Kalender.
+
+| Aufgabe | Erinnerungen |
+| --- | --- |
+| Mit Zeit | Zum Zeitpunkt des Ereignisses, 5, 10, 15 oder 30 Minuten vorher, 1 Stunde vorher, 2 Stunden vorher, 1 Tag vorher, 2 Tage vorher |
+| Nur mit Datum | Am Tag um 09:00, 1 Tag vorher um 09:00, 2 Tage vorher um 09:00, 1 Woche vorher um 09:00 |
+
+Wenn du die Zeit hinzufügst oder entfernst, werden die Erinnerungen gelöscht, weil keine Vorgabe zu beiden Arten passt; wähle in derselben Änderung neue, um welche zu behalten. Wenn du das Datum oder die Zeit verschiebst, bleiben sie erhalten.
+
+## Auf dem Mac
+
+- Ein Zeit-Chip und ein Glocken-Chip an einer Aufgabe legen die Zeit und die Erinnerungen fest, und das Kontextmenü einer Aufgabe hat dieselben Einträge.
+- Die Zeit erscheint in den Zeilen, im Popover und in den Widgets.
+- Eine Erinnerung kommt als Mitteilung mit **Erledigt** und **Schlummern**; Schlummern bringt sie nach 10 Minuten zurück.
+- todz fragt nach der Erlaubnis für Mitteilungen erst, wenn du in der App zum ersten Mal eine Erinnerung festlegst, nie vorher.
+- Das Band der Menüleiste kündigt die Aufgabe an, wenn ihre Erinnerung kommt, und ein einzeiliger Blick fährt 4 Sekunden lang aus dem Notch, wenn das Notch-Popover aktiviert ist.
+- Während eines Fokus entscheidet das System über die Mitteilung, und das Band und der Blick bleiben still, wenn **Fokus respektieren** aktiviert ist.
+
+## Für Agents
+
+Die Tools `add` und `update` nehmen `due_time`, eine Zeit als `HH:MM`, und `reminders`, eine Liste von Vorgabenamen. `show` und `list` geben die Zeit zusammen mit dem Fälligkeitsdatum aus. Die Namen:
+
+```text
+at_time, 5_minutes_before, 10_minutes_before, 15_minutes_before, 30_minutes_before, 1_hour_before, 2_hours_before, 1_day_before, 2_days_before
+on_the_day_at_9, 1_day_before_at_9, 2_days_before_at_9, 1_week_before_at_9
+```
+
+Sag deinem Agent:
+
+> Erinnere mich morgen 15 Minuten vor dem Telefonat um 14:30 mit der Bank
+
+Er sendet Felder wie diese:
+
+```json
+{
+  "title": "Call with the bank",
+  "due_date": "2026-12-02",
+  "due_time": "14:30",
+  "reminders": ["15_minutes_before"]
+}
+```
+
+Alle Tools und Argumente stehen unter [MCP-Tools](/de/mcp-tools).

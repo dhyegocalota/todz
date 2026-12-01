@@ -1,10 +1,10 @@
-import { PROJECT_OPEN_TASKS_MAX, RuleIssue } from '@todz/types';
+import { PROJECT_OPEN_TASKS_MAX, ReminderPreset, RuleIssue } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { moveTask } from '../src/move-task';
 import { ProjectFailureKind } from '../src/project-result';
 import type { ProjectStore } from '../src/project-store';
-import { AGENT_ACTOR, TODAY, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, TIME_NOW, TODAY, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
 
 type ProjectStub = DurableObjectStub<ProjectStore>;
 
@@ -15,7 +15,9 @@ const TABLE_COUNT_QUERY = "SELECT count(*) AS total FROM sqlite_master WHERE typ
 
 async function projectWithCarry(): Promise<ProjectStub> {
   const stub = newProjectStub();
-  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, idempotencyKey: null, recurrence: null }];
+  const drafts = [
+    { title: 'Carry', notes: 'first notes', dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
+  ];
   unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
   return stub;
 }
@@ -75,7 +77,7 @@ function move({
 }
 
 async function openTitles(stub: ProjectStub): Promise<string[]> {
-  return unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() })).tasks.map((task) => task.title);
+  return unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks.map((task) => task.title);
 }
 
 describe('moveTask and a concurrent edit', () => {
@@ -88,7 +90,9 @@ describe('moveTask and a concurrent edit', () => {
     expect(await openTitles(destination)).toEqual([]);
     unwrap(await move({ source, destination }));
     expect(await openTitles(source)).toEqual([]);
-    expect(unwrap(await destination.listTasks({ today: TODAY, filter: openTasksFilter() })).tasks).toMatchObject([{ notes: EDITED_NOTES }]);
+    expect(unwrap(await destination.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks).toMatchObject([
+      { notes: EDITED_NOTES },
+    ]);
   });
 });
 
@@ -116,5 +120,19 @@ describe('moveTask into a project deleted mid-move', () => {
     });
     expect(await openTitles(source)).toEqual(['Carry']);
     expect(await storedTableCountOf(destination)).toBe(0);
+  });
+});
+
+describe('moveTask and a timed task', () => {
+  test('the moved task keeps its due date, due time and reminders', async () => {
+    const source = newProjectStub();
+    const reminders = [ReminderPreset.AtTime, ReminderPreset.OneHourBefore];
+    const drafts = [{ title: 'Call', notes: null, dueDate: TODAY, dueTime: '14:30', reminders, idempotencyKey: null, recurrence: null }];
+    unwrap(await source.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
+    const destination = newProjectStub();
+    unwrap(await move({ source, destination }));
+    expect(unwrap(await destination.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks).toMatchObject([
+      { title: 'Call', dueDate: TODAY, dueTime: '14:30', reminders },
+    ]);
   });
 });

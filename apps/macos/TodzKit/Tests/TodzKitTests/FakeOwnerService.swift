@@ -168,6 +168,8 @@ struct StatusFailure: Sendable {
             case let .title(title): task.title = title
             case let .notes(notes): task.notes = notes
             case let .dueDate(dueDate): task.dueDate = dueDate
+            case let .dueTime(dueTime): task.dueTime = dueTime
+            case let .reminders(reminders): task.reminders = reminders
             case .placement: task.orderKey += "V"
             case let .recurrence(recurrence): task.recurrence = recurrence
             }

@@ -8,6 +8,8 @@ struct MutableTask {
     var title: String
     var notes: String?
     var dueDate: CalendarDate?
+    var dueTime: WallTime?
+    var reminders: [ReminderPreset]
     var state: TaskState
     var orderKey: String
     var idempotencyKey: String?
@@ -30,6 +32,8 @@ struct MutableTask {
         self.title = title
         self.notes = nil
         self.dueDate = dueDate
+        self.dueTime = nil
+        self.reminders = []
         self.state = state
         self.orderKey = orderKey
         self.idempotencyKey = nil
@@ -45,6 +49,8 @@ struct MutableTask {
         title = task.title
         notes = task.notes
         dueDate = task.dueDate
+        dueTime = task.dueTime
+        reminders = task.reminders
         state = task.state
         orderKey = task.orderKey
         idempotencyKey = task.idempotencyKey
@@ -61,6 +67,8 @@ struct MutableTask {
             title: title,
             notes: notes,
             dueDate: dueDate,
+            dueTime: dueTime,
+            reminders: reminders,
             state: state,
             orderKey: orderKey,
             idempotencyKey: idempotencyKey,

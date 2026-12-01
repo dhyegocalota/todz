@@ -1,9 +1,17 @@
-import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RecurrenceKind, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
+import {
+  MILLISECONDS_PER_DAY,
+  PROJECT_OPEN_TASKS_MAX,
+  RecurrenceKind,
+  ReminderPreset,
+  RuleIssue,
+  TaskPlacement,
+  TaskState,
+} from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
 import { SqliteTaskStore } from '../src/sqlite-task-store';
-import { AGENT_ACTOR, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
+import { AGENT_ACTOR, TIME_NOW, TODAY, draftOf, newProjectStub, openTasksFilter, unwrap } from './task-fixtures';
 
 type ProjectStub = ReturnType<typeof newProjectStub>;
 
@@ -19,7 +27,7 @@ async function projectWith({ titles }: { titles: string[] }): Promise<ProjectStu
 }
 
 async function openTitles(stub: ProjectStub): Promise<string[]> {
-  const list = unwrap(await stub.listTasks({ today: TODAY, filter: openTasksFilter() }));
+  const list = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() }));
   return list.tasks.map((task) => task.title);
 }
 
@@ -56,7 +64,7 @@ describe('ProjectStore deleteTask', () => {
   test('the next task skips a removed first task and a placement ignores its order key', async () => {
     const stub = await projectWith({ titles: ['First', 'Second', 'Third'] });
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'First' }));
-    expect(unwrap(await stub.nextTask({ today: TODAY }))).toMatchObject({ number: 2 });
+    expect(unwrap(await stub.nextTask({ today: TODAY, time: TIME_NOW }))).toMatchObject({ number: 2 });
     unwrap(await stub.updateTask({ actor: AGENT_ACTOR, number: 3, patch: { placement: { kind: TaskPlacement.First } } }));
     expect(await openTitles(stub)).toEqual(['Third', 'Second']);
   });
@@ -71,7 +79,9 @@ describe('ProjectStore deleteTask', () => {
           {
             title: 'Remove me',
             notes: SECRET_NOTES,
-            dueDate: null,
+            dueDate: TODAY,
+            dueTime: '14:30',
+            reminders: [ReminderPreset.AtTime],
             idempotencyKey: IDEMPOTENCY_KEY,
             recurrence: { kind: RecurrenceKind.Daily },
           },
@@ -90,15 +100,23 @@ describe('ProjectStore deleteTask', () => {
     expect(JSON.stringify(stored)).not.toContain(COMPLETION_NOTE);
     expect(JSON.stringify(stored)).not.toContain(IDEMPOTENCY_KEY);
     expect(stored.task).toHaveLength(2);
-    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number])).toEqual([
-      [null, null],
-      [null, null],
+    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number, row.due_date, row.due_time, row.reminders])).toEqual([
+      [null, null, null, null, '[]'],
+      [null, null, null, null, '[]'],
     ]);
   });
 
   test('the idempotency key of a removed task adds a new task instead of replaying it', async () => {
     const stub = newProjectStub();
-    const draft = { title: 'Import', notes: null, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY, recurrence: null };
+    const draft = {
+      title: 'Import',
+      notes: null,
+      dueDate: null,
+      dueTime: null,
+      reminders: [],
+      idempotencyKey: IDEMPOTENCY_KEY,
+      recurrence: null,
+    };
     unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Import' }));
     const [added] = unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
@@ -130,7 +148,7 @@ describe('ProjectStore deleteTask', () => {
     const stub = await projectWith({ titles: ['Done one'] });
     unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Done one' }));
-    const list = unwrap(await stub.listTasks({ today: TODAY, filter: { ...openTasksFilter(), state: TaskState.Done } }));
+    const list = unwrap(await stub.listTasks({ today: TODAY, time: TIME_NOW, filter: { ...openTasksFilter(), state: TaskState.Done } }));
     expect(list.tasks).toEqual([]);
   });
 });
@@ -153,7 +171,9 @@ describe('ProjectStore readTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: null, recurrence: null }],
+        drafts: [
+          { title: 'Read me', notes: SECRET_NOTES, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
+        ],
       }),
     );
     expect(unwrap(await stub.readTask({ number: 1 }))).toMatchObject({ title: 'Read me', notes: SECRET_NOTES });

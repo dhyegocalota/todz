@@ -3,10 +3,11 @@ import { OWNER_ACTOR } from './actor';
 import { addTasks } from './add-tasks';
 import { RuleViolation, TaskNotFoundError } from './errors';
 import type { Clock, TaskStore } from './ports';
-import type { CalendarDate, Task } from './task';
+import type { CalendarDate, Task, WallTime } from './task';
 
 export const CLOCK_NOW = 1_795_446_000_000;
 export const TODAY = '2026-11-23' as CalendarDate;
+export const TIME_NOW = '12:00' as WallTime;
 
 export function fixedClock(now: number): Clock {
   return { now: () => now };
@@ -25,6 +26,8 @@ export function seedTasks({ store, count }: { store: TaskStore; count: number })
         title: `Task ${firstNumber + offset}`,
         notes: null,
         dueDate: null,
+        dueTime: null,
+        reminders: [],
         idempotencyKey: null,
         recurrence: null,
       })),

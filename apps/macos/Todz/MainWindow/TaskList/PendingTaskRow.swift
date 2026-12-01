@@ -30,7 +30,7 @@ struct PendingTaskRow: View {
         .help(TaskRowCopy.pendingHelp)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.title)
-        .accessibilityValue(details.spokenValue(state: TaskRowCopy.pending, today: model.today, timeZone: model.timeZone))
+        .accessibilityValue(details.spokenValue(state: TaskRowCopy.pending, today: model.today, wallTime: model.wallTime))
     }
 
     private var details: TaskRowDetails {

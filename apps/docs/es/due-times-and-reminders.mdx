@@ -1,0 +1,56 @@
+---
+title: Horas de vencimiento y recordatorios
+description: Dale a una tarea una hora de vencimiento y hasta dos recordatorios, y qué hacen con ellos el Mac y tu agente.
+---
+
+Una tarea puede vencer a una hora del día además de en un día, y puede avisarte antes de que venza.
+
+## Hora de vencimiento
+
+La hora de vencimiento va junto a la fecha de vencimiento: una hora de 24 horas, como 14:30. Te acompaña, así que 14:30 significa 14:30 estés donde estés, y un viaje a otra zona horaria nunca mueve la tarea. Una hora necesita una fecha: al borrar la fecha, la hora y los recordatorios se van con ella. Una tarea con hora pasa a vencida en cuanto termina su minuto; una tarea con solo fecha sigue vigente todo el día.
+
+## Recordatorios
+
+Una tarea lleva hasta dos recordatorios, elegidos de las mismas listas predefinidas de Calendario.
+
+| Tarea | Recordatorios |
+| --- | --- |
+| Con hora | A la hora del evento, 5, 10, 15 o 30 minutos antes, 1 hora antes, 2 horas antes, 1 día antes, 2 días antes |
+| Solo con fecha | El mismo día a las 09:00, 1 día antes a las 09:00, 2 días antes a las 09:00, 1 semana antes a las 09:00 |
+
+Añadir o quitar la hora borra los recordatorios, porque ninguna opción sirve para los dos tipos; elige otros en el mismo cambio para conservar alguno. Cambiar la fecha o la hora los mantiene.
+
+## En el Mac
+
+- Un chip de hora y un chip de campana en una tarea fijan la hora y los recordatorios, y el menú contextual de la tarea tiene las mismas entradas.
+- La hora aparece en las filas, en el popover y en los widgets.
+- Un recordatorio llega como notificación con **Hecha** y **Posponer**; Posponer lo trae de vuelta en 10 minutos.
+- todz pide permiso para notificar la primera vez que fijas un recordatorio en la app, nunca antes.
+- La cinta de la barra de menús anuncia la tarea cuando llega su recordatorio, y un vistazo de una línea baja desde el notch durante 4 segundos cuando el popover del notch está activado.
+- Durante un Foco, el sistema decide sobre la notificación, y la cinta y el vistazo se quedan en silencio cuando **Respetar Foco** está activado.
+
+## Para agentes
+
+Las herramientas `add` y `update` aceptan `due_time`, una hora como `HH:MM`, y `reminders`, una lista de nombres de opciones. `show` y `list` muestran la hora junto con la fecha de vencimiento. Los nombres:
+
+```text
+at_time, 5_minutes_before, 10_minutes_before, 15_minutes_before, 30_minutes_before, 1_hour_before, 2_hours_before, 1_day_before, 2_days_before
+on_the_day_at_9, 1_day_before_at_9, 2_days_before_at_9, 1_week_before_at_9
+```
+
+Pídele a tu agente:
+
+> Recuérdame 15 minutos antes de la llamada de las 14:30 con el banco mañana
+
+Envía campos como estos:
+
+```json
+{
+  "title": "Call with the bank",
+  "due_date": "2026-12-02",
+  "due_time": "14:30",
+  "reminders": ["15_minutes_before"]
+}
+```
+
+Todas las herramientas y argumentos están en [Herramientas MCP](/es/mcp-tools).

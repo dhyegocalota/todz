@@ -1,6 +1,18 @@
-import type { ActorKind, DueWindow, HistoryAction, RecurrenceKind, TaskField, TaskPlacement, TaskState, Weekday } from '@todz/types';
+import type {
+  ActorKind,
+  DueWindow,
+  HistoryAction,
+  RecurrenceKind,
+  ReminderPreset,
+  TaskField,
+  TaskPlacement,
+  TaskState,
+  Weekday,
+} from '@todz/types';
 
 export type CalendarDate = string & { readonly calendarDate: unique symbol };
+
+export type WallTime = string & { readonly wallTime: unique symbol };
 
 export type Recurrence =
   | { kind: RecurrenceKind.Daily }
@@ -16,6 +28,8 @@ export type Task = {
   title: string;
   notes: string | null;
   dueDate: CalendarDate | null;
+  dueTime: WallTime | null;
+  reminders: ReminderPreset[];
   state: TaskState;
   orderKey: string;
   idempotencyKey: string | null;
@@ -39,6 +53,8 @@ export type TaskDraft = {
   title: string;
   notes: string | null;
   dueDate: string | null;
+  dueTime: string | null;
+  reminders: ReminderPreset[];
   idempotencyKey: string | null;
   recurrence: Recurrence | null;
 };
@@ -53,6 +69,8 @@ export type TaskPatch = {
   title?: string;
   notes?: string | null;
   dueDate?: string | null;
+  dueTime?: string | null;
+  reminders?: ReminderPreset[];
   recurrence?: Recurrence | null;
   placement?: Placement;
 };

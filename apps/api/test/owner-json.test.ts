@@ -1,5 +1,5 @@
-import { type Actor, OWNER_ACTOR, type Recurrence, type Task, agentActor, parseCalendarDate } from '@todz/core';
-import { ActorKind, HistoryAction, Language, RecurrenceKind, TaskField, TaskState, Weekday } from '@todz/types';
+import { type Actor, OWNER_ACTOR, type Recurrence, type Task, agentActor, parseCalendarDate, parseWallTime } from '@todz/core';
+import { ActorKind, HistoryAction, Language, RecurrenceKind, ReminderPreset, TaskField, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { actorJson, historyEntryJson, ownerJson, projectJson, taskJson, workspaceJson } from '../src/owner-json';
 import { CLOCK_NOW } from './task-fixtures';
@@ -14,6 +14,8 @@ function openTask(overrides: Partial<Task> = {}): Task {
     title: 'Write the report',
     notes: 'Two pages',
     dueDate: DUE_DATE,
+    dueTime: null,
+    reminders: [],
     state: TaskState.Open,
     orderKey: 'a0',
     idempotencyKey: 'once-7',
@@ -100,6 +102,8 @@ describe('taskJson', () => {
       title: 'Write the report',
       notes: 'Two pages',
       due_date: '2026-12-01',
+      due_time: null,
+      reminders: [],
       state: TaskState.Open,
       order_key: 'a0',
       idempotency_key: 'once-7',
@@ -109,6 +113,11 @@ describe('taskJson', () => {
       completed_at: null,
       recurrence: null,
     });
+  });
+
+  test('answers the due time and the reminders', () => {
+    const timed = openTask({ dueTime: parseWallTime('14:30'), reminders: [ReminderPreset.AtTime, ReminderPreset.OneDayBefore] });
+    expect(taskJson(timed)).toMatchObject({ due_time: '14:30', reminders: ['at_time', '1_day_before'] });
   });
 
   test('carries the recurrence in its wire shape and never the next occurrence number', () => {

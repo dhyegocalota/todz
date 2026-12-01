@@ -82,6 +82,7 @@ struct MenuBarRow: View {
                 Button(TaskActionCopy.copyAsMarkdown) { Pasteboard.copy(markdown: TaskMarkdown.of(task)) }
                 Button(TaskActionCopy.duplicate, action: duplicate)
                 Button(TaskActionCopy.openInTodz, action: reveal)
+                TaskScheduleMenus(task: task, model: model)
                 Divider()
                 Button(MainWindowCopy.deleteTask) { TaskDeletionPrompt.confirm(task, model: model) }
             }
@@ -136,7 +137,7 @@ struct MenuBarRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
-        .accessibilityValue(meta.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone))
+        .accessibilityValue(meta.spokenValue(state: spokenState))
         .accessibilityAction(.default, open)
         .accessibilityActions {
             Button(task.isDone ? MainWindowCopy.markNotDone : MainWindowCopy.markDone, action: toggleDone)
@@ -149,7 +150,7 @@ struct MenuBarRow: View {
     }
 
     private var meta: MenuBarRowMeta {
-        MenuBarRowMeta(task: task, today: model.today, shownWorkspaceCount: model.shownWorkspaces.count)
+        MenuBarRowMeta(task: task, today: model.today, wallTime: model.wallTime, shownWorkspaceCount: model.shownWorkspaces.count)
     }
 
     private var spokenState: String {

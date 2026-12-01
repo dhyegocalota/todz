@@ -188,12 +188,47 @@ private extension TaskRecord {
         case let .notes(notes):
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case let .dueDate(dueDate):
-            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
+            rescheduled(dueDate: dueDate)
+        case let .dueTime(dueTime):
+            rescheduled(dueTime: dueTime)
+        case let .reminders(reminders):
+            rescheduled(dueDate: dueDate, dueTime: dueTime, reminders: reminders)
         case let .recurrence(recurrence):
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case .placement:
             self
         }
+    }
+
+    // NB ADR 0143: clearing the date clears the time and the reminders, and a time added or removed clears the reminders.
+    private func rescheduled(dueDate: CalendarDate?) -> TaskRecord {
+        guard dueDate != nil else { return rescheduled(dueDate: nil, dueTime: nil, reminders: []) }
+        return rescheduled(dueDate: dueDate, dueTime: dueTime, reminders: reminders)
+    }
+
+    private func rescheduled(dueTime: WallTime?) -> TaskRecord {
+        let isSameKind = (dueTime == nil) == (self.dueTime == nil)
+        guard isSameKind else { return rescheduled(dueDate: dueDate, dueTime: dueTime, reminders: []) }
+        return rescheduled(dueDate: dueDate, dueTime: dueTime, reminders: reminders)
+    }
+
+    private func rescheduled(dueDate: CalendarDate?, dueTime: WallTime?, reminders: [ReminderPreset]) -> TaskRecord {
+        TaskRecord(
+            number: number,
+            title: title,
+            notes: notes,
+            dueDate: dueDate,
+            dueTime: dueTime,
+            reminders: reminders,
+            state: state,
+            orderKey: orderKey,
+            idempotencyKey: idempotencyKey,
+            createdBy: createdBy,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            completedAt: completedAt,
+            recurrence: recurrence
+        )
     }
 
     func setting(state: TaskState, completedAt: Date?) -> TaskRecord {
@@ -210,6 +245,8 @@ private extension TaskRecord {
             title: title,
             notes: notes,
             dueDate: dueDate,
+            dueTime: dueTime,
+            reminders: reminders,
             state: state,
             orderKey: orderKey,
             idempotencyKey: idempotencyKey,

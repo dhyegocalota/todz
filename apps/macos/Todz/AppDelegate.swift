@@ -81,6 +81,7 @@ private let cacheFolderName = "Cache"
     )
     private(set) lazy var ribbon = makeRibbon()
     private(set) lazy var notch = makeNotch()
+    private lazy var reminderScheduler = makeReminderScheduler()
     lazy var ribbonScheduler = RibbonScheduler(coordinator: ribbon, model: model)
     private lazy var morningGlancePresenter: MorningGlancePresenter = {
         let presenter = MorningGlancePresenter(windowState: windowState)
@@ -111,6 +112,7 @@ private let cacheFolderName = "Cache"
         workspaceShortcuts.start()
         workspaceLockMonitor.start()
         notch.start()
+        reminderScheduler.start()
         observeWidgetRequests()
         observeDayChanges()
         startUsageSharing()

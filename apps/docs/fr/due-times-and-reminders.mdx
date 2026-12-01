@@ -1,0 +1,56 @@
+---
+title: Heures d’échéance et rappels
+description: Donnez à une tâche une heure d’échéance et jusqu’à deux rappels, et ce que le Mac et votre agent en font.
+---
+
+Une tâche peut être due à une heure de la journée en plus d’un jour, et elle peut vous prévenir avant son échéance.
+
+## Heure d’échéance
+
+L’heure d’échéance se place à côté de la date d’échéance : une heure sur 24 heures, comme 14:30. Elle vous suit, donc 14:30 veut dire 14:30 où que vous soyez, et un voyage dans un autre fuseau horaire ne déplace jamais la tâche. Une heure a besoin d’une date : effacez la date et l’heure et les rappels partent avec elle. Une tâche avec heure est en retard dès que sa minute est passée ; une tâche avec seulement une date reste due toute la journée.
+
+## Rappels
+
+Une tâche porte jusqu’à deux rappels, choisis dans les mêmes listes prêtes à l’emploi que dans Calendrier.
+
+| Tâche | Rappels |
+| --- | --- |
+| Avec une heure | À l’heure de l’événement, 5, 10, 15 ou 30 minutes avant, 1 heure avant, 2 heures avant, 1 jour avant, 2 jours avant |
+| Avec une date seulement | Le jour même à 09:00, 1 jour avant à 09:00, 2 jours avant à 09:00, 1 semaine avant à 09:00 |
+
+Ajouter ou retirer l’heure efface les rappels, car aucun choix ne convient aux deux types ; choisissez-en de nouveaux dans la même modification pour en garder. Déplacer la date ou l’heure les conserve.
+
+## Sur le Mac
+
+- Une pastille d’heure et une pastille de cloche sur une tâche règlent l’heure et les rappels, et le menu contextuel d’une tâche offre les mêmes entrées.
+- L’heure s’affiche sur les lignes, dans le panneau et dans les widgets.
+- Un rappel arrive sous forme de notification avec **Terminé** et **Reporter** ; Reporter le ramène dans 10 minutes.
+- todz demande l’autorisation de notifier la première fois que vous réglez un rappel dans l’app, jamais avant.
+- Le ruban de la barre des menus annonce la tâche quand son rappel arrive, et un aperçu d’une ligne descend de l’encoche pendant 4 secondes quand le panneau de l’encoche est activé.
+- Pendant un mode de concentration, le système décide de la notification, et le ruban et l’aperçu restent silencieux quand **Respecter la concentration** est activé.
+
+## Pour les agents
+
+Les outils `add` et `update` acceptent `due_time`, une heure au format `HH:MM`, et `reminders`, une liste de noms de choix. `show` et `list` affichent l’heure avec la date d’échéance. Les noms :
+
+```text
+at_time, 5_minutes_before, 10_minutes_before, 15_minutes_before, 30_minutes_before, 1_hour_before, 2_hours_before, 1_day_before, 2_days_before
+on_the_day_at_9, 1_day_before_at_9, 2_days_before_at_9, 1_week_before_at_9
+```
+
+Demandez à votre agent :
+
+> Rappelle-moi 15 minutes avant l’appel de 14:30 avec la banque demain
+
+Il envoie des champs comme ceux-ci :
+
+```json
+{
+  "title": "Call with the bank",
+  "due_date": "2026-12-02",
+  "due_time": "14:30",
+  "reminders": ["15_minutes_before"]
+}
+```
+
+Tous les outils et arguments sont dans [Outils MCP](/fr/mcp-tools).

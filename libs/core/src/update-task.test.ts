@@ -2,6 +2,7 @@ import {
   HistoryAction,
   ORDER_KEY_MAX_LENGTH,
   RecurrenceKind,
+  ReminderPreset,
   RuleIssue,
   TASK_TITLE_MAX_LENGTH,
   TaskField,
@@ -354,6 +355,93 @@ describe('updateTask placement', () => {
       update({ number: 1, patch: { recurrence: { kind: RecurrenceKind.EveryNDays, interval: 0 } } }),
     );
     expect(violation.issue).toBe(RuleIssue.RecurrenceInvalid);
+    expect(store.writeCount).toBe(writesBefore);
+  });
+});
+
+describe('updateTask due time and reminders', () => {
+  function timedSetup() {
+    const context = setup(1);
+    context.update({
+      number: 1,
+      patch: { dueDate: '2026-12-04', dueTime: '14:30', reminders: [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore] },
+    });
+    return context;
+  }
+
+  function lastFieldsOf({ store, number }: { store: InMemoryTaskStore; number: number }) {
+    return store.historyOf(number).at(-1)?.fields;
+  }
+
+  test('a time and reminders are set together and named in history', () => {
+    const { store } = timedSetup();
+    expect(store.findTask(1)).toMatchObject({
+      dueTime: '14:30',
+      reminders: [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore],
+    });
+    expect(lastFieldsOf({ store, number: 1 })).toEqual([TaskField.DueDate, TaskField.DueTime, TaskField.Reminders]);
+  });
+
+  test('clearing the date clears the time and the reminders', () => {
+    const { store, update } = timedSetup();
+    const cleared = update({ number: 1, patch: { dueDate: null } });
+    expect(cleared).toMatchObject({ dueDate: null, dueTime: null, reminders: [] });
+    expect(lastFieldsOf({ store, number: 1 })).toEqual([TaskField.DueDate, TaskField.DueTime, TaskField.Reminders]);
+  });
+
+  test('moving the date keeps the time and the reminders', () => {
+    const { update } = timedSetup();
+    const moved = update({ number: 1, patch: { dueDate: '2026-12-05' } });
+    expect(moved).toMatchObject({ dueTime: '14:30', reminders: [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore] });
+  });
+
+  test('moving the time keeps the reminders', () => {
+    const { store, update } = timedSetup();
+    const moved = update({ number: 1, patch: { dueTime: '16:00' } });
+    expect(moved).toMatchObject({ dueTime: '16:00', reminders: [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore] });
+    expect(lastFieldsOf({ store, number: 1 })).toEqual([TaskField.DueTime]);
+  });
+
+  test('removing the time without naming reminders clears them', () => {
+    const { update } = timedSetup();
+    expect(update({ number: 1, patch: { dueTime: null } })).toMatchObject({ dueTime: null, reminders: [] });
+  });
+
+  test('adding a time to a task with all-day reminders clears them', () => {
+    const { update } = setup(1);
+    update({ number: 1, patch: { dueDate: '2026-12-04', reminders: [ReminderPreset.OnTheDayAtNine] } });
+    expect(update({ number: 1, patch: { dueTime: '14:30' } })).toMatchObject({ dueTime: '14:30', reminders: [] });
+  });
+
+  test('removing the time while naming all-day reminders keeps the named ones', () => {
+    const { update } = timedSetup();
+    const changed = update({ number: 1, patch: { dueTime: null, reminders: [ReminderPreset.OneDayBeforeAtNine] } });
+    expect(changed).toMatchObject({ dueTime: null, reminders: [ReminderPreset.OneDayBeforeAtNine] });
+  });
+
+  test('a reminders patch alone counts as a change', () => {
+    const { store, update } = timedSetup();
+    update({ number: 1, patch: { reminders: [ReminderPreset.AtTime] } });
+    expect(store.findTask(1)?.reminders).toEqual([ReminderPreset.AtTime]);
+    expect(lastFieldsOf({ store, number: 1 })).toEqual([TaskField.Reminders]);
+  });
+
+  test('the same reminders in another order write nothing', () => {
+    const { store, update } = timedSetup();
+    expectNoWrite({
+      store,
+      run: () => update({ number: 1, patch: { reminders: [ReminderPreset.OneDayBefore, ReminderPreset.FifteenMinutesBefore] } }),
+    });
+  });
+
+  test.each([
+    { name: 'a time on an undated task', patch: { dueTime: '14:30' }, issue: RuleIssue.DueTimeInvalid },
+    { name: 'a time while clearing the date', patch: { dueDate: null, dueTime: '14:30' }, issue: RuleIssue.DueTimeInvalid },
+    { name: 'a reminder on an undated task', patch: { reminders: [ReminderPreset.OnTheDayAtNine] }, issue: RuleIssue.RemindersInvalid },
+  ])('$name is refused and nothing is written', ({ patch, issue }) => {
+    const { store, update } = setup(1);
+    const writesBefore = store.writeCount;
+    expect(captureViolation(() => update({ number: 1, patch })).issue).toBe(issue);
     expect(store.writeCount).toBe(writesBefore);
   });
 });

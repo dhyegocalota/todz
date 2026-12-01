@@ -58,7 +58,7 @@ struct TaskRow: View {
     }
 
     private var spokenValue: String {
-        let spoken = details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone)
+        let spoken = details.spokenValue(state: spokenState, today: model.today, wallTime: model.wallTime)
         guard let recurrence = task.task.recurrence else { return spoken }
         return [spoken, RecurrenceCopy.summary(of: recurrence)].joined(separator: spokenSeparator)
     }

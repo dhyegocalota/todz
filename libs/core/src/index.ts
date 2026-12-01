@@ -5,6 +5,7 @@ export { dueWindowOf, normalizeDueDate, parseCalendarDate } from './calendar-dat
 export { completeTasks, type CompletedTask } from './complete-tasks';
 export { deleteTask } from './delete-task';
 export { dueNow, type DueNow } from './due-now';
+export { parseWallTime } from './due-time';
 export { LimitViolation, RuleViolation, TaskNotFoundError } from './errors';
 export { listTasks, type TaskList } from './list-tasks';
 export { nextTask } from './next-task';
@@ -13,6 +14,6 @@ export { nextDueDate, normalizeRecurrence } from './recurrence';
 export type { Clock, TaskStore } from './ports';
 export { reopenTasks, type ReopenedTask } from './reopen-tasks';
 export { formatShortId, parseShortId } from './short-id';
-export type { Actor, CalendarDate, HistoryEntry, Placement, Recurrence, Task, TaskDraft, TaskFilter, TaskPatch } from './task';
+export type { Actor, CalendarDate, HistoryEntry, Placement, Recurrence, Task, TaskDraft, TaskFilter, TaskPatch, WallTime } from './task';
 export { normalizeCompletionNote, normalizeIdempotencyKey, normalizeName, normalizeNotes, normalizeTitle, textMatches } from './task-text';
 export { updateTask } from './update-task';

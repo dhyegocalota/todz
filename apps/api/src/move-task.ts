@@ -58,6 +58,8 @@ export async function moveTask({
       title: task.title,
       notes: task.notes,
       dueDate: task.dueDate,
+      dueTime: task.dueTime,
+      reminders: task.reminders,
       idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}`,
       recurrence: carriedRecurrence(task),
     },

@@ -27,6 +27,7 @@ const NAVIGATION_GROUPS = [
       'add-many-tasks',
       'workspaces',
       'workspace-privacy',
+      'due-times-and-reminders',
       'keyboard-shortcuts',
       'updates',
       'privacy',

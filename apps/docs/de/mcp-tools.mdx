@@ -36,6 +36,8 @@ Eine oder mehrere Aufgaben hinzufügen. Gib jeder einen idempotency_key, damit e
 | `title`           | Text             | Kurzer Titel.                                                                |
 | `notes`           | Text oder null   | Markdown-Notizen.                                                            |
 | `due_date`        | Text oder null   | Kalenderdatum, YYYY-MM-DD.                                                   |
+| `due_time` | Text oder null | Uhrzeit, HH:MM, neben dem Fälligkeitsdatum; braucht ein Fälligkeitsdatum. |
+| `reminders` | Liste von Text | Bis zu zwei Erinnerungsvorgaben; die Namen stehen unter [Fälligkeitszeiten und Erinnerungen](/de/due-times-and-reminders). |
 | `recurrence`      | Objekt oder null | Wie sich die Aufgabe wiederholt, oder null: daily, weekdays, weekly mit days (monday bis sunday), monthly mit day (1 bis 31) oder every_n_days mit interval (1 bis 365). Siehe [Wiederkehrende Aufgaben](/de/recurring-tasks). |
 | `idempotency_key` | Text oder null   | Ein beliebiger, für diese Aufgabe eindeutiger String; wiederholst du ihn, kommt die bereits hinzugefügte Aufgabe zurück. |
 
@@ -44,6 +46,8 @@ Eine oder mehrere Aufgaben hinzufügen. Gib jeder einen idempotency_key, damit e
 **Scope:** Projekt-Scope und Owner-Scope.
 
 Aufgaben nach Status, Fälligkeitsfenster und Text auflisten, in manueller Reihenfolge (erledigt: neueste zuerst).
+
+Gibt die Fälligkeitszeit und die Erinnerungen zusammen mit dem Fälligkeitsdatum aus.
 
 | Argument  | Typ               | Beschreibung                                                                           |
 | --------- | ----------------- | -------------------------------------------------------------------------------------- |
@@ -58,6 +62,8 @@ Aufgaben nach Status, Fälligkeitsfenster und Text auflisten, in manueller Reihe
 **Scope:** Projekt-Scope und Owner-Scope.
 
 Eine Aufgabe mit Status, Fälligkeitsdatum, Wiederholung und Notizen anzeigen.
+
+Gibt die Fälligkeitszeit und die Erinnerungen zusammen mit dem Fälligkeitsdatum aus.
 
 | Argument  | Typ    | Beschreibung                                                                 |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -88,6 +94,8 @@ Titel, Notizen, Fälligkeitsdatum, Wiederholung oder Platz in der Reihenfolge ei
 | `title`     | Text             | Kurzer Titel.                                                              |
 | `notes`     | Text oder null   | Markdown-Notizen.                                                          |
 | `due_date`  | Text oder null   | Kalenderdatum, YYYY-MM-DD.                                                 |
+| `due_time` | Text oder null | Uhrzeit, HH:MM, neben dem Fälligkeitsdatum; null löscht sie. |
+| `reminders` | Liste von Text | Bis zu zwei Erinnerungsvorgaben; eine leere Liste löscht sie. Namen unter [Fälligkeitszeiten und Erinnerungen](/de/due-times-and-reminders). |
 | `recurrence` | Objekt oder null | Wie sich die Aufgabe wiederholt, oder null: daily, weekdays, weekly mit days (monday bis sunday), monthly mit day (1 bis 31) oder every_n_days mit interval (1 bis 365). Siehe [Wiederkehrende Aufgaben](/de/recurring-tasks). |
 | `placement` | Objekt           | Wohin die Aufgabe verschoben wird: `first`, `last`, oder `before` oder `after` einen Anker. |
 | `kind`      | Text             | Innerhalb von `placement`: `first`, `last`, `before` oder `after`.         |

@@ -40,6 +40,8 @@ function occurrenceOf({
     title: task.title,
     notes: task.notes,
     dueDate,
+    dueTime: task.dueTime,
+    reminders: task.reminders,
     state: TaskState.Open,
     orderKey: orderKeyAfter({ store, task }),
     idempotencyKey: null,

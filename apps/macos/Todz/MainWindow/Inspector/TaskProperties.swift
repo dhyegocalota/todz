@@ -20,7 +20,10 @@ struct TaskProperties: View {
             }
             GridRow {
                 label(InspectorCopy.due)
-                DueDatePicker(task: task)
+                HStack {
+                    DueDateChip(task: task)
+                    ReminderChip(task: task)
+                }
             }
             GridRow {
                 label(RecurrenceCopy.repeatTitle)
@@ -41,8 +44,7 @@ struct TaskProperties: View {
     }
 
     private var addedLine: String {
-        let time = DayFormat.moment(instant: task.task.createdAt, timeZone: model.timeZone)
-        return task.task.createdBy.line(owner: InspectorCopy.byYou(time: time)) { InspectorCopy.viaClient(time: time, client: $0) }
+        TaskProvenance.addedLine(of: task, timeZone: model.timeZone)
     }
 
     private func label(_ text: String) -> some View {

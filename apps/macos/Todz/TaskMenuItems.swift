@@ -34,6 +34,10 @@ struct TaskMenuItems: View {
             TaskMoveMenu(key: selectedTask, model: model) { Text(AddFlowCopy.moveTo) }
         }
         Divider()
+        if let selectedBoardTask = model.selectedBoardTask {
+            TaskScheduleMenus(task: selectedBoardTask, model: model)
+            Divider()
+        }
         Button(MainWindowCopy.deleteTask) {
             guard let selectedTask = model.selectedTask else { return }
             windowState.requestDeletion(task: selectedTask, model: model)

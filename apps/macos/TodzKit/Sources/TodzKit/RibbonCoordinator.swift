@@ -82,6 +82,15 @@ import Observation
         }
     }
 
+    // NB ADR 0144: a reminder unfolds whatever the ribbon's own switch and cadence say, and replaces a ribbon already showing.
+    public func announce(_ announcement: ReminderAnnouncement) {
+        let isInTheWay = isScreenLocked() || isPopoverVisible()
+        guard !isInTheWay else { return }
+        end()
+        let task = RibbonTask(number: announcement.key.number, title: announcement.title)
+        start(.reminder(task, time: announcement.dueTime))
+    }
+
     public func end() {
         running?.cancel()
         running = nil
@@ -130,6 +139,7 @@ import Observation
         let isInTheWay = isScreenLocked() || isPopoverVisible()
         guard !isInTheWay, let content = content() else { return }
         guard gate.admit(.ribbon) == .show else { return }
+        if preference.cadence == .agentChange { lastAgentShownAt = now() }
         start(content)
     }
 
@@ -137,7 +147,6 @@ import Observation
         let width = textWidth(content)
         let isReduced = isMotionReduced()
         let frames = RibbonMotion.timeline(textWidth: width, isMotionReduced: isReduced)
-        if preference.cadence == .agentChange { lastAgentShownAt = now() }
         running = Task { [weak self] in
             await self?.play(frames, content: content, textWidth: width, isMotionReduced: isReduced)
         }

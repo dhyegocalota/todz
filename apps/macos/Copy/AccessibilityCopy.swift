@@ -55,6 +55,7 @@ enum AccessibilityCopy {
         switch content {
         case let .remaining(left, next): Localized.text("todz, \(left) left today. Next: \(MenuBarCopy.ribbonTask(next))")
         case let .last(next): Localized.text("todz, last one today: \(MenuBarCopy.ribbonTask(next))")
+        case let .reminder(task, time): Localized.text("todz, reminder: \(ReminderCopy.ribbonLine(time: time, title: task.title))")
         }
     }
 

@@ -381,3 +381,41 @@ private func shown(_ content: RibbonContent, frames: [RibbonFrame] = fittingTime
         #expect(bench.world.widthAsks == 1)
     }
 }
+
+private let reminderKey = TaskKey(projectIdentifier: "inbox", number: 7)
+private let halfPastTwo = WallTime(hour: 14, minute: 30)
+private let callTheBank = ReminderAnnouncement(
+    key: reminderKey, title: "Call the bank", dueDate: today, dueTime: halfPastTwo, preset: .fifteenMinutesBefore
+)
+private let reminderContent = RibbonContent.reminder(RibbonTask(number: 7, title: "Call the bank"), time: halfPastTwo)
+
+@MainActor @Suite struct RibbonReminderTests {
+    @Test(.timeLimit(.minutes(1))) func aReminderUnfoldsTheTaskAndItsTimeEvenWithTheRibbonSwitchOff() async throws {
+        let bench = try RibbonBench(isOn: false, hour: 14, minute: 15)
+        bench.coordinator.announce(callTheBank)
+        #expect(await bench.playOut() == shown(reminderContent))
+        #expect(bench.coordinator.presentation == nil)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func anAllDayReminderUnfoldsTheTitleAlone() async throws {
+        let bench = try RibbonBench(hour: 9)
+        let allDay = ReminderAnnouncement(key: reminderKey, title: "Call the bank", dueDate: today, dueTime: nil, preset: .onTheDayAtNine)
+        bench.coordinator.announce(allDay)
+        #expect(await bench.playOut() == shown(.reminder(RibbonTask(number: 7, title: "Call the bank"), time: nil)))
+    }
+
+    @Test func anOpenPopoverOrALockedScreenSkipsTheReminderRibbon() async throws {
+        let popover = try RibbonBench(hour: 14, minute: 15)
+        popover.world.isPopoverVisible = true
+        popover.coordinator.announce(callTheBank)
+        #expect(popover.coordinator.running == nil)
+        let locked = try RibbonBench(hour: 14, minute: 15)
+        locked.world.isLocked = true
+        locked.coordinator.announce(callTheBank)
+        #expect(locked.coordinator.running == nil)
+    }
+
+    @Test func aReminderNeverNamesAnAgent() {
+        #expect(reminderContent == .reminder(RibbonTask(number: 7, title: "Call the bank"), time: halfPastTwo))
+    }
+}

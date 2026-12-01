@@ -14,6 +14,7 @@ import { RouteParam } from './owner-routes';
 import { calendarDateInTimeZone } from './owner-today';
 import { type GrantProject, openOwnedGrantProject } from './project-routing';
 import { RecurrenceSchema } from './recurrence-schema';
+import { RemindersSchema } from './reminders-schema';
 import { fieldPatchOf } from './task-field-patch';
 import { NO_TEXT_BYTES, ONE_WRITE, refusalOf, textBytesOf } from './owner-write-quota';
 import { batchFailureOf, completionFailureOf, draftsFailureOf, fieldsFailureOf } from './write-rules';
@@ -29,6 +30,8 @@ const UpdateBodySchema = z.object({
   title: z.string().optional(),
   notes: z.string().nullable().optional(),
   due_date: z.string().nullable().optional(),
+  due_time: z.string().nullable().optional(),
+  reminders: RemindersSchema.optional(),
   recurrence: RecurrenceSchema.nullable().optional(),
   placement: PlacementSchema.optional(),
 });

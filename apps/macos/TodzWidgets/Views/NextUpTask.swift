@@ -56,12 +56,17 @@ struct NextUpTask: View {
             Text(TaskRowCopy.pending)
                 .font(.callout)
                 .foregroundStyle(.secondary)
-        case let (.some, .some(dueText)) where task.isOverdue:
+        case let (.some, .some(dueText)) where widgetDay.isOverdue(task):
             WidgetOverdueLabel(text: dueText, lineLimit: overdueLineLimit)
         case let (.some, .some(dueText)):
-            Text(dueText)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            HStack {
+                Text(dueText)
+                if task.hasReminders {
+                    WidgetReminderGlyph()
+                }
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
         case (.some, .none):
             EmptyView()
         }

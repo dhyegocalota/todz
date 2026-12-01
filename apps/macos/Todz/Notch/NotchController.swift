@@ -134,11 +134,18 @@ import TodzKit
         send(isInside ? .pointerEntered : .pointerExited)
     }
 
+    func announce(_ announcement: ReminderAnnouncement) {
+        guard panel != nil else { return }
+        model.announcement = announcement
+        send(.reminderArrived)
+    }
+
     private func send(_ event: NotchEvent) {
         guard let panel else { return }
         let previous = presence.stage
         let wasKey = presence.isKey
         run(presence.apply(event))
+        if !presence.isAnnouncing { model.announcement = nil }
         renderStage(previous: previous, panel: panel)
         renderKey(wasKey: wasKey, panel: panel)
     }
