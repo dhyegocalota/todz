@@ -38,8 +38,8 @@ export TODZ_RELEASE_DEPLOY_WORKER_BINARY="$fakes/deploy-worker"
 export TODZ_RELEASE_XCRUN_BINARY="$fakes/xcrun"
 export TODZ_RELEASE_TEST_MODE=1
 export TODZ_RELEASE_SIGNATURE_RETRY_SECONDS=0
-export TODZ_RELEASE_REDIRECT_RETRY_SECONDS=0
-unset FAKE_CODESIGN FAKE_CODESIGN_TARGET FAKE_PROVISION FAKE_FEED FAKE_PUBLIC_KEY FAKE_SECURITY_MISSING FAKE_WRONG_SIGNING_KEY FAKE_AGENT_HAS_IDENTITY FAKE_HANG FAKE_BREAK FAKE_DEPLOY_FAIL FAKE_DEPLOYMENT_MESSAGE FAKE_SIGNATURE_MISSES FAKE_SIGNATURE_STATUS FAKE_REDIRECT_MISSES TODZ_RELEASE_LOCK_HELD
+export TODZ_RELEASE_PROPAGATION_RETRY_SECONDS=0
+unset FAKE_CODESIGN FAKE_CODESIGN_TARGET FAKE_PROVISION FAKE_FEED FAKE_PUBLIC_KEY FAKE_SECURITY_MISSING FAKE_WRONG_SIGNING_KEY FAKE_AGENT_HAS_IDENTITY FAKE_HANG FAKE_BREAK FAKE_DEPLOY_FAIL FAKE_DEPLOYMENT_MESSAGE FAKE_SIGNATURE_MISSES FAKE_SIGNATURE_STATUS FAKE_REDIRECT_MISSES FAKE_LATE_SUFFIX FAKE_LATE_MISSES TODZ_RELEASE_LOCK_HELD
 export SSH_AUTH_SOCK=/inherited/agent.sock
 
 private_key_value="FAKE-PRIVATE-KEY-VALUE"
@@ -255,6 +255,10 @@ if [[ "$path" == /latest ]]; then
 fi
 served="$PRODUCTION$path"
 [[ -f "$served" ]] || { printf '404 '; exit 0; }
+if [[ -n "${FAKE_LATE_SUFFIX:-}" && "$path" == *"$FAKE_LATE_SUFFIX" ]]; then
+  misses=$(cat "$PRODUCTION/.late-misses" 2> /dev/null || echo 0)
+  [[ "$misses" -lt "${FAKE_LATE_MISSES:-0}" ]] && { echo $((misses + 1)) > "$PRODUCTION/.late-misses"; printf '404 '; exit 0; }
+fi
 if [[ "$path" == *.sig ]]; then
   misses=$(cat "$PRODUCTION/.signature-misses" 2> /dev/null || echo 0)
   [[ "$misses" -lt "${FAKE_SIGNATURE_MISSES:-0}" ]] && { echo $((misses + 1)) > "$PRODUCTION/.signature-misses"; printf '404 '; exit 0; }
@@ -653,6 +657,16 @@ new_world
 FAKE_REDIRECT_MISSES=99 run_release
 expect_refused "a latest redirect that never moves is refused" "production check failed: /download/latest does not redirect to"
 expect_equal "a latest redirect that never moves rolls back" "$(events)" "deploy rollback:$rollback_version_id "
+for late in .dmg .sha256; do
+  new_world
+  FAKE_LATE_SUFFIX=$late FAKE_LATE_MISSES=2 run_release
+  expect_equal "a $late served late is retried until it answers: exit status" "$status" "0"
+  expect_equal "a $late served late is fetched three times" "$(call_count "curl.*$late\$")" "3"
+done
+new_world
+FAKE_LATE_SUFFIX=.sha256 FAKE_LATE_MISSES=99 run_release
+expect_refused "a sum that never arrives is refused" "production check failed: the served sum does not match the disk image"
+expect_equal "a sum that never arrives rolls back" "$(events)" "deploy rollback:$rollback_version_id "
 new_world
 FAKE_SIGNATURE_MISSES=2 run_release
 expect_equal "a signature served late is retried until it answers: exit status" "$status" "0"
