@@ -2,6 +2,7 @@ import SwiftUI
 import TodzKit
 
 private let spokenSeparator = ", "
+private let excerptSeparator = "  "
 
 struct WidgetTaskRow: View {
     let task: WidgetSnapshotTask
@@ -15,11 +16,9 @@ struct WidgetTaskRow: View {
                 .widgetAccentable(task.isDone)
             Link(destination: WidgetLink.task(key).url(scheme: AppLinkScheme.required(bundle: .main))) {
                 HStack {
-                    Text(task.title)
+                    titleText
                         .lineLimit(1)
                         .truncationMode(.tail)
-                        .strikethrough(task.isDone)
-                        .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
                     Spacer()
                     if let overdueText {
                         Text(overdueText)
@@ -41,6 +40,19 @@ struct WidgetTaskRow: View {
         }
     }
 
+    private var titleText: Text {
+        let title = Text(task.title)
+            .strikethrough(task.isDone)
+            .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
+        guard let excerptText else { return title }
+        return title + Text(excerptSeparator + excerptText).foregroundStyle(.secondary)
+    }
+
+    private var excerptText: String? {
+        guard !task.isDone else { return nil }
+        return task.notesExcerpt?.text(diagramWord: NotesCopy.diagram)
+    }
+
     private var overdueText: String? {
         let showsOverdue = !task.isDone && task.isOverdue
         guard showsOverdue else { return nil }
@@ -55,6 +67,6 @@ struct WidgetTaskRow: View {
 
     private var accessibilityValue: String {
         let state = task.isDone ? AccessibilityCopy.rowValueDone : AccessibilityCopy.rowValueOpen
-        return [state, overdueText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, excerptText, overdueText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

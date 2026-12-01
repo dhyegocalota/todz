@@ -3,6 +3,7 @@ import TodzKit
 import WidgetKit
 
 private let titleLineLimit = 3
+private let excerptLineLimit = 2
 
 struct NextUpTask: View {
     let task: WidgetSnapshotTask
@@ -23,6 +24,13 @@ struct NextUpTask: View {
                     .fontWeight(.semibold)
                     .lineLimit(titleLineLimit)
                     .truncationMode(.tail)
+                if let excerptText {
+                    Text(excerptText)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(excerptLineLimit)
+                        .truncationMode(.tail)
+                }
                 if let dueLine {
                     Text(dueLine)
                         .font(.subheadline)
@@ -57,6 +65,10 @@ struct NextUpTask: View {
         case .none:
             PendingMarker()
         }
+    }
+
+    private var excerptText: String? {
+        task.notesExcerpt?.text(diagramWord: NotesCopy.diagram)
     }
 
     private var dueLine: String? {
