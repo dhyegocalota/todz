@@ -1,6 +1,7 @@
 import { HistoryAction, TaskState } from '@todz/types';
 import { assertBatchSize } from './batch-size';
 import { normalizeDueDate } from './calendar-date';
+import { normalizeDueTime, normalizeReminders } from './due-time';
 import { atBatchIndex } from './errors';
 import { orderKeyBetween } from './order-key';
 import type { Clock, TaskStore } from './ports';
@@ -18,18 +19,21 @@ type BatchState = {
   lastOrderKey: string | null;
 };
 
+function validatedDraftOf(draft: TaskDraft): ValidatedDraft {
+  const dueDate = normalizeDueDate(draft.dueDate);
+  const dueTime = normalizeDueTime({ dueTime: draft.dueTime, dueDate });
+  return {
+    title: normalizeTitle(draft.title),
+    notes: normalizeNotes(draft.notes),
+    dueDate,
+    dueTime,
+    reminders: normalizeReminders({ reminders: draft.reminders, dueDate, dueTime }),
+    idempotencyKey: normalizeIdempotencyKey(draft.idempotencyKey),
+  };
+}
+
 function validateDraft({ draft, index }: { draft: TaskDraft; index: number }): ValidatedDraft {
-  return atBatchIndex({
-    index,
-    run: () => ({
-      title: normalizeTitle(draft.title),
-      notes: normalizeNotes(draft.notes),
-      dueDate: normalizeDueDate(draft.dueDate),
-      dueTime: null,
-      reminders: [],
-      idempotencyKey: normalizeIdempotencyKey(draft.idempotencyKey),
-    }),
-  });
+  return atBatchIndex({ index, run: () => validatedDraftOf(draft) });
 }
 
 export function validateDrafts(drafts: TaskDraft[]): ValidatedDraft[] {

@@ -1,9 +1,10 @@
-import { HistoryAction, ORDER_KEY_MAX_LENGTH, RuleIssue, TaskField, TaskPlacement } from '@todz/types';
+import { HistoryAction, ORDER_KEY_MAX_LENGTH, type ReminderPreset, RuleIssue, TaskField, TaskPlacement } from '@todz/types';
 import { normalizeDueDate } from './calendar-date';
+import { isSameReminders, normalizeDueTime, normalizeReminders } from './due-time';
 import { RuleViolation, TaskNotFoundError } from './errors';
 import { orderKeyBetween } from './order-key';
 import type { Clock, TaskStore } from './ports';
-import type { Actor, Placement, Task, TaskPatch } from './task';
+import type { Actor, CalendarDate, Placement, Task, TaskPatch, WallTime } from './task';
 import { assertTaskNumber } from './task-number';
 import { normalizeNotes, normalizeTitle } from './task-text';
 
@@ -43,6 +44,31 @@ function assertPlacementAnchor(placement: Placement | undefined): void {
   assertTaskNumber(placement.anchor);
 }
 
+// NB ADR 0143: clearing the date clears the time and the reminders, and a time added or removed clears unnamed reminders.
+function dueTimeAfter({ patch, task, dueDate }: { patch: TaskPatch; task: Task; dueDate: CalendarDate | null }): WallTime | null {
+  if (patch.dueTime !== undefined) return normalizeDueTime({ dueTime: patch.dueTime, dueDate });
+  if (dueDate === null) return null;
+  return task.dueTime;
+}
+
+function remindersAfter({
+  patch,
+  task,
+  dueDate,
+  dueTime,
+}: {
+  patch: TaskPatch;
+  task: Task;
+  dueDate: CalendarDate | null;
+  dueTime: WallTime | null;
+}): ReminderPreset[] {
+  if (patch.reminders !== undefined) return normalizeReminders({ reminders: patch.reminders, dueDate, dueTime });
+  if (dueDate === null) return [];
+  const isKindChanged = (dueTime === null) !== (task.dueTime === null);
+  if (isKindChanged) return [];
+  return task.reminders;
+}
+
 export function updateTask({
   store,
   clock,
@@ -58,25 +84,31 @@ export function updateTask({
 }): Task {
   assertTaskNumber(number);
   assertPlacementAnchor(patch.placement);
-  const isEmptyPatch = [patch.title, patch.notes, patch.dueDate, patch.placement].every((value) => value === undefined);
+  const isEmptyPatch = [patch.title, patch.notes, patch.dueDate, patch.dueTime, patch.reminders, patch.placement].every(
+    (value) => value === undefined,
+  );
   if (isEmptyPatch) throw new RuleViolation({ issue: RuleIssue.NothingToUpdate });
   const task = store.findTask(number);
   if (task === null) throw new TaskNotFoundError(number);
   const title = patch.title === undefined ? task.title : normalizeTitle(patch.title);
   const notes = patch.notes === undefined ? task.notes : normalizeNotes(patch.notes);
   const dueDate = patch.dueDate === undefined ? task.dueDate : normalizeDueDate(patch.dueDate);
+  const dueTime = dueTimeAfter({ patch, task, dueDate });
+  const reminders = remindersAfter({ patch, task, dueDate, dueTime });
   const orderKey = patch.placement === undefined ? task.orderKey : orderKeyAfterPlacement({ placement: patch.placement, task, store });
   const changedFields = [
     { field: TaskField.Title, isChanged: title !== task.title },
     { field: TaskField.Notes, isChanged: notes !== task.notes },
     { field: TaskField.DueDate, isChanged: dueDate !== task.dueDate },
+    { field: TaskField.DueTime, isChanged: dueTime !== task.dueTime },
+    { field: TaskField.Reminders, isChanged: !isSameReminders({ left: reminders, right: task.reminders }) },
     { field: TaskField.Order, isChanged: orderKey !== task.orderKey },
   ]
     .filter(({ isChanged }) => isChanged)
     .map(({ field }) => field);
   if (changedFields.length === 0) return task;
   const now = clock.now();
-  const updatedTask: Task = { ...task, title, notes, dueDate, orderKey, updatedAt: now };
+  const updatedTask: Task = { ...task, title, notes, dueDate, dueTime, reminders, orderKey, updatedAt: now };
   store.replaceTask(updatedTask);
   store.appendHistory({ number, entry: { at: now, actor, action: HistoryAction.Updated, fields: changedFields, note: null } });
   return updatedTask;
