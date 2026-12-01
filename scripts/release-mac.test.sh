@@ -38,7 +38,8 @@ export TODZ_RELEASE_DEPLOY_WORKER_BINARY="$fakes/deploy-worker"
 export TODZ_RELEASE_XCRUN_BINARY="$fakes/xcrun"
 export TODZ_RELEASE_TEST_MODE=1
 export TODZ_RELEASE_SIGNATURE_RETRY_SECONDS=0
-unset FAKE_CODESIGN FAKE_CODESIGN_TARGET FAKE_PROVISION FAKE_FEED FAKE_PUBLIC_KEY FAKE_SECURITY_MISSING FAKE_WRONG_SIGNING_KEY FAKE_AGENT_HAS_IDENTITY FAKE_HANG FAKE_BREAK FAKE_DEPLOY_FAIL FAKE_DEPLOYMENT_MESSAGE FAKE_SIGNATURE_MISSES FAKE_SIGNATURE_STATUS TODZ_RELEASE_LOCK_HELD
+export TODZ_RELEASE_REDIRECT_RETRY_SECONDS=0
+unset FAKE_CODESIGN FAKE_CODESIGN_TARGET FAKE_PROVISION FAKE_FEED FAKE_PUBLIC_KEY FAKE_SECURITY_MISSING FAKE_WRONG_SIGNING_KEY FAKE_AGENT_HAS_IDENTITY FAKE_HANG FAKE_BREAK FAKE_DEPLOY_FAIL FAKE_DEPLOYMENT_MESSAGE FAKE_SIGNATURE_MISSES FAKE_SIGNATURE_STATUS FAKE_REDIRECT_MISSES TODZ_RELEASE_LOCK_HELD
 export SSH_AUTH_SOCK=/inherited/agent.sock
 
 private_key_value="FAKE-PRIVATE-KEY-VALUE"
@@ -247,6 +248,8 @@ while [[ $# -gt 1 ]]; do
 done
 path=${1#https://todz.app/download}
 if [[ "$path" == /latest ]]; then
+  misses=$(cat "$PRODUCTION/.redirect-misses" 2> /dev/null || echo 0)
+  [[ "$misses" -lt "${FAKE_REDIRECT_MISSES:-0}" ]] && { echo $((misses + 1)) > "$PRODUCTION/.redirect-misses"; printf '302 https://todz.app/download/0.0.1/Todz-0.0.1.dmg'; exit 0; }
   [[ -f "$PRODUCTION/latest" ]] && printf '302 https://todz.app%s' "$(cat "$PRODUCTION/latest")" || printf '404 '
   exit 0
 fi
@@ -642,6 +645,14 @@ for broken in redirect disposition sum signature appcast; do
   expect_equal "a production $broken failure keeps the build" "$(test -f "$build_directory/$disk_image_name" && echo present || echo absent)" "present"
 done
 
+new_world
+FAKE_REDIRECT_MISSES=2 run_release
+expect_equal "a latest redirect that still names the previous release is retried until it moves: exit status" "$status" "0"
+expect_equal "a latest redirect that moves late is asked three times" "$(call_count 'curl.*/download/latest')" "3"
+new_world
+FAKE_REDIRECT_MISSES=99 run_release
+expect_refused "a latest redirect that never moves is refused" "production check failed: /download/latest does not redirect to"
+expect_equal "a latest redirect that never moves rolls back" "$(events)" "deploy rollback:$rollback_version_id "
 new_world
 FAKE_SIGNATURE_MISSES=2 run_release
 expect_equal "a signature served late is retried until it answers: exit status" "$status" "0"
