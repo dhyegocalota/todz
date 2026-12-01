@@ -1,4 +1,4 @@
-import { HistoryAction, ORDER_KEY_MAX_LENGTH, RecurrenceKind, TaskState, Weekday } from '@todz/types';
+import { HistoryAction, ORDER_KEY_MAX_LENGTH, RecurrenceKind, ReminderPreset, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR, agentActor } from './actor';
 import { addTasks } from './add-tasks';
@@ -115,6 +115,13 @@ describe('completing a recurring task', () => {
     expect([taskOf(3).title, taskOf(4).title]).toEqual(['B', 'A']);
   });
 
+  test('the occurrence keeps the due time and the reminders', () => {
+    const reminders = [ReminderPreset.FifteenMinutesBefore, ReminderPreset.OneDayBefore];
+    const { complete, taskOf } = setup([draftOf({ dueDate: TODAY, dueTime: '14:30', reminders, recurrence: DAILY })]);
+    complete({ numbers: [1] });
+    expect(taskOf(2)).toMatchObject({ dueDate: '2026-12-02', dueTime: '14:30', reminders });
+  });
+
   test('completing the occurrence creates the one after it', () => {
     const { complete, taskOf } = setup([draftOf({ dueDate: TODAY, recurrence: DAILY })]);
     complete({ numbers: [1] });
@@ -187,7 +194,16 @@ describe('the edges of an occurrence', () => {
   test('an occurrence whose place would pass the order key limit goes last', () => {
     const store = new InMemoryTaskStore();
     const longKey = `a0${'0'.repeat(ORDER_KEY_MAX_LENGTH - 2)}`;
-    const base = { notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, createdBy: OWNER_ACTOR, createdAt: CLOCK_NOW, updatedAt: CLOCK_NOW };
+    const base = {
+      notes: null,
+      dueDate: null,
+      dueTime: null,
+      reminders: [],
+      idempotencyKey: null,
+      createdBy: OWNER_ACTOR,
+      createdAt: CLOCK_NOW,
+      updatedAt: CLOCK_NOW,
+    };
     const open = { state: TaskState.Open, completedAt: null, nextOccurrenceNumber: null };
     store.insertTask({ ...base, ...open, number: 1, title: 'Water', orderKey: longKey, recurrence: DAILY });
     store.insertTask({ ...base, ...open, number: 2, title: 'Next to it', orderKey: `${longKey}1`, recurrence: null });

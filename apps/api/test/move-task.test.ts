@@ -1,4 +1,4 @@
-import { PROJECT_OPEN_TASKS_MAX, RuleIssue } from '@todz/types';
+import { PROJECT_OPEN_TASKS_MAX, ReminderPreset, RuleIssue } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { moveTask } from '../src/move-task';
@@ -15,7 +15,9 @@ const TABLE_COUNT_QUERY = "SELECT count(*) AS total FROM sqlite_master WHERE typ
 
 async function projectWithCarry(): Promise<ProjectStub> {
   const stub = newProjectStub();
-  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null }];
+  const drafts = [
+    { title: 'Carry', notes: 'first notes', dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
+  ];
   unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
   return stub;
 }
@@ -118,5 +120,19 @@ describe('moveTask into a project deleted mid-move', () => {
     });
     expect(await openTitles(source)).toEqual(['Carry']);
     expect(await storedTableCountOf(destination)).toBe(0);
+  });
+});
+
+describe('moveTask and a timed task', () => {
+  test('the moved task keeps its due date, due time and reminders', async () => {
+    const source = newProjectStub();
+    const reminders = [ReminderPreset.AtTime, ReminderPreset.OneHourBefore];
+    const drafts = [{ title: 'Call', notes: null, dueDate: TODAY, dueTime: '14:30', reminders, idempotencyKey: null, recurrence: null }];
+    unwrap(await source.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
+    const destination = newProjectStub();
+    unwrap(await move({ source, destination }));
+    expect(unwrap(await destination.listTasks({ today: TODAY, time: TIME_NOW, filter: openTasksFilter() })).tasks).toMatchObject([
+      { title: 'Call', dueDate: TODAY, dueTime: '14:30', reminders },
+    ]);
   });
 });
