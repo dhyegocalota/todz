@@ -32,7 +32,14 @@ export async function moveTask({
   if (!read.ok) return read;
   const task = read.value;
   const drafts = [
-    { title: task.title, notes: task.notes, dueDate: task.dueDate, idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}` },
+    {
+      title: task.title,
+      notes: task.notes,
+      dueDate: task.dueDate,
+      dueTime: task.dueTime,
+      reminders: task.reminders,
+      idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}`,
+    },
   ];
   const added = await destination.addTasks({ actor, drafts, openTasksMax, arrivalNote: MCP_COPY.movedFrom(sourceProjectName) });
   if (!added.ok) return added;

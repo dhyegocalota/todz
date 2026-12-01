@@ -1,5 +1,5 @@
-import { type Actor, type HistoryEntry, OWNER_ACTOR, type Task, type TaskStore, parseCalendarDate } from '@todz/core';
-import { ActorKind, HistoryAction, TaskField, TaskState } from '@todz/types';
+import { type Actor, type HistoryEntry, OWNER_ACTOR, type Task, type TaskStore, parseCalendarDate, parseWallTime } from '@todz/core';
+import { ActorKind, HistoryAction, ReminderPreset, TaskField, TaskState } from '@todz/types';
 import { enumValueOf } from './enum-value';
 import { parsedJson } from './parsed-json';
 
@@ -8,6 +8,8 @@ type TaskRow = {
   title: string;
   notes: string | null;
   due_date: string | null;
+  due_time: string | null;
+  reminders: string;
   state: string;
   order_key: string;
   idempotency_key: string | null;
@@ -34,7 +36,7 @@ type HistoryRow = {
 };
 
 const TASK_COLUMNS =
-  'number, title, notes, due_date, state, order_key, idempotency_key, created_by_kind, created_by_client, created_at, updated_at, completed_at';
+  'number, title, notes, due_date, due_time, reminders, state, order_key, idempotency_key, created_by_kind, created_by_client, created_at, updated_at, completed_at';
 const FIRST_CHANGE_NUMBER = 1;
 const HISTORY_COLUMNS = 'at, actor_kind, actor_client, action, fields, note';
 const ADDED_COUNT_QUERY = 'SELECT count(*) AS total FROM tasks WHERE created_at >= ? AND created_at < ? AND deleted_at IS NULL';
@@ -50,7 +52,7 @@ const ORDER_KEY_BEFORE_QUERY =
 const ORDER_KEY_AFTER_QUERY =
   'SELECT order_key FROM tasks WHERE order_key > ? AND number <> ? AND deleted_at IS NULL ORDER BY order_key LIMIT 1';
 const REMOVE_TASK_STATEMENT =
-  'UPDATE tasks SET title = ?, notes = NULL, due_date = NULL, idempotency_key = NULL, deleted_at = ?, change_number = ? WHERE number = ?';
+  "UPDATE tasks SET title = ?, notes = NULL, due_date = NULL, due_time = NULL, reminders = '[]', idempotency_key = NULL, deleted_at = ?, change_number = ? WHERE number = ?";
 const SCRUB_HISTORY_STATEMENT = 'UPDATE task_history SET note = NULL WHERE task_number = ?';
 const REMOVED_TITLE = '';
 
@@ -112,6 +114,20 @@ function dueDateOf({ raw, taskNumber }: { raw: string | null; taskNumber: number
   return dueDate;
 }
 
+function dueTimeOf({ raw, taskNumber }: { raw: string | null; taskNumber: number }): Task['dueTime'] {
+  if (raw === null) return null;
+  const dueTime = parseWallTime(raw);
+  if (dueTime === null) throw invalidColumn({ column: 'tasks.due_time', taskNumber });
+  return dueTime;
+}
+
+function remindersOf({ raw, taskNumber }: { raw: string; taskNumber: number }): ReminderPreset[] {
+  const column = 'tasks.reminders';
+  const parsed = parsedJson(raw);
+  if (!Array.isArray(parsed)) throw invalidColumn({ column, taskNumber });
+  return parsed.map((preset) => enumValue({ enumeration: ReminderPreset, raw: String(preset), column, taskNumber }));
+}
+
 function fieldsOf({ raw, taskNumber }: { raw: string; taskNumber: number }): TaskField[] {
   const column = 'task_history.fields';
   const parsed = parsedJson(raw);
@@ -126,6 +142,8 @@ function taskOf(row: TaskRow): Task {
     title: row.title,
     notes: row.notes,
     dueDate: dueDateOf({ raw: row.due_date, taskNumber }),
+    dueTime: dueTimeOf({ raw: row.due_time, taskNumber }),
+    reminders: remindersOf({ raw: row.reminders, taskNumber }),
     state: enumValue({ enumeration: TaskState, raw: row.state, column: 'tasks.state', taskNumber }),
     orderKey: row.order_key,
     idempotencyKey: row.idempotency_key,
@@ -246,11 +264,13 @@ export class SqliteTaskStore implements TaskStore {
 
   insertTask(task: Task): void {
     this.sql.exec(
-      `INSERT INTO tasks (${TASK_COLUMNS}, change_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO tasks (${TASK_COLUMNS}, change_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       task.number,
       task.title,
       task.notes,
       task.dueDate,
+      task.dueTime,
+      JSON.stringify(task.reminders),
       task.state,
       task.orderKey,
       task.idempotencyKey,
@@ -268,10 +288,12 @@ export class SqliteTaskStore implements TaskStore {
   replaceTask(task: Task): void {
     const previous = this.findTask(task.number);
     this.sql.exec(
-      'UPDATE tasks SET title = ?, notes = ?, due_date = ?, state = ?, order_key = ?, updated_at = ?, completed_at = ?, change_number = ? WHERE number = ?',
+      'UPDATE tasks SET title = ?, notes = ?, due_date = ?, due_time = ?, reminders = ?, state = ?, order_key = ?, updated_at = ?, completed_at = ?, change_number = ? WHERE number = ?',
       task.title,
       task.notes,
       task.dueDate,
+      task.dueTime,
+      JSON.stringify(task.reminders),
       task.state,
       task.orderKey,
       task.updatedAt,

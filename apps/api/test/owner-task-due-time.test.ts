@@ -78,7 +78,7 @@ describe('due time and reminders on the owner API', () => {
   test('the change feed carries the time and the reminders', async () => {
     const project = await createOwnedProject();
     await timedTask(project);
-    const response = await projectCall({ project, method: 'GET', path: '/changes' });
+    const response = await projectCall({ project, method: 'GET', path: '/changes?cursor=0' });
     const { tasks } = await response.json<{ tasks: TaskBody[] }>();
     expect(tasks).toMatchObject([{ due_time: '14:30', reminders: [ReminderPreset.AtTime, ReminderPreset.OneDayBefore] }]);
   });

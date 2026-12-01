@@ -96,7 +96,7 @@ describe('the nightly aggregates', () => {
     const todayStart = utcDayStartOf(Date.now());
     const projectId = await seedProjectAt({ ownerId: await seedOwnerAt(todayStart), createdAt: todayStart });
     const project = env.PROJECT_STORE.get(env.PROJECT_STORE.idFromName(projectId));
-    const draft = { title: 'Pay the rent', notes: null, dueDate: null, idempotencyKey: null };
+    const draft = { title: 'Pay the rent', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null };
     const added = await project.addTasks({
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: OWNER_ACTOR,

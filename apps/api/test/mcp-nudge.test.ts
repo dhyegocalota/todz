@@ -113,6 +113,7 @@ describe('next when the due count cannot be read', () => {
       project: project as unknown as DurableObjectStub<ProjectStore>,
       workspace: { projectId: 'project', listProjects: async () => [], openSibling: async () => null },
       today: calendarDate('2026-11-23'),
+      time: '12:00',
       agentNudge: true,
       clientNameOf: () => CLIENT_NAME,
       limits: fairUseLimitsOf(env),

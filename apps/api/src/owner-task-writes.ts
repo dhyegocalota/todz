@@ -1,5 +1,5 @@
 import { OWNER_ACTOR, type TaskPatch } from '@todz/core';
-import { FairUseLimit, TaskPlacement } from '@todz/types';
+import { FairUseLimit, ReminderPreset, TaskPlacement } from '@todz/types';
 import { z } from 'zod';
 import { fairUseLimitsOf } from './fair-use-limits';
 import { HttpStatus } from './http-status';
@@ -24,6 +24,8 @@ const UpdateBodySchema = z.object({
   title: z.string().optional(),
   notes: z.string().nullable().optional(),
   due_date: z.string().nullable().optional(),
+  due_time: z.string().nullable().optional(),
+  reminders: z.array(z.enum(ReminderPreset)).optional(),
   placement: PlacementSchema.optional(),
 });
 

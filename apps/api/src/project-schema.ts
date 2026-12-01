@@ -51,6 +51,11 @@ export const VERSION_FOUR_STATEMENTS = [
 
 const VERSION_FIVE_STATEMENTS = ['ALTER TABLE tasks ADD COLUMN deleted_at INTEGER'];
 
+const VERSION_SIX_STATEMENTS = [
+  'ALTER TABLE tasks ADD COLUMN due_time TEXT',
+  "ALTER TABLE tasks ADD COLUMN reminders TEXT NOT NULL DEFAULT '[]'",
+];
+
 type Migration = { version: number; statements: string[] };
 
 export const MIGRATIONS: Migration[] = [
@@ -59,6 +64,7 @@ export const MIGRATIONS: Migration[] = [
   { version: 3, statements: VERSION_THREE_STATEMENTS },
   { version: 4, statements: VERSION_FOUR_STATEMENTS },
   { version: 5, statements: VERSION_FIVE_STATEMENTS },
+  { version: 6, statements: VERSION_SIX_STATEMENTS },
 ];
 
 export const PROJECT_SCHEMA_VERSION = MIGRATIONS.length;

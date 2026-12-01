@@ -15,7 +15,7 @@ const TABLE_COUNT_QUERY = "SELECT count(*) AS total FROM sqlite_master WHERE typ
 
 async function projectWithCarry(): Promise<ProjectStub> {
   const stub = newProjectStub();
-  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, idempotencyKey: null }];
+  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, dueTime: null, reminders: [], idempotencyKey: null }];
   unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
   return stub;
 }

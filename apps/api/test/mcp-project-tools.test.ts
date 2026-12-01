@@ -211,7 +211,9 @@ describe('the move tool', () => {
     const stopped = await destination.addTasks({
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: AGENT_ACTOR,
-      drafts: [{ title: 'Carry', notes: null, dueDate: null, idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1` }],
+      drafts: [
+        { title: 'Carry', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1` },
+      ],
     });
     expect(stopped.ok).toBe(true);
     const moved = await callTool({ client, name: McpToolName.Move, args: { id: 'T-1', project: siblingId } });
@@ -246,7 +248,9 @@ describe('the move tool', () => {
     await destination.addTasks({
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: AGENT_ACTOR,
-      drafts: [{ title: 'Other', notes: null, dueDate: null, idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1` }],
+      drafts: [
+        { title: 'Other', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: `${MOVE_KEY_PREFIX}${projectId}:1` },
+      ],
     });
     expect(await callTool({ client, name: McpToolName.Move, args: { id: 'T-1', project: siblingId } })).toEqual({
       text: MCP_COPY.ruleIssue[RuleIssue.MoveConflict],

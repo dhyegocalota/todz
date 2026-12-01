@@ -1,5 +1,5 @@
 import { type Placement, type TaskDraft, type TaskPatch, parseShortId } from '@todz/core';
-import { DueWindow, LIST_LIMIT_DEFAULT, TaskPlacement, TaskState } from '@todz/types';
+import { DueWindow, LIST_LIMIT_DEFAULT, ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
 import { z } from 'zod';
 import { MCP_COPY } from './mcp-copy';
 import { MOVE_KEY_PREFIX } from './move-task';
@@ -17,6 +17,8 @@ export const AddArgumentsSchema = z.object({
       title: z.string().describe(MCP_COPY.fields.title),
       notes: z.string().nullable().default(null).describe(MCP_COPY.fields.notes),
       due_date: z.string().nullable().default(null).describe(MCP_COPY.fields.dueDate),
+      due_time: z.string().nullable().default(null).describe(MCP_COPY.fields.dueTime),
+      reminders: z.array(z.enum(ReminderPreset)).default([]).describe(MCP_COPY.fields.reminders),
       idempotency_key: z.string().refine(isFreeKey, MCP_COPY.reservedKey).nullable().default(null).describe(MCP_COPY.fields.idempotencyKey),
     }),
   ),
@@ -39,6 +41,8 @@ export const UpdateArgumentsSchema = z.object({
   title: z.string().optional().describe(MCP_COPY.fields.title),
   notes: z.string().nullable().optional().describe(MCP_COPY.fields.notes),
   due_date: z.string().nullable().optional().describe(MCP_COPY.fields.dueDate),
+  due_time: z.string().nullable().optional().describe(MCP_COPY.fields.dueTime),
+  reminders: z.array(z.enum(ReminderPreset)).optional().describe(MCP_COPY.fields.reminders),
   placement: PlacementSchema.optional().describe(MCP_COPY.fields.placement),
 });
 
@@ -81,7 +85,14 @@ function placementOf(placement: PlacementArgument): Placement | null {
 }
 
 export function draftsOf({ tasks }: AddArguments): TaskDraft[] {
-  return tasks.map((task) => ({ title: task.title, notes: task.notes, dueDate: task.due_date, idempotencyKey: task.idempotency_key }));
+  return tasks.map((task) => ({
+    title: task.title,
+    notes: task.notes,
+    dueDate: task.due_date,
+    dueTime: task.due_time,
+    reminders: task.reminders,
+    idempotencyKey: task.idempotency_key,
+  }));
 }
 
 export function taskNumbers(ids: string[]): number[] | null {

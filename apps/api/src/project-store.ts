@@ -14,6 +14,7 @@ import {
   type TaskFilter,
   type TaskList,
   type TaskPatch,
+  type WallTime,
   TaskNotFoundError,
   addTasks,
   agentActor,
@@ -23,6 +24,7 @@ import {
   listTasks,
   nextTask,
   parseCalendarDate,
+  parseWallTime,
   reopenTasks,
   updateTask,
 } from '@todz/core';
@@ -68,6 +70,12 @@ function trustedActor(actor: Actor): Actor {
   if (actor.kind === ActorKind.Owner) return OWNER_ACTOR;
   if (actor.kind === ActorKind.Agent) return agentActor(actor.clientName);
   throw new Error('the actor kind is not known');
+}
+
+function trustedTime(time: string): WallTime {
+  const wallTime = parseWallTime(time);
+  if (wallTime === null) throw new Error('the time now is not a wall-clock time');
+  return wallTime;
 }
 
 function trustedToday(today: string): CalendarDate {
@@ -129,16 +137,16 @@ export class ProjectStore extends DurableObject<Env> {
     });
   }
 
-  listTasks({ today, filter }: { today: string; filter: TaskFilter }): ProjectResult<TaskList> {
-    return this.run(() => listTasks({ store: this.store, today: trustedToday(today), filter }));
+  listTasks({ today, time, filter }: { today: string; time: string; filter: TaskFilter }): ProjectResult<TaskList> {
+    return this.run(() => listTasks({ store: this.store, today: trustedToday(today), time: trustedTime(time), filter }));
   }
 
-  nextTask({ today }: { today: string }): ProjectResult<Task | null> {
-    return this.run(() => nextTask({ store: this.store, today: trustedToday(today) }));
+  nextTask({ today, time }: { today: string; time: string }): ProjectResult<Task | null> {
+    return this.run(() => nextTask({ store: this.store, today: trustedToday(today), time: trustedTime(time) }));
   }
 
-  dueNow({ today }: { today: string }): ProjectResult<DueNow> {
-    return this.run(() => dueNow({ store: this.store, today: trustedToday(today) }));
+  dueNow({ today, time }: { today: string; time: string }): ProjectResult<DueNow> {
+    return this.run(() => dueNow({ store: this.store, today: trustedToday(today), time: trustedTime(time) }));
   }
 
   fetch(request: Request): Response {

@@ -45,10 +45,19 @@ function reopenedLine({ task, alreadyOpen }: ReopenedTask): string {
   return `${MCP_COPY.reopened} ${taskLine(task)}`;
 }
 
+function dueText(task: Task): string {
+  if (task.dueDate === null) return '';
+  if (task.dueTime === null) return MCP_COPY.dueOn(task.dueDate);
+  return MCP_COPY.dueAt({ dueDate: task.dueDate, dueTime: task.dueTime });
+}
+
+function remindersText(task: Task): string {
+  if (task.reminders.length === 0) return '';
+  return MCP_COPY.remindersOn(task.reminders.map((preset) => MCP_COPY.reminderLabel[preset]));
+}
+
 export function taskLine(task: Task): string {
-  const line = `${formatShortId(task.number)} ${task.title}`;
-  if (task.dueDate === null) return line;
-  return `${line}${MCP_COPY.dueOn(task.dueDate)}`;
+  return `${formatShortId(task.number)} ${task.title}${dueText(task)}${remindersText(task)}`;
 }
 
 export function taskBlock(task: Task): string {

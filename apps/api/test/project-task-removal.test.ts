@@ -67,7 +67,7 @@ describe('ProjectStore deleteTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Remove me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY }],
+        drafts: [{ title: 'Remove me', notes: SECRET_NOTES, dueDate: null, dueTime: null, reminders: [], idempotencyKey: IDEMPOTENCY_KEY }],
       }),
     );
     unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: COMPLETION_NOTE }));
@@ -85,7 +85,7 @@ describe('ProjectStore deleteTask', () => {
 
   test('the idempotency key of a removed task adds a new task instead of replaying it', async () => {
     const stub = newProjectStub();
-    const draft = { title: 'Import', notes: null, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY };
+    const draft = { title: 'Import', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: IDEMPOTENCY_KEY };
     unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Import' }));
     const [added] = unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
@@ -140,7 +140,7 @@ describe('ProjectStore readTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: null }],
+        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null }],
       }),
     );
     expect(unwrap(await stub.readTask({ number: 1 }))).toMatchObject({ title: 'Read me', notes: SECRET_NOTES });

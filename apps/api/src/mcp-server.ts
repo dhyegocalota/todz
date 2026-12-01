@@ -39,7 +39,7 @@ import {
   patchOf,
   taskNumbers,
 } from './mcp-tool-arguments';
-import { calendarDateInTimeZone } from './owner-today';
+import { calendarDateInTimeZone, wallTimeInTimeZone } from './owner-today';
 import { moveTask } from './move-task';
 import type { ProjectResult } from './project-result';
 import type { GrantProject, GrantWorkspace } from './project-routing';
@@ -60,6 +60,7 @@ export type McpServerScope = {
   project: DurableObjectStub<ProjectStore>;
   workspace: GrantWorkspace;
   today: string;
+  time: string;
   agentNudge: boolean;
   clientNameOf: ClientNameOf;
   limits: FairUseLimits;
@@ -90,6 +91,7 @@ export function mcpScopeOf({
     project: grantProject.project,
     workspace: grantProject.workspace,
     today: calendarDateInTimeZone({ timeZone: grantProject.timeZone, now }),
+    time: wallTimeInTimeZone({ timeZone: grantProject.timeZone, now }),
     agentNudge: grantProject.agentNudge,
     clientNameOf,
     limits,
@@ -110,9 +112,9 @@ function resultAnswer<Value>({ result, answer }: { result: ProjectResult<Value>;
   return textAnswer(answer(result.value));
 }
 
-async function dueNowOf({ project, today }: Pick<McpServerScope, 'project' | 'today'>): Promise<DueNow | null> {
+async function dueNowOf({ project, today, time }: Pick<McpServerScope, 'project' | 'today' | 'time'>): Promise<DueNow | null> {
   try {
-    const result = await project.dueNow({ today });
+    const result = await project.dueNow({ today, time });
     if (!result.ok) return null;
     return result.value;
   } catch {
@@ -189,7 +191,7 @@ function registerReadTools({ server, access }: { server: McpServer; access: Task
     name: McpToolName.Next,
     schema: NoArgumentsSchema,
     run: async ({ scope }) => {
-      const result = await scope.project.nextTask({ today: scope.today });
+      const result = await scope.project.nextTask({ today: scope.today, time: scope.time });
       if (!result.ok) return errorAnswer(failureText(result.failure));
       const nudge = await nudgeOf({ scope, task: result.value });
       return textAnswer(nudgedText({ nudge, text: nextAnswer(result.value) }));
@@ -201,7 +203,11 @@ function registerReadTools({ server, access }: { server: McpServer; access: Task
     name: McpToolName.List,
     schema: ListArgumentsSchema,
     run: async ({ scope, args: { state, due, text, limit } }) => {
-      const result = await scope.project.listTasks({ today: scope.today, filter: { state, dueWindows: due, text, limit } });
+      const result = await scope.project.listTasks({
+        today: scope.today,
+        time: scope.time,
+        filter: { state, dueWindows: due, text, limit },
+      });
       return resultAnswer({ result, answer: (list) => listAnswer({ state, list }) });
     },
   });
@@ -432,9 +438,9 @@ function registerWriteTools({ server, access }: { server: McpServer; access: Tas
 }
 
 function registerNextPrompt({ server, scope }: { server: McpServer; scope: McpServerScope }): void {
-  const { project, today } = scope;
+  const { project, today, time } = scope;
   server.registerPrompt(McpPromptName.Next, { description: MCP_COPY.prompts[McpPromptName.Next] }, async () => {
-    const result = await project.nextTask({ today });
+    const result = await project.nextTask({ today, time });
     if (!result.ok) throw new Error(failureText(result.failure));
     const nudge = await nudgeOf({ scope, task: result.value });
     const text = nudgedText({ nudge, text: nextPromptText(result.value) });
