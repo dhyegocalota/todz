@@ -16,6 +16,6 @@ public struct DestinationOption: Hashable, Sendable, Identifiable {
     }
 
     func matches(query: String) -> Bool {
-        false
+        query.split(whereSeparator: \.isWhitespace).allSatisfy { label.localizedStandardContains($0) }
     }
 }

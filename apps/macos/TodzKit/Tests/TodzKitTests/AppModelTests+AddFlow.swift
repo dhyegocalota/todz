@@ -10,15 +10,11 @@ extension AppModelTests {
         let acme = harness.seedWorkspace(name: "acme", projectNames: ["launch"])
         let beta = harness.seedWorkspace(name: "beta")
         let gamma = harness.seedWorkspace(name: "gamma", projectNames: ["garden"])
-        guard let keptWorkspaces else {
-            await harness.signedIn()
-            return harness
-        }
         harness.store.owner = OwnerCache(
             ownerIdentifier: harness.ownerIdentifier,
             workspaces: [acme, beta, gamma],
-            activeWorkspaceIdentifier: keptWorkspaces[0],
-            selection: .chosen(Set(keptWorkspaces))
+            activeWorkspaceIdentifier: keptWorkspaces?.first ?? acme.identifier,
+            selection: keptWorkspaces.map { .chosen(Set($0)) } ?? .all
         )
         await harness.signedIn()
         await harness.published()

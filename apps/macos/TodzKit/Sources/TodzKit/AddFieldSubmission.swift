@@ -4,6 +4,9 @@ public enum AddFieldSubmission: Equatable, Sendable {
     case accepted(titles: [String])
 
     public static func of(text: String) -> AddFieldSubmission {
-        .ignored
+        let titles = AddLines.titles(of: text)
+        guard !titles.isEmpty else { return .ignored }
+        guard let issue = titles.lazy.compactMap(TextCheck.issue(ofTitle:)).first else { return .accepted(titles: titles) }
+        return .refused(issue)
     }
 }

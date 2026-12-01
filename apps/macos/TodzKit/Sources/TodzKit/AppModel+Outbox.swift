@@ -177,7 +177,7 @@ extension AppModel {
         select(added, projectIdentifier: projectIdentifier, idempotencyKey: draft.idempotencyKey)
     }
 
-    private func place(_ task: TaskRecord, projectIdentifier: String) {
+    func place(_ task: TaskRecord, projectIdentifier: String) {
         guard isShown(projectIdentifier: projectIdentifier) else {
             keepInProjectFile(task, projectIdentifier: projectIdentifier)
             return

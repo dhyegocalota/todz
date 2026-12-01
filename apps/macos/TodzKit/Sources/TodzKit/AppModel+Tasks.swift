@@ -1,11 +1,19 @@
 extension AppModel {
     public func addTask(title: String, projectIdentifier: String, dueDate: CalendarDate?, selection: AddedTaskSelection = .selectWhenSaved) async {
-        let issue = TextCheck.issue(ofTitle: title)
+        await addTasks(titles: [title], projectIdentifier: projectIdentifier, dueDate: dueDate, selection: selection)
+    }
+
+    // NB ADR 0138: a list is checked whole before any line is queued, and each line is its own outbox change, in order.
+    public func addTasks(titles: [String], projectIdentifier: String, dueDate: CalendarDate?, selection: AddedTaskSelection = .keepSelection) async {
+        let issue = titles.lazy.compactMap(TextCheck.issue(ofTitle:)).first
         ruleIssues[.newTask(projectIdentifier: projectIdentifier)] = issue
         guard issue == nil else { return }
-        let draft = TaskDraft(title: title, notes: nil, dueDate: dueDate, idempotencyKey: makeIdempotencyKey())
-        if selection == .selectWhenSaved { selectionsAtAdd.updateValue(selectedTask, forKey: draft.idempotencyKey) }
-        enqueue(.add(projectIdentifier: projectIdentifier, draft: draft))
+        let selectsWhenSaved = selection == .selectWhenSaved && titles.count == 1
+        titles.forEach { title in
+            let draft = TaskDraft(title: title, notes: nil, dueDate: dueDate, idempotencyKey: makeIdempotencyKey())
+            if selectsWhenSaved { selectionsAtAdd.updateValue(selectedTask, forKey: draft.idempotencyKey) }
+            enqueue(.add(projectIdentifier: projectIdentifier, draft: draft))
+        }
     }
 
     public func complete(task key: TaskKey) async {

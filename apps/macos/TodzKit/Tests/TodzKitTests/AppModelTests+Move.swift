@@ -12,17 +12,11 @@ extension AppModelTests {
         let beta = harness.seedWorkspace(name: "beta")
         harness.seedTasks(projectIdentifier: "acme-inbox", count: 2)
         if let secondTask { harness.service.tasksOfProject["acme-inbox"]?[1] = secondTask }
-        guard isLockOn else {
-            await harness.signedIn()
-            await harness.model.selectWorkspaces(.all)
-            harness.service.calls = []
-            return harness
-        }
         harness.store.owner = OwnerCache(
             ownerIdentifier: harness.ownerIdentifier,
             workspaces: [acme, beta],
             activeWorkspaceIdentifier: "acme",
-            selection: .chosen(["acme"])
+            selection: isLockOn ? .chosen(["acme"]) : .all
         )
         await harness.signedIn()
         await harness.published()

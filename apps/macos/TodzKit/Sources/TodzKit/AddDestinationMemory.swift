@@ -1,5 +1,7 @@
 import Foundation
 
+private let storageKeyPrefix = "addDestination."
+
 public struct AddDestinationMemory {
     private let defaults: UserDefaults
 
@@ -8,8 +10,14 @@ public struct AddDestinationMemory {
     }
 
     public func remembered(for surface: AddSurface) -> String? {
-        nil
+        defaults.string(forKey: storageKey(of: surface))
     }
 
-    public func remember(projectIdentifier: String, for surface: AddSurface) {}
+    public func remember(projectIdentifier: String, for surface: AddSurface) {
+        defaults.set(projectIdentifier, forKey: storageKey(of: surface))
+    }
+
+    private func storageKey(of surface: AddSurface) -> String {
+        storageKeyPrefix + surface.rawValue
+    }
 }
