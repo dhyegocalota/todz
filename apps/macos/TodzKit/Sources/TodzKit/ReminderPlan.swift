@@ -25,8 +25,8 @@ public struct PlannedReminder: Equatable, Sendable {
     public let fireAt: Date
     public let components: DateComponents
 
-    public var pending: PendingReminder {
-        PendingReminder(identifier: identifier, title: title, dueDate: dueDate, dueTime: dueTime, components: components)
+    public func pending(body: String) -> PendingReminder {
+        PendingReminder(identifier: identifier, title: title, body: body, components: components)
     }
 
     static func isSooner(_ lhs: PlannedReminder, _ rhs: PlannedReminder) -> Bool {
