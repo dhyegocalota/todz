@@ -7,7 +7,7 @@ enum DayFormat {
     }
 
     static func short(day: CalendarDate, today: CalendarDate, timeZone: TimeZone) -> String {
-        let dayAndMonth = Date.FormatStyle(locale: Localized.locale, timeZone: timeZone).day().month(.wide)
+        let dayAndMonth = Date.FormatStyle(locale: Localized.locale, timeZone: timeZone).day().month(.abbreviated)
         let isThisYear = day.year == today.year
         let style = isThisYear ? dayAndMonth : dayAndMonth.year()
         return day.start(in: timeZone).formatted(style)

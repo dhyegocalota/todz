@@ -51,6 +51,7 @@ private func resting(_ moment: MotionMoment) -> RestingMotion {
     case .notchPeek: RestingMotion(.settle)
     case .notchOpen: RestingMotion(.reveal)
     case .notchClose: RestingMotion(.snap)
+    case .expand: RestingMotion(.reveal)
     }
 }
 

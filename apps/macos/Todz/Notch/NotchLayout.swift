@@ -4,7 +4,7 @@ import TodzKit
 enum NotchLayout {
     // NB ADR 0140: the panel floats three levels above the menu bar so it covers the notch row.
     static let panelLevel = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 3)
-    static let contentWidth: CGFloat = 400
+    static let contentWidth = ComfortMetrics.Popover.width
     static let shadowBleed: CGFloat = 32
     static let shadowOpacity = 0.35
     static let shadowRadius: CGFloat = 24

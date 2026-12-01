@@ -1,6 +1,6 @@
 # Notch popover
 
-**Status:** In review
+**Status:** Shipped 2026-12-01 ([PR #152](https://github.com/dhyegocalota/todz/pull/152))
 **Tier:** 🟡
 **Owner approval:** approved 2026-12-01 (item 13 of the v1.3 list: "popover num notch-ui bem sexy (e opcional) nao atrapalha"; the loop decided the picks N1–N5)
 **ADRs:** [0140](../../adr/0140-the-notch-panel-shows-the-popover-from-the-one-display-that-has-a-notch-and-nothing-elsewhere.md)
