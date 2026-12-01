@@ -31,6 +31,7 @@ struct MenuBarToday: View {
                 if let destination, showsComposer {
                     AddTaskField(
                         destination: destination,
+                        surface: .menuBar,
                         selection: .keepSelection,
                         focus: focus,
                         focusedValue: .composer,

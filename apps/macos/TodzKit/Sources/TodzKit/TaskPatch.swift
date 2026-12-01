@@ -5,12 +5,14 @@ public enum TaskPatch: Codable, Sendable, Equatable {
     case notes(String?)
     case dueDate(CalendarDate?)
     case placement(TaskPlacement)
+    case recurrence(TaskRecurrence?)
 
     enum CodingKeys: String, CodingKey {
         case title
         case notes
         case dueDate
         case placement
+        case recurrence
     }
 
     public init(from decoder: any Decoder) throws {
@@ -27,6 +29,8 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             self = .dueDate(try container.decodeIfPresent(CalendarDate.self, forKey: .dueDate))
         case .placement:
             self = .placement(try container.decode(TaskPlacement.self, forKey: .placement))
+        case .recurrence:
+            self = .recurrence(try container.decodeIfPresent(TaskRecurrence.self, forKey: .recurrence))
         }
     }
 
@@ -41,6 +45,8 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             try container.encode(dueDate, forKey: .dueDate)
         case let .placement(placement):
             try container.encode(placement, forKey: .placement)
+        case let .recurrence(recurrence):
+            try container.encode(recurrence, forKey: .recurrence)
         }
     }
 
@@ -50,6 +56,7 @@ public enum TaskPatch: Codable, Sendable, Equatable {
         case .notes: .notes
         case .dueDate: .dueDate
         case .placement: .order
+        case .recurrence: .recurrence
         }
     }
 }

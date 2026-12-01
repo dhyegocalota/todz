@@ -43,15 +43,20 @@ private func lettered(_ number: Int, title: String) -> TaskRecord {
         .notes(nil),
         .dueDate(tomorrow),
         .dueDate(nil),
+        .recurrence(.daily),
+        .recurrence(.monthly(day: 5)),
+        .recurrence(nil),
     ])
     func aWaitingFieldReplacesThatFieldAlone(patch: TaskPatch) throws {
         var held = MutableTask(number: 1, title: "Call the bank", dueDate: today)
+        held.recurrence = .weekdays
         held.notes = "One copy"
         var expected = held
         switch patch {
         case let .title(title): expected.title = title
         case let .notes(notes): expected.notes = notes
         case let .dueDate(dueDate): expected.dueDate = dueDate
+        case let .recurrence(recurrence): expected.recurrence = recurrence
         case .placement: Issue.record("a placement is not a field of the task")
         }
         let applied = board([held.record]).applying(outbox([.field(key(1), patch)]))

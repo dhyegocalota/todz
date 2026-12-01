@@ -13,6 +13,7 @@ public enum TaskField: String, Codable, Sendable, CaseIterable {
     case notes
     case dueDate = "due_date"
     case order
+    case recurrence
 }
 
 public enum HistoryAction: String, Codable, Sendable, CaseIterable {
@@ -52,4 +53,5 @@ public enum RuleIssue: String, Codable, Sendable, CaseIterable {
     case nameInvalid = "name_invalid"
     case orderKeyTooLong = "order_key_too_long"
     case confirmationMismatch = "confirmation_mismatch"
+    case recurrenceInvalid = "recurrence_invalid"
 }

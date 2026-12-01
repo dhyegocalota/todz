@@ -26,6 +26,7 @@ struct TaskRows: View {
                     Section {
                         ForEach(section.tasks, id: \.key) { task in
                             OpenableTaskRow(task: task, item: item, focus: focus)
+                                .draggable(TaskTransfer.text(of: task.key))
                                 .todzEntrance(isEntering: arriving.contains(task.rowIdentity))
                                 .todzCascade(index: cascade[task.rowIdentity])
                                 .listRowSeparator(.hidden)
@@ -48,6 +49,7 @@ struct TaskRows: View {
             }
             .scrollContentBackground(.hidden)
             .todzMotion(.reorder, value: shownSignature)
+            .todzMotion(.listRemove, value: shownSignature.count)
             .onChange(of: shownRows, initial: true) { _, shown in
                 knownRows = shown
             }
@@ -76,6 +78,8 @@ struct TaskRows: View {
             .onExitCommand { windowState.expansion.apply(.escaped) }
             .contextMenu(forSelectionType: TaskKey.self) { keys in
                 if let key = keys.first {
+                    TaskRepeatMenu(key: key, model: model)
+                    TaskMoveMenu(key: key, model: model) { Text(AddFlowCopy.moveTo) }
                     Button(TaskActionCopy.copyAsMarkdown) { copy(task: key) }
                     Button(TaskActionCopy.duplicate) { Task { await model.duplicate(task: key) } }
                     Divider()

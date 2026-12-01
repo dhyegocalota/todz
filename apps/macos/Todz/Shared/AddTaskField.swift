@@ -6,6 +6,7 @@ private let addSymbol = "plus"
 
 struct AddTaskField<Focus: Hashable>: View {
     let destination: AddTaskDestination
+    let surface: AddSurface
     let selection: AddedTaskSelection
     let focus: FocusState<Focus?>.Binding
     let focusedValue: Focus
@@ -14,6 +15,7 @@ struct AddTaskField<Focus: Hashable>: View {
     @Environment(AppModel.self) private var model
     @State private var title = clearedTitle
     @State private var localIssue: RuleIssue?
+    @State private var flow: AddFlow?
     @State private var isHovered = false
 
     var body: some View {
@@ -29,9 +31,13 @@ struct AddTaskField<Focus: Hashable>: View {
                     .accessibilityAction(named: AccessibilityCopy.addTask, submit)
                     .onExitCommand(perform: clear)
                     .onKeyPress(keys: [.upArrow, .downArrow], action: navigate)
+                    .onKeyPress(keys: [.return], action: breakLine)
+                    .onChange(of: title, closeFlow)
+                    .onChange(of: model.destinationOptions, closeFlow)
                     .onChange(of: destination) {
                         title = clearedTitle
                         localIssue = nil
+                        flow = nil
                     }
                 if !isFocused {
                     Text(MenuBarCopy.newTaskKeycap)
@@ -47,13 +53,18 @@ struct AddTaskField<Focus: Hashable>: View {
             .modifier(GlassSurface(cornerRadius: FormMetrics.panelCornerRadius))
             .overlay { ring }
             .onHover { isHovered = $0 }
+            if let flow {
+                AddTaskConfirmStrip(flow: flow, onSelect: { self.flow = flow.selecting($0) }, onConfirm: confirm)
+                    .transition(.opacity)
+            }
             if let shownIssue {
                 Text(shownIssue.copy)
                     .foregroundStyle(.red)
             }
         }
+        .todzMotion(.disclosure, value: flow?.titles)
         .padding(.horizontal)
-        .preference(key: NotchInputHold.self, value: !title.isEmpty)
+        .preference(key: NotchInputHold.self, value: !title.isEmpty || flow != nil)
     }
 
     private var ring: some View {
@@ -78,28 +89,69 @@ struct AddTaskField<Focus: Hashable>: View {
     }
 
     private func navigate(_ press: KeyPress) -> KeyPress.Result {
+        let direction: MenuBarDirection = press.key == .upArrow ? .up : .down
+        guard flow?.list == nil else {
+            flow = flow?.moving(direction)
+            return .handled
+        }
         guard let onNavigate else { return .ignored }
-        onNavigate(press.key == .upArrow ? .up : .down)
+        onNavigate(direction)
+        return .handled
+    }
+
+    private func breakLine(_ press: KeyPress) -> KeyPress.Result {
+        let isBreakChord = press.modifiers.contains(.shift) || press.modifiers.contains(.option)
+        guard isBreakChord, flow == nil else { return .ignored }
+        title += "\n"
         return .handled
     }
 
     private func clear() {
+        guard flow == nil else { return closeFlow() }
         let escape: AddTaskFieldEscape = title.isEmpty ? .wasEmpty : .clearedTitle
         title = clearedTitle
         localIssue = nil
         onEscape(escape)
     }
 
+    private func closeFlow() {
+        flow = nil
+    }
+
     private func submit() {
-        switch AddFieldSubmission.of(title: title) {
+        guard flow == nil else { return confirm() }
+        switch AddFieldSubmission.of(text: title) {
         case .ignored:
             return
         case let .refused(issue):
             localIssue = issue
-        case let .accepted(submitted):
+        case let .accepted(titles):
             localIssue = nil
-            title = clearedTitle
-            Task { await model.addTask(title: submitted, projectIdentifier: destination.projectIdentifier, dueDate: destination.dueDate, selection: selection) }
+            start(titles)
         }
+    }
+
+    private func start(_ titles: [String]) {
+        guard AddPreview.isNeeded(titleCount: titles.count, choosesDestination: model.choosesAddDestination) else { return add(titles, to: destination) }
+        flow = AddFlow(titles: titles, list: model.choosesAddDestination ? destinationList : nil)
+    }
+
+    private var destinationList: DestinationList {
+        let preselected = model.addDestination(for: surface, fallback: destination)
+        return DestinationList(options: model.destinationOptions, preselected: preselected.projectIdentifier)
+    }
+
+    private func confirm() {
+        guard let flow else { return }
+        guard let option = flow.highlighted else { return add(flow.titles, to: destination) }
+        let chosen = AddTaskDestination(projectIdentifier: option.projectIdentifier, dueDate: destination.dueDate)
+        model.rememberAddDestination(chosen, for: surface)
+        add(flow.titles, to: chosen)
+    }
+
+    private func add(_ titles: [String], to target: AddTaskDestination) {
+        flow = nil
+        title = clearedTitle
+        Task { await model.addTasks(titles: titles, projectIdentifier: target.projectIdentifier, dueDate: target.dueDate, selection: selection) }
     }
 }

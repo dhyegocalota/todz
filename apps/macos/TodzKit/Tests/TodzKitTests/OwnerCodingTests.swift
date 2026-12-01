@@ -118,7 +118,7 @@ private func encodedText(_ value: some Encodable) throws -> String {
     @Test func encodedTaskHoldsEpochMillisecondsAndCalendarDate() throws {
         let task = TaskRecord(
             number: 1, title: name, notes: nil, dueDate: CalendarDate(year: 2026, month: 11, day: 24), state: .open,
-            orderKey: "a0", idempotencyKey: nil, createdBy: .owner, createdAt: instant, updatedAt: instant, completedAt: nil
+            orderKey: "a0", idempotencyKey: nil, createdBy: .owner, createdAt: instant, updatedAt: instant, completedAt: nil, recurrence: nil
         )
         let text = try encodedText(task)
         #expect(text.contains(encodedCreatedAt))

@@ -184,25 +184,27 @@ private extension TaskRecord {
     func applying(_ patch: TaskPatch) -> TaskRecord {
         switch patch {
         case let .title(title):
-            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case let .notes(notes):
-            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case let .dueDate(dueDate):
-            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
+        case let .recurrence(recurrence):
+            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case .placement:
             self
         }
     }
 
     func setting(state: TaskState, completedAt: Date?) -> TaskRecord {
-        revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+        revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
     }
 
     func setting(orderKey: String) -> TaskRecord {
-        revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt)
+        revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
     }
 
-    func revised(title: String, notes: String?, dueDate: CalendarDate?, state: TaskState, orderKey: String, completedAt: Date?) -> TaskRecord {
+    func revised(title: String, notes: String?, dueDate: CalendarDate?, state: TaskState, orderKey: String, completedAt: Date?, recurrence: TaskRecurrence?) -> TaskRecord {
         TaskRecord(
             number: number,
             title: title,
@@ -214,7 +216,8 @@ private extension TaskRecord {
             createdBy: createdBy,
             createdAt: createdAt,
             updatedAt: updatedAt,
-            completedAt: completedAt
+            completedAt: completedAt,
+            recurrence: recurrence
         )
     }
 }

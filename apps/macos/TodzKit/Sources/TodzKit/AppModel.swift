@@ -127,6 +127,7 @@ import Observation
     @ObservationIgnored var taskViewsBuildCount = 0
     @ObservationIgnored private var storedTaskViews: (day: CalendarDate, isLocked: Bool, views: TaskViews)?
     @ObservationIgnored public let workspaceLock: WorkspaceLock
+    @ObservationIgnored let destinationMemory: AddDestinationMemory
     @ObservationIgnored var workspaceRelock: Task<Void, Never>?
     @ObservationIgnored let widgetStore: any WidgetStore
     @ObservationIgnored let reloadWidgets: @Sendable () -> Void
@@ -149,6 +150,7 @@ import Observation
         breadcrumbs: LaunchBreadcrumbs,
         cacheScheduler: CacheScheduler = .immediate,
         workspaceLock: WorkspaceLock,
+        destinationMemory: AddDestinationMemory,
         widgetStore: any WidgetStore,
         reloadWidgets: @escaping @Sendable () -> Void,
         timeZone: TimeZone,
@@ -175,6 +177,7 @@ import Observation
         self.breadcrumbs = breadcrumbs
         self.cacheWriter = ProjectCacheWriter(store: store, scheduler: cacheScheduler)
         self.workspaceLock = workspaceLock
+        self.destinationMemory = destinationMemory
         self.widgetStore = widgetStore
         self.reloadWidgets = reloadWidgets
         self.timeZone = timeZone
@@ -357,6 +360,7 @@ import Observation
     func eraseLocalData() {
         eraseWidgets()
         outbox = Outbox()
+        destinationMemory.forget()
         clearSession()
         phase = .signedOut(notice: nil)
     }

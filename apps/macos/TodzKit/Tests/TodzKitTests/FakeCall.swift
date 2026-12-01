@@ -21,6 +21,7 @@ enum FakeRoute: Hashable, Sendable {
     case addTasks
     case updateTask
     case deleteTask
+    case moveTask
     case completeTasks
     case reopenTasks
     case readHistory
@@ -50,6 +51,7 @@ enum FakeCall: Equatable, Sendable {
     case addTasks(session: String, projectIdentifier: String, drafts: [TaskDraft])
     case updateTask(session: String, projectIdentifier: String, number: Int, patch: TaskPatch)
     case deleteTask(session: String, projectIdentifier: String, number: Int, title: String)
+    case moveTask(session: String, projectIdentifier: String, number: Int, destination: String)
     case completeTasks(session: String, projectIdentifier: String, numbers: [Int])
     case reopenTasks(session: String, projectIdentifier: String, numbers: [Int])
     case readHistory(session: String, projectIdentifier: String, number: Int)
@@ -80,6 +82,7 @@ enum FakeCall: Equatable, Sendable {
         case .addTasks: .addTasks
         case .updateTask: .updateTask
         case .deleteTask: .deleteTask
+        case .moveTask: .moveTask
         case .completeTasks: .completeTasks
         case .reopenTasks: .reopenTasks
         case .readHistory: .readHistory
@@ -98,6 +101,7 @@ enum FakeCall: Equatable, Sendable {
             let .addTasks(_, projectIdentifier, _),
             let .updateTask(_, projectIdentifier, _, _),
             let .deleteTask(_, projectIdentifier, _, _),
+            let .moveTask(_, projectIdentifier, _, _),
             let .completeTasks(_, projectIdentifier, _),
             let .reopenTasks(_, projectIdentifier, _),
             let .readHistory(_, projectIdentifier, _),

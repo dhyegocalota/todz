@@ -1,11 +1,19 @@
 extension AppModel {
     public func addTask(title: String, projectIdentifier: String, dueDate: CalendarDate?, selection: AddedTaskSelection = .selectWhenSaved) async {
-        let issue = TextCheck.issue(ofTitle: title)
+        await addTasks(titles: [title], projectIdentifier: projectIdentifier, dueDate: dueDate, selection: selection)
+    }
+
+    // NB ADR 0138: a list is checked whole before any line is queued, and each line is its own outbox change, in order.
+    public func addTasks(titles: [String], projectIdentifier: String, dueDate: CalendarDate?, selection: AddedTaskSelection = .keepSelection) async {
+        let issue = RuleCheck.issue(ofBatch: titles)
         ruleIssues[.newTask(projectIdentifier: projectIdentifier)] = issue
         guard issue == nil else { return }
-        let draft = TaskDraft(title: title, notes: nil, dueDate: dueDate, idempotencyKey: makeIdempotencyKey())
-        if selection == .selectWhenSaved { selectionsAtAdd.updateValue(selectedTask, forKey: draft.idempotencyKey) }
-        enqueue(.add(projectIdentifier: projectIdentifier, draft: draft))
+        let selectsWhenSaved = selection == .selectWhenSaved && titles.count == 1
+        titles.forEach { title in
+            let draft = TaskDraft(title: title, notes: nil, dueDate: dueDate, idempotencyKey: makeIdempotencyKey())
+            if selectsWhenSaved { selectionsAtAdd.updateValue(selectedTask, forKey: draft.idempotencyKey) }
+            enqueue(.add(projectIdentifier: projectIdentifier, draft: draft))
+        }
     }
 
     public func complete(task key: TaskKey) async {
@@ -54,6 +62,13 @@ extension AppModel {
         enqueue(.field(key, .dueDate(dueDate)))
     }
 
+    public func updateRecurrence(task key: TaskKey, recurrence: TaskRecurrence?) async {
+        let issue = recurrence.flatMap { $0.isValid ? nil : RuleIssue.recurrenceInvalid }
+        ruleIssues[.taskField(key, .recurrence)] = issue
+        guard issue == nil else { return }
+        enqueue(.field(key, .recurrence(recurrence)))
+    }
+
     public func move(task key: TaskKey, placement: TaskPlacement) async {
         enqueue(.field(key, .placement(placement)))
     }
@@ -67,6 +82,10 @@ extension AppModel {
             }
         }
         guard isDeleted != nil else { return keepChangedTask(key) }
+        forget(task: key)
+    }
+
+    func forget(task key: TaskKey) {
         board.remove(projectIdentifier: key.projectIdentifier, numbers: [key.number])
         outbox = outbox.droppingChanges(taskKey: key, isHeadSent: headInFlightSession == session)
         keepOutbox()
