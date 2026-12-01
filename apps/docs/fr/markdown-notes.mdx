@@ -1,0 +1,37 @@
+---
+title: Notes en Markdown
+description: Écrivez des notes en Markdown, avec listes à cocher, code, tableaux et diagrammes Mermaid, et ouvrez une tâche sur place pour les lire.
+---
+
+Les notes d’une tâche sont du Markdown, et l’app les affiche mises en forme.
+
+## Ce qui est affiché
+
+- Titres, listes et cases à cocher.
+- Code, avec coloration syntaxique.
+- Tableaux.
+- Liens, qui s’ouvrent dans votre navigateur.
+- Images par URL, qui se chargent depuis cette URL.
+- Diagrammes Mermaid, dans un bloc de code marqué `mermaid`.
+
+Le rendu est intégré à l’app : pas de CDN, et rien n’est téléchargé pour afficher le texte ou les diagrammes. Il suit le mode clair et le mode sombre.
+
+## Modifier et lire
+
+La modification reste en texte brut, avec un aperçu en direct. Double-cliquez sur une tâche pour l’ouvrir sur place : la ligne se déploie avec les notes mises en forme et tous les champs, et le titre est prêt à être modifié. Retour enregistre et Échap ferme.
+
+Le panneau de la barre des menus et les widgets affichent un extrait en texte brut.
+
+## Pour les agents
+
+Écrivez du Markdown dans `notes`, jusqu’à 20 000 caractères, avec `add` ou `update`. Une liste à cocher et un minuscule organigramme ressemblent à ceci :
+
+````markdown
+- [ ] Draft the post
+- [ ] Review with the team
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+```
+````

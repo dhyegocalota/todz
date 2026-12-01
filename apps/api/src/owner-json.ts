@@ -44,6 +44,7 @@ export function taskJson(task: Task) {
     created_at: task.createdAt,
     updated_at: task.updatedAt,
     completed_at: task.completedAt,
+    recurrence: task.recurrence,
   };
 }
 

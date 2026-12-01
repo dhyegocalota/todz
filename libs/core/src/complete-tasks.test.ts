@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR } from './actor';
 import { completeTasks } from './complete-tasks';
 import { InMemoryTaskStore } from './in-memory-task-store';
-import { CLOCK_NOW, captureNotFound, captureViolation, fixedClock, markTaskDone, seedTasks } from './test-support';
+import { CLOCK_NOW, TODAY, captureNotFound, captureViolation, fixedClock, markTaskDone, seedTasks } from './test-support';
 
 const SENTINEL = 'SENTINEL-CONTENT';
 const LATER = CLOCK_NOW + 60_000;
@@ -14,7 +14,7 @@ function setup(taskCount: number) {
   const store = new InMemoryTaskStore();
   seedTasks({ store, count: taskCount });
   function complete({ numbers, note = null }: { numbers: number[]; note?: string | null }) {
-    return completeTasks({ store, clock: fixedClock(LATER), actor: OWNER_ACTOR, numbers, note });
+    return completeTasks({ store, clock: fixedClock(LATER), actor: OWNER_ACTOR, numbers, note, today: TODAY });
   }
   return { store, complete };
 }
@@ -50,7 +50,7 @@ describe('completeTasks', () => {
     markTaskDone({ store, number: 1 });
     const writesBefore = store.writeCount;
     const [result] = complete({ numbers: [1], note: 'again' });
-    expect(result).toEqual({ task: store.findTask(1), alreadyDone: true });
+    expect(result).toEqual({ task: store.findTask(1), alreadyDone: true, nextOccurrence: null });
     expect(result?.task.completedAt).toBe(CLOCK_NOW);
     expect(store.historyOf(1)).toHaveLength(1);
     expect(store.writeCount).toBe(writesBefore);
@@ -128,7 +128,7 @@ describe('completeTasks', () => {
         return LATER;
       },
     };
-    completeTasks({ store, clock, actor: OWNER_ACTOR, numbers: [1, 2], note: null });
+    completeTasks({ store, clock, actor: OWNER_ACTOR, numbers: [1, 2], note: null, today: TODAY });
     expect(readCount).toBe(1);
   });
 });

@@ -7,6 +7,7 @@ import { runMetricsNightly } from '../../src/telemetry/metrics-nightly';
 import { METRICS_RETENTION_DAYS } from '../../src/telemetry/telemetry-constants';
 import { utcDayOf, utcDayStartOf } from '../../src/telemetry/telemetry-day';
 import { workerEnvWith } from '../owner-client';
+import { TODAY } from '../task-fixtures';
 
 const COUNTED_DAY_START = Date.UTC(2026, 10, 20);
 const COUNTED_DAY = '2026-11-20';
@@ -96,7 +97,7 @@ describe('the nightly aggregates', () => {
     const todayStart = utcDayStartOf(Date.now());
     const projectId = await seedProjectAt({ ownerId: await seedOwnerAt(todayStart), createdAt: todayStart });
     const project = env.PROJECT_STORE.get(env.PROJECT_STORE.idFromName(projectId));
-    const draft = { title: 'Pay the rent', notes: null, dueDate: null, idempotencyKey: null };
+    const draft = { title: 'Pay the rent', notes: null, dueDate: null, idempotencyKey: null, recurrence: null };
     const added = await project.addTasks({
       openTasksMax: PROJECT_OPEN_TASKS_MAX,
       actor: OWNER_ACTOR,
@@ -108,7 +109,7 @@ describe('the nightly aggregates', () => {
       actor: agentActor('claude-code'),
       drafts: [{ ...draft, title: 'Draft the report' }],
     });
-    await project.completeTasks({ actor: OWNER_ACTOR, numbers: [added.value[0]!.task.number], note: null });
+    await project.completeTasks({ actor: OWNER_ACTOR, numbers: [added.value[0]!.task.number], note: null, today: TODAY });
     await runMetricsNightly({ scheduledTime: todayStart + MILLISECONDS_PER_DAY + 3 * MILLISECONDS_PER_HOUR, env: nightlyEnv('on') });
     const day = utcDayOf(todayStart);
     const { results } = await env.DIRECTORY.prepare('SELECT metric, dimension, count FROM metrics_daily WHERE day = ?')

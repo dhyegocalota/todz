@@ -1,0 +1,31 @@
+---
+title: Adicionar muitas tarefas
+description: Cole uma lista para adicionar várias tarefas de uma vez, pelo app ou por um agente.
+---
+
+Adicione uma lista inteira de uma vez, em vez de uma tarefa por vez.
+
+## No app
+
+Digite ou cole várias linhas na adição rápida: na barra de menus, ou com ⌘N na janela. Cada linha não vazia vira uma tarefa, e os marcadores de lista são removidos: `-`, `*`, `1.` e `[ ]`. Uma prévia diz quantas tarefas serão adicionadas, como "Adicionar 5 tarefas".
+
+Quando mais de um workspace está visível, uma etapa de destino (workspace › projeto) vem primeiro, já preenchida com sua última escolha, então Return confirma.
+
+## Limites
+
+Uma adição aceita no máximo 50 tarefas. Cada tarefa conta como uma gravação para o [uso justo](/pt-br/fair-use), e o limite de tarefas abertas vale para o lote inteiro: um lote que o ultrapassaria não adiciona nada.
+
+## Para agentes
+
+Chame `add` com `tasks`, uma lista de até 50 tarefas, e dê a cada uma uma `idempotency_key` para que uma nova tentativa seja segura.
+
+```json
+{
+  "tasks": [
+    { "title": "Book the venue", "idempotency_key": "launch-1" },
+    { "title": "Send the invitations", "idempotency_key": "launch-2" }
+  ]
+}
+```
+
+Todos os argumentos estão em [Ferramentas MCP](/pt-br/mcp-tools).

@@ -173,7 +173,7 @@ describe('the project an owner grant names', () => {
     },
   );
 
-  test('a move cannot land in a project of another owner', async () => {
+  test('a move cannot land in a project of another owner, which answers as unknown', async () => {
     const { client, projectId } = await connectedOwner();
     const strangerProjectId = await seedProject({ ownerId: await seedOwner() });
     await callTool({ client, name: McpToolName.Add, args: { project: projectId, tasks: [{ title: 'Stay' }] } });
@@ -182,7 +182,7 @@ describe('the project an owner grant names', () => {
       name: McpToolName.Move,
       args: { project: projectId, id: 'T-1', destination: strangerProjectId },
     });
-    expect(answer).toEqual({ text: MCP_COPY.projectNotInWorkspace, isError: true });
+    expect(answer).toEqual({ text: MCP_COPY.accountNotFound, isError: true });
     expect((await callTool({ client, name: McpToolName.List, args: { project: projectId } })).text).toContain('Stay');
   });
 

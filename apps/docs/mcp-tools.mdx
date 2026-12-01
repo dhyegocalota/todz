@@ -9,7 +9,7 @@ An MCP client connects to the todz server with OAuth only: add the URL to your c
 - An **owner scope** holds the whole account: its workspaces, its projects and every task, so one connection exposes everything the app can do. It is never preselected on the consent screen, and you disconnect it in **Settings** › **Connected apps**. It reaches no other account.
 - A **selection** holds the workspaces and projects you ticked, and every project of a ticked workspace, new ones included. It gets the task tools and the workspaces tool, which lists only what it covers, and none of the tools that create, rename or delete a workspace or a project, or change settings. You can narrow a selection in **Settings** › **Connected apps**.
 
-On an owner scope and on a selection every task tool takes a required `project` argument: the id of the project it works on, from `workspaces`. There is no default project. A project of another account, or outside a selection, answers exactly like a project that does not exist, and a move needs both projects inside the selection and in one workspace. A project scope has no `project` argument, except that `move` takes the destination there.
+On an owner scope and on a selection every task tool takes a required `project` argument: the id of the project it works on, from `workspaces`. There is no default project. A project of another account, or outside a selection, answers exactly like a project that does not exist. A project scope moves inside the workspace of its project, an owner scope moves to any project of the account, and a selection moves to any project it covers, across workspaces, with both ends inside the selection. A project scope has no `project` argument, except that `move` takes the destination there.
 
 Every delete asks for a `confirm` argument holding the current name (a task's current title); when it differs, nothing is deleted.
 
@@ -36,6 +36,7 @@ Add one or more tasks. Give each an idempotency_key to make a retry safe.
 | `title`           | text           | Short title.                                                                 |
 | `notes`           | text or null   | Markdown notes.                                                              |
 | `due_date`        | text or null   | Calendar date, YYYY-MM-DD.                                                   |
+| `recurrence`      | object or null | How the task repeats, or null: daily, weekdays, weekly with days (monday to sunday), monthly with day (1 to 31), or every_n_days with interval (1 to 365). See [Recurring tasks](/recurring-tasks). |
 | `idempotency_key` | text or null   | Any string unique to this task; repeating it returns the task already added. |
 
 ## list
@@ -56,7 +57,7 @@ List tasks by state, due window and text, in manual order (done: newest first).
 
 **Scope:** project scope and owner scope.
 
-Show one task with its state, due date and notes.
+Show one task with its state, due date, recurrence and notes.
 
 | Argument  | Type   | Description                                                                  |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -78,7 +79,7 @@ Show what happened to a task, oldest first: who did what and when.
 
 **Scope:** project scope and owner scope.
 
-Change a task's title, notes, due date or place in the order. null clears notes or the due date.
+Change a task's title, notes, due date, recurrence or place in the order. null clears notes, the due date or the recurrence.
 
 | Argument    | Type           | Description                                                                |
 | ----------- | -------------- | -------------------------------------------------------------------------- |
@@ -87,6 +88,7 @@ Change a task's title, notes, due date or place in the order. null clears notes 
 | `title`     | text           | Short title.                                                               |
 | `notes`     | text or null   | Markdown notes.                                                            |
 | `due_date`  | text or null   | Calendar date, YYYY-MM-DD.                                                 |
+| `recurrence` | object or null | How the task repeats, or null: daily, weekdays, weekly with days (monday to sunday), monthly with day (1 to 31), or every_n_days with interval (1 to 365). See [Recurring tasks](/recurring-tasks). |
 | `placement` | object         | Where to move the task: `first`, `last`, or `before` or `after` an anchor. |
 | `kind`      | text           | Inside `placement`: `first`, `last`, `before` or `after`.                  |
 | `anchor`    | text           | Inside `placement`, with `before` and `after`: the id of the other task.   |
@@ -95,7 +97,7 @@ Change a task's title, notes, due date or place in the order. null clears notes 
 
 **Scope:** project scope and owner scope.
 
-Complete one or more tasks, with an optional note of what was done.
+Complete one or more tasks, with an optional note of what was done. A recurring task gets its next occurrence, which the answer names.
 
 | Argument  | Type           | Description                                                                  |
 | --------- | -------------- | ---------------------------------------------------------------------------- |
@@ -107,7 +109,7 @@ Complete one or more tasks, with an optional note of what was done.
 
 **Scope:** project scope and owner scope.
 
-Reopen one or more done tasks.
+Reopen one or more done tasks. Reopening a recurring task takes back its next occurrence while that one is untouched.
 
 | Argument  | Type           | Description                                                                  |
 | --------- | -------------- | ---------------------------------------------------------------------------- |
@@ -130,7 +132,7 @@ Delete a task for good. Give its current title as confirm; nothing is deleted wh
 
 **Scope:** project scope and owner scope.
 
-Move a task to another project of the same workspace. The task gets a new id there. Find project ids with projects. The owner's Mac shows the move after its next update.
+Move a task to another project: of its own workspace on a project connection, of any workspace the connection reaches otherwise. The task gets a new id there and keeps its notes, due date and recurrence. Find project ids with projects or workspaces. The owner's Mac shows the move after its next update.
 
 | Argument      | Type   | Description                                                                                         |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |
