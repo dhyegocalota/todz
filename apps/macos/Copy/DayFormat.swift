@@ -1,6 +1,8 @@
 import Foundation
 import TodzKit
 
+private let timeReferenceDay = CalendarDate(year: 2001, month: 1, day: 1)
+
 enum DayFormat {
     static func full(day: CalendarDate, timeZone: TimeZone) -> String {
         day.start(in: timeZone).formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: Localized.locale, timeZone: timeZone))
@@ -15,5 +17,9 @@ enum DayFormat {
 
     static func moment(instant: Date, timeZone: TimeZone) -> String {
         instant.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Localized.locale, timeZone: timeZone))
+    }
+
+    static func time(_ wallTime: WallTime) -> String {
+        wallTime.date(on: timeReferenceDay, in: .gmt).formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Localized.locale, timeZone: .gmt))
     }
 }

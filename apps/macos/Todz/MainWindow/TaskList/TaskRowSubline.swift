@@ -3,6 +3,7 @@ import TodzKit
 
 struct TaskRowSubline: View {
     let details: TaskRowDetails
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         HStack {
@@ -10,14 +11,17 @@ struct TaskRowSubline: View {
                 Text(projectTag)
                     .background(.fill.quaternary)
             }
-            if let dueDate = details.dueDate {
-                DueLabel(dueDate: dueDate)
+            if let phrase = details.phrase(today: model.today, wallTime: model.wallTime) {
+                DueLabel(phrase: phrase)
+            }
+            if details.hasReminders {
+                ReminderGlyph()
             }
             if let actor = details.actor {
                 Text(actor)
             }
         }
-        .font(.subheadline)
+        .font(.callout)
         .foregroundStyle(.secondary)
         .lineLimit(1)
         .truncationMode(.tail)

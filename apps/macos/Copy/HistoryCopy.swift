@@ -16,6 +16,8 @@ enum HistoryCopy {
         case .title: Localized.text("You changed the title")
         case .notes: Localized.text("You changed the notes")
         case .dueDate: Localized.text("You changed the due date")
+        case .dueTime: Localized.text("You changed the due time")
+        case .reminders: Localized.text("You changed the reminders")
         case .order: ownerMoved
         }
     }
@@ -25,6 +27,8 @@ enum HistoryCopy {
         case .title: Localized.text("Changed the title via \(client)")
         case .notes: Localized.text("Changed the notes via \(client)")
         case .dueDate: Localized.text("Changed the due date via \(client)")
+        case .dueTime: Localized.text("Changed the due time via \(client)")
+        case .reminders: Localized.text("Changed the reminders via \(client)")
         case .order: agentMoved(client: client)
         }
     }

@@ -23,12 +23,22 @@ struct WidgetTaskRow: View {
                     Spacer()
                     if let overdueText {
                         Text(overdueText)
-                            .font(.subheadline)
+                            .font(.callout)
                             .foregroundStyle(.red)
+                    }
+                    if let timeText {
+                        Text(timeText)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+                    if showsReminder {
+                        WidgetReminderGlyph()
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
                     }
                     if let tagText {
                         Text(tagText)
-                            .font(.subheadline)
+                            .font(.callout)
                             .foregroundStyle(.secondary)
                             .background(.fill.quaternary)
                     }
@@ -41,20 +51,34 @@ struct WidgetTaskRow: View {
         }
     }
 
+    private var isOpen: Bool {
+        !task.isDone
+    }
+
     private var overdueText: String? {
-        let showsOverdue = !task.isDone && task.isOverdue
+        let showsOverdue = isOpen && widgetDay.isOverdue(task)
         guard showsOverdue else { return nil }
         return widgetDay.dueText(of: task)
     }
 
+    private var timeText: String? {
+        guard isOpen, overdueText == nil, let dueTime = task.dueTime else { return nil }
+        return DayFormat.time(dueTime)
+    }
+
+    private var showsReminder: Bool {
+        isOpen && task.hasReminders
+    }
+
     private var tagText: String? {
-        let showsProjectTag = showsTag && !task.isDone && overdueText == nil
+        let showsProjectTag = showsTag && isOpen && overdueText == nil
         guard showsProjectTag else { return nil }
         return task.projectName
     }
 
     private var accessibilityValue: String {
         let state = task.isDone ? AccessibilityCopy.rowValueDone : AccessibilityCopy.rowValueOpen
-        return [state, overdueText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
+        let reminderText = showsReminder ? ReminderChipCopy.reminderSet : nil
+        return [state, overdueText, timeText, reminderText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

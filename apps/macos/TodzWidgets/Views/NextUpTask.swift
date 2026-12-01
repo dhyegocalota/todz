@@ -24,9 +24,14 @@ struct NextUpTask: View {
                     .lineLimit(titleLineLimit)
                     .truncationMode(.tail)
                 if let dueLine {
-                    Text(dueLine)
-                        .font(.subheadline)
-                        .foregroundStyle(task.isOverdue ? Color.red : Color.secondary)
+                    HStack {
+                        Text(dueLine)
+                        if task.hasReminders {
+                            WidgetReminderGlyph()
+                        }
+                    }
+                    .font(.callout)
+                    .foregroundStyle(widgetDay.isOverdue(task) ? Color.red : Color.secondary)
                 }
                 if task.isProjectTagShown {
                     Text(task.projectName)

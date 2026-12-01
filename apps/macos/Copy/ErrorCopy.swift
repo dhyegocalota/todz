@@ -14,6 +14,8 @@ enum ErrorCopy {
     static var nameEmpty: String { Localized.text("Add a name.") }
     static var nameTooLong: String { Localized.text("Names can be up to \(TaskLimits.nameMaxLength.formatted(.number.locale(Localized.locale))) characters.") }
     static var dueDateInvalid: String { Localized.text("That date isn't valid.") }
+    static var dueTimeInvalid: String { Localized.text("That time isn't valid.") }
+    static var remindersInvalid: String { Localized.text("Those reminders don't fit this due date.") }
     static var inboxIsFixed: String { Localized.text("The Inbox can't be renamed or deleted.") }
     static var taskGone: String { Localized.text("This task is no longer available.") }
     static var taskChangedBeforeDelete: String { Localized.text("This task changed before it could be deleted, so it was kept. Check it, then delete it again.") }

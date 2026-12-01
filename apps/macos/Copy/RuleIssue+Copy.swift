@@ -9,6 +9,8 @@ extension RuleIssue {
         case .nameEmpty: ErrorCopy.nameEmpty
         case .nameTooLong: ErrorCopy.nameTooLong
         case .dueDateInvalid: ErrorCopy.dueDateInvalid
+        case .dueTimeInvalid: ErrorCopy.dueTimeInvalid
+        case .remindersInvalid: ErrorCopy.remindersInvalid
         case .completionNoteTooLong, .batchEmpty, .batchTooLarge, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
             .nothingToUpdate, .placementAnchorInvalid, .searchTextTooLong, .limitInvalid, .titleInvalid, .notesInvalid,
             .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch:

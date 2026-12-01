@@ -7,27 +7,46 @@ private let tagSeparator = " · "
 struct TaskRowDetails {
     let projectTag: String?
     let dueDate: CalendarDate?
+    let dueTime: WallTime?
+    let isDueDayShown: Bool
+    let hasReminders: Bool
     let actor: String?
 
     init(task: BoardTask, item: SidebarItem, today: CalendarDate) {
         projectTag = Self.tag(workspaceName: task.workspaceName, projectName: item.isCrossProject ? task.project.name : nil)
-        dueDate = Self.shownDueDate(task.task.dueDate, item: item, today: today)
+        dueDate = task.task.dueDate
+        dueTime = task.task.dueTime
+        isDueDayShown = Self.isDayShown(task.task.dueDate, item: item, today: today)
+        hasReminders = !task.task.reminders.isEmpty
         actor = Self.agentLine(task: task)
     }
 
     init(pendingTask: PendingTask, projectName: String?, workspaceName: String?, item: SidebarItem, today: CalendarDate) {
         projectTag = Self.tag(workspaceName: workspaceName, projectName: item.isCrossProject ? projectName : nil)
-        dueDate = Self.shownDueDate(pendingTask.dueDate, item: item, today: today)
+        dueDate = pendingTask.dueDate
+        dueTime = nil
+        isDueDayShown = Self.isDayShown(pendingTask.dueDate, item: item, today: today)
+        hasReminders = false
         actor = nil
     }
 
-    var isEmpty: Bool {
-        projectTag == nil && dueDate == nil && actor == nil
+    var isDueShown: Bool {
+        dueDate != nil && (isDueDayShown || dueTime != nil)
     }
 
-    @MainActor func spokenValue(state: String, today: CalendarDate, timeZone: TimeZone) -> String {
-        let dueText = dueDate.map { DueLabel.text(dueDate: $0, today: today, timeZone: timeZone) }
-        return [state, projectTag, dueText, actor].compactMap { $0 }.joined(separator: spokenSeparator)
+    var isEmpty: Bool {
+        projectTag == nil && !isDueShown && !hasReminders && actor == nil
+    }
+
+    func phrase(today: CalendarDate, wallTime: WallTime) -> DuePhrase? {
+        guard isDueShown, let dueDate else { return nil }
+        return DuePhrase(dueDate: dueDate, dueTime: dueTime, today: today, wallTime: wallTime, isDayShown: isDueDayShown)
+    }
+
+    @MainActor func spokenValue(state: String, today: CalendarDate, wallTime: WallTime) -> String {
+        let dueText = phrase(today: today, wallTime: wallTime).map(TaskRowCopy.due)
+        let reminderText = hasReminders ? ReminderChipCopy.reminderSet : nil
+        return [state, projectTag, dueText, reminderText, actor].compactMap { $0 }.joined(separator: spokenSeparator)
     }
 
     private static func tag(workspaceName: String?, projectName: String?) -> String? {
@@ -36,12 +55,11 @@ struct TaskRowDetails {
         return parts.joined(separator: tagSeparator)
     }
 
-    private static func shownDueDate(_ dueDate: CalendarDate?, item: SidebarItem, today: CalendarDate) -> CalendarDate? {
-        guard let dueDate else { return nil }
+    private static func isDayShown(_ dueDate: CalendarDate?, item: SidebarItem, today: CalendarDate) -> Bool {
+        guard let dueDate else { return false }
         let isSaidByTheGroupHeader = item == .upcoming
         let isSaidByTheView = item == .today && dueDate == today
-        guard !isSaidByTheGroupHeader, !isSaidByTheView else { return nil }
-        return dueDate
+        return !isSaidByTheGroupHeader && !isSaidByTheView
     }
 
     private static func agentLine(task: BoardTask) -> String? {

@@ -17,8 +17,14 @@ struct TodayTimelineProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
         let current = TodayEntry(date: .now, snapshot: storedSnapshot())
         let midnight = current.nextMidnight.map { TodayEntry(date: $0, snapshot: current.snapshot) }
-        let entries = [current] + [midnight].compactMap(\.self)
+        let entries = [current] + overdueEntries(of: current) + [midnight].compactMap(\.self)
         completion(Timeline(entries: entries, policy: .never))
+    }
+
+    private func overdueEntries(of current: TodayEntry) -> [TodayEntry] {
+        guard let snapshot = current.snapshot, let widgetDay = current.widgetDay else { return [] }
+        let moments = WidgetTimelineMoments.of(snapshot: snapshot, after: current.date, timeZone: widgetDay.timeZone)
+        return moments.map { TodayEntry(date: $0, snapshot: snapshot) }
     }
 
     private func storedSnapshot() -> WidgetSnapshot? {

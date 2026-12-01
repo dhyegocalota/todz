@@ -13,7 +13,11 @@ struct TaskProperties: View {
             }
             GridRow {
                 label(InspectorCopy.due)
-                DueDatePicker(task: task)
+                HStack {
+                    DueDatePicker(task: task)
+                    DueTimeChip(task: task)
+                    ReminderChip(task: task)
+                }
             }
             GridRow {
                 label(InspectorCopy.added)

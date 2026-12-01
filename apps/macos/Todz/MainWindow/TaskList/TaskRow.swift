@@ -23,7 +23,7 @@ struct TaskRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
-        .accessibilityValue(details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone))
+        .accessibilityValue(details.spokenValue(state: spokenState, today: model.today, wallTime: model.wallTime))
         .accessibilityActions {
             Button(task.isDone ? MainWindowCopy.markNotDone : MainWindowCopy.markDone) {
                 windowState.toggleDone(task: task.key, item: item, model: model)

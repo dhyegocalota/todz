@@ -9,7 +9,7 @@ struct DueDatePicker: View {
     var body: some View {
         Button(action: open) {
             if let dueDate = task.task.dueDate {
-                DueLabel(dueDate: dueDate)
+                DueLabel(phrase: DuePhrase(dueDate: dueDate, dueTime: nil, today: model.today, wallTime: model.wallTime, isDayShown: true))
             }
             if task.task.dueDate == nil {
                 Text(InspectorCopy.noDueDate)

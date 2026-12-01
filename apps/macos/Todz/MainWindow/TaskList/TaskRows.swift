@@ -59,7 +59,9 @@ struct TaskRows: View {
                 return .handled
             }
             .contextMenu(forSelectionType: TaskKey.self) { keys in
-                if let key = keys.first {
+                if let key = keys.first, let boardTask = model.boardTask(key) {
+                    TaskScheduleMenus(task: boardTask, model: model)
+                    Divider()
                     Button(MainWindowCopy.deleteTask) { windowState.requestDeletion(task: key, model: model) }
                 }
             } primaryAction: { keys in

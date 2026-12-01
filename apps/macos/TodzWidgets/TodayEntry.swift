@@ -10,7 +10,7 @@ struct TodayEntry: TimelineEntry {
 
     var widgetDay: WidgetDay? {
         guard let snapshot, let timeZone = TimeZone(identifier: snapshot.timeZoneIdentifier) else { return nil }
-        return WidgetDay(day: CalendarDate.today(in: timeZone, at: date), timeZone: timeZone)
+        return WidgetDay(day: CalendarDate.today(in: timeZone, at: date), wallTime: WallTime.now(in: timeZone, at: date), timeZone: timeZone)
     }
 
     var showsDayTemperature: Bool {
