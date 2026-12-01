@@ -189,7 +189,9 @@ private extension TaskRecord {
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
         case let .dueDate(dueDate):
             revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
-        case .placement, .recurrence:
+        case let .recurrence(recurrence):
+            revised(title: title, notes: notes, dueDate: dueDate, state: state, orderKey: orderKey, completedAt: completedAt, recurrence: recurrence)
+        case .placement:
             self
         }
     }
