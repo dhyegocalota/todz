@@ -2,7 +2,7 @@ import { Language } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { adminSignInMail } from '../src/emails/admin-sign-in-mail';
 
-const SUBJECT = 'Sign in to the todz admin';
+const SUBJECT = '482913 is your todz admin sign-in code';
 const ADMIN_ADDRESS = 'admin@todz.test';
 const ORIGIN = 'https://todz.app';
 const LINK = 'https://todz.app/admin/sign-in#token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';

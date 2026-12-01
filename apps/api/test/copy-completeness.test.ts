@@ -29,6 +29,8 @@ const SAMPLE_HOST = 'example.com';
 const SAMPLE_HOLDINGS = 'Workspace › Project';
 const SAMPLE_URL = 'https://docs.todz.app/self-host';
 const SAMPLE_QUEUE_URL = 'https://todz.app/cloud-queue?token=x';
+const SAMPLE_CODE = '482913';
+const CODE_MAIL_SAMPLES = { subjectOf: SAMPLE_CODE };
 const BROKEN_TEXT_PATTERNS = ['undefined', '[object Object]', 'NaN', 'null'];
 const NO_SAMPLES: Record<string, unknown> = {};
 
@@ -139,10 +141,20 @@ const COPY_MODULES: CopyModule[] = [
     samples: { moreTasks: 3 },
     untranslatable: untranslatableOf({ everywhere: ['lineSeparator', 'workspaceSeparator'] }),
   },
-  { name: 'sign-in email', byLanguage: SIGN_IN_EMAIL_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
+  { name: 'sign-in email', byLanguage: SIGN_IN_EMAIL_COPY_BY_LANGUAGE, samples: CODE_MAIL_SAMPLES, untranslatable: untranslatableOf({}) },
   { name: 'welcome email', byLanguage: WELCOME_EMAIL_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
-  { name: 'admin sign-in email', byLanguage: ADMIN_SIGN_IN_EMAIL_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
-  { name: 'OAuth sign-in email', byLanguage: OAUTH_SIGN_IN_EMAIL_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
+  {
+    name: 'admin sign-in email',
+    byLanguage: ADMIN_SIGN_IN_EMAIL_COPY_BY_LANGUAGE,
+    samples: CODE_MAIL_SAMPLES,
+    untranslatable: untranslatableOf({}),
+  },
+  {
+    name: 'OAuth sign-in email',
+    byLanguage: OAUTH_SIGN_IN_EMAIL_COPY_BY_LANGUAGE,
+    samples: CODE_MAIL_SAMPLES,
+    untranslatable: untranslatableOf({}),
+  },
   { name: 'day email', byLanguage: DAY_EMAIL_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
   { name: 'empty day email', byLanguage: DAY_EMAIL_EMPTY_COPY_BY_LANGUAGE, untranslatable: untranslatableOf({}) },
 ];

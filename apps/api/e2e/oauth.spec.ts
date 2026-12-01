@@ -31,6 +31,8 @@ const OWNER_BOX = 'input[name="choice"][value="owner"]';
 const PROJECT_BOXES = 'input[name="choice"][value^="project:"]';
 const WORKSPACE_BOXES = 'input[name="choice"][value^="workspace:"]';
 const GROUP = '[data-consent-group]';
+const CHOOSE_CARD = 'Choose workspaces and projects';
+const PICKER = '[data-consent-picker]';
 
 type MailedMessage = { to: string; text: string };
 type Tokens = { access_token: string; refresh_token: string; scope: string };
@@ -48,12 +50,14 @@ const chooseFirstProject: Choose = { name: 'consent-project', run: expandedFirst
 const chooseTwoProjects: Choose = { name: 'consent-selection', run: expandedProjectOfEachWorkspace };
 
 async function expandedFirstProject(page: Page): Promise<void> {
+  await page.getByRole('button', { name: CHOOSE_CARD }).click();
   await page.locator(GROUP).first().getByRole('button', { name: 'Show projects' }).click();
   await page.locator(PROJECT_BOXES).first().check();
 }
 
 async function expandedProjectOfEachWorkspace(page: Page): Promise<void> {
   const groups = page.locator(GROUP);
+  await page.getByRole('button', { name: CHOOSE_CARD }).click();
   await expect(groups).toHaveCount(2);
   await groups.nth(0).getByRole('button', { name: 'Show projects' }).click();
   await groups.nth(1).getByRole('button', { name: 'Show projects' }).click();
@@ -405,24 +409,87 @@ test('the consent tree expands, selects everything and keeps a live summary', as
 
   const summary = page.locator('[data-consent-summary]');
   const groups = page.locator(GROUP);
+  const choose = page.getByRole('button', { name: CHOOSE_CARD });
+  const selectAll = page.getByLabel('Select all workspaces');
   await expect(groups).toHaveCount(3);
   await expect(summary).toHaveText('Nothing selected yet');
+  await expect(summary).toHaveAttribute('data-state', 'none');
+  await expect(page.locator(PICKER)).toBeHidden();
+  await snapshot({ page, name: 'consent-cards' });
+  await choose.click();
+  await expect(choose).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator(PICKER)).toBeVisible();
   await expect(groups.first().locator(PROJECT_BOXES).first()).toBeHidden();
   await groups.first().getByRole('button', { name: 'Show projects' }).click();
   await expect(groups.first().locator(PROJECT_BOXES).first()).toBeVisible();
   await groups.first().locator(PROJECT_BOXES).first().check();
   await expect(summary).toHaveText('1 project');
+  await expect(summary).toHaveAttribute('data-state', 'selection');
+  await expect(groups.first().locator(WORKSPACE_BOXES)).toHaveJSProperty('indeterminate', true);
+  await expect(groups.first().locator(WORKSPACE_BOXES)).not.toBeChecked();
+  await expect(selectAll).toHaveJSProperty('indeterminate', true);
   await groups.nth(1).locator(WORKSPACE_BOXES).check();
   await expect(summary).toHaveText('1 workspace and 1 project');
-  await page.getByLabel('Select all workspaces').check();
+  await expect(groups.nth(1).locator(WORKSPACE_BOXES)).toHaveJSProperty('indeterminate', false);
+  await selectAll.check();
   await expect(summary).toHaveText('3 workspaces');
+  await expect(selectAll).toHaveJSProperty('indeterminate', false);
   await expect(page.locator(WORKSPACE_BOXES)).toHaveCount(3);
   await snapshot({ page, name: 'consent-tree' });
   await groups.first().getByRole('button', { name: 'Hide projects' }).click();
   await expect(groups.first().locator(PROJECT_BOXES).first()).toBeHidden();
   await page.locator(OWNER_BOX).check();
   await expect(summary).toHaveText('Your whole account');
+  await expect(summary).toHaveAttribute('data-state', 'account');
+  await expect(choose).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator(PICKER)).toBeHidden();
   await expect(page.locator(WORKSPACE_BOXES).first()).not.toBeChecked();
+  await choose.click();
+  await expect(page.locator(OWNER_BOX)).not.toBeChecked();
+  await expect(summary).toHaveText('Nothing selected yet');
+  await context.close();
+  loopback.server.close();
+});
+
+test('ticking every project of a workspace one by one leaves its box partly selected, never the whole workspace', async ({
+  browser,
+  request,
+}) => {
+  const context = await browserContextOf(browser);
+  const loopback = await loopbackListener();
+  const connection = {
+    page: await context.newPage(),
+    request,
+    address: `oauth-${crypto.randomUUID()}@example.com`,
+    redirectUri: loopback.redirectUri,
+    landingUri: loopback.redirectUri,
+  };
+  const owner = await connect({ connection, choose: chooseOwner });
+  await createWorkspace({ request, token: owner.tokens.access_token });
+  const clientId = await registerClient({ request, redirectUri: loopback.redirectUri });
+  const { page } = connection;
+  await signIn({
+    page,
+    address: connection.address,
+    authorizeUrl: authorizeUrlOf({ clientId, challenge: pkcePair().challenge, redirectUri: loopback.redirectUri }),
+  });
+
+  const group = page.locator(GROUP).first();
+  await page.getByRole('button', { name: CHOOSE_CARD }).click();
+  await group.getByRole('button', { name: 'Show projects' }).click();
+  const projectBoxes = group.locator(PROJECT_BOXES);
+  const projectCount = await projectBoxes.count();
+  await Array.from({ length: projectCount }, (_, index) => index).reduce(
+    (previous, index) => previous.then(() => projectBoxes.nth(index).check()),
+    Promise.resolve(),
+  );
+
+  await expect(group.locator(WORKSPACE_BOXES)).not.toBeChecked();
+  await expect(group.locator(WORKSPACE_BOXES)).toHaveJSProperty('indeterminate', true);
+  const posted = await consentFieldsOf(page);
+  expect(posted.filter(([name]) => name === 'choice').map(([, value]) => value.split(':')[0])).toEqual(
+    Array.from({ length: projectCount }, () => 'project'),
+  );
   await context.close();
   loopback.server.close();
 });

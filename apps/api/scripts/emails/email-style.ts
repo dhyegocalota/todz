@@ -86,13 +86,27 @@ export const BUTTON_STYLE: CSSProperties = {
   padding: '14px 32px',
   textDecoration: 'none',
 };
+export const CODE_LINE_STYLE: CSSProperties = {
+  color: MUTED_TEXT_COLOR,
+  fontSize: '15px',
+  lineHeight: '22px',
+  margin: '0 0 8px',
+  textAlign: 'center',
+};
 export const CODE_STYLE: CSSProperties = {
   color: TEXT_COLOR,
+  display: 'block',
   fontFamily: EMAIL_MONOSPACE_STACK,
   fontSize: '34px',
   fontWeight: 700,
   letterSpacing: '10px',
   lineHeight: '44px',
+  marginTop: '8px',
+};
+export const CODE_NOTE_STYLE: CSSProperties = {
+  color: MUTED_TEXT_COLOR,
+  fontSize: '14px',
+  lineHeight: '22px',
   margin: '0 0 24px',
   textAlign: 'center',
 };

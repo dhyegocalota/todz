@@ -9,14 +9,15 @@ import { SIGN_IN_EMAIL_COPY_CHINESE } from './sign-in-email-copy-chinese';
 import { SIGN_IN_EMAIL_COPY_ARABIC } from './sign-in-email-copy-arabic';
 import { SIGN_IN_EMAIL_COPY_HINDI } from './sign-in-email-copy-hindi';
 export const SIGN_IN_EMAIL_COPY = {
-  subject: 'Your todz sign-in link',
+  subjectOf: (code: string) => `${code} is your todz sign-in code`,
   preview: 'Your link to sign in to todz',
   heading: 'Sign in to todz',
   intro: 'Tap the button to open todz on the Mac that asked for it. The link works once and expires soon.',
   action: 'Sign in to todz',
   fallback: 'Button not working? Paste this link into your browser:',
   footer: "If you didn't ask for this, ignore this email.",
-  codeLabel: 'Or enter this code where you asked for the link. It works once and expires with the link.',
+  codeLead: 'Your sign-in code is',
+  codeNote: 'Enter it where you asked for the link. It works once and expires with the link.',
 };
 
 export type SignInEmailCopy = typeof SIGN_IN_EMAIL_COPY;
