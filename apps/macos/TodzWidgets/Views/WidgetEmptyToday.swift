@@ -1,13 +1,20 @@
 import SwiftUI
 
+private let emptySymbol = "sun.max"
+
 struct WidgetEmptyToday: View {
     var body: some View {
         VStack {
-            Text(MainWindowCopy.todayEmptyTitle)
-            Text(MainWindowCopy.todayEmptyBody)
-                .font(.subheadline)
+            Image(systemName: emptySymbol)
+                .font(.title2)
+                .foregroundStyle(Color.accentColor)
+                .widgetAccentable()
+            Text(WidgetCopy.clearDay)
+                .font(.headline)
+            Text(WidgetCopy.clearDayBody)
+                .font(.callout)
+                .foregroundStyle(.secondary)
         }
-        .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

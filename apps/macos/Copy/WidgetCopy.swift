@@ -4,6 +4,8 @@ enum WidgetCopy {
     static var nextUp: String { Localized.text("Next up") }
     static var dueToday: String { Localized.text("Due today") }
     static var allDone: String { Localized.text("All done for today") }
+    static var clearDay: String { Localized.text("A clear day") }
+    static var clearDayBody: String { Localized.text("Add a task in todz, or ask an agent to plan your day.") }
     static var noSnapshot: String { Localized.text("Open todz to see what's due today.") }
     static var ringName: String { Localized.text("Today's Progress") }
     static var ringDescription: String { Localized.text("How much of today is done.") }

@@ -6,21 +6,30 @@ struct TaskRow: View {
     let item: SidebarItem
     @Environment(AppModel.self) private var model
     @Environment(MainWindowState.self) private var windowState
+    @State private var isHovered = false
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        HStack(alignment: .firstTextBaseline, spacing: ComfortMetrics.Spacing.small) {
             TaskCheckbox(task: task, item: item)
             VStack(alignment: .leading) {
                 TaskRowTitle(title: task.task.title, isDone: task.isDone)
+                    .font(.title3)
                 if !details.isEmpty {
                     TaskRowSubline(details: details)
                 }
             }
             Spacer()
             Text(TaskRowCopy.shortId(number: task.task.number))
+                .font(.callout)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
+        .padding(.horizontal, ComfortMetrics.Spacing.medium)
+        .padding(.vertical, ComfortMetrics.Spacing.small)
+        .frame(minHeight: ComfortMetrics.RowHeight.windowRow)
+        .rowHighlight(isHovered: isHovered && !isSelected)
+        .onHover { isHovered = $0 }
+        .help(task.task.title)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
         .accessibilityValue(details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone))
@@ -41,6 +50,10 @@ struct TaskRow: View {
 
     private var details: TaskRowDetails {
         TaskRowDetails(task: task, item: item, today: model.today)
+    }
+
+    private var isSelected: Bool {
+        model.selectedTask == task.key
     }
 
     private var spokenState: String {

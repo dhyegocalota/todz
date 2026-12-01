@@ -14,7 +14,7 @@ struct MenuBarRowMetaLine: View {
             HStack { parts }
             VStack(alignment: .leading) { parts }
         }
-        .font(.subheadline)
+        .font(.callout)
         .foregroundStyle(.secondary)
         .lineLimit(1)
         .truncationMode(.tail)
@@ -40,7 +40,6 @@ extension MenuBarRowMeta {
 
     @MainActor func spokenValue(state: String, today: CalendarDate, timeZone: TimeZone) -> String {
         let overdueText = overdue.map { DueLabel.text(dueDate: $0, today: today, timeZone: timeZone) }
-        let agentLine = agentName.map { TaskRowCopy.via(client: $0) }
-        return [state, tag, overdueText, agentLine].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, tag, overdueText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

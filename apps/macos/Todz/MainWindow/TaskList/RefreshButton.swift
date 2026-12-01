@@ -9,7 +9,6 @@ struct RefreshButton: View {
     var body: some View {
         if model.isRefreshing {
             ProgressView()
-                .controlSize(.small)
                 .accessibilityLabel(AccessibilityCopy.refreshing)
         }
         if !model.isRefreshing {
