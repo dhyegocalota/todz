@@ -22,7 +22,9 @@ public struct WallTime: Codable, Sendable, Hashable, Comparable {
     }
 
     public init?(text: String) {
-        return nil
+        guard let match = text.wholeMatch(of: /([01][0-9]|2[0-3]):([0-5][0-9])/) else { return nil }
+        guard let hour = Int(match.1), let minute = Int(match.2) else { return nil }
+        self.init(hour: hour, minute: minute)
     }
 
     public init(from decoder: any Decoder) throws {
