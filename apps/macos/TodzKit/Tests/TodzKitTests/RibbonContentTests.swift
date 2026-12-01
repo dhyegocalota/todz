@@ -9,6 +9,13 @@ private func openTask(_ number: Int, title: String) -> BoardTask {
 }
 
 @Suite struct RibbonContentTests {
+    @Test func anAgentTaskYieldsTheSameRibbonAsAHumanTask() {
+        var record = MutableTask(number: 12, title: "Review PR")
+        record.createdBy = .agent(clientName: "Claude Code")
+        let agentTask = BoardTask(project: inbox, task: record.record)
+        #expect(RibbonContent.of(open: [agentTask]) == RibbonContent.of(open: [openTask(12, title: "Review PR")]))
+    }
+
     @Test func anUnknownTodayIsNoRibbon() {
         #expect(RibbonContent.of(open: nil) == nil)
     }

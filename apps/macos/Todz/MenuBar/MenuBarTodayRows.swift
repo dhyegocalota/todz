@@ -30,7 +30,8 @@ struct MenuBarTodayRows: View {
                     MenuBarDoneToday(tasks: day.doneToday, focus: focus, isExpanded: $isDoneTodayExpanded, navigate: navigate)
                 }
             }
-            .padding(.vertical)
+            .padding(.top)
+            .padding(.bottom, ComfortMetrics.Spacing.medium)
             .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
         }
         .frame(height: min(contentHeight, maximumHeight))

@@ -2,6 +2,8 @@ import SwiftUI
 import TodzKit
 import WidgetKit
 
+private let allDoneSymbol = "checkmark.circle.fill"
+
 struct NextUpView: View {
     let entry: TodayEntry
 
@@ -16,8 +18,9 @@ struct NextUpView: View {
             labeled { todayBody(today, widgetDay: widgetDay) }
         case (.empty, _):
             labeled {
-                Text(MainWindowCopy.todayEmptyTitle)
-                    .foregroundStyle(.secondary)
+                Text(WidgetCopy.clearDay)
+                    .font(.title3)
+                    .fontWeight(.semibold)
             }
         default:
             WidgetPrompt(title: WidgetCopy.nextUp)
@@ -30,7 +33,7 @@ struct NextUpView: View {
     }
 
     private func labeled(@ViewBuilder _ body: () -> some View) -> some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.extraSmall) {
             HStack {
                 WidgetBrandGlyph()
                 Text(WidgetCopy.nextUp)
@@ -39,7 +42,6 @@ struct NextUpView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             body()
-            Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -47,12 +49,17 @@ struct NextUpView: View {
     @ViewBuilder private func todayBody(_ today: WidgetToday, widgetDay: WidgetDay) -> some View {
         switch today.nextUp {
         case let .some(task):
-            NextUpTask(task: task, widgetDay: widgetDay, isWashShown: entry.showsDayTemperature)
+            NextUpTask(task: task, widgetDay: widgetDay, openCount: today.openCount, isWashShown: entry.showsDayTemperature)
         case .none:
+            Image(systemName: allDoneSymbol)
+                .font(.title)
+                .foregroundStyle(Color.accentColor)
+                .widgetAccentable()
             Text(WidgetCopy.allDone)
-                .foregroundStyle(.secondary)
+                .font(.title3)
+                .fontWeight(.semibold)
             Text(MenuBarCopy.doneToday(count: today.doneCount))
-                .font(.subheadline)
+                .font(.callout)
                 .foregroundStyle(.secondary)
                 .todzCountTransition()
                 .invalidatableContent()

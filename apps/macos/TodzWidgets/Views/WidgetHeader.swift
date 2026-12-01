@@ -17,7 +17,7 @@ struct WidgetHeader: View {
             Spacer()
             if let openCount {
                 Text(MenuBarCopy.left(count: openCount))
-                    .font(.subheadline)
+                    .font(.callout)
                     .foregroundStyle(.secondary)
                     .todzCountTransition()
                     .invalidatableContent()

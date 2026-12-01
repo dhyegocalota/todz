@@ -1,6 +1,6 @@
 # Web polish: the OAuth consent page and the code mail
 
-**Status:** In review
+**Status:** Shipped 2026-12-01
 **Tier:** 🟡
 **Owner approval:** approved 2026-12-01, the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW), items 11 and 12
 **ADRs:** [0126](../../adr/0126-a-grant-holds-a-set-of-scopes-chosen-on-a-consent-tree-and-narrowed-in-settings.md), [0127](../../adr/0127-the-sign-in-mail-carries-a-six-digit-code-beside-the-link-and-guesses-are-capped-per-request-and-per-address.md), [0141](../../adr/0141-a-sign-in-mail-names-its-code-in-the-subject-and-once-in-each-part.md)
