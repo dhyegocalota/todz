@@ -10,6 +10,7 @@ struct MenuBarDoneToday: View {
     let focus: FocusState<MenuBarFocus?>.Binding
     @Binding var isExpanded: Bool
     let navigate: (MenuBarDirection) -> Void
+    @State private var isHovered = false
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -33,13 +34,15 @@ struct MenuBarDoneToday: View {
                 Spacer()
                 Image(systemName: isExpanded ? expandedSymbol : collapsedSymbol)
             }
+            .padding(.horizontal, ComfortMetrics.Spacing.medium)
+            .frame(minHeight: ComfortMetrics.RowHeight.strip)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .font(.callout)
         .foregroundStyle(.secondary)
-        .padding(.horizontal, FormMetrics.fieldHorizontalPadding)
-        .padding(.vertical, FormMetrics.fieldVerticalPadding)
-        .overlay { ring }
+        .onHover { isHovered = $0 }
+        .rowHighlight(isHovered: isHovered, isFocused: focus.wrappedValue == .doneToday)
         .padding(.horizontal)
         .focusable()
         .focused(focus, equals: .doneToday)
@@ -54,12 +57,5 @@ struct MenuBarDoneToday: View {
         }
         .accessibilityLabel(MenuBarCopy.doneToday(count: tasks.count))
         .accessibilityValue(isExpanded ? AccessibilityCopy.disclosureExpanded : AccessibilityCopy.disclosureCollapsed)
-    }
-
-    private var ring: some View {
-        RoundedRectangle(cornerRadius: FormMetrics.fieldCornerRadius, style: .continuous)
-            .strokeBorder(Color.accentColor, lineWidth: FormMetrics.focusRingWidth)
-            .opacity(focus.wrappedValue == .doneToday ? 1 : 0)
-            .todzMotion(.focus, value: focus.wrappedValue)
     }
 }

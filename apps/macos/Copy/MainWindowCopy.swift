@@ -41,14 +41,14 @@ enum MainWindowCopy {
     static var loading: String { Localized.text("Loading…") }
     static var tryAgain: String { Localized.text("Try Again") }
     static var dismiss: String { Localized.text("Dismiss") }
-    static var inboxEmptyTitle: String { Localized.text("Inbox is empty") }
-    static var inboxEmptyBody: String { Localized.text("Add a task with ⌘N.") }
-    static var todayEmptyTitle: String { Localized.text("Nothing due today") }
-    static var todayEmptyBody: String { Localized.text("Tasks due today or earlier show up here.") }
-    static var upcomingEmptyTitle: String { Localized.text("Nothing upcoming") }
-    static var upcomingEmptyBody: String { Localized.text("Tasks with a future due date show up here.") }
+    static var inboxEmptyTitle: String { Localized.text("Inbox zero") }
+    static var inboxEmptyBody: String { Localized.text("Tasks from you and your agents land here first.") }
+    static var todayEmptyTitle: String { Localized.text("A clear day") }
+    static var todayEmptyBody: String { Localized.text("Add a task above, or ask an agent to plan your day.") }
+    static var upcomingEmptyTitle: String { Localized.text("Nothing scheduled") }
+    static var upcomingEmptyBody: String { Localized.text("Give a task a due date and it shows up here.") }
     static var doneEmptyTitle: String { Localized.text("Nothing done yet") }
-    static var doneEmptyBody: String { Localized.text("Completed tasks show up here.") }
-    static var projectEmptyTitle: String { Localized.text("No open tasks") }
-    static var projectEmptyBody: String { Localized.text("Add a task with ⌘N.") }
+    static var doneEmptyBody: String { Localized.text("Check a task off and it lands here.") }
+    static var projectEmptyTitle: String { Localized.text("All clear") }
+    static var projectEmptyBody: String { Localized.text("Press ⌘N to add the next task.") }
 }

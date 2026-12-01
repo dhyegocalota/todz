@@ -9,7 +9,7 @@ struct MenuBarUpNext: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text(MenuBarCopy.upNext)
-                .font(.subheadline)
+                .font(.callout.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
             MenuBarRow(task: task, isUpNext: true, focus: focus, navigate: navigate)

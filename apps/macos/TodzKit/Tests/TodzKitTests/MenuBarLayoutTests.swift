@@ -22,4 +22,25 @@ private let glyphInkRight = glyphWidth - MenuBarLayout.glyphTrailingInset
     @Test func theCountRisesHalfAPointToSitOnTheCheckmarkBaseline() {
         #expect(MenuBarLayout.countRise == 0.5)
     }
+
+    @Test func theRibbonPillIsEighteenPointsTallWithSixPointsOfInset() {
+        #expect(MenuBarLayout.ribbonPillHeight == 18)
+        #expect(MenuBarLayout.ribbonPillInset == 6)
+    }
+
+    @Test func theCountPulsePillIsAsTallAsTheRibbonPillWithHalfItsInset() {
+        #expect(MenuBarLayout.countPillInset * 2 == MenuBarLayout.ribbonPillInset)
+    }
+
+    @Test func thePillWidthGrowsWithTheRevealAndKeepsTheInsetOnBothSides() {
+        let textOrigin = MenuBarLayout.textOrigin(glyphWidth: glyphWidth)
+        let closed = MenuBarLayout.ribbonPillWidth(textOrigin: textOrigin, revealedWidth: 0)
+        let open = MenuBarLayout.ribbonPillWidth(textOrigin: textOrigin, revealedWidth: 100)
+        #expect(closed == textOrigin + 2 * MenuBarLayout.ribbonPillInset)
+        #expect(open - closed == 100)
+    }
+
+    @Test func increaseContrastDarkensTheAccentByTwentyPercent() {
+        #expect(MenuBarLayout.increasedContrastDarkening == 0.2)
+    }
 }

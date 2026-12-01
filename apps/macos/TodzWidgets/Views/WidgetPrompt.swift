@@ -15,7 +15,7 @@ struct WidgetPrompt<Accessory: View>: View {
             accessory
             Spacer()
             Text(WidgetCopy.noSnapshot)
-                .font(.subheadline)
+                .font(.callout)
                 .foregroundStyle(.secondary)
             Spacer()
         }

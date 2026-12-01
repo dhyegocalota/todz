@@ -12,7 +12,10 @@ struct WidgetCheckbox: View {
         Button(intent: ToggleTaskIntent(key: key, state: task.isDone ? .open : .done)) {
             Image(systemName: task.isDone ? doneSymbol : openSymbol)
                 .foregroundStyle(task.isDone ? Color.accentColor : Color.secondary)
+                .font(.title3)
                 .todzSymbolTransition()
+                .frame(width: ComfortMetrics.HitTarget.widget, height: ComfortMetrics.HitTarget.widget)
+                .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .invalidatableContent()

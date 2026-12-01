@@ -42,9 +42,9 @@ private func meta(of boardTask: BoardTask, shownWorkspaceCount: Int = 1) -> Menu
         #expect(meta(of: task(dueDate: nil)).overdue == nil)
     }
 
-    @Test func aHumanTaskHasNoAgentAndAnAgentTaskNamesItsClient() {
-        #expect(meta(of: task()).agentName == nil)
-        #expect(meta(of: task(createdBy: .agent(clientName: "Claude Code"))).agentName == "Claude Code")
+    @Test func anAgentTaskSaysNothingMoreThanAHumanTask() {
+        #expect(meta(of: task(createdBy: .agent(clientName: "Claude Code"))) == meta(of: task()))
+        #expect(meta(of: task(project: website, createdBy: .agent(clientName: "Codex"))) == meta(of: task(project: website)))
     }
 
     @Test func theSecondLineSaysOverdueTheProjectAndTheWorkspaceButNeverTheAgent() {
@@ -58,7 +58,7 @@ private func meta(of boardTask: BoardTask, shownWorkspaceCount: Int = 1) -> Menu
     @Test func anySayingMakesTheMetaNotEmpty() {
         #expect(!meta(of: task(dueDate: yesterday)).isEmpty)
         #expect(!meta(of: task(project: website)).isEmpty)
-        #expect(!meta(of: task(createdBy: .agent(clientName: "Codex"))).isEmpty)
+        #expect(meta(of: task(createdBy: .agent(clientName: "Codex"))).isEmpty)
         #expect(!meta(of: task(), shownWorkspaceCount: 2).isEmpty)
     }
 }

@@ -8,6 +8,7 @@ struct MenuBarPrompt: View {
     var body: some View {
         VStack {
             Text(line)
+                .font(.title3)
                 .multilineTextAlignment(.center)
             Button(MenuBarCopy.openWindow, action: openMainWindow)
                 .buttonStyle(.borderedProminent)

@@ -1,12 +1,12 @@
 import SwiftUI
 import TodzKit
 
-private let sidebarMinimumWidth: CGFloat = 180
-private let sidebarIdealWidth: CGFloat = 224
+private let sidebarMinimumWidth: CGFloat = 200
+private let sidebarIdealWidth: CGFloat = 248
 private let sidebarMaximumWidth: CGFloat = 300
-private let listMinimumWidth: CGFloat = 320
+private let listMinimumWidth: CGFloat = 380
 private let inspectorMinimumWidth: CGFloat = 260
-private let inspectorIdealWidth: CGFloat = 320
+private let inspectorIdealWidth: CGFloat = 340
 private let inspectorMaximumWidth: CGFloat = 420
 private let contentMinimumHeight: CGFloat = 480
 

@@ -12,6 +12,7 @@ struct TaskSectionHeader: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .font(.headline)
         }
     }
 }
