@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light dark;
+  --text: -apple-system-label;
+  --secondary-text: -apple-system-secondary-label;
+  --separator: -apple-system-separator;
+  --fill: rgba(0, 0, 0, 0.045);
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-comment: #6e7781;
+  --code-number: #0550ae;
+  --code-title: #8250df;
+  --code-type: #953800;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fill: rgba(255, 255, 255, 0.07);
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-comment: #8b949e;
+    --code-number: #79c0ff;
+    --code-title: #d2a8ff;
+    --code-type: #ffa657;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+body {
+  color: var(--text);
+  font:
+    13px/1.5 -apple-system,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+}
+
+body > :first-child {
+  margin-top: 0;
+}
+
+body > :last-child {
+  margin-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 1.1em 0 0.45em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.45em;
+}
+
+h2 {
+  font-size: 1.25em;
+}
+
+h3 {
+  font-size: 1.1em;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1em;
+}
+
+p,
+ul,
+ol,
+pre,
+table,
+blockquote,
+.diagram {
+  margin: 0 0 0.75em;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5em;
+}
+
+li + li {
+  margin-top: 0.2em;
+}
+
+li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-inline-start: -1.3em;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  margin: 0 0.4em 0 0;
+  vertical-align: -0.1em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong {
+  font-weight: 600;
+}
+
+del {
+  color: var(--secondary-text);
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: 0.8em;
+  border-inline-start: 3px solid var(--separator);
+  color: var(--secondary-text);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--separator);
+  margin: 1em 0;
+}
+
+code {
+  font:
+    0.92em ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  background: var(--fill);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  background: var(--fill);
+  border-radius: 8px;
+  padding: 0.7em 0.85em;
+  white-space: pre-wrap;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--separator);
+  padding: 0.35em 0.6em;
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+  background: var(--fill);
+}
+
+img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.diagram {
+  display: flex;
+  justify-content: center;
+}
+
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.hljs-keyword,
+.hljs-meta,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: var(--code-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-attr,
+.hljs-symbol {
+  color: var(--code-string);
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-attribute {
+  color: var(--code-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-function {
+  color: var(--code-title);
+}
+
+.hljs-type,
+.hljs-class,
+.hljs-params {
+  color: var(--code-type);
+}
