@@ -174,6 +174,17 @@ private func workspaceJSON(identifier: String, inboxIdentifier: String) -> Strin
         #expect(task == OwnerFixtures.openTask(number: 3))
     }
 
+    @Test func moveTaskPostsTheDestinationAndUnwrapsTheArrival() async throws {
+        let destination = UUID().uuidString.lowercased()
+        let body = "{\"task\":\(OwnerFixtures.openTaskJSON(number: 7))}"
+        let arrived = try await api(answering: .response(status: 200, body: body))
+            .moveTask(session: session, projectIdentifier: projectIdentifier, number: 3, destinationIdentifier: destination)
+        try expectOnlyRequest(
+            ExpectedRequest(method: "POST", path: "/owner/projects/\(projectIdentifier)/tasks/3/move", session: session, body: ["destination": destination])
+        )
+        #expect(arrived == OwnerFixtures.openTask(number: 7))
+    }
+
     @Test func completeTasksSendsTheNumbers() async throws {
         let idempotencyKey = UUID().uuidString.lowercased()
         let body = "{\"tasks\":[{\"task\":\(OwnerFixtures.doneTaskJSON(number: 4, idempotencyKey: idempotencyKey)),\"already_done\":false}]}"

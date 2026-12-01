@@ -181,6 +181,20 @@ struct StatusFailure: Sendable {
         tasksOfProject[projectIdentifier] = tasks.filter { $0.number != number }
     }
 
+    func moveTask(session: String, projectIdentifier: String, number: Int, destinationIdentifier: String) async throws -> TaskRecord {
+        try await record(.moveTask(session: session, projectIdentifier: projectIdentifier, number: number, destination: destinationIdentifier))
+        let tasks = tasksOfProject[projectIdentifier, default: []]
+        guard let source = tasks.first(where: { $0.number == number }) else { throw OwnerAPIError.notFound }
+        let held = tasksOfProject[destinationIdentifier, default: []]
+        var arrived = MutableTask(source)
+        arrived.number = held.count + 1
+        arrived.updatedAt = tick()
+        arrived.idempotencyKey = nil
+        tasksOfProject[destinationIdentifier] = held + [arrived.record]
+        tasksOfProject[projectIdentifier] = tasks.filter { $0.number != number }
+        return arrived.record
+    }
+
     func completeTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [CompletedTask] {
         try await record(.completeTasks(session: session, projectIdentifier: projectIdentifier, numbers: numbers))
         return try numbers.map { number in
