@@ -8,10 +8,10 @@ public struct AddPreview: Equatable, Sendable {
     }
 
     public var shown: [String] {
-        []
+        Array(titles.prefix(Self.shownLimit))
     }
 
     public var hiddenCount: Int {
-        0
+        max(titles.count - Self.shownLimit, 0)
     }
 }
