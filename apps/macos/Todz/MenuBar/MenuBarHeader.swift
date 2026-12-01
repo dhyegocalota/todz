@@ -2,6 +2,7 @@ import SwiftUI
 import TodzKit
 
 private let openWindowSymbol = "arrow.up.forward.app"
+private let headerHeight: CGFloat = 44
 
 struct MenuBarHeader: View {
     let workspace: Workspace
@@ -20,14 +21,14 @@ struct MenuBarHeader: View {
             } label: {
                 Image(systemName: openWindowSymbol)
             }
-            .buttonStyle(.borderless)
-            .foregroundStyle(.secondary)
+            .buttonStyle(MenuBarHeaderButtonStyle())
             .keyboardShortcut(MenuBarShortcut.openWindow)
             .help(MenuBarCopy.openWindowHelp)
             .accessibilityLabel(MenuBarCopy.openWindow)
             MenuBarMoreMenu(showsUpdateDot: notice.showsUpdateDot)
         }
-        .padding(.trailing)
+        .padding(.horizontal, ComfortMetrics.Spacing.large)
+        .frame(height: headerHeight)
     }
 
     @ViewBuilder private var status: some View {
@@ -44,7 +45,7 @@ struct MenuBarHeader: View {
         return HStack {
             MenuBarDayRing(progress: day.progress)
             Text(title)
-                .font(.title3.weight(.semibold))
+                .font(.title2.weight(.semibold))
                 .lineLimit(1)
                 .todzCountTransition()
                 .todzAnimation(.snap, value: title)
