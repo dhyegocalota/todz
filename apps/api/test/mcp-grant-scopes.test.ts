@@ -267,8 +267,8 @@ describe('moving inside a selection', () => {
 
     expect(moved.isError).toBeUndefined();
     expect((await callTool({ client, name: McpToolName.List, args: { project: thirdProjectId } })).text).toContain('Travel');
-    expect((await callTool({ client, name: McpToolName.Show, args: { project: thirdProjectId, id: 'T-1' } })).text).toContain(
-      MCP_COPY.movedFromAnotherWorkspace,
+    expect((await callTool({ client, name: McpToolName.Show, args: { project: thirdProjectId, id: 'T-1' } })).text).not.toContain(
+      'Moved from',
     );
   });
 

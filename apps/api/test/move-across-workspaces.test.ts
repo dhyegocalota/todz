@@ -74,7 +74,7 @@ describe('POST /owner/projects/:projectId/tasks/:number/move', () => {
       recurrence: DAILY,
     });
     expect(await openTasksOf(website)).toEqual([]);
-    expect(await arrivalNoteOf({ project: homeInbox, number: 1 })).toBe(MCP_COPY.movedFromAnotherWorkspace);
+    expect(await arrivalNoteOf({ project: homeInbox, number: 1 })).toBeNull();
   });
 
   test('a move inside one workspace names the source project', async () => {
@@ -142,7 +142,7 @@ describe('the MCP move across workspaces', () => {
     });
     expect(moved).toEqual({ text: 'Moved T-1 Renew · repeats every day to Inbox as T-1', isError: undefined });
     const shown = await callTool({ client, name: McpToolName.Show, args: { project: homeInbox.projectId, id: 'T-1' } });
-    expect(shown.text).toContain(MCP_COPY.movedFromAnotherWorkspace);
+    expect(shown.text).not.toContain('Moved from');
     expect(shown.text).toContain('repeats every day');
   });
 

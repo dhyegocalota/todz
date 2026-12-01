@@ -1,4 +1,4 @@
-import { HistoryAction, RecurrenceKind, TaskState, Weekday } from '@todz/types';
+import { HistoryAction, ORDER_KEY_MAX_LENGTH, RecurrenceKind, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { OWNER_ACTOR, agentActor } from './actor';
 import { addTasks } from './add-tasks';
@@ -167,5 +167,30 @@ describe('reopening a completed recurring task', () => {
     store.removeTask({ number: 2, at: LATER + 1 });
     const [result] = reopen([1]);
     expect(result?.task).toMatchObject({ state: TaskState.Open, recurrence: null, nextOccurrenceNumber: null });
+  });
+});
+
+describe('the edges of an occurrence', () => {
+  test('an occurrence whose place would pass the order key limit goes last', () => {
+    const store = new InMemoryTaskStore();
+    const longKey = `a0${'0'.repeat(ORDER_KEY_MAX_LENGTH - 2)}`;
+    const base = { notes: null, dueDate: null, idempotencyKey: null, createdBy: OWNER_ACTOR, createdAt: CLOCK_NOW, updatedAt: CLOCK_NOW };
+    const open = { state: TaskState.Open, completedAt: null, nextOccurrenceNumber: null };
+    store.insertTask({ ...base, ...open, number: 1, title: 'Water', orderKey: longKey, recurrence: DAILY });
+    store.insertTask({ ...base, ...open, number: 2, title: 'Next to it', orderKey: `${longKey}1`, recurrence: null });
+    const [result] = completeTasks({ store, clock: fixedClock(LATER), actor: OWNER_ACTOR, numbers: [1], note: null, today: TODAY });
+    const orderKey = result?.nextOccurrence?.orderKey;
+    expect(orderKey !== undefined && orderKey.length <= ORDER_KEY_MAX_LENGTH).toBe(true);
+    expect(orderKey !== undefined && orderKey > `${longKey}1`).toBe(true);
+  });
+
+  test('a recurrence set on a done task forgets the occurrence it had created, so a reopen keeps the one set', () => {
+    const { store, complete, reopen, taskOf } = setup([draftOf({ recurrence: DAILY })]);
+    complete({ numbers: [1] });
+    updateTask({ store, clock: fixedClock(LATER + 1), actor: OWNER_ACTOR, number: 1, patch: { recurrence: MONDAY_AND_THURSDAY } });
+    expect(taskOf(1).nextOccurrenceNumber).toBeNull();
+    const [result] = reopen([1]);
+    expect(result?.task.recurrence).toEqual(MONDAY_AND_THURSDAY);
+    expect(taskOf(2)).toMatchObject({ state: TaskState.Open, recurrence: DAILY });
   });
 });

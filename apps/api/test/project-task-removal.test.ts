@@ -1,4 +1,4 @@
-import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
+import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RecurrenceKind, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
@@ -67,11 +67,20 @@ describe('ProjectStore deleteTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Remove me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY, recurrence: null }],
+        drafts: [
+          {
+            title: 'Remove me',
+            notes: SECRET_NOTES,
+            dueDate: null,
+            idempotencyKey: IDEMPOTENCY_KEY,
+            recurrence: { kind: RecurrenceKind.Daily },
+          },
+        ],
       }),
     );
     unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: COMPLETION_NOTE, today: TODAY }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Remove me' }));
+    unwrap(await stub.deleteTask({ number: 2, confirmation: 'Remove me' }));
     const stored = await runInDurableObject(stub, (_instance, state) => ({
       task: state.storage.sql.exec('SELECT * FROM tasks').toArray(),
       history: state.storage.sql.exec('SELECT note FROM task_history').toArray(),
@@ -80,7 +89,11 @@ describe('ProjectStore deleteTask', () => {
     expect(JSON.stringify(stored)).not.toContain(SECRET_NOTES);
     expect(JSON.stringify(stored)).not.toContain(COMPLETION_NOTE);
     expect(JSON.stringify(stored)).not.toContain(IDEMPOTENCY_KEY);
-    expect(stored.task).toHaveLength(1);
+    expect(stored.task).toHaveLength(2);
+    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number])).toEqual([
+      [null, null],
+      [null, null],
+    ]);
   });
 
   test('the idempotency key of a removed task adds a new task instead of replaying it', async () => {

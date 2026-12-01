@@ -1,10 +1,12 @@
 import { RecurrenceKind, RuleIssue, TASK_BATCH_MAX_SIZE, TaskField, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { HttpStatus } from '../src/http-status';
+import { ProjectFailureKind } from '../src/project-result';
 import { MCP_COPY, McpToolName } from '../src/mcp-copy';
 import { seedProjectToken } from './directory-seed';
 import { ClientEra, callTool, connectClient } from './mcp-client';
 import { type OwnedProject, createOwnedProject, projectCall } from './owner-client';
+import { AGENT_ACTOR, TODAY, newProjectStub, unwrap } from './task-fixtures';
 
 const DUE_DATE = '2099-01-05';
 const DAILY = { kind: RecurrenceKind.Daily };
@@ -207,5 +209,37 @@ describe('the MCP tools carry the recurrence', () => {
       'Reopened T-1 Water · due 2099-01-05 · repeats every day',
     );
     expect((await changesOf(project)).deleted_numbers).toEqual([2]);
+  });
+});
+
+describe('the open task cap and the undo of a recurring completion', () => {
+  test('a reopen that takes the occurrence back passes at the cap, because the open count stays the same', async () => {
+    const stub = newProjectStub();
+    const openTasksMax = 2;
+    unwrap(
+      await stub.addTasks({
+        openTasksMax,
+        actor: AGENT_ACTOR,
+        drafts: [
+          { title: 'Water', notes: null, dueDate: null, idempotencyKey: null, recurrence: { kind: RecurrenceKind.Daily } },
+          { title: 'Other', notes: null, dueDate: null, idempotencyKey: null, recurrence: null },
+        ],
+      }),
+    );
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
+    const [reopened] = unwrap(await stub.reopenTasks({ actor: AGENT_ACTOR, numbers: [1], openTasksMax }));
+    expect(reopened?.task).toMatchObject({ state: TaskState.Open, recurrence: { kind: RecurrenceKind.Daily } });
+  });
+
+  test('a reopen that adds an open task is still refused at the cap', async () => {
+    const stub = newProjectStub();
+    const openTasksMax = 1;
+    const draft = { notes: null, dueDate: null, idempotencyKey: null, recurrence: null };
+    unwrap(await stub.addTasks({ openTasksMax, actor: AGENT_ACTOR, drafts: [{ title: 'Done', ...draft }] }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
+    unwrap(await stub.addTasks({ openTasksMax, actor: AGENT_ACTOR, drafts: [{ title: 'Open', ...draft }] }));
+    const refused = await stub.reopenTasks({ actor: AGENT_ACTOR, numbers: [1], openTasksMax });
+    expect(refused).toMatchObject({ ok: false, failure: { kind: ProjectFailureKind.LimitReached } });
+    expect(unwrap(await stub.readTask({ number: 1 })).state).toBe(TaskState.Done);
   });
 });
