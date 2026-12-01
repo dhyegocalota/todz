@@ -37,9 +37,12 @@ export function normalizeDueDate(text: string | null): CalendarDate | null {
   return dueDate;
 }
 
+// NB ADR 0143: a timed task is overdue once its minute has passed in the owner's zone.
 export function dueWindowOf({
   dueDate,
+  dueTime,
   today,
+  time,
 }: {
   dueDate: CalendarDate | null;
   dueTime: WallTime | null;
@@ -48,6 +51,8 @@ export function dueWindowOf({
 }): DueWindow {
   if (dueDate === null) return DueWindow.Undated;
   if (dueDate < today) return DueWindow.Overdue;
-  if (dueDate === today) return DueWindow.Today;
-  return DueWindow.Upcoming;
+  if (dueDate > today) return DueWindow.Upcoming;
+  const isPastItsMinute = dueTime !== null && dueTime < time;
+  if (isPastItsMinute) return DueWindow.Overdue;
+  return DueWindow.Today;
 }
