@@ -103,6 +103,23 @@ describe('nextDueDate', () => {
   });
 });
 
+describe('nextDueDate at the end of the calendar', () => {
+  test.each<Recurrence>([
+    DAILY,
+    WEEKDAYS,
+    MONDAY_AND_THURSDAY,
+    { kind: RecurrenceKind.Monthly, day: 31 },
+    { kind: RecurrenceKind.EveryNDays, interval: 3 },
+  ])('%j has no date after 9999-12-31', (recurrence) => {
+    expect(nextDueDate({ recurrence, dueDate: calendarDate('9999-12-31'), today: calendarDate('2026-12-01') })).toBeNull();
+  });
+
+  test('a monthly day still found in the last month answers it', () => {
+    const recurrence: Recurrence = { kind: RecurrenceKind.Monthly, day: 31 };
+    expect(nextDueDate({ recurrence, dueDate: calendarDate('9999-12-01'), today: calendarDate('2026-12-01') })).toBe('9999-12-31');
+  });
+});
+
 describe('normalizeRecurrence', () => {
   test('null stays null', () => {
     expect(normalizeRecurrence(null)).toBeNull();

@@ -171,6 +171,17 @@ describe('reopening a completed recurring task', () => {
 });
 
 describe('the edges of an occurrence', () => {
+  test('a task whose next date is past the calendar completes with no occurrence, and its batch completes too', () => {
+    const { store, complete } = setup([draftOf({ dueDate: '9999-12-31', recurrence: DAILY }), draftOf({ title: 'Other' })]);
+    const results = complete({ numbers: [1, 2] });
+    expect(results.map((result) => [result.task.state, result.nextOccurrence])).toEqual([
+      [TaskState.Done, null],
+      [TaskState.Done, null],
+    ]);
+    expect(results[0]?.task).toMatchObject({ recurrence: null, nextOccurrenceNumber: null });
+    expect(store.allTasks()).toHaveLength(2);
+  });
+
   test('an occurrence whose place would pass the order key limit goes last', () => {
     const store = new InMemoryTaskStore();
     const longKey = `a0${'0'.repeat(ORDER_KEY_MAX_LENGTH - 2)}`;

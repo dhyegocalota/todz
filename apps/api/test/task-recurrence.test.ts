@@ -1,6 +1,8 @@
 import { RecurrenceKind, RuleIssue, TASK_BATCH_MAX_SIZE, TaskField, TaskState, Weekday } from '@todz/types';
+import { env } from 'cloudflare:workers';
 import { describe, expect, test } from 'vitest';
 import { HttpStatus } from '../src/http-status';
+import { textBytesOf } from '../src/owner-write-quota';
 import { ProjectFailureKind } from '../src/project-result';
 import { MCP_COPY, McpToolName } from '../src/mcp-copy';
 import { seedProjectToken } from './directory-seed';
@@ -120,6 +122,41 @@ describe('the owner API carries the recurrence', () => {
     const changes = await changesOf(project);
     expect(changes.tasks.map((task) => task.number)).toEqual([1]);
     expect(changes.deleted_numbers).toEqual([2]);
+  });
+});
+
+describe('completing a recurring task charges the bytes of the copy it stores', () => {
+  const LONG_NOTES = 'n'.repeat(4_000);
+
+  async function storedBytesOf(ownerId: string): Promise<number> {
+    const row = await env.DIRECTORY.prepare('SELECT COALESCE(SUM(bytes), 0) AS total FROM owner_usage WHERE owner_id = ?')
+      .bind(ownerId)
+      .first<{ total: number }>();
+    if (row === null) throw new Error('a sum answers one row');
+    return row.total;
+  }
+
+  test('the owner route charges the title and notes of each occurrence it creates, and nothing for a plain task', async () => {
+    const project = await createOwnedProject();
+    await addedTasks({
+      project,
+      tasks: [
+        { title: 'Water', notes: LONG_NOTES, recurrence: DAILY },
+        { title: 'Once', notes: LONG_NOTES },
+      ],
+    });
+    const before = await storedBytesOf(project.ownerId);
+    await completed({ project, numbers: [1, 2, 1] });
+    expect((await storedBytesOf(project.ownerId)) - before).toBe(textBytesOf(['Water', LONG_NOTES]));
+  });
+
+  test('the MCP done charges the same, beside its completion note', async () => {
+    const project = await createOwnedProject();
+    const client = await connectClient({ era: ClientEra.Modern, token: await seedProjectToken({ projectId: project.projectId }) });
+    await callTool({ client, name: McpToolName.Add, args: { tasks: [{ title: 'Water', notes: LONG_NOTES, recurrence: DAILY }] } });
+    const before = await storedBytesOf(project.ownerId);
+    await callTool({ client, name: McpToolName.Done, args: { ids: ['T-1'], note: 'watered' } });
+    expect((await storedBytesOf(project.ownerId)) - before).toBe(textBytesOf(['Water', LONG_NOTES, 'watered']));
   });
 });
 
