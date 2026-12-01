@@ -19,6 +19,7 @@ private let cacheFolderName = "Cache"
         breadcrumbs: AppConfiguration.launchBreadcrumbs,
         cacheScheduler: .background,
         workspaceLock: WorkspaceLock(preference: WorkspaceLockPreference(defaults: .standard, domainName: AppConfiguration.defaultsDomain), authenticator: MacOwnerAuthenticator()),
+        destinationMemory: AddDestinationMemory(defaults: Localized.groupDefaults),
         widgetStore: AppConfiguration.widgetStore,
         reloadWidgets: { WidgetCenter.shared.reloadAllTimelines() },
         timeZone: .autoupdatingCurrent,

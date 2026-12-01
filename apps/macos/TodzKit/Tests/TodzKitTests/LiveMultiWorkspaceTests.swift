@@ -71,6 +71,7 @@ private func serverTasks(of workspace: Workspace, session: String) async throws 
             store: store,
             breadcrumbs: LaunchBreadcrumbs(folder: nil, now: Date.init, maxByteCount: LaunchBreadcrumbs.standardMaxByteCount),
             workspaceLock: WorkspaceLock(preference: WorkspaceLockPreference(defaults: defaults, domainName: defaultsName), authenticator: FakeAuthenticator()),
+            destinationMemory: AddDestinationMemory(defaults: defaults),
             widgetStore: widgets,
             reloadWidgets: { MainActor.assumeIsolated { widgets.recordReload() } },
             timeZone: try #require(TimeZone(identifier: liveTimeZone)),

@@ -2,17 +2,26 @@ import Testing
 @testable import TodzKit
 
 @Suite struct AddFieldSubmissionTests {
-    @Test(arguments: ["", "   ", "\n\t"])
-    func aBlankFieldIsIgnored(title: String) {
-        #expect(AddFieldSubmission.of(title: title) == .ignored)
+    @Test(arguments: ["", "   ", "\n\t", "-\n- [ ]"])
+    func aBlankFieldIsIgnored(text: String) {
+        #expect(AddFieldSubmission.of(text: text) == .ignored)
     }
 
     @Test func aTypedTitleIsAcceptedAsTyped() {
-        #expect(AddFieldSubmission.of(title: "Acme one") == .accepted(title: "Acme one"))
+        #expect(AddFieldSubmission.of(text: "Acme one") == .accepted(titles: ["Acme one"]))
+    }
+
+    @Test func severalLinesAreAcceptedAsOneTitleEach() {
+        #expect(AddFieldSubmission.of(text: "- one\n- two") == .accepted(titles: ["one", "two"]))
     }
 
     @Test func aTitleOverTheLimitIsRefusedWithItsIssue() {
         let title = String(repeating: "a", count: TaskLimits.titleMaxLength + 1)
-        #expect(AddFieldSubmission.of(title: title) == .refused(.titleTooLong))
+        #expect(AddFieldSubmission.of(text: title) == .refused(.titleTooLong))
+    }
+
+    @Test func oneLineOverTheLimitRefusesTheWholeList() {
+        let title = String(repeating: "a", count: TaskLimits.titleMaxLength + 1)
+        #expect(AddFieldSubmission.of(text: "- one\n- \(title)\n- three") == .refused(.titleTooLong))
     }
 }
