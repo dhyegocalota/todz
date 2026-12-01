@@ -9,7 +9,7 @@ public enum NotchTimer: Equatable, Sendable {
         case .hoverIntent: 250
         case .peekDwell: 400
         case .exitGrace: 300
-        case .announceHold: 0
+        case .announceHold: 4_000
         }
     }
 }
@@ -52,7 +52,7 @@ public struct NotchPresence: Equatable, Sendable {
         case .clickedOutside, .closeRequested: collapseWhenOpen()
         case let .inputHoldChanged(isHeld): inputHoldChanged(isHeld: isHeld)
         case .hidden: hidden()
-        case .reminderArrived: .keep
+        case .reminderArrived: reminderArrived()
         }
     }
 
@@ -62,6 +62,7 @@ public struct NotchPresence: Equatable, Sendable {
 
     private mutating func pointerEntered() -> NotchTimerPlan {
         isPointerInside = true
+        isAnnouncing = false
         switch stage {
         case .collapsed: return .start(.hoverIntent)
         case .peek: return .start(.peekDwell)
@@ -82,7 +83,7 @@ public struct NotchPresence: Equatable, Sendable {
         case .hoverIntent: return peekWhenResting()
         case .peekDwell: return expandWhenResting()
         case .exitGrace: return collapseWhenAbandoned()
-        case .announceHold: return .keep
+        case .announceHold: return collapseWhenUntouched()
         }
     }
 
@@ -106,7 +107,21 @@ public struct NotchPresence: Equatable, Sendable {
         return collapse()
     }
 
+    // NB ADR 0144: a reminder is the one time the notch opens by itself: a peek without focus that collapses after its hold.
+    private mutating func reminderArrived() -> NotchTimerPlan {
+        guard stage == .collapsed else { return .keep }
+        stage = .peek
+        isAnnouncing = true
+        return .start(.announceHold)
+    }
+
+    private mutating func collapseWhenUntouched() -> NotchTimerPlan {
+        guard isAnnouncing, stage == .peek else { return .keep }
+        return collapse()
+    }
+
     private mutating func clickedInside() -> NotchTimerPlan {
+        isAnnouncing = false
         stage = .expanded
         isKey = true
         return .cancel
@@ -139,6 +154,7 @@ public struct NotchPresence: Equatable, Sendable {
         stage = .collapsed
         isKey = false
         isInputHeld = false
+        isAnnouncing = false
         return .cancel
     }
 }
