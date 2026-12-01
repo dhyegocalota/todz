@@ -21,13 +21,13 @@ enum AddFlow {
     }
 
     func moving(_ direction: MenuBarDirection) -> AddFlow {
-        guard case var .destination(titles, list) = self else { return self }
+        guard case .destination(let titles, var list) = self else { return self }
         list.moveHighlight(direction)
         return .destination(titles: titles, list: list)
     }
 
     func filtering(by query: String) -> AddFlow {
-        guard case var .destination(titles, list) = self else { return self }
+        guard case .destination(let titles, var list) = self else { return self }
         list.filter(by: query)
         return .destination(titles: titles, list: list)
     }

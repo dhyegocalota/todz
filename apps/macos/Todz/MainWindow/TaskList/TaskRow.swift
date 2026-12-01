@@ -17,13 +17,16 @@ struct TaskRow: View {
                 }
             }
             Spacer()
+            if let recurrence = task.task.recurrence {
+                RecurrenceGlyph(recurrence: recurrence)
+            }
             Text(TaskRowCopy.shortId(number: task.task.number))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
-        .accessibilityValue(details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone))
+        .accessibilityValue(spokenValue)
         .accessibilityActions {
             Button(task.isDone ? MainWindowCopy.markNotDone : MainWindowCopy.markDone) {
                 windowState.toggleDone(task: task.key, item: item, model: model)
@@ -41,6 +44,12 @@ struct TaskRow: View {
 
     private var details: TaskRowDetails {
         TaskRowDetails(task: task, item: item, today: model.today)
+    }
+
+    private var spokenValue: String {
+        let spoken = details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone)
+        guard let recurrence = task.task.recurrence else { return spoken }
+        return "\(spoken), \(RecurrenceCopy.summary(of: recurrence))"
     }
 
     private var spokenState: String {

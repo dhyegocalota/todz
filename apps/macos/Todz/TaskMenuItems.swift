@@ -20,6 +20,7 @@ struct TaskMenuItems: View {
             .disabled(!canMove(.down))
         Divider()
         if let selectedTask = model.selectedTask {
+            TaskRepeatMenu(key: selectedTask, model: model)
             TaskMoveMenu(key: selectedTask, model: model)
         }
         Button(MainWindowCopy.deleteTask) {

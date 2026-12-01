@@ -21,6 +21,10 @@ struct TaskProperties: View {
                 DueDatePicker(task: task)
             }
             GridRow {
+                label(RecurrenceCopy.repeatTitle)
+                RecurrencePicker(task: task)
+            }
+            GridRow {
                 label(InspectorCopy.added)
                 Text(addedLine)
             }

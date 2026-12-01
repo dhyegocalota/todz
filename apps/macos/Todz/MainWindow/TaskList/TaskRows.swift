@@ -61,6 +61,7 @@ struct TaskRows: View {
             }
             .contextMenu(forSelectionType: TaskKey.self) { keys in
                 if let key = keys.first {
+                    TaskRepeatMenu(key: key, model: model)
                     TaskMoveMenu(key: key, model: model)
                     Button(MainWindowCopy.deleteTask) { windowState.requestDeletion(task: key, model: model) }
                 }
