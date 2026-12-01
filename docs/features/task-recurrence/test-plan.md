@@ -37,7 +37,7 @@ Every checkbox states the input and the exact expected outcome. A ticked box car
 - [ ] Owner move to a project of another workspace of the same owner — 200, arrived with notes, due date and recurrence; source gone.
 - [ ] Owner move to another owner's project — 404 `not_found`; to the source itself — 404.
 - [ ] MCP `add`, `update`, `show`, `list`, `done` with recurrence — the text names the recurrence and the next occurrence.
-- [ ] MCP owner `move` across workspaces — moved; history note "Moved from another workspace".
+- [ ] MCP owner `move` across workspaces — moved; the arrival's created line carries no note.
 - [ ] MCP selection `move` across two covered workspaces — moved; to an uncovered one — not found.
 - [ ] MCP project grant `move` to another workspace — `projectNotInWorkspace`.
 
@@ -50,6 +50,8 @@ Every checkbox states the input and the exact expected outcome. A ticked box car
 - [ ] Not applicable to the server; the docs pages are proven by the Playwright spec above and the shape tests.
 
 ## Adversarial review
+
+Reviewer (fresh, 2026-12-01) refuted "reopen never leaves two open occurrences" twice: an edited occurrence leaves the reopened task open beside it without a repeat (the docs now say "two repeating copies"), and a recurrence set by hand on a done task kept the stale link (fixed in 5a8c46f3). It held the next-date rules (month end, leap day, overdue, early, undated) and the owner and coverage checks of both moves. It also found the arrival note "Moved from another workspace" hinted at a hidden workspace (fixed: no note), the tombstone kept the recurrence (fixed), and the undo refused at the open-task cap (fixed).
 
 - [ ] A selection that covers one workspace tries to move into another — refused as unknown.
 - [ ] A forged `next_occurrence_number` cannot be set from outside — no input carries it.

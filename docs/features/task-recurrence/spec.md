@@ -1,6 +1,6 @@
 # Recurring tasks, moves across workspaces and bulk add on the server
 
-**Status:** Building
+**Status:** In review
 **Tier:** 🔴
 **Owner approval:** approved 2026-12-01 in the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW), item 3 ("também tenho que poder mover de projetos uma task; e fazê-la ser recorrente") and item 7 (bulk add parity)
 **ADRs:** [0132](../../adr/0132-a-recurring-task-completes-into-its-next-occurrence-and-the-recurrence-travels-with-the-open-one.md), [0133](../../adr/0133-an-owner-or-a-selection-moves-a-task-across-workspaces-and-the-app-moves-through-its-own-route.md)
@@ -67,7 +67,7 @@ The wire contract is ADR 0132's; the move route is ADR 0133's.
 | Month end? | clamp and drift; clamp and keep the day | clamp, keep the stored day (the loop's call, ADR 0132) | 2026-12-01 |
 | Undo? | leave the occurrence; take it back when untouched | take it back when untouched (the loop's call, ADR 0132) | 2026-12-01 |
 | Cross-workspace move over MCP? | owner only; owner and selection; nobody | owner and selection, project grant stays (the loop's call, ADR 0133) | 2026-12-01 |
-| Arrival note across workspaces? | name the project; neutral | neutral (the loop's call, ADR 0133) | 2026-12-01 |
+| Arrival note across workspaces? | name the project; a neutral line; no note | no note (the loop's call, ADR 0133) | 2026-12-01 |
 
 ## Test strategy summary
 

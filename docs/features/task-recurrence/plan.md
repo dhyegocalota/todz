@@ -23,19 +23,19 @@ G1 then G2 in order (G2 compiles against G1). G3 runs beside them from the start
 
 ### G1
 
-- [ ] **Step 1:** red: `libs/core/src/recurrence.test.ts` for `normalizeRecurrence` and `nextDueDate` (each kind, month end, leap day, undated, overdue, early); then the enums, constants and `recurrence.ts`.
-- [ ] **Step 2:** red: `complete-tasks.test.ts` and `reopen-tasks.test.ts` for the occurrence lifecycle (created, placed, replay, untouched undo, touched undo, batch); `add-tasks.test.ts` and `update-task.test.ts` for the field; then the use cases.
+- [x] **Step 1:** red: `libs/core/src/recurrence.test.ts` for `normalizeRecurrence` and `nextDueDate` (each kind, month end, leap day, undated, overdue, early); then the enums, constants and `recurrence.ts`.
+- [x] **Step 2:** red: `complete-tasks.test.ts` and `reopen-tasks.test.ts` for the occurrence lifecycle (created, placed, replay, untouched undo, touched undo, batch); `add-tasks.test.ts` and `update-task.test.ts` for the field; then the use cases.
 
 ### G2
 
-- [ ] **Step 3:** red: `project-schema.test.ts` version 6 and the store round trip; then the migration and `SqliteTaskStore`.
-- [ ] **Step 4:** red: owner routes (add with recurrence, update, complete answers `next_occurrence`, reopen takes it back, invalid shape and range, bulk add pin); then `owner-json`, schemas and `today` for the owner completion.
-- [ ] **Step 5:** red: MCP `add`, `update`, `done`, `show`, `list` with recurrence; then the arguments, copy and format.
-- [ ] **Step 6:** red: owner `move` route and MCP `move` across workspaces (owner, selection both covered, selection uncovered, project grant refused), recurrence and due date kept, neutral note across workspaces; then the route, `moveTask` and the move tool.
+- [x] **Step 3:** red: `project-schema.test.ts` version 6 and the store round trip; then the migration and `SqliteTaskStore`.
+- [x] **Step 4:** red: owner routes (add with recurrence, update, complete answers `next_occurrence`, reopen takes it back, invalid shape and range, bulk add pin); then `owner-json`, schemas and `today` for the owner completion.
+- [x] **Step 5:** red: MCP `add`, `update`, `done`, `show`, `list` with recurrence; then the arguments, copy and format.
+- [x] **Step 6:** red: owner `move` route and MCP `move` across workspaces (owner, selection both covered, selection uncovered, project grant refused), recurrence and due date kept, no arrival note across workspaces; then the route, `moveTask` and the move tool.
 
 ### G3
 
-- [ ] **Step 7:** docs pages `recurring-tasks`, `move-tasks`, `markdown-notes`, `add-many-tasks` in ten languages, the navigation, `mcp-tools` in ten languages, and the shape and Playwright lists that name the pages.
+- [x] **Step 7:** docs pages `recurring-tasks`, `move-tasks`, `markdown-notes`, `add-many-tasks` in ten languages, the navigation, `mcp-tools` in ten languages, and the shape and Playwright lists that name the pages.
 
 ## Failure modes
 
@@ -50,8 +50,8 @@ G1 then G2 in order (G2 compiles against G1). G3 runs beside them from the start
 
 ## Z. Prove and ship
 
-- [ ] **Tester briefing:** a developer wrote `tester-briefing.md`.
+- [x] **Tester briefing:** a developer wrote `tester-briefing.md`.
 - [ ] **Tester run:** a fresh `tester` sub-agent executed `test-plan.md` and ticked every box with evidence.
-- [ ] **Reviewer:** a fresh `reviewer` sub-agent returned a verdict; refutation of the three riskiest claims is recorded in `test-plan.md`.
+- [x] **Reviewer:** a fresh `reviewer` sub-agent returned a verdict; refutation of the three riskiest claims is recorded in `test-plan.md`.
 - [ ] **/check-ui:** not applicable (no UI in this lane beyond the docs pages, proven by Playwright specs).
 - [ ] **/open-pr:** gates passed, learnings sweep stated, PR opened.
