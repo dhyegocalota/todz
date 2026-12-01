@@ -40,3 +40,11 @@ Red commit: `test(macos): due phrases, time-aware overdue, alert slots and widge
 - The morning glance digest and the Shortcuts snippet still judge overdue by date only (their snapshots are built in files I do not own).
 - Overdue text does not tick by itself at the minute boundary in the window and popover; it updates on the next render.
 - The pre-existing row sublines moved from `.subheadline` to `.callout`.
+
+## Chip row in the open-in-place card (second task)
+
+- `TaskChipRow` (project and Move to, due date with its time, Repeat, bell) is the chip row of the window's card (`ExpandedTaskRow`) and of the popover's open task (`MenuBarExpandedRow`, which wraps into two rows when 400 pt is too narrow). Every chip is `ChipStyle` (`.chip()`); `ChipLabel` is the glyph, text and chevron inside it. The separate time chip, `ChipSurface` and `DueDatePicker` are gone: the time is edited inside the due date chip's popover (`DueTimeEditor`: Add time, a time field, Remove time). The inspector uses the same `DueDateChip` and `ReminderChip`.
+- `Copy/AccessibilityCopy.swift` and `Copy/MenuBarCopy.swift` now handle `RibbonContent.reminder` (needed to compile with the lead's uncommitted `RibbonContent.swift`); new key `todz, reminder: %@` in ten locales.
+- Renders in `.pr-media/task-reminders/`: `card-before-{window-en-light,window-ar-dark,popover-en-light,popover-ar-dark}.png` (origin/main's card, rendered from a throwaway worktree) and `card-after-*` with the same names. The earlier chips, row and widget renders were deleted by this run.
+- Week strip (#158): its rows are `MenuBarRow`, so they show the same due phrase and bell; nothing to fix. The phrase repeats the day under the day header.
+- Hypotheses: the due date chip reads "Today 11:30 PM" (red when overdue); tapping it opens the date, the time editor and Clear; the bell chip is dimmed and disabled without a date; Reduce Motion crossfades chip changes.

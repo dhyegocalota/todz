@@ -28,7 +28,10 @@ struct ExpandedTaskRow: View {
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
-            TaskProperties(task: task)
+            TaskChipRow(task: task)
+            Text(TaskProvenance.addedLine(of: task, timeZone: model.timeZone))
+                .font(.callout)
+                .foregroundStyle(.secondary)
             Divider()
             NotesEditor(task: task, unsavedNotes: model.unsavedNotes[task.key])
             Divider()

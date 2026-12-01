@@ -1,8 +1,9 @@
 import SwiftUI
+import TodzKit
 
 struct DueDatePopover: View {
+    let task: BoardTask
     let pickedDate: Date?
-    let hasDueDate: Bool
     let pick: (Date) -> Void
     let clear: () -> Void
 
@@ -13,8 +14,9 @@ struct DueDatePopover: View {
                     .datePickerStyle(.graphical)
                     .labelsHidden()
             }
+            DueTimeEditor(task: task)
             Button(InspectorCopy.clearDueDate, action: clear)
-                .disabled(!hasDueDate)
+                .disabled(task.task.dueDate == nil)
         }
         .padding()
     }

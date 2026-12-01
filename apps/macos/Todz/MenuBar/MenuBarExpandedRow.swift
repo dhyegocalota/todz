@@ -26,9 +26,7 @@ struct MenuBarExpandedRow: View {
                     onEscaped: collapse
                 )
             }
-            if meta.hasSubline {
-                MenuBarRowMetaLine(meta: meta)
-            }
+            TaskChipRow(task: task)
             if let excerpt {
                 Text(excerpt)
                     .font(.callout)
@@ -52,10 +50,6 @@ struct MenuBarExpandedRow: View {
             windowState.menuBarExpansion.apply(.selected(current.focusedTask))
         }
         .task { focus.wrappedValue = .openTitle(task.key) }
-    }
-
-    private var meta: MenuBarRowMeta {
-        MenuBarRowMeta(task: task, today: model.today, wallTime: model.wallTime, shownWorkspaceCount: model.shownWorkspaces.count)
     }
 
     private var excerpt: String? {

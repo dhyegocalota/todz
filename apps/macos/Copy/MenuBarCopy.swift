@@ -79,6 +79,7 @@ enum MenuBarCopy {
         switch content {
         case let .remaining(left, next): ribbonRemaining(left: left, next: ribbonTask(next))
         case let .last(next): ribbonLast(next: ribbonTask(next))
+        case let .reminder(task, time): ReminderCopy.ribbonLine(time: time, title: task.title)
         }
     }
 

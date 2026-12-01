@@ -12,14 +12,13 @@ struct ReminderChip: View {
         Menu {
             ReminderMenuContent(task: task)
         } label: {
-            ChipSurface {
-                ChipContent(symbol: hasReminders ? filledSymbol : emptySymbol, text: text)
-            }
+            ChipLabel(symbol: hasReminders ? filledSymbol : emptySymbol, text: text).chip()
         }
-        .menuStyle(.borderlessButton)
+        .menuStyle(.button)
+        .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .disabled(because: task.task.dueDate == nil ? ReminderChipCopy.setDueDateFirst : nil)
+        .chipAvailability(task.task.dueDate == nil ? ReminderChipCopy.setDueDateFirst : nil)
         .accessibilityLabel(ReminderChipCopy.reminder)
         .accessibilityValue(text)
     }
