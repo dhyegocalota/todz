@@ -23,6 +23,7 @@ const NAVIGATION_GROUPS = [
       'tour',
       'workspaces',
       'workspace-privacy',
+      'due-times-and-reminders',
       'keyboard-shortcuts',
       'updates',
       'privacy',

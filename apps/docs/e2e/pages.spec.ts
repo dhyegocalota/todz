@@ -11,6 +11,7 @@ const SIDEBAR_TITLES = [
   'A tour of the app',
   'Workspaces',
   'Workspace privacy',
+  'Due times and reminders',
   'Keyboard shortcuts',
   'Updates',
   'Privacy',

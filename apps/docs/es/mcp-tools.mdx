@@ -36,6 +36,8 @@ Añade una o más tareas. Da a cada una una idempotency_key para que reintentar 
 | `title`           | texto          | Título corto.                                                                |
 | `notes`           | texto o null   | Notas en Markdown.                                                           |
 | `due_date`        | texto o null   | Fecha de calendario, YYYY-MM-DD.                                             |
+| `due_time` | texto o null | Hora del reloj, HH:MM, junto a la fecha de vencimiento; necesita una fecha de vencimiento. |
+| `reminders` | lista de texto | Hasta dos opciones de recordatorio; los nombres están en [Horas de vencimiento y recordatorios](/es/due-times-and-reminders). |
 | `idempotency_key` | texto o null   | Cualquier cadena única para esta tarea; repetirla devuelve la tarea ya añadida. |
 
 ## list
@@ -43,6 +45,8 @@ Añade una o más tareas. Da a cada una una idempotency_key para que reintentar 
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
 Lista tareas por estado, ventana de vencimiento y texto, en orden manual (hechas: las más recientes primero).
+
+Muestra la hora de vencimiento y los recordatorios junto con la fecha de vencimiento.
 
 | Argumento | Tipo            | Descripción                                                                            |
 | --------- | --------------- | -------------------------------------------------------------------------------------- |
@@ -57,6 +61,8 @@ Lista tareas por estado, ventana de vencimiento y texto, en orden manual (hechas
 **Ámbito:** ámbito de proyecto y ámbito de propietario.
 
 Muestra una tarea con su estado, fecha de vencimiento y notas.
+
+Muestra la hora de vencimiento y los recordatorios junto con la fecha de vencimiento.
 
 | Argumento | Tipo   | Descripción                                                                  |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -87,6 +93,8 @@ Cambia el título, las notas, la fecha de vencimiento o el lugar en el orden de 
 | `title`     | texto          | Título corto.                                                              |
 | `notes`     | texto o null   | Notas en Markdown.                                                         |
 | `due_date`  | texto o null   | Fecha de calendario, YYYY-MM-DD.                                           |
+| `due_time` | texto o null | Hora del reloj, HH:MM, junto a la fecha de vencimiento; null la borra. |
+| `reminders` | lista de texto | Hasta dos opciones de recordatorio; una lista vacía las borra. Nombres en [Horas de vencimiento y recordatorios](/es/due-times-and-reminders). |
 | `placement` | objeto         | Adónde mover la tarea: `first`, `last`, o `before` o `after` un ancla.     |
 | `kind`      | texto          | Dentro de `placement`: `first`, `last`, `before` o `after`.                |
 | `anchor`    | texto          | Dentro de `placement`, con `before` y `after`: el id de la otra tarea.     |

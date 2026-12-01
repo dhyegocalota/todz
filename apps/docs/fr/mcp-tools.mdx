@@ -36,6 +36,8 @@ Ajoute une ou plusieurs tâches. Donnez à chacune une idempotency_key pour rend
 | `title`           | texte          | Titre court.                                                                 |
 | `notes`           | texte ou null  | Notes en Markdown.                                                           |
 | `due_date`        | texte ou null  | Date du calendrier, AAAA-MM-JJ.                                              |
+| `due_time` | texte ou null | Heure de l’horloge, HH:MM, à côté de la date d’échéance ; demande une date d’échéance. |
+| `reminders` | liste de textes | Jusqu’à deux choix de rappel ; les noms sont dans [Heures d’échéance et rappels](/fr/due-times-and-reminders). |
 | `idempotency_key` | texte ou null  | Toute chaîne propre à cette tâche ; la répéter renvoie la tâche déjà ajoutée. |
 
 ## list
@@ -43,6 +45,8 @@ Ajoute une ou plusieurs tâches. Donnez à chacune une idempotency_key pour rend
 **Portée :** portée projet et portée propriétaire.
 
 Liste les tâches par état, fenêtre d’échéance et texte, dans l’ordre manuel (terminées : les plus récentes d’abord).
+
+Affiche l’heure d’échéance et les rappels avec la date d’échéance.
 
 | Argument  | Type            | Description                                                                            |
 | --------- | --------------- | -------------------------------------------------------------------------------------- |
@@ -57,6 +61,8 @@ Liste les tâches par état, fenêtre d’échéance et texte, dans l’ordre ma
 **Portée :** portée projet et portée propriétaire.
 
 Affiche une tâche avec son état, sa date d’échéance et ses notes.
+
+Affiche l’heure d’échéance et les rappels avec la date d’échéance.
 
 | Argument  | Type   | Description                                                                  |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -87,6 +93,8 @@ Change le titre, les notes, la date d’échéance ou la place dans l’ordre d�
 | `title`     | texte          | Titre court.                                                               |
 | `notes`     | texte ou null  | Notes en Markdown.                                                         |
 | `due_date`  | texte ou null  | Date du calendrier, AAAA-MM-JJ.                                            |
+| `due_time` | texte ou null | Heure de l’horloge, HH:MM, à côté de la date d’échéance ; null l’efface. |
+| `reminders` | liste de textes | Jusqu’à deux choix de rappel ; une liste vide les efface. Noms dans [Heures d’échéance et rappels](/fr/due-times-and-reminders). |
 | `placement` | objet          | Où déplacer la tâche : `first`, `last`, ou `before` ou `after` une ancre.  |
 | `kind`      | texte          | Dans `placement` : `first`, `last`, `before` ou `after`.                   |
 | `anchor`    | texte          | Dans `placement`, avec `before` et `after` : l’identifiant de l’autre tâche. |

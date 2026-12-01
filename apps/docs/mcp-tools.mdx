@@ -36,6 +36,8 @@ Add one or more tasks. Give each an idempotency_key to make a retry safe.
 | `title`           | text           | Short title.                                                                 |
 | `notes`           | text or null   | Markdown notes.                                                              |
 | `due_date`        | text or null   | Calendar date, YYYY-MM-DD.                                                   |
+| `due_time` | text or null | Wall-clock time, HH:MM, beside the due date; needs a due date. |
+| `reminders` | list of text | Up to two reminder presets; the names are on [Due times and reminders](/due-times-and-reminders). |
 | `idempotency_key` | text or null   | Any string unique to this task; repeating it returns the task already added. |
 
 ## list
@@ -43,6 +45,8 @@ Add one or more tasks. Give each an idempotency_key to make a retry safe.
 **Scope:** project scope and owner scope.
 
 List tasks by state, due window and text, in manual order (done: newest first).
+
+It prints the due time and the reminders beside the due date.
 
 | Argument  | Type            | Description                                                                            |
 | --------- | --------------- | -------------------------------------------------------------------------------------- |
@@ -57,6 +61,8 @@ List tasks by state, due window and text, in manual order (done: newest first).
 **Scope:** project scope and owner scope.
 
 Show one task with its state, due date and notes.
+
+It prints the due time and the reminders beside the due date.
 
 | Argument  | Type   | Description                                                                  |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -87,6 +93,8 @@ Change a task's title, notes, due date or place in the order. null clears notes 
 | `title`     | text           | Short title.                                                               |
 | `notes`     | text or null   | Markdown notes.                                                            |
 | `due_date`  | text or null   | Calendar date, YYYY-MM-DD.                                                 |
+| `due_time` | text or null | Wall-clock time, HH:MM, beside the due date; null clears it. |
+| `reminders` | list of text | Up to two reminder presets; an empty list clears them. Names on [Due times and reminders](/due-times-and-reminders). |
 | `placement` | object         | Where to move the task: `first`, `last`, or `before` or `after` an anchor. |
 | `kind`      | text           | Inside `placement`: `first`, `last`, `before` or `after`.                  |
 | `anchor`    | text           | Inside `placement`, with `before` and `after`: the id of the other task.   |

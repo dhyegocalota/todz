@@ -1,0 +1,56 @@
+---
+title: Horários de vencimento e lembretes
+description: Dê a uma tarefa um horário de vencimento e até dois lembretes, e o que o Mac e o seu agente fazem com eles.
+---
+
+Uma tarefa pode vencer num horário do dia, além de num dia, e pode avisar você antes de vencer.
+
+## Horário de vencimento
+
+O horário de vencimento fica ao lado da data de vencimento: um horário de 24 horas, como 14:30. Ele acompanha você, então 14:30 significa 14:30 onde quer que você esteja, e uma viagem para outro fuso horário nunca move a tarefa. O horário precisa de uma data: ao limpar a data, o horário e os lembretes saem junto. Uma tarefa com horário fica atrasada assim que o minuto passa; uma tarefa só com data continua em dia durante o dia inteiro.
+
+## Lembretes
+
+Uma tarefa tem até dois lembretes, escolhidos nas mesmas listas prontas do Calendário.
+
+| Tarefa | Lembretes |
+| --- | --- |
+| Com horário | Na hora do evento, 5, 10, 15 ou 30 minutos antes, 1 hora antes, 2 horas antes, 1 dia antes, 2 dias antes |
+| Só com data | No dia às 09:00, 1 dia antes às 09:00, 2 dias antes às 09:00, 1 semana antes às 09:00 |
+
+Adicionar ou remover o horário limpa os lembretes, porque nenhuma opção serve para os dois tipos; escolha novos na mesma alteração para manter algum. Mudar a data ou o horário mantém os lembretes.
+
+## No Mac
+
+- Um chip de horário e um chip de sino numa tarefa definem o horário e os lembretes, e o menu de contexto da tarefa tem as mesmas entradas.
+- O horário aparece nas linhas, no popover e nos widgets.
+- Um lembrete chega como notificação com **Concluir** e **Adiar**; Adiar traz o lembrete de volta em 10 minutos.
+- O todz pede permissão para notificar na primeira vez que você define um lembrete no app, nunca antes.
+- A faixa da barra de menus anuncia a tarefa quando o lembrete chega, e uma espiada de uma linha desce do notch por 4 segundos quando o popover do notch está ativado.
+- Durante um Foco, o sistema decide sobre a notificação, e a faixa e a espiada ficam em silêncio quando **Respeitar Foco** está ativado.
+
+## Para agentes
+
+As ferramentas `add` e `update` aceitam `due_time`, um horário no formato `HH:MM`, e `reminders`, uma lista de nomes de opções. `show` e `list` mostram o horário junto com a data de vencimento. Os nomes:
+
+```text
+at_time, 5_minutes_before, 10_minutes_before, 15_minutes_before, 30_minutes_before, 1_hour_before, 2_hours_before, 1_day_before, 2_days_before
+on_the_day_at_9, 1_day_before_at_9, 2_days_before_at_9, 1_week_before_at_9
+```
+
+Peça ao seu agente:
+
+> Me lembre 15 minutos antes da ligação das 14:30 com o banco amanhã
+
+Ele envia campos como estes:
+
+```json
+{
+  "title": "Call with the bank",
+  "due_date": "2026-12-02",
+  "due_time": "14:30",
+  "reminders": ["15_minutes_before"]
+}
+```
+
+Todas as ferramentas e argumentos estão em [Ferramentas MCP](/pt-br/mcp-tools).
