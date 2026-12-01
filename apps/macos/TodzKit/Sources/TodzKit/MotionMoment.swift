@@ -18,4 +18,5 @@ public enum MotionMoment: CaseIterable, Sendable {
     case press
     case hover
     case focus
+    case expand
 }
