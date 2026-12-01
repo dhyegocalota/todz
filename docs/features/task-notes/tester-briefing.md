@@ -13,6 +13,7 @@ Written by the lead and the two developer sub-agents when the build ended. Nobod
 - Window: `OpenableTaskRow`, `ExpandedTaskRow`, `TaskRows` (primary action opens in place, Esc collapses, ⌘C via `onCopyCommand`, ⌘D, context menu items, key handlers ignore keys while a field inside the list has focus), `TaskMenuItems`, generic `TitleField`, `FieldCaret`, `TaskActionButtons`, `CopyButton` moved to Shared.
 - Popover: `MenuBarRow` (excerpt line, double-click opens, ⌘C, ⌘D, context menu), `MenuBarExpandedRow`, `MenuBarPopover` collapses on hide.
 - Widgets: `WidgetTaskRow` excerpt after the title, `NextUpTask` excerpt under the title.
+- After the first tester run (e392e760, f21e5204, 6690bfa8): the ui-comfort system: the window's open task is a card that never shows the selection highlight, it opens on the new `expand` motion moment, notes render at 15 pt, one 28 pt `TaskActionButtonStyle` for Copy, Duplicate, Edit and Open in todz; the popover's click focuses a row, double-click or Return opens it in place (meta line, four-line excerpt, actions), ↗ or ⌘O opens the window; Copy writes plain text and `net.daringfireball.markdown`; footnote jumps stay within the page.
 - Copy: five keys in ten languages. `.prettierignore` and `.gitleaks.toml` skip the two minified files by exact path; `notes-assets.test.ts` pins their bytes.
 
 ## How to run

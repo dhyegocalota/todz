@@ -71,9 +71,9 @@ Each case ran through a throwaway Swift Testing file in a throwaway worktree at 
 
 The reviewer picks the three claims most likely to be wrong and tries to refute each.
 
-- [ ] Claim 1: <claim> — attack: <how>; result: <refuted | held>
-- [ ] Claim 2: <claim> — attack: <how>; result: <refuted | held>
-- [ ] Claim 3: <claim> — attack: <how>; result: <refuted | held>
+- [x] Claim 1: Space, ⌫ and ⌘D typed into the open title or the notes editor never act on the list — attack: read the focus guards in `TaskRows` against the notes `TextEditor`, which has its own `FocusState`; result: held for the title, unproven for the notes, so `isListFocused` now also requires that no text view has the keyboard (250bc6fc); the reviewer's re-check at 5c4ae537 found no finding left
+- [x] Claim 2: a web process crash reloads the page once — attack: read `webViewWebContentProcessDidTerminate`; result: refuted (it reloaded every time, a loop for a note that always crashes), fixed with a per-page flag (250bc6fc), held on re-check
+- [x] Claim 3: the excerpt never shows Markdown syntax or HTML — attack: footnote syntax through cmark's grammar; result: refuted (`Ref^1` leaked), fixed by parsing footnotes (red 2b224926, green 250bc6fc); the tester's corpus then found two more excerpt cases, fixed red-first (3b9f67d0, baa69710). Re-check MINOR: footnote links did nothing; fragment jumps within the page now pass (e392e760)
 
 ## Coverage honesty
 

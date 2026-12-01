@@ -19,14 +19,15 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 - The rendered notes follow light and dark appearance and the system accent colour, and re-render when either changes.
 - Editing stays plain text: the notes editor shows a live preview under the text while the owner types.
 - The popover rows and every widget that lists tasks show a one-line plain-text excerpt of the notes: Markdown syntax stripped, a Mermaid block shown as the word "Diagram" in the app's language.
-- A double-click on a row in the main window or the popover opens the task in place: the row grows to show the rendered notes and every field, the title is in edit mode with the caret at the end. Return saves the title and leaves the task open; Esc collapses it and drops an unsaved title. A single click still selects (window) or opens the window (popover); arrows, Space, ⌘↩ and ⌘⌫ keep working.
+- A double-click (or Return) on a row in the main window opens the task in place as a card with the rendered notes and every field; the title is in edit mode with the caret at the end. Return saves the title and leaves the task open; Esc collapses it and drops an unsaved title. A single click still selects; arrows, Space, ⌘↩ and ⌘⌫ keep working. In the popover a click focuses a row, a double-click or Return opens it in place with its meta line and a four-line excerpt, and ↗ Open in todz or ⌘O opens the window (ADR 0135, the ui-comfort design § 3 option B).
+- The open task follows the ui-comfort system: the card surface, the `expand` motion moment, rendered notes at 15 pt with 4 pt of extra line spacing, and one 28 pt action style for Copy, Duplicate, Edit and Open in todz in the window and the popover.
 - **Copy as Markdown** puts the task on the clipboard: title as a heading, the task's id, project and due date as a list, then the notes. It is in the open task, the row's context menu (window and popover) and the Task menu, and ⌘C on a selected row copies it. ⌘C in a text field still copies its text.
 - **Duplicate** (⌘D on a selected row, the context menu, the Task menu and the open task) adds a copy of the task, with its title, notes and due date, to the same project through the existing add path, and selects the copy once it is saved.
 
 ## Non-goals
 
 - Rich text editing (WYSIWYG) and toggling a checkbox from the rendered notes: the rendered checkboxes are read-only.
-- Rendering notes inside a widget or the popover row: widgets cannot host a web view, and the popover row shows an excerpt; the popover's open task renders them.
+- Rendering notes inside a widget or the popover: widgets cannot host a web view, and the popover shows an excerpt, with ↗ Open in todz for the rendered page.
 - Images from `http`, `file` or app-local URLs.
 - Copying several tasks at once, and copying in any other format.
 - Duplicating the done state, history or creator of a task: the copy is a new open task by the owner.
@@ -44,10 +45,10 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 
 ### Interfaces
 
-- TodzKit: `NoteHTML`, `NotePage`, `NoteAsset`, `NoteExcerpt`, `NoteExcerptPart`, `TaskExpansion`, `TaskMarkdown`, `AppModel.duplicate(task:)`, `WidgetSnapshotTask.notesExcerpt`.
+- TodzKit: `NoteHTML`, `NotePage`, `NoteAsset`, `NoteExcerpt`, `NoteExcerptPart`, `TaskExpansion`, `TaskMarkdown`, `AppModel.duplicate(task:)`, `WidgetSnapshotTask.notesExcerpt`, the `expand` motion moment.
 - TodzKit also: `MenuBarFocus.openTitle(_:)` and `focusedTask`.
 - App: `NoteView`, `NoteWebView`, `NotePageCoordinator`, `NoteSchemeHandler`, the `NoteAssets` folder (vendored `highlight.min.js` 11.12.0 and `mermaid.min.js` 12.3.0 with their licences, `note.css`, `note.js`), `OpenableTaskRow`, `ExpandedTaskRow`, `MenuBarExpandedRow`, `TaskActionButtons`, `FieldCaret`, a generic `TitleField`, `CopyButton` moved to Shared, Task menu and context menu items.
-- Copy: "Diagram", "Copy as Markdown", "Duplicate", "Edit Notes", "Preview" in all ten languages.
+- Copy: "Diagram", "Copy as Markdown", "Duplicate", "Edit", "Preview", "Open in todz", "Add notes. Markdown and Mermaid work." in all ten languages.
 
 ### Failure handling
 
@@ -69,6 +70,7 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 | Renderer | one web view for everything; native Markdown plus a web view for diagrams; JavaScript Markdown parser | The loop's call: Swift cmark-gfm to HTML, one locked-down web view with bundled highlight.js and Mermaid (ADR 0134) | 2026-12-01 |
 | Remote images | load; click to load; never | The loop's call: load `https` images with no referrer and no cookies (ADR 0134) | 2026-12-01 |
 | What Return does on a row | open in place; focus the inspector title as before | The loop's call: Return is the list's primary action, the same as a double-click, so it opens in place (ADR 0135) | 2026-12-01 |
+| What a click does in the popover | open the window; focus the row; open in place | The loop's call with the ui-comfort design: a click focuses, double-click or Return opens in place, ↗ or ⌘O opens the window (ADR 0135) | 2026-12-01 |
 | The clipboard format's labels | the app's language; English | The loop's call: English labels and an ISO date, because the reader is an agent (ADR 0136) | 2026-12-01 |
 
 ## Test strategy summary
