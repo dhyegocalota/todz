@@ -11,6 +11,8 @@ private let tomorrow = CalendarDate(year: 2026, month: 11, day: 25)
 private let lastSecondOfYesterday = Date(timeIntervalSince1970: 1_795_489_199)
 private let firstSecondOfToday = Date(timeIntervalSince1970: 1_795_489_200)
 private let agentClientName = "Claude Code"
+private let notesMarkdown = "Before **now**\n\n```mermaid\nA --> B\n```\n\nAfter"
+private let notesExcerpt = NoteExcerpt(parts: [.text("Before now"), .diagram, .text("After")])
 
 private func open(_ number: Int, dueDate: CalendarDate? = today) -> TaskRecord {
     MutableTask(number: number, title: "Task \(number)", dueDate: dueDate).record
@@ -24,7 +26,7 @@ private func pending(_ title: String, dueDate: CalendarDate?) -> PendingTask {
     PendingTask(projectIdentifier: alpha.identifier, idempotencyKey: "key-\(title)", title: title, dueDate: dueDate)
 }
 
-private func row(_ number: Int?, project: Project = alpha, title: String, dueDate: CalendarDate? = today, state: TaskState = .open) -> WidgetSnapshotTask {
+private func row(_ number: Int?, project: Project = alpha, title: String, dueDate: CalendarDate? = today, state: TaskState = .open, notesExcerpt: NoteExcerpt? = nil) -> WidgetSnapshotTask {
     WidgetSnapshotTask(
         projectIdentifier: project.identifier,
         projectName: project.name,
@@ -35,7 +37,8 @@ private func row(_ number: Int?, project: Project = alpha, title: String, dueDat
         isOverdue: false,
         state: state,
         workspaceIdentifier: acme.identifier,
-        workspaceName: acme.name
+        workspaceName: acme.name,
+        notesExcerpt: notesExcerpt
     )
 }
 
@@ -168,6 +171,40 @@ private func snapshot(_ tasks: [TaskRecord], pendingTasks: [PendingTask] = [], s
         #expect(snapshot.open.map(\.workspaceIdentifier) == ["acme", "side"])
         #expect(snapshot.open.map(\.workspaceName) == ["Acme", "Side"])
         #expect(snapshot.isMultiWorkspace)
+    }
+
+    @Test func aTaskWithMarkdownNotesCarriesItsExcerpt() throws {
+        var task = MutableTask(number: 1, title: "Task 1", dueDate: today)
+        task.notes = notesMarkdown
+        let snapshot = try snapshot([task.record])
+        #expect(snapshot.open.map(\.notesExcerpt) == [notesExcerpt])
+    }
+
+    @Test func aTaskWithoutNotesHasNoExcerpt() throws {
+        let snapshot = try snapshot([open(1)])
+        #expect(snapshot.open.map(\.notesExcerpt) == [nil])
+    }
+
+    @Test func aPendingTaskHasNoExcerpt() throws {
+        let snapshot = try snapshot([], pendingTasks: [pending("Draft", dueDate: today)])
+        #expect(snapshot.pending.map(\.notesExcerpt) == [nil])
+    }
+
+    @Test func settingTheStateKeepsTheExcerpt() throws {
+        let settled = row(1, title: "Task 1", notesExcerpt: notesExcerpt).setting(state: .done)
+        #expect(settled.notesExcerpt == notesExcerpt)
+        #expect(settled.state == .done)
+    }
+
+    @Test func aSnapshotWrittenBeforeNotesExcerptsStillDecodes() throws {
+        let data = try OwnerCoding.encoder().encode(try snapshot([open(1)]))
+        var object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        var rows = try #require(object["open"] as? [[String: Any]])
+        rows[0].removeValue(forKey: "notes_excerpt")
+        object["open"] = rows
+        let withoutTheKey = try JSONSerialization.data(withJSONObject: object)
+        let decoded = try OwnerCoding.decoder().decode(WidgetSnapshot.self, from: withoutTheKey)
+        #expect(decoded.open.first?.notesExcerpt == nil)
     }
 
     @Test func isCurrentOnlyOnItsOwnDay() throws {
