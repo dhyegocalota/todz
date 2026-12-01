@@ -115,6 +115,37 @@ extension AppModelTests {
         #expect(harness.service.calls.filter { $0.route == .addTasks }.isEmpty)
     }
 
+    @Test func aDestinationTheLockHidesIsNeverRemembered() async throws {
+        let harness = try await addFlowHarness(isLockOn: true, keptWorkspaces: ["acme", "beta"])
+        harness.model.rememberAddDestination(AddTaskDestination(projectIdentifier: "gamma-garden", dueDate: nil), for: .menuBar)
+        #expect(harness.destinationMemory.remembered(for: .menuBar) == nil)
+        harness.model.rememberAddDestination(AddTaskDestination(projectIdentifier: "beta-inbox", dueDate: nil), for: .menuBar)
+        #expect(harness.destinationMemory.remembered(for: .menuBar) == "beta-inbox")
+    }
+
+    @Test func signingOutForgetsEverySurfacesDestination() async throws {
+        let harness = try await addFlowHarness()
+        AddSurface.allCases.forEach { harness.destinationMemory.remember(projectIdentifier: "acme-inbox", for: $0) }
+        await harness.model.signOut()
+        #expect(AddSurface.allCases.allSatisfy { harness.destinationMemory.remembered(for: $0) == nil })
+    }
+
+    @Test func aListLongerThanTheServerBatchIsRefusedWhole() async throws {
+        let harness = try await addFlowHarness()
+        let titles = (1...(TaskLimits.batchMaxSize + 1)).map { "Task \($0)" }
+        await harness.model.addTasks(titles: titles, projectIdentifier: "acme-inbox", dueDate: nil)
+        #expect(harness.model.waitingChangeCount == 0)
+        #expect(harness.model.ruleIssues[.newTask(projectIdentifier: "acme-inbox")] == .batchTooLarge)
+    }
+
+    @Test func aListOfExactlyTheServerBatchIsQueued() async throws {
+        let harness = try await addFlowHarness()
+        let titles = (1...TaskLimits.batchMaxSize).map { "Task \($0)" }
+        harness.service.failures[.addTasks] = .unreachable
+        await harness.model.addTasks(titles: titles, projectIdentifier: "acme-inbox", dueDate: nil)
+        #expect(harness.model.waitingChangeCount == TaskLimits.batchMaxSize)
+    }
+
     @Test func aSingleTitleStillSelectsTheTaskWhenSaved() async throws {
         let harness = try await addFlowHarness()
         harness.model.selectedTask = nil

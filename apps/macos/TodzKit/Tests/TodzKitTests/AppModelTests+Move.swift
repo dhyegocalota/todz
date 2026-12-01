@@ -52,6 +52,18 @@ extension AppModelTests {
         #expect(arrived.state == .done)
     }
 
+    @Test func editsStillWaitingToBeSentFollowTheTaskToItsNewProject() async throws {
+        let harness = try await moveHarness()
+        harness.service.failures[.updateTask] = .unreachable
+        await harness.model.updateDueDate(task: source, dueDate: CalendarDate(year: 2026, month: 12, day: 24))
+        await harness.model.move(task: source, toProject: "beta-inbox")
+        let arrivalKey = TaskKey(projectIdentifier: "beta-inbox", number: 1)
+        let waiting = harness.model.outbox.pendingChanges.compactMap(\.taskKey)
+        #expect(waiting == [arrivalKey])
+        let shown = harness.model.board.applying(harness.model.outbox)
+        #expect(shown.task(projectIdentifier: "beta-inbox", number: 1)?.dueDate == CalendarDate(year: 2026, month: 12, day: 24))
+    }
+
     @Test func theMovedTaskIsNoLongerSelected() async throws {
         let harness = try await moveHarness()
         harness.model.selectedTask = source
