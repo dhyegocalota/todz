@@ -17,7 +17,16 @@ const SECOND_INDEX = 1;
 const THIRD_INDEX = 2;
 
 function draftOf(overrides: Partial<TaskDraft>): TaskDraft {
-  return { title: 'Fix the login', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null, ...overrides };
+  return {
+    title: 'Fix the login',
+    notes: null,
+    dueDate: null,
+    dueTime: null,
+    reminders: [],
+    idempotencyKey: null,
+    recurrence: null,
+    ...overrides,
+  };
 }
 
 function setup() {
