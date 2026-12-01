@@ -1,0 +1,8 @@
+# 0135. A double-click opens a task in place with its title in edit mode
+
+- Status: Accepted (the loop's call)
+- Date: 2026-12-01
+- Deciders: Claude (the build loop's call, under the owner's v1.3 list of 2026-12-01: "tenho que poder clicar duas vezes na task pra expandir e ver tudo" and "quando eu clicar duas vezes na task, tem que entrar em modo edição de título")
+- Inspired by: [task-notes spec](../features/task-notes/spec.md), [0134](0134-notes-render-as-github-markdown-in-a-locked-down-web-view-with-bundled-highlighting-and-mermaid.md)
+
+The loop's call: the owner's two wishes are one gesture. A double-click on a row, in the main window or in the popover, opens that task in place: the row grows to show the rendered notes, the project, the due date, when it was added and the task's id, with Copy as Markdown and Duplicate, and its title becomes a text field in edit mode with the caret at the end. Return saves the title and leaves the task open; Esc collapses the task and drops an unsaved title; selecting another row collapses it. `TaskExpansion` in TodzKit holds this state and its events, so the rules are tested without a view. In the window, the list's primary action (a double-click or Return on the selected row) now opens in place instead of moving the focus to the inspector's title, so Return and a double-click stay one gesture; the inspector still edits the title when clicked, and Space, ⌘↩, ⌘⌥↑, ⌘⌥↓ and ⌘⌫ keep their meaning while the list has focus. In the popover, a single click still opens the window on that task and a double-click opens it in place; the single click waits for the double-click interval, which is the price of telling the two apart.
