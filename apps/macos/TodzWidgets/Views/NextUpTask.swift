@@ -3,6 +3,7 @@ import TodzKit
 import WidgetKit
 
 private let titleLineLimit = 3
+private let excerptLineLimit = 2
 private let overdueLineLimit = 2
 
 struct NextUpTask: View {
@@ -24,6 +25,13 @@ struct NextUpTask: View {
                     .fontWeight(.semibold)
                     .lineLimit(titleLineLimit)
                     .truncationMode(.tail)
+                if let excerptText {
+                    Text(excerptText)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(excerptLineLimit)
+                        .truncationMode(.tail)
+                }
                 dueLine
             }
             .accessibilityElement(children: .combine)
@@ -66,5 +74,9 @@ struct NextUpTask: View {
         case .none:
             PendingMarker()
         }
+    }
+
+    private var excerptText: String? {
+        task.notesExcerpt?.text(diagramWord: NotesCopy.diagram)
     }
 }

@@ -14,7 +14,7 @@ struct CommandBlock: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                CopyButton(text: text, item: name)
+                CopyButton(title: KeyScreenCopy.copy, spokenTitle: KeyScreenCopy.copyItem(item: name)) { Pasteboard.copy(text: text) }
             }
             Text(text)
                 .font(.body.monospaced())

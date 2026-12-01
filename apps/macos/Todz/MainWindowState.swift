@@ -19,6 +19,8 @@ private let tomorrowOffset = 1
     var isMainWindowRequested = false
     var isChoosingWorkspace = false
     var agentClient: AgentClient = .claudeCode
+    var expansion = TaskExpansion()
+    var menuBarExpansion = TaskExpansion()
     @ObservationIgnored private var lingerTimers: [TaskKey: Task<Void, Never>] = [:]
 
     var inspectorToggleTitle: String {
@@ -69,9 +71,9 @@ private let tomorrowOffset = 1
         TaskDeletionPrompt.confirm(task, model: model)
     }
 
-    func openInspectorTitle() {
-        isInspectorPresented = true
-        focusRequest = .inspectorTitle
+    func openInPlace(task key: TaskKey) {
+        expansion.apply(.opened(key))
+        focusRequest = .expandedTitle
     }
 
     func toggleDone(task key: TaskKey, item: SidebarItem, model: AppModel) {

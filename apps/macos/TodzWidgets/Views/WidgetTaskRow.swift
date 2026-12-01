@@ -2,6 +2,7 @@ import SwiftUI
 import TodzKit
 
 private let spokenSeparator = ", "
+private let excerptSeparator = "  "
 
 struct WidgetTaskRow: View {
     let task: WidgetSnapshotTask
@@ -16,12 +17,9 @@ struct WidgetTaskRow: View {
                 .widgetAccentable(task.isDone)
             Link(destination: WidgetLink.task(key).url(scheme: AppLinkScheme.required(bundle: .main))) {
                 HStack {
-                    Text(task.title)
-                        .font(.title3)
+                    titleText
                         .lineLimit(1)
                         .truncationMode(.tail)
-                        .strikethrough(task.isDone)
-                        .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
                         .layoutPriority(1)
                     Spacer()
                     if let overdueText {
@@ -44,6 +42,20 @@ struct WidgetTaskRow: View {
         .frame(minHeight: minimumHeight)
     }
 
+    private var titleText: Text {
+        let title = Text(task.title)
+            .font(.title3)
+            .strikethrough(task.isDone)
+            .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
+        guard let excerptText else { return title }
+        return title + Text(excerptSeparator + excerptText).font(.callout).foregroundStyle(Color.secondary)
+    }
+
+    private var excerptText: String? {
+        guard !task.isDone else { return nil }
+        return task.notesExcerpt?.text(diagramWord: NotesCopy.diagram)
+    }
+
     private var overdueText: String? {
         let showsOverdue = !task.isDone && task.isOverdue
         guard showsOverdue else { return nil }
@@ -58,6 +70,6 @@ struct WidgetTaskRow: View {
 
     private var accessibilityValue: String {
         let state = task.isDone ? AccessibilityCopy.rowValueDone : AccessibilityCopy.rowValueOpen
-        return [state, overdueText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, excerptText, overdueText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }

@@ -12,7 +12,7 @@ struct TaskInspector: View {
             VStack(alignment: .leading) {
                 HStack(alignment: .firstTextBaseline) {
                     TaskCheckbox(task: task, item: item)
-                    TitleField(task: task, focus: focus)
+                    TitleField(task: task, focus: focus, field: .inspectorTitle, restingField: .list)
                     Text(TaskRowCopy.shortId(number: task.task.number))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
