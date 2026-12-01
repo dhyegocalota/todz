@@ -2,12 +2,14 @@ public enum NotchTimer: Equatable, Sendable {
     case hoverIntent
     case peekDwell
     case exitGrace
+    case announceHold
 
     public var delayMilliseconds: Int {
         switch self {
         case .hoverIntent: 250
         case .peekDwell: 400
         case .exitGrace: 300
+        case .announceHold: 0
         }
     }
 }
@@ -28,6 +30,7 @@ public enum NotchEvent: Equatable, Sendable {
     case closeRequested
     case inputHoldChanged(isHeld: Bool)
     case hidden
+    case reminderArrived
 }
 
 public struct NotchPresence: Equatable, Sendable {
@@ -35,6 +38,7 @@ public struct NotchPresence: Equatable, Sendable {
     public private(set) var isKey = false
     public private(set) var isPointerInside = false
     public private(set) var isInputHeld = false
+    public private(set) var isAnnouncing = false
 
     public init() {}
 
@@ -48,6 +52,7 @@ public struct NotchPresence: Equatable, Sendable {
         case .clickedOutside, .closeRequested: collapseWhenOpen()
         case let .inputHoldChanged(isHeld): inputHoldChanged(isHeld: isHeld)
         case .hidden: hidden()
+        case .reminderArrived: .keep
         }
     }
 
@@ -77,6 +82,7 @@ public struct NotchPresence: Equatable, Sendable {
         case .hoverIntent: return peekWhenResting()
         case .peekDwell: return expandWhenResting()
         case .exitGrace: return collapseWhenAbandoned()
+        case .announceHold: return .keep
         }
     }
 
