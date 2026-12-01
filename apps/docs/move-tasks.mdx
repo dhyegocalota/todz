@@ -1,0 +1,30 @@
+---
+title: Move tasks
+description: Move a task to another project or workspace, from the app or an agent, and what travels with it.
+---
+
+Move a task when it landed in the wrong project, or when the work changes hands.
+
+## In the app
+
+Choose **Move to…** in the context menu of a task or in the opened task, then pick the project. Or drag the task onto a project in the sidebar. You can move across workspaces when both are shown; the workspace lock hides the others, see [Workspace privacy](/workspace-privacy).
+
+## What travels
+
+The title, notes, due date, state (open or done) and, for an open task, its repeat. The task gets a new id, like `T-12`, in the destination. Its history there starts with a line that says where it came from: the source project, or another workspace when it crossed workspaces, so the project name of a hidden workspace never shows.
+
+## For agents
+
+The `move` tool takes the id of the task and the project it moves to.
+
+| Connection | Moves to | Arguments |
+| --- | --- | --- |
+| Project scope | The other projects of its own workspace | `project` is the destination |
+| Owner scope | Any project of the account, across workspaces | `project` is the source, `destination` is the destination |
+| Selection | Any project it covers, across workspaces; both ends must be inside it | The same as an owner scope |
+
+A project outside the selection answers as not found. Find project ids with `workspaces`, or `projects` on a project scope. All the arguments are in [MCP tools](/mcp-tools).
+
+## Safety
+
+The move adds the task to the destination first, then deletes it from the source. If it stops halfway you may briefly see a copy, never a loss, and retrying finishes it.

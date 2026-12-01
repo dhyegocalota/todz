@@ -1,0 +1,30 @@
+---
+title: Mover tarefas
+description: Mova uma tarefa para outro projeto ou workspace, pelo app ou por um agente, e o que vai junto com ela.
+---
+
+Mova uma tarefa quando ela caiu no projeto errado ou quando o trabalho muda de mãos.
+
+## No app
+
+Escolha **Mover para…** no menu de contexto de uma tarefa ou na tarefa aberta, e depois o projeto. Ou arraste a tarefa para um projeto na barra lateral. Você pode mover entre workspaces quando os dois estão visíveis; o bloqueio de workspace esconde os outros, veja [Privacidade de workspaces](/pt-br/workspace-privacy).
+
+## O que vai junto
+
+O título, as notas, a data de vencimento, o estado (aberta ou concluída) e, em uma tarefa aberta, a repetição. A tarefa recebe um novo id, como `T-12`, no destino. O histórico dela ali começa com uma linha que diz de onde ela veio: o projeto de origem, ou outro workspace quando ela atravessou workspaces, para que o nome de um projeto de um workspace oculto nunca apareça.
+
+## Para agentes
+
+A ferramenta `move` recebe o id da tarefa e o projeto para onde ela vai.
+
+| Conexão | Move para | Argumentos |
+| --- | --- | --- |
+| Escopo de projeto | Os outros projetos do próprio workspace | `project` é o destino |
+| Escopo de proprietário | Qualquer projeto da conta, entre workspaces | `project` é a origem, `destination` é o destino |
+| Seleção | Qualquer projeto que ela cobre, entre workspaces; as duas pontas precisam estar dentro dela | O mesmo do escopo de proprietário |
+
+Um projeto fora da seleção responde como não encontrado. Encontre os ids de projeto com `workspaces`, ou `projects` em um escopo de projeto. Todos os argumentos estão em [Ferramentas MCP](/pt-br/mcp-tools).
+
+## Segurança
+
+A movimentação adiciona a tarefa ao destino primeiro e só depois a exclui da origem. Se parar no meio, você pode ver uma cópia por um instante, nunca uma perda, e tentar de novo termina o trabalho.

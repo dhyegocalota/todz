@@ -1,0 +1,31 @@
+---
+title: Viele Aufgaben hinzufügen
+description: Füge eine Liste ein, um mehrere Aufgaben auf einmal hinzuzufügen, über die App oder einen Agenten.
+---
+
+Füge eine ganze Liste auf einmal hinzu, statt eine Aufgabe nach der anderen.
+
+## In der App
+
+Tippe oder füge mehrere Zeilen in das Schnellhinzufügen ein: in der Menüleiste oder mit ⌘N im Fenster. Jede nicht leere Zeile wird zu einer Aufgabe, und Listenzeichen werden entfernt: `-`, `*`, `1.` und `[ ]`. Eine Vorschau sagt, wie viele Aufgaben hinzugefügt werden, etwa „5 Aufgaben hinzufügen“.
+
+Wenn mehr als ein Workspace angezeigt wird, kommt zuerst ein Zielschritt (Workspace › Projekt), vorausgewählt mit deiner letzten Wahl, sodass Return bestätigt.
+
+## Grenzen
+
+Ein Hinzufügen nimmt höchstens 50 Aufgaben. Jede Aufgabe zählt als ein Schreibvorgang für [Fair Use](/de/fair-use), und die Obergrenze offener Aufgaben gilt für den ganzen Stapel: Ein Stapel, der sie überschreiten würde, fügt nichts hinzu.
+
+## Für Agenten
+
+Rufe `add` mit `tasks` auf, einer Liste von bis zu 50 Aufgaben, und gib jeder einen `idempotency_key`, damit ein erneuter Versuch sicher ist.
+
+```json
+{
+  "tasks": [
+    { "title": "Book the venue", "idempotency_key": "launch-1" },
+    { "title": "Send the invitations", "idempotency_key": "launch-2" }
+  ]
+}
+```
+
+Alle Argumente stehen unter [MCP-Tools](/de/mcp-tools).

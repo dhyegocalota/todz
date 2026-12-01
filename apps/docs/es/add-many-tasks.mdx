@@ -1,0 +1,31 @@
+---
+title: Añadir muchas tareas
+description: Pega una lista para añadir varias tareas de una vez, desde la app o con un agente.
+---
+
+Añade una lista entera de una vez, en lugar de una tarea cada vez.
+
+## En la app
+
+Escribe o pega varias líneas en la adición rápida: en la barra de menús, o con ⌘N en la ventana. Cada línea no vacía se convierte en una tarea, y se quitan los marcadores de lista: `-`, `*`, `1.` y `[ ]`. Una vista previa dice cuántas tareas añadirá, como "Añadir 5 tareas".
+
+Cuando se muestra más de un espacio de trabajo, primero viene un paso de destino (espacio de trabajo › proyecto), preseleccionado con tu última elección, así que Return confirma.
+
+## Límites
+
+Una adición admite como máximo 50 tareas. Cada tarea cuenta como una escritura para el [uso razonable](/es/fair-use), y el tope de tareas abiertas vale para todo el lote: un lote que lo superaría no añade nada.
+
+## Para agentes
+
+Llama a `add` con `tasks`, una lista de hasta 50 tareas, y da a cada una una `idempotency_key` para que reintentar sea seguro.
+
+```json
+{
+  "tasks": [
+    { "title": "Book the venue", "idempotency_key": "launch-1" },
+    { "title": "Send the invitations", "idempotency_key": "launch-2" }
+  ]
+}
+```
+
+Todos los argumentos están en [Herramientas MCP](/es/mcp-tools).

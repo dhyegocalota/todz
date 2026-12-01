@@ -1,0 +1,30 @@
+---
+title: Aufgaben verschieben
+description: Verschiebe eine Aufgabe in ein anderes Projekt oder einen anderen Workspace, über die App oder einen Agenten, und was mitkommt.
+---
+
+Verschiebe eine Aufgabe, wenn sie im falschen Projekt gelandet ist oder die Arbeit den Besitzer wechselt.
+
+## In der App
+
+Wähle **Verschieben nach…** im Kontextmenü einer Aufgabe oder in der geöffneten Aufgabe und dann das Projekt. Oder ziehe die Aufgabe auf ein Projekt in der Seitenleiste. Du kannst zwischen Workspaces verschieben, wenn beide angezeigt werden; die Workspace-Sperre blendet die anderen aus, siehe [Workspace-Privatsphäre](/de/workspace-privacy).
+
+## Was mitkommt
+
+Der Titel, die Notizen, das Fälligkeitsdatum, der Status (offen oder erledigt) und bei einer offenen Aufgabe ihre Wiederholung. Die Aufgabe bekommt am Ziel eine neue ID, etwa `T-12`. Ihr Verlauf dort beginnt mit einer Zeile, die sagt, woher sie kam: das Quellprojekt oder ein anderer Workspace, wenn sie Workspaces gewechselt hat, damit der Projektname eines ausgeblendeten Workspace nie erscheint.
+
+## Für Agenten
+
+Das Tool `move` nimmt die ID der Aufgabe und das Projekt, in das sie geht.
+
+| Verbindung | Verschiebt in | Argumente |
+| --- | --- | --- |
+| Projekt-Scope | Die anderen Projekte des eigenen Workspace | `project` ist das Ziel |
+| Owner-Scope | Jedes Projekt des Kontos, über Workspaces hinweg | `project` ist die Quelle, `destination` ist das Ziel |
+| Auswahl | Jedes Projekt, das sie abdeckt, über Workspaces hinweg; beide Enden müssen innerhalb von ihr liegen | Wie ein Owner-Scope |
+
+Ein Projekt außerhalb der Auswahl wird als nicht gefunden beantwortet. Projekt-IDs findest du mit `workspaces`, bei einem Projekt-Scope mit `projects`. Alle Argumente stehen unter [MCP-Tools](/de/mcp-tools).
+
+## Sicherheit
+
+Das Verschieben legt die Aufgabe zuerst am Ziel an und löscht sie dann an der Quelle. Bricht es auf halbem Weg ab, siehst du kurz eine Kopie, nie einen Verlust, und ein erneuter Versuch bringt es zu Ende.

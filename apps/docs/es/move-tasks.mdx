@@ -1,0 +1,30 @@
+---
+title: Mover tareas
+description: Mueve una tarea a otro proyecto o espacio de trabajo, desde la app o con un agente, y qué viaja con ella.
+---
+
+Mueve una tarea cuando cayó en el proyecto equivocado o cuando el trabajo cambia de manos.
+
+## En la app
+
+Elige **Mover a…** en el menú contextual de una tarea o en la tarea abierta, y luego el proyecto. O arrastra la tarea a un proyecto de la barra lateral. Puedes mover entre espacios de trabajo cuando ambos se muestran; el bloqueo de espacios de trabajo oculta los demás, consulta [Privacidad de espacios de trabajo](/es/workspace-privacy).
+
+## Qué viaja
+
+El título, las notas, la fecha de vencimiento, el estado (abierta o hecha) y, en una tarea abierta, su repetición. La tarea recibe un id nuevo, como `T-12`, en el destino. Su historial allí empieza con una línea que dice de dónde vino: el proyecto de origen, u otro espacio de trabajo cuando cruzó espacios de trabajo, para que el nombre de un proyecto de un espacio de trabajo oculto nunca aparezca.
+
+## Para agentes
+
+La herramienta `move` recibe el id de la tarea y el proyecto al que va.
+
+| Conexión | Mueve a | Argumentos |
+| --- | --- | --- |
+| Ámbito de proyecto | Los otros proyectos de su propio espacio de trabajo | `project` es el destino |
+| Ámbito de propietario | Cualquier proyecto de la cuenta, entre espacios de trabajo | `project` es el origen, `destination` es el destino |
+| Selección | Cualquier proyecto que cubre, entre espacios de trabajo; ambos extremos deben estar dentro de ella | Igual que un ámbito de propietario |
+
+Un proyecto fuera de la selección responde como no encontrado. Encuentra los ids de proyecto con `workspaces`, o `projects` en un ámbito de proyecto. Todos los argumentos están en [Herramientas MCP](/es/mcp-tools).
+
+## Seguridad
+
+El movimiento añade primero la tarea al destino y después la elimina del origen. Si se detiene a medias, puedes ver una copia un momento, nunca una pérdida, y reintentar lo termina.

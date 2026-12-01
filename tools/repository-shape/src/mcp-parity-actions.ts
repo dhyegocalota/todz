@@ -44,7 +44,7 @@ export const APP_ACTIONS: AppAction[] = [
   projectAction({ action: 'Complete tasks', ownerRoute: 'complete_tasks', tool: 'done' }),
   projectAction({ action: 'Reopen a done task', ownerRoute: 'reopen_tasks', tool: 'reopen' }),
   projectAction({ action: 'Delete a task', ownerRoute: 'delete_task', tool: 'delete' }),
-  projectAction({ action: 'Move a task to another project of the workspace', ownerRoute: null, tool: 'move' }),
+  projectAction({ action: 'Move a task to another project, across workspaces', ownerRoute: 'move_task', tool: 'move' }),
   projectAction({ action: 'See the projects of a workspace', ownerRoute: null, tool: 'projects' }),
   ownerAction({ action: 'List workspaces and their projects', ownerRoute: 'list_workspaces', tool: 'workspaces' }),
   ownerAction({ action: 'Create a workspace', ownerRoute: 'create_workspace', tool: 'create_workspace' }),
