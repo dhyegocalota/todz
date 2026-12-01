@@ -13,7 +13,7 @@ private struct TodzAnimationModifier<Value: Equatable>: ViewModifier {
 private let reducedPressDimmedOpacity = 0.7
 
 extension MotionSpec {
-    fileprivate var animation: Animation? {
+    public var animation: Animation? {
         guard let token else { return nil }
         return token.animation.delay(Double(delayMilliseconds) / millisecondsPerSecond)
     }

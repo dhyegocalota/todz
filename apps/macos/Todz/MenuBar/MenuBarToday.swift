@@ -116,13 +116,14 @@ struct MenuBarToday: View {
         let hasDoneToday = !dayClose.isClosingDay && !day.doneToday.isEmpty
         let doneRows = isDoneTodayExpanded && hasDoneToday ? day.doneToday.map(\.key) : []
         let week = weekTargets(day: day)
-        let targets = MenuBarNavigation.targets(hasComposer: hasComposer, rows: rows, hasDoneToday: hasDoneToday, doneRows: doneRows, hasWeekAhead: week.hasStrip, weekRows: week.rows)
+        let targets = MenuBarNavigation.targets(hasComposer: hasComposer, rows: rows, hasDoneToday: hasDoneToday, doneRows: doneRows, hasWeekAhead: week.hasStrip, weekRows: week.rows, hasWeekShowAll: week.hasShowAll)
         focus.wrappedValue = MenuBarNavigation.next(from: focus.wrappedValue, direction: direction, in: targets)
     }
 
-    private func weekTargets(day: MenuBarDay) -> (hasStrip: Bool, rows: [TaskKey]) {
-        guard let weekAhead = model.weekAhead, day.showsWeekAhead(weekAhead) else { return (hasStrip: false, rows: []) }
-        return (hasStrip: true, rows: isWeekAheadExpanded ? weekAhead.shownKeys : [])
+    private func weekTargets(day: MenuBarDay) -> (hasStrip: Bool, rows: [TaskKey], hasShowAll: Bool) {
+        guard let weekAhead = model.weekAhead, day.showsWeekAhead(weekAhead) else { return (hasStrip: false, rows: [], hasShowAll: false) }
+        guard isWeekAheadExpanded else { return (hasStrip: true, rows: [], hasShowAll: false) }
+        return (hasStrip: true, rows: weekAhead.shownKeys, hasShowAll: weekAhead.hiddenCount > 0)
     }
 
     private func completeUpNext(_ task: BoardTask?) {

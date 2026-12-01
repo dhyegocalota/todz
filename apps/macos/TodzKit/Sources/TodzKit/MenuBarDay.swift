@@ -38,7 +38,7 @@ public struct MenuBarDay: Equatable, Sendable {
 
     public func showsWeekAhead(_ weekAhead: WeekAhead?) -> Bool {
         guard let weekAhead, !weekAhead.isEmpty else { return false }
-        return screen == .active || screen == .allDone
+        return screen == .active || screen == .allDone || screen == .empty
     }
 
     private static func screen(hasNothingLeft: Bool, hasDoneToday: Bool, isClosingDay: Bool, load: MenuBarLoad) -> MenuBarScreen {

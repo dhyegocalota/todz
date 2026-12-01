@@ -3,6 +3,7 @@ public enum MenuBarFocus: Hashable, Sendable {
     case row(TaskKey)
     case doneToday
     case weekAhead
+    case weekShowAll
 }
 
 public enum MenuBarDirection: Sendable {
@@ -17,12 +18,14 @@ public enum MenuBarNavigation {
         hasDoneToday: Bool,
         doneRows: [TaskKey],
         hasWeekAhead: Bool = false,
-        weekRows: [TaskKey] = []
+        weekRows: [TaskKey] = [],
+        hasWeekShowAll: Bool = false
     ) -> [MenuBarFocus] {
         let composer: [MenuBarFocus] = hasComposer ? [.composer] : []
         let done: [MenuBarFocus] = hasDoneToday ? [.doneToday] : []
         let week: [MenuBarFocus] = hasWeekAhead ? [.weekAhead] : []
-        return composer + rows.map { MenuBarFocus.row($0) } + done + doneRows.map { MenuBarFocus.row($0) } + week + weekRows.map { MenuBarFocus.row($0) }
+        let showAll: [MenuBarFocus] = hasWeekShowAll ? [.weekShowAll] : []
+        return composer + rows.map { MenuBarFocus.row($0) } + done + doneRows.map { MenuBarFocus.row($0) } + week + weekRows.map { MenuBarFocus.row($0) } + showAll
     }
 
     public static func next(from current: MenuBarFocus?, direction: MenuBarDirection, in targets: [MenuBarFocus]) -> MenuBarFocus? {
