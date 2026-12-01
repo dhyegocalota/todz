@@ -2,7 +2,7 @@ import SwiftUI
 
 private let chipHitTarget: CGFloat = 28
 private let chipGlyphSpacing: CGFloat = 4
-private let chipHorizontalPadding: CGFloat = 12
+private let chipHorizontalPadding: CGFloat = 10
 
 extension EnvironmentValues {
     @Entry var isChipHovered = false

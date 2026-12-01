@@ -55,10 +55,15 @@ struct WidgetTaskRow: View {
         !task.isDone
     }
 
-    private var overdueText: String? {
+    private var overdueSpokenText: String? {
         let showsOverdue = isOpen && widgetDay.isOverdue(task)
         guard showsOverdue else { return nil }
         return widgetDay.dueText(of: task)
+    }
+
+    private var overdueText: String? {
+        guard overdueSpokenText != nil, let dueTime = task.dueTime else { return overdueSpokenText }
+        return DayFormat.time(dueTime)
     }
 
     private var timeText: String? {
@@ -79,6 +84,6 @@ struct WidgetTaskRow: View {
     private var accessibilityValue: String {
         let state = task.isDone ? AccessibilityCopy.rowValueDone : AccessibilityCopy.rowValueOpen
         let reminderText = showsReminder ? ReminderChipCopy.reminderSet : nil
-        return [state, overdueText, timeText, reminderText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
+        return [state, overdueSpokenText, timeText, reminderText, tagText].compactMap(\.self).joined(separator: spokenSeparator)
     }
 }
