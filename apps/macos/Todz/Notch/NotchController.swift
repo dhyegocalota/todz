@@ -89,7 +89,7 @@ import TodzKit
 
     private func makePanel() -> NotchPanel {
         let notchPanel = NotchPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        let view = NotchHostingView(rootView: NotchRoot(model: model, appModel: appModel, windowState: windowState, content: makeContent(contentPanel), onInputHold: { [weak self] in self?.send(.inputHoldChanged(isHeld: $0)) }))
+        let view = NotchHostingView(rootView: NotchRoot(model: model, appModel: appModel, windowState: windowState, content: makeContent(contentPanel), onInputHold: { [weak self] in self?.send(.inputHoldChanged(isHeld: $0)) }, onContentHeight: { [weak self] in self?.contentHeightChanged() }))
         view.onPointer = { [weak self] isInside in self?.send(isInside ? .pointerEntered : .pointerExited) }
         notchPanel.contentView = view
         notchPanel.isOpaque = false
@@ -105,7 +105,7 @@ import TodzKit
     }
 
     private func place(_ notchPanel: NotchPanel, stage: NotchStage) {
-        guard let frames = model.frames else { return }
+        guard let frames = model.displayFrames else { return }
         notchPanel.setFrame(NotchLayout.panelFrame(of: stage, in: frames), display: true)
         hostingView?.shapeSize = frames.frame(of: stage).size
     }
@@ -128,7 +128,7 @@ import TodzKit
     }
 
     private func syncPointer() {
-        guard let frames = model.frames else { return }
+        guard let frames = model.displayFrames else { return }
         let isInside = frames.frame(of: presence.stage).contains(NSEvent.mouseLocation)
         guard isInside != presence.isPointerInside else { return }
         send(isInside ? .pointerEntered : .pointerExited)
@@ -170,6 +170,14 @@ import TodzKit
         if !isGrowing { settleAfterTheAnimation(panel, stage: stage) }
         if stage == .expanded { menuBarPanel.close() }
         syncPointer()
+    }
+
+    private func contentHeightChanged() {
+        guard let panel, presence.stage == .expanded, let frames = model.displayFrames else { return }
+        let isGrowing = frames.expanded.height > panel.frame.height - NotchLayout.shadowBleed
+        settleTask?.cancel()
+        guard isGrowing else { return settleAfterTheAnimation(panel, stage: .expanded) }
+        place(panel, stage: .expanded)
     }
 
     private func settleAfterTheAnimation(_ panel: NotchPanel, stage: NotchStage) {

@@ -8,6 +8,7 @@ struct NotchPeek: View {
     let windowState: MainWindowState
     let notchWidth: CGFloat
     let notchHeight: CGFloat
+    let earRadius: CGFloat
 
     var body: some View {
         if let workspace = appModel.activeWorkspace {
@@ -28,8 +29,8 @@ struct NotchPeek: View {
 
     private func ear(alignment: Alignment, @ViewBuilder content: () -> some View) -> some View {
         content()
+            .padding(alignment == .leading ? .leading : .trailing, earRadius + NotchLayout.peekEarInset)
             .frame(maxWidth: .infinity, alignment: alignment)
-            .padding(.horizontal, NotchLayout.peekEarPadding)
     }
 
     private func leadingEar(day: MenuBarDay) -> some View {
@@ -44,7 +45,9 @@ struct NotchPeek: View {
 
     private var trailingEar: some View {
         Image(systemName: openWindowSymbol)
+            .font(.title3)
             .foregroundStyle(.secondary)
+            .frame(width: NotchLayout.peekTargetSize, height: NotchLayout.peekTargetSize)
     }
 
     @ViewBuilder private func line(day: MenuBarDay) -> some View {

@@ -34,7 +34,9 @@ public struct NotchRadii: Equatable, Sendable {
 
 extension NotchFrames {
     public func hugging(contentHeight: CGFloat) -> NotchFrames {
-        self
+        let height = min(expanded.height, collapsed.height + max(contentHeight, 0))
+        let hugged = CGRect(x: expanded.minX, y: expanded.maxY - height, width: expanded.width, height: height)
+        return NotchFrames(collapsed: collapsed, peek: peek, expanded: hugged)
     }
 }
 
@@ -58,8 +60,8 @@ public enum NotchMetrics {
     public static func radii(of stage: NotchStage) -> NotchRadii {
         switch stage {
         case .collapsed: NotchRadii(ear: 6, bottom: 8)
-        case .peek: NotchRadii(ear: 12, bottom: 16)
-        case .expanded: NotchRadii(ear: 16, bottom: 28)
+        case .peek: NotchRadii(ear: 16, bottom: 16)
+        case .expanded: NotchRadii(ear: 20, bottom: 28)
         }
     }
 

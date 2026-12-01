@@ -7,6 +7,7 @@ struct NotchRoot: View {
     let windowState: MainWindowState
     let content: AnyView
     let onInputHold: (Bool) -> Void
+    var onContentHeight: () -> Void = {}
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
     @Environment(\.colorSchemeContrast) private var contrast
 
@@ -14,12 +15,13 @@ struct NotchRoot: View {
         stageView
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .todzMotion(moment, value: model.stage)
+            .todzMotion(moment, value: model.contentHeight)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(AccessibilityCopy.notchPopover)
     }
 
     @ViewBuilder private var stageView: some View {
-        if let frames = model.frames {
+        if let frames = model.displayFrames {
             let size = frames.frame(of: model.stage).size
             let radii = NotchMetrics.radii(of: model.stage)
             let isExpanded = model.stage == .expanded
@@ -41,10 +43,14 @@ struct NotchRoot: View {
         case .collapsed:
             EmptyView()
         case .peek:
-            NotchPeek(appModel: appModel, windowState: windowState, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height)
+            NotchPeek(appModel: appModel, windowState: windowState, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height, earRadius: NotchMetrics.radii(of: .peek).ear)
         case .expanded:
             content
                 .frame(width: NotchLayout.contentWidth)
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { height in
+                    model.contentHeight = height
+                    onContentHeight()
+                }
                 .environment(\.colorScheme, .dark)
                 .padding(.top, frames.collapsed.height)
                 .frame(maxHeight: .infinity, alignment: .top)
