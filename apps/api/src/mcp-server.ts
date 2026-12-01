@@ -41,6 +41,7 @@ import {
 } from './mcp-tool-arguments';
 import { calendarDateInTimeZone } from './owner-today';
 import { arrivalNoteOf, moveTask } from './move-task';
+import { occurrenceBytesOf } from './occurrence-bytes';
 import type { ProjectResult } from './project-result';
 import type { ProjectRecord } from './owner-records';
 import type { GrantProject, GrantWorkspace } from './project-routing';
@@ -420,7 +421,8 @@ function registerWriteTools({ server, access }: { server: McpServer; access: Tas
         write: async (actor) => {
           const completionFailure = completionFailureOf({ size: numbers.length, note });
           if (completionFailure !== null) return errorAnswer(failureText(completionFailure));
-          const refusal = await refusedAnswer({ refusalTextOf, writes: numbers.length, bytes: textBytesOf([note]) });
+          const bytes = textBytesOf([note]) + (await occurrenceBytesOf({ project, numbers }));
+          const refusal = await refusedAnswer({ refusalTextOf, writes: numbers.length, bytes });
           if (refusal !== null) return refusal;
           return resultAnswer({ result: await project.completeTasks({ actor, numbers, note, today }), answer: completedAnswer });
         },

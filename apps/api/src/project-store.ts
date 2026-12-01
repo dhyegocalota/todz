@@ -26,7 +26,7 @@ import {
   reopenTasks,
   updateTask,
 } from '@todz/core';
-import { ActorKind, FairUseLimit, LAST_INDEX } from '@todz/types';
+import { ActorKind, FairUseLimit, LAST_INDEX, TaskState } from '@todz/types';
 import { DurableObject } from 'cloudflare:workers';
 import { touchWorkspaceActivity } from './directory-workspaces';
 import type { Env } from './env';
@@ -68,6 +68,10 @@ function trustedActor(actor: Actor): Actor {
   if (actor.kind === ActorKind.Owner) return OWNER_ACTOR;
   if (actor.kind === ActorKind.Agent) return agentActor(actor.clientName);
   throw new Error('the actor kind is not known');
+}
+
+function isRecurringOpenTask(task: Task | null): task is Task {
+  return task !== null && task.state === TaskState.Open && task.recurrence !== null;
 }
 
 function trustedToday(today: string): CalendarDate {
@@ -132,6 +136,10 @@ export class ProjectStore extends DurableObject<Env> {
 
   deleteTask({ number, confirmation, unchangedFrom }: { number: number; confirmation: string; unchangedFrom?: Task }): ProjectResult<Task> {
     return this.runWrite(() => deleteTask({ store: this.store, clock: SYSTEM_CLOCK, number, confirmation, unchangedFrom }));
+  }
+
+  readRecurringOpenTasks({ numbers }: { numbers: number[] }): Task[] {
+    return [...new Set(numbers)].map((number) => this.store.findTask(number)).filter(isRecurringOpenTask);
   }
 
   readTask({ number }: { number: number }): ProjectResult<Task> {

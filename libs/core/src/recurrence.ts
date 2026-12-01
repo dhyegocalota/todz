@@ -56,13 +56,11 @@ export function normalizeRecurrence(recurrence: Recurrence | null): Recurrence |
   throw invalidRecurrence();
 }
 
-function calendarDateOf(date: Date): CalendarDate {
-  const calendarDate = parseCalendarDate(date.toISOString().slice(0, ISO_DATE_LENGTH));
-  if (calendarDate === null) throw new RuleViolation({ issue: RuleIssue.DueDateInvalid });
-  return calendarDate;
+function calendarDateOf(date: Date): CalendarDate | null {
+  return parseCalendarDate(date.toISOString().slice(0, ISO_DATE_LENGTH));
 }
 
-function addDays({ date, days }: { date: CalendarDate; days: number }): CalendarDate {
+function addDays({ date, days }: { date: CalendarDate; days: number }): CalendarDate | null {
   return calendarDateOf(new Date(Date.parse(date) + days * MILLISECONDS_PER_DAY));
 }
 
@@ -72,13 +70,15 @@ function weekdayOf(date: CalendarDate): Weekday {
   return weekday;
 }
 
-function firstMatchAfter({ base, isMatch }: { base: CalendarDate; isMatch: (date: CalendarDate) => boolean }): CalendarDate {
-  const match = Array.from({ length: DAYS_PER_WEEK }, (_, offset) => addDays({ date: base, days: offset + ONE_DAY })).find(isMatch);
-  if (match === undefined) throw new Error('a rule on days of the week matches within a week');
+function firstMatchAfter({ base, isMatch }: { base: CalendarDate; isMatch: (date: CalendarDate) => boolean }): CalendarDate | null {
+  const match = Array.from({ length: DAYS_PER_WEEK }, (_, offset) => addDays({ date: base, days: offset + ONE_DAY }))
+    .filter((date) => date !== null)
+    .find(isMatch);
+  if (match === undefined) return null;
   return match;
 }
 
-function clampedDayOf({ year, monthIndex, day }: { year: number; monthIndex: number; day: number }): CalendarDate {
+function clampedDayOf({ year, monthIndex, day }: { year: number; monthIndex: number; day: number }): CalendarDate | null {
   const date = new Date(0);
   date.setUTCFullYear(year, monthIndex, FIRST_DAY_OF_MONTH);
   const lastDay = daysInMonth({ year: date.getUTCFullYear(), month: date.getUTCMonth() + MONTH_NUMBER_OFFSET });
@@ -86,12 +86,13 @@ function clampedDayOf({ year, monthIndex, day }: { year: number; monthIndex: num
   return calendarDateOf(date);
 }
 
-function monthlyAfter({ base, day }: { base: CalendarDate; day: number }): CalendarDate {
+function monthlyAfter({ base, day }: { base: CalendarDate; day: number }): CalendarDate | null {
   const baseDate = new Date(Date.parse(base));
   const year = baseDate.getUTCFullYear();
   const monthIndex = baseDate.getUTCMonth();
   const inBaseMonth = clampedDayOf({ year, monthIndex, day });
-  if (inBaseMonth > base) return inBaseMonth;
+  const isLaterInBaseMonth = inBaseMonth !== null && inBaseMonth > base;
+  if (isLaterInBaseMonth) return inBaseMonth;
   return clampedDayOf({ year, monthIndex: monthIndex + NEXT_MONTH, day });
 }
 
@@ -99,7 +100,7 @@ export function isSameRecurrence({ left, right }: { left: Recurrence | null; rig
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
-// NB ADR 0132: the next due date is the first date the rule matches strictly after the later of the due date and today.
+// NB ADR 0132: the next due date is the first date the rule matches strictly after the later of the due date and today, and none past 9999-12-31.
 export function nextDueDate({
   recurrence,
   dueDate,
@@ -108,7 +109,7 @@ export function nextDueDate({
   recurrence: Recurrence;
   dueDate: CalendarDate | null;
   today: CalendarDate;
-}): CalendarDate {
+}): CalendarDate | null {
   const isDueAfterToday = dueDate !== null && dueDate > today;
   const base = isDueAfterToday ? dueDate : today;
   if (recurrence.kind === RecurrenceKind.Daily) return addDays({ date: base, days: ONE_DAY });

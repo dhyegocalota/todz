@@ -14,7 +14,7 @@ function calendarDate(text: string): CalendarDate {
   return text as CalendarDate;
 }
 
-function next({ recurrence, dueDate, today }: { recurrence: Recurrence; dueDate: string | null; today: string }): string {
+function next({ recurrence, dueDate, today }: { recurrence: Recurrence; dueDate: string | null; today: string }): string | null {
   return nextDueDate({ recurrence, dueDate: dueDate === null ? null : calendarDate(dueDate), today: calendarDate(today) });
 }
 

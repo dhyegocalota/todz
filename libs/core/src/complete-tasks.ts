@@ -31,13 +31,15 @@ function occurrenceOf({
   today: CalendarDate;
 }): Task | null {
   if (task.recurrence === null) return null;
+  const dueDate = nextDueDate({ recurrence: task.recurrence, dueDate: task.dueDate, today });
+  if (dueDate === null) return null;
   const lastIssuedNumber = store.lastIssuedTaskNumber();
   if (lastIssuedNumber === null) throw new Error('a stored task was issued a number');
   return {
     number: lastIssuedNumber + 1,
     title: task.title,
     notes: task.notes,
-    dueDate: nextDueDate({ recurrence: task.recurrence, dueDate: task.dueDate, today }),
+    dueDate,
     state: TaskState.Open,
     orderKey: orderKeyAfter({ store, task }),
     idempotencyKey: null,

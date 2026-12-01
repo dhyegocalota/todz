@@ -5,6 +5,7 @@ import { fairUseLimitsOf } from './fair-use-limits';
 import { HttpStatus } from './http-status';
 import { AddArgumentsSchema, draftsOf } from './mcp-tool-arguments';
 import { arrivalNoteOf, moveTask } from './move-task';
+import { occurrenceBytesOf } from './occurrence-bytes';
 import { OwnerErrorCode, errorResponse, failureResponse } from './owner-errors';
 import { historyEntryJson, taskJson } from './owner-json';
 import { ownedGrantProjectOf, ownedProjectOf } from './owner-project';
@@ -150,7 +151,8 @@ export async function completeTasks(context: SessionContext): Promise<Response> 
   if (grantProject === null) return errorResponse(OwnerErrorCode.NotFound);
   const completionFailure = completionFailureOf({ size: body.numbers.length, note: body.note });
   if (completionFailure !== null) return failureResponse(completionFailure);
-  const refusal = await refusalOf({ context, writes: body.numbers.length, bytes: textBytesOf([body.note]) });
+  const bytes = textBytesOf([body.note]) + (await occurrenceBytesOf({ project: grantProject.project, numbers: body.numbers }));
+  const refusal = await refusalOf({ context, writes: body.numbers.length, bytes });
   if (refusal !== null) return refusal;
   const today = calendarDateInTimeZone({ timeZone: grantProject.timeZone, now: context.now });
   const result = await grantProject.project.completeTasks({ actor: OWNER_ACTOR, numbers: body.numbers, note: body.note, today });
