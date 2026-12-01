@@ -1,0 +1,37 @@
+---
+title: Markdown-Notizen
+description: Schreibe Notizen in Markdown, mit Checklisten, Code, Tabellen und Mermaid-Diagrammen, und öffne eine Aufgabe an Ort und Stelle, um sie zu lesen.
+---
+
+Die Notizen einer Aufgabe sind Markdown, und die App rendert sie.
+
+## Was gerendert wird
+
+- Überschriften, Listen und Checkboxen.
+- Code, mit Syntaxhervorhebung.
+- Tabellen.
+- Links, die sich in deinem Browser öffnen.
+- Bilder per URL, die von dieser URL geladen werden.
+- Mermaid-Diagramme, in einem Codeblock mit der Kennung `mermaid`.
+
+Das Rendering steckt in der App: kein CDN, und zum Rendern von Text oder Diagrammen wird nichts geladen. Es folgt dem hellen und dem dunklen Modus.
+
+## Bearbeiten und lesen
+
+Das Bearbeiten bleibt reiner Text, mit einer Live-Vorschau. Doppelklicke eine Aufgabe, um sie an Ort und Stelle zu öffnen: Die Zeile klappt mit den gerenderten Notizen und allen Feldern auf, und der Titel ist bereit zum Bearbeiten. Return speichert und Esc schließt.
+
+Das Popover der Menüleiste und die Widgets zeigen einen Auszug als reinen Text.
+
+## Für Agenten
+
+Schreibe Markdown in `notes`, bis zu 20.000 Zeichen, mit `add` oder `update`. Eine Checkliste und ein winziges Flussdiagramm sehen so aus:
+
+````markdown
+- [ ] Draft the post
+- [ ] Review with the team
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+```
+````

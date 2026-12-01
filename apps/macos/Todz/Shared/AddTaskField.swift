@@ -64,6 +64,7 @@ struct AddTaskField<Focus: Hashable>: View {
         }
         .todzMotion(.disclosure, value: flow?.titles)
         .padding(.horizontal)
+        .preference(key: NotchInputHold.self, value: !title.isEmpty || flow != nil)
     }
 
     private var ring: some View {

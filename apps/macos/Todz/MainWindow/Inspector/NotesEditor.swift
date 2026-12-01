@@ -3,37 +3,33 @@ import TodzKit
 
 private let noNotes = ""
 private let editorMinimumHeight: CGFloat = 120
-private let markdownOptions = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+private let editSymbol = "pencil"
+private let previewDelay: Duration = .milliseconds(300)
 
 struct NotesEditor: View {
     let task: BoardTask
     @Environment(AppModel.self) private var model
     @State private var draft: String
+    @State private var previewedDraft: String?
     @State private var isEditing: Bool
     @FocusState private var isFocused: Bool
 
     init(task: BoardTask, unsavedNotes: String?) {
         self.task = task
-        _draft = State(initialValue: Self.initialDraft(unsavedNotes: unsavedNotes, savedNotes: task.task.notes))
+        let initialDraft = Self.initialDraft(unsavedNotes: unsavedNotes, savedNotes: task.task.notes)
+        _draft = State(initialValue: initialDraft)
+        _previewedDraft = State(initialValue: Self.previewable(initialDraft))
         _isEditing = State(initialValue: unsavedNotes != nil)
     }
 
     var body: some View {
         VStack(alignment: .leading) {
-            HStack(alignment: .top) {
+            VStack(alignment: .leading) {
                 if isEditing {
-                    TextEditor(text: $draft)
-                        .scrollContentBackground(.hidden)
-                        .frame(minHeight: editorMinimumHeight)
-                        .focused($isFocused)
-                        .onAppear { isFocused = true }
-                        .onExitCommand(perform: restore)
+                    editing
                 }
                 if !isEditing {
-                    Button(action: beginEditing) {
-                        NotesPreview(notes: task.task.notes, options: markdownOptions)
-                    }
-                    .buttonStyle(.plain)
+                    reading
                 }
             }
             .padding()
@@ -52,7 +48,40 @@ struct NotesEditor: View {
             guard !isOwnerTyping else { return }
             draft = Self.editableText(saved)
         }
+        .task(id: draft) { await settlePreview() }
         .onDisappear(perform: commit)
+    }
+
+    @ViewBuilder private var editing: some View {
+        TextEditor(text: $draft)
+            .scrollContentBackground(.hidden)
+            .frame(minHeight: editorMinimumHeight)
+            .focused($isFocused)
+            .onAppear { isFocused = true }
+            .onExitCommand(perform: restore)
+        if let previewedDraft {
+            Divider()
+            InspectorSectionTitle(title: NotesCopy.preview)
+            NoteView(markdown: previewedDraft)
+        }
+    }
+
+    @ViewBuilder private var reading: some View {
+        if let notes = task.task.notes {
+            NoteView(markdown: notes)
+            Button(NotesCopy.edit, systemImage: editSymbol, action: beginEditing)
+                .buttonStyle(TaskActionButtonStyle())
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        if task.task.notes == nil {
+            Button(action: beginEditing) {
+                Text(InspectorCopy.notesPlaceholder)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     private static func initialDraft(unsavedNotes: String?, savedNotes: String?) -> String {
@@ -65,8 +94,23 @@ struct NotesEditor: View {
         return notes
     }
 
+    private static func previewable(_ text: String) -> String? {
+        guard !text.allSatisfy(\.isWhitespace) else { return nil }
+        return text
+    }
+
+    private func settlePreview() async {
+        do {
+            try await Task.sleep(for: previewDelay)
+        } catch {
+            return
+        }
+        previewedDraft = Self.previewable(draft)
+    }
+
     private func beginEditing() {
         draft = Self.editableText(task.task.notes)
+        previewedDraft = Self.previewable(draft)
         isEditing = true
     }
 

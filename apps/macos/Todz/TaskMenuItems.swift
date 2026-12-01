@@ -19,10 +19,21 @@ struct TaskMenuItems: View {
             .keyboardShortcut(.downArrow, modifiers: [.command, .option])
             .disabled(!canMove(.down))
         Divider()
+        Button(TaskActionCopy.copyAsMarkdown) {
+            guard let selectedBoardTask = model.selectedBoardTask else { return }
+            Pasteboard.copy(markdown: TaskMarkdown.of(selectedBoardTask))
+        }
+        .disabled(!isTaskSelected)
+        Button(TaskActionCopy.duplicate) {
+            guard let selectedTask = model.selectedTask else { return }
+            Task { await model.duplicate(task: selectedTask) }
+        }
+        .disabled(!isTaskSelected)
         if let selectedTask = model.selectedTask {
             TaskRepeatMenu(key: selectedTask, model: model)
             TaskMoveMenu(key: selectedTask, model: model) { Text(AddFlowCopy.moveTo) }
         }
+        Divider()
         Button(MainWindowCopy.deleteTask) {
             guard let selectedTask = model.selectedTask else { return }
             windowState.requestDeletion(task: selectedTask, model: model)

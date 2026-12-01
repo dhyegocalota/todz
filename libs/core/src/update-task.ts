@@ -3,6 +3,7 @@ import { normalizeDueDate } from './calendar-date';
 import { RuleViolation, TaskNotFoundError } from './errors';
 import { orderKeyBetween } from './order-key';
 import type { Clock, TaskStore } from './ports';
+import { isSameRecurrence, normalizeRecurrence } from './recurrence';
 import type { Actor, Placement, Task, TaskPatch } from './task';
 import { assertTaskNumber } from './task-number';
 import { normalizeNotes, normalizeTitle } from './task-text';
@@ -58,25 +59,29 @@ export function updateTask({
 }): Task {
   assertTaskNumber(number);
   assertPlacementAnchor(patch.placement);
-  const isEmptyPatch = [patch.title, patch.notes, patch.dueDate, patch.placement].every((value) => value === undefined);
+  const isEmptyPatch = [patch.title, patch.notes, patch.dueDate, patch.recurrence, patch.placement].every((value) => value === undefined);
   if (isEmptyPatch) throw new RuleViolation({ issue: RuleIssue.NothingToUpdate });
   const task = store.findTask(number);
   if (task === null) throw new TaskNotFoundError(number);
   const title = patch.title === undefined ? task.title : normalizeTitle(patch.title);
   const notes = patch.notes === undefined ? task.notes : normalizeNotes(patch.notes);
   const dueDate = patch.dueDate === undefined ? task.dueDate : normalizeDueDate(patch.dueDate);
+  const recurrence = patch.recurrence === undefined ? task.recurrence : normalizeRecurrence(patch.recurrence);
   const orderKey = patch.placement === undefined ? task.orderKey : orderKeyAfterPlacement({ placement: patch.placement, task, store });
   const changedFields = [
     { field: TaskField.Title, isChanged: title !== task.title },
     { field: TaskField.Notes, isChanged: notes !== task.notes },
     { field: TaskField.DueDate, isChanged: dueDate !== task.dueDate },
+    { field: TaskField.Recurrence, isChanged: !isSameRecurrence({ left: recurrence, right: task.recurrence }) },
     { field: TaskField.Order, isChanged: orderKey !== task.orderKey },
   ]
     .filter(({ isChanged }) => isChanged)
     .map(({ field }) => field);
   if (changedFields.length === 0) return task;
   const now = clock.now();
-  const updatedTask: Task = { ...task, title, notes, dueDate, orderKey, updatedAt: now };
+  const isRecurrenceChanged = changedFields.includes(TaskField.Recurrence);
+  const nextOccurrenceNumber = isRecurrenceChanged ? null : task.nextOccurrenceNumber;
+  const updatedTask: Task = { ...task, title, notes, dueDate, recurrence, nextOccurrenceNumber, orderKey, updatedAt: now };
   store.replaceTask(updatedTask);
   store.appendHistory({ number, entry: { at: now, actor, action: HistoryAction.Updated, fields: changedFields, note: null } });
   return updatedTask;

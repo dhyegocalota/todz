@@ -21,6 +21,10 @@ const NAVIGATION_GROUPS = [
     group: 'Guides',
     pages: [
       'tour',
+      'recurring-tasks',
+      'move-tasks',
+      'markdown-notes',
+      'add-many-tasks',
       'workspaces',
       'workspace-privacy',
       'keyboard-shortcuts',

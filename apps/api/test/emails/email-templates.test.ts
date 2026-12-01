@@ -9,7 +9,7 @@ const WELCOME_EMAIL = WELCOME_EMAILS[Language.English];
 const COLOR_SCHEME_META = '<meta name="color-scheme" content="light dark"';
 const LOCKUP_URL = `${EmailSlot.Origin}/brand/todz-lockup.png`;
 const IGNORE_NOTICE = "If you didn't ask for this, ignore this email.";
-const SIGN_IN_SUBJECT = 'Your todz sign-in link';
+const SIGN_IN_SUBJECT = `${EmailSlot.Code} is your todz sign-in code`;
 const WELCOME_SUBJECT = 'Welcome to todz';
 const WELCOME_HEADING = "You're in. Welcome to todz.";
 const WELCOME_HEADING_ESCAPED = 'You&#x27;re in. Welcome to todz.';

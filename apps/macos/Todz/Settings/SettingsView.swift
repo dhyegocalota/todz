@@ -18,6 +18,8 @@ struct SettingsView: View {
     @AppStorage(DayTemperaturePreference.isOnStorageKey) private var isDayTemperatureOn = DayTemperaturePreference.isOnByDefault
     @AppStorage(UsageSharingPreference.isOnStorageKey) private var isUsageSharingOn = UsageSharingPreference.isOnByDefault
     @AppStorage(RibbonPreference.isOnStorageKey) private var isRibbonOn = RibbonPreference.isOnByDefault
+    @AppStorage(NotchPreference.isOnStorageKey) private var isNotchPopoverOn = NotchPreference.isOnByDefault
+    @State private var hasNotchDisplay = SettingsView.hasNotchDisplayNow
     @AppStorage(RespectFocusPreference.isOnStorageKey) private var isRespectFocusOn = RespectFocusPreference.isOnByDefault
     @AppStorage(RibbonPreference.cadenceStorageKey) private var ribbonCadenceName = RibbonPreference.cadenceByDefault.rawValue
 
@@ -44,6 +46,10 @@ struct SettingsView: View {
         }
     }
 
+    private static var hasNotchDisplayNow: Bool {
+        NotchMetrics.notchScreen(among: NSScreen.screens.map(NotchScreen.init(screen:))) != nil
+    }
+
     private var generalSection: some View {
         Section {
             SettingsLanguageRows()
@@ -52,6 +58,13 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .labelsHidden()
             }
+            SettingsRow(title: SettingsCopy.notchPopover, detail: hasNotchDisplay ? SettingsCopy.notchPopoverDetail : SettingsCopy.notchPopoverUnavailable) {
+                Toggle(SettingsCopy.notchPopover, isOn: $isNotchPopoverOn)
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+                    .disabled(!hasNotchDisplay)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in hasNotchDisplay = Self.hasNotchDisplayNow }
             SettingsRow(title: SettingsCopy.keepInMenuBar, detail: SettingsCopy.keepInMenuBarDetail) {
                 Toggle(SettingsCopy.keepInMenuBar, isOn: $isMenuBarOnlyOn)
                     .toggleStyle(.switch)

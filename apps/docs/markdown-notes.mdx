@@ -1,0 +1,37 @@
+---
+title: Markdown notes
+description: Write notes in Markdown, with checklists, code, tables and Mermaid diagrams, and open a task in place to read them.
+---
+
+The notes of a task are Markdown, and the app renders them.
+
+## What renders
+
+- Headings, lists and checkboxes.
+- Code, with syntax highlighting.
+- Tables.
+- Links, which open in your browser.
+- Images by URL, which load from that URL.
+- Mermaid diagrams, in a fenced block marked `mermaid`.
+
+The rendering is bundled in the app: no CDN, and nothing is fetched to render the text or the diagrams. It follows light and dark mode.
+
+## Edit and read
+
+Editing stays plain text, with a live preview. Double-click a task to open it in place: the row expands with the rendered notes and every field, and the title is ready to edit. Return saves and Esc closes.
+
+The menu bar popover and the widgets show a plain-text excerpt.
+
+## For agents
+
+Write Markdown in `notes`, up to 20,000 characters, with `add` or `update`. A checklist and a tiny flowchart look like this:
+
+````markdown
+- [ ] Draft the post
+- [ ] Review with the team
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+```
+````

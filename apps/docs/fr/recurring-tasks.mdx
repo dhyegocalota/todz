@@ -1,0 +1,49 @@
+---
+title: Tâches récurrentes
+description: Répétez une tâche chaque jour, les jours ouvrés, chaque semaine, chaque mois ou tous les quelques jours, et ce qui se passe quand vous la terminez ou l’annulez.
+---
+
+Une tâche récurrente revient après que vous l’avez terminée. Donnez une répétition à une tâche et todz ajoute la suivante pour vous.
+
+## Les répétitions
+
+| Répétition | Quand | L’agent envoie |
+| --- | --- | --- |
+| Quotidienne | Tous les jours | `{"kind":"daily"}` |
+| Jours ouvrés | Du lundi au vendredi | `{"kind":"weekdays"}` |
+| Hebdomadaire | Les jours que vous choisissez | `{"kind":"weekly","days":["monday","thursday"]}` |
+| Mensuelle | Un jour de 1 à 31 | `{"kind":"monthly","day":31}` |
+| Tous les N jours | Tous les N jours, N de 1 à 365 | `{"kind":"every_n_days","interval":3}` |
+
+Un mois plus court que le jour choisi prend son dernier jour, et le prochain mois long revient au jour choisi, si bien que le 31 reste le 31. Les jours de la semaine s’écrivent `monday` à `sunday`.
+
+## En terminer une
+
+Terminer une tâche récurrente la marque comme faite et ajoute la suivante dans le même projet, au même endroit de la liste, avec le même titre, les mêmes notes et la même répétition, pour l’échéance suivante.
+
+La date suivante est la première date que la répétition atteint après la plus tardive entre l’échéance de la tâche et aujourd’hui. Aujourd’hui suit le fuseau horaire de votre compte, dans Réglages.
+
+| Répétition | Échéance | Terminée | Suivante pour |
+| --- | --- | --- | --- |
+| Quotidienne | Aujourd’hui | Aujourd’hui | Demain |
+| Quotidienne | Il y a trois jours | Aujourd’hui | Demain |
+| Hebdomadaire le lundi et le jeudi | Lundi | Lundi | Jeudi |
+| Quotidienne | Vendredi | Mercredi, en avance | Samedi |
+
+Une tâche en retard ne laisse jamais un arriéré de jours manqués. Une tâche sans échéance reçoit sa première échéance le jour où vous la terminez.
+
+## Annuler
+
+Rouvrir la tâche terminée, avec l’annulation de l’app ou le `reopen` d’un agent, reprend la suivante tant que vous n’y avez pas touché. Une fois que vous avez modifié, réordonné ou terminé la suivante, elle reste, et la tâche rouverte ne se répète plus. Vous n’avez jamais deux copies qui se répètent.
+
+## Arrêter de répéter
+
+Effacez la répétition de la tâche. Un agent envoie `"recurrence": null` avec `update`.
+
+## Dans l’app
+
+Une tâche récurrente affiche un symbole de répétition sur sa ligne, et vous définissez la répétition là où vous modifiez la tâche. Les widgets et la barre des menus affichent les tâches récurrentes comme les autres.
+
+## Pour les agents
+
+`add` (sur chaque tâche) et `update` prennent `recurrence`, dans les formes du tableau ci-dessus. `show` et `list` l’affichent, et `done` nomme l’occurrence suivante. Une plage invalide (aucun jour, un jour hors de 1 à 31, un intervalle hors de 1 à 365) est refusée et rien n’est écrit. Les outils sont dans [Outils MCP](/fr/mcp-tools).

@@ -1,0 +1,49 @@
+---
+title: Tarefas recorrentes
+description: Repita uma tarefa todo dia, nos dias úteis, toda semana, todo mês ou a cada alguns dias, e o que acontece quando você a conclui ou desfaz.
+---
+
+Uma tarefa recorrente volta depois que você a conclui. Dê uma repetição a uma tarefa e o todz adiciona a próxima para você.
+
+## As repetições
+
+| Repetição | Quando | O agente envia |
+| --- | --- | --- |
+| Diária | Todo dia | `{"kind":"daily"}` |
+| Dias úteis | De segunda a sexta | `{"kind":"weekdays"}` |
+| Semanal | Nos dias que você escolher | `{"kind":"weekly","days":["monday","thursday"]}` |
+| Mensal | Em um dia de 1 a 31 | `{"kind":"monthly","day":31}` |
+| A cada N dias | A cada N dias, com N de 1 a 365 | `{"kind":"every_n_days","interval":3}` |
+
+Um mês mais curto que o dia escolhido usa o último dia dele, e o próximo mês longo volta ao dia escolhido, então o dia 31 continua sendo o 31. Os dias da semana se chamam `monday` a `sunday`.
+
+## Concluir uma
+
+Concluir uma tarefa recorrente a marca como concluída e adiciona a próxima no mesmo projeto, no mesmo lugar da lista, com o mesmo título, as mesmas notas e a mesma repetição, com vencimento na próxima data.
+
+A próxima data é a primeira data que a repetição alcança depois da mais tardia entre o vencimento da tarefa e hoje. Hoje segue o fuso horário da sua conta, em Ajustes.
+
+| Repetição | Vencimento | Concluída | Próxima vence |
+| --- | --- | --- | --- |
+| Diária | Hoje | Hoje | Amanhã |
+| Diária | Três dias atrás | Hoje | Amanhã |
+| Semanal na segunda e na quinta | Segunda | Segunda | Quinta |
+| Diária | Sexta | Quarta, antes da hora | Sábado |
+
+Uma tarefa atrasada nunca deixa um acúmulo de dias perdidos. Uma tarefa sem data de vencimento recebe a primeira data no dia em que você a conclui.
+
+## Desfazer
+
+Reabrir a tarefa concluída, com o desfazer do app ou o `reopen` de um agente, leva de volta a próxima enquanto você não mexeu nela. Depois que você editar, reordenar ou concluir a próxima, ela fica, e a tarefa reaberta deixa de se repetir. Você nunca termina com duas cópias que se repetem.
+
+## Parar de repetir
+
+Remova a repetição da tarefa. Um agente envia `"recurrence": null` com `update`.
+
+## No app
+
+Uma tarefa recorrente mostra um símbolo de repetição na linha, e você define a repetição onde edita a tarefa. Os widgets e a barra de menus mostram as tarefas recorrentes como qualquer outra.
+
+## Para agentes
+
+`add` (em cada tarefa) e `update` recebem `recurrence`, nos formatos da tabela acima. `show` e `list` a exibem, e `done` nomeia a próxima ocorrência. Um intervalo inválido (nenhum dia, um dia fora de 1 a 31, um intervalo fora de 1 a 365) é recusado e nada é gravado. As ferramentas estão em [Ferramentas MCP](/pt-br/mcp-tools).

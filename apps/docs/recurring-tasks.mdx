@@ -1,0 +1,49 @@
+---
+title: Recurring tasks
+description: Repeat a task daily, on weekdays, weekly, monthly or every few days, and what happens when you complete or undo it.
+---
+
+A recurring task comes back after you complete it. Give a task a repeat and todz adds the next one for you.
+
+## The repeats
+
+| Repeat | When | An agent sends |
+| --- | --- | --- |
+| Daily | Every day | `{"kind":"daily"}` |
+| Weekdays | Monday to Friday | `{"kind":"weekdays"}` |
+| Weekly | On the days you choose | `{"kind":"weekly","days":["monday","thursday"]}` |
+| Monthly | On a day from 1 to 31 | `{"kind":"monthly","day":31}` |
+| Every N days | Every N days, N from 1 to 365 | `{"kind":"every_n_days","interval":3}` |
+
+A month shorter than the chosen day uses its last day, and the next long month returns to the chosen day, so the 31st stays the 31st. Weekdays are named `monday` to `sunday`.
+
+## Complete one
+
+Completing a recurring task marks it done and adds the next one in the same project, at the same place in the list, with the same title, notes and repeat, due on the next date.
+
+The next date is the first date the repeat matches after the later of the task's due date and today. Today follows the time zone of your account, in Settings.
+
+| Repeat | Due | Completed | Next one due |
+| --- | --- | --- | --- |
+| Daily | Today | Today | Tomorrow |
+| Daily | Three days ago | Today | Tomorrow |
+| Weekly on Monday and Thursday | Monday | Monday | Thursday |
+| Daily | Friday | Wednesday, early | Saturday |
+
+An overdue task never leaves a backlog of missed days. A task with no due date gets its first due date from the day you complete it.
+
+## Undo
+
+Reopening the done task, with the app's undo or an agent's `reopen`, takes the next one back while you have not touched it. Once you edited, reordered or completed the next one, it stays, and the reopened task no longer repeats. You never end up with two repeating copies.
+
+## Stop repeating
+
+Clear the repeat of the task. An agent sends `"recurrence": null` with `update`.
+
+## In the app
+
+A recurring task shows a repeat symbol on its row, and you set the repeat where you edit the task. Widgets and the menu bar show recurring tasks like any other.
+
+## For agents
+
+`add` (on each task) and `update` take `recurrence`, in the shapes of the table above. `show` and `list` print it, and `done` names the next occurrence. A broken range (no days, a day outside 1 to 31, an interval outside 1 to 365) is refused and nothing is written. The tools are in [MCP tools](/mcp-tools).

@@ -6,7 +6,7 @@ export function filledEmailOf({
   email,
   values,
   to,
-  subject = email.subject,
+  subject = filledTextOf({ text: email.subject, values }),
   replyTo = REPLY_TO_ADDRESS,
 }: {
   email: GeneratedEmail;

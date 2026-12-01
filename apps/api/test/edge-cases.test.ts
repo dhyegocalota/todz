@@ -212,7 +212,7 @@ describe('arguments that arrive through RPC', () => {
     });
     const message = await rejectionMessageOf({
       stub,
-      call: (instance) => instance.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }),
+      call: (instance) => instance.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }),
     });
     expect(message).toBe('tasks.created_by_client of task 1 is not valid');
     expect(await countRows()).toEqual(before);

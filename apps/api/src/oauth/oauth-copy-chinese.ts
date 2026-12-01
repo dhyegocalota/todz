@@ -30,6 +30,8 @@ export const OAUTH_COPY_CHINESE: OAuthCopy = {
     redirectOf: (host: string) => `你作出回答后，todz 会把你送回 ${host}。`,
     loopbackRedirectOf: (host: string) => `你作出回答后，todz 会把你送回 ${host}，这是这台电脑上的一个 App。`,
     legend: '它可以访问什么？',
+    chooseTitle: '选择工作区和项目',
+    chooseBody: '仅限你在下方勾选的内容。',
     ownerLabel: '你的整个账户（所有者范围）',
     ownerWarning: '它可以读取和修改每个任务，并创建、重命名和删除每个工作区和项目。',
     noProjects: '你还没有项目。请先在 todz App 中创建一个，然后再回来。',

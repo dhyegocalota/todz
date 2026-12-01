@@ -1,0 +1,37 @@
+---
+title: Markdown 备注
+description: 用 Markdown 书写备注，支持清单、代码、表格和 Mermaid 图，并可就地打开任务来阅读。
+---
+
+任务的备注是 Markdown，应用会把它渲染出来。
+
+## 会渲染的内容
+
+- 标题、列表和复选框。
+- 带语法高亮的代码。
+- 表格。
+- 链接，会在你的浏览器中打开。
+- 通过 URL 引用的图片，会从该 URL 加载。
+- Mermaid 图，写在标记为 `mermaid` 的围栏代码块中。
+
+渲染功能内置在应用中：不使用 CDN，渲染文本或图表时也不会获取任何内容。它会跟随浅色和深色模式。
+
+## 编辑和阅读
+
+编辑仍然是纯文本，并带有实时预览。双击任务即可就地打开：该行会展开，显示渲染后的备注和所有字段，标题已准备好编辑。按 Return 保存，按 Esc 关闭。
+
+菜单栏弹出窗口和小组件显示的是纯文本摘要。
+
+## 面向智能体
+
+用 `add` 或 `update` 在 `notes` 中书写 Markdown，最多 20,000 个字符。一份清单加一个极小的流程图如下：
+
+````markdown
+- [ ] Draft the post
+- [ ] Review with the team
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+```
+````

@@ -1,0 +1,31 @@
+---
+title: Ajouter plusieurs tâches
+description: Collez une liste pour ajouter plusieurs tâches d’un coup, depuis l’app ou avec un agent.
+---
+
+Ajoutez une liste entière d’un coup, au lieu d’une tâche à la fois.
+
+## Dans l’app
+
+Saisissez ou collez plusieurs lignes dans l’ajout rapide : dans la barre des menus, ou avec ⌘N dans la fenêtre. Chaque ligne non vide devient une tâche, et les puces de liste sont retirées : `-`, `*`, `1.` et `[ ]`. Un aperçu indique combien de tâches seront ajoutées, comme « Ajouter 5 tâches ».
+
+Quand plus d’un espace de travail est affiché, une étape de destination (espace de travail › projet) vient d’abord, présélectionnée avec votre dernier choix, si bien que Retour confirme.
+
+## Limites
+
+Un ajout accepte au plus 50 tâches. Chaque tâche compte pour une écriture dans l’[utilisation raisonnable](/fr/fair-use), et le plafond de tâches ouvertes vaut pour tout le lot : un lot qui le dépasserait n’ajoute rien.
+
+## Pour les agents
+
+Appelez `add` avec `tasks`, une liste d’au plus 50 tâches, et donnez à chacune une `idempotency_key` pour qu’une nouvelle tentative soit sûre.
+
+```json
+{
+  "tasks": [
+    { "title": "Book the venue", "idempotency_key": "launch-1" },
+    { "title": "Send the invitations", "idempotency_key": "launch-2" }
+  ]
+}
+```
+
+Tous les arguments sont dans [Outils MCP](/fr/mcp-tools).

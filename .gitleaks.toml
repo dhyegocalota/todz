@@ -10,7 +10,7 @@ regex = '''todz-(?:at|rt)_[A-Za-z0-9_-]{43}'''
 keywords = ["todz-at_", "todz-rt_"]
 
 [allowlist]
-description = "The exact placeholder strings the repository ships on purpose, each anchored to the whole secret"
+description = "The exact placeholder strings the repository ships on purpose, each anchored to the whole secret, and the vendored minified files that notes-assets.test.ts pins byte for byte"
 regexes = [
   '''^todz-test-secret-with-at-least-32-characters$''',
   '''^todz_yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc$''',
@@ -18,4 +18,8 @@ regexes = [
   '''^Zm9yLXByZXZpZXctb25seS1ub3QtYS1yZWFsLXRva2Vu$''',
   '''^BYXfy/qfQvJmxxD6JPs8gelvFwACXZ8xhhcG2p/fpYY=$''',
   '''^a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8s9T0u1V$''',
+]
+paths = [
+  '''^apps/macos/Todz/Notes/NoteAssets/mermaid\.min\.js$''',
+  '''^apps/macos/Todz/Notes/NoteAssets/highlight\.min\.js$''',
 ]
