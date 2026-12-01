@@ -124,8 +124,9 @@ export class ProjectStore extends DurableObject<Env> {
 
   reopenTasks({ actor, numbers, openTasksMax }: { actor: Actor; numbers: number[]; openTasksMax: number }): ProjectResult<ReopenedTask[]> {
     return this.runWrite(() => {
-      this.requireOpenTaskRoom({ incoming: numbers.length, openTasksMax });
-      return reopenTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers });
+      const reopened = reopenTasks({ store: this.store, clock: SYSTEM_CLOCK, actor: trustedActor(actor), numbers });
+      this.requireOpenTasksWithin(openTasksMax);
+      return reopened;
     });
   }
 
@@ -207,6 +208,11 @@ export class ProjectStore extends DurableObject<Env> {
   private requireOpenTaskRoom({ incoming, openTasksMax }: { incoming: number; openTasksMax: number }): void {
     if (this.store.countOpenTasks() + incoming > openTasksMax)
       throw new LimitViolation({ limit: FairUseLimit.OpenTasks, max: openTasksMax });
+  }
+
+  // NB ADR 0132: an undo that takes its occurrence back never trips the open-task cap.
+  private requireOpenTasksWithin(openTasksMax: number): void {
+    if (this.store.countOpenTasks() > openTasksMax) throw new LimitViolation({ limit: FairUseLimit.OpenTasks, max: openTasksMax });
   }
 
   private run<Value>(useCase: () => Value): ProjectResult<Value> {

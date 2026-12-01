@@ -53,7 +53,7 @@ const ORDER_KEY_BEFORE_QUERY =
 const ORDER_KEY_AFTER_QUERY =
   'SELECT order_key FROM tasks WHERE order_key > ? AND number <> ? AND deleted_at IS NULL ORDER BY order_key LIMIT 1';
 const REMOVE_TASK_STATEMENT =
-  'UPDATE tasks SET title = ?, notes = NULL, due_date = NULL, idempotency_key = NULL, deleted_at = ?, change_number = ? WHERE number = ?';
+  'UPDATE tasks SET title = ?, notes = NULL, due_date = NULL, idempotency_key = NULL, recurrence = NULL, next_occurrence_number = NULL, deleted_at = ?, change_number = ? WHERE number = ?';
 const SCRUB_HISTORY_STATEMENT = 'UPDATE task_history SET note = NULL WHERE task_number = ?';
 const REMOVED_TITLE = '';
 

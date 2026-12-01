@@ -9,15 +9,15 @@ export const MOVE_KEY_PREFIX = 'move:';
 
 export type MovedTask = { task: Task; arrived: Task };
 
-// NB ADR 0133: an arrival names its source project only inside one workspace, so a workspace the lock hides is never named.
+// NB ADR 0133: an arrival names its source project only inside one workspace; across workspaces it carries no note, so nothing says another workspace exists.
 export async function arrivalNoteOf({
   source,
   destinationWorkspaceId,
 }: {
   source: GrantWorkspace;
   destinationWorkspaceId: string;
-}): Promise<string> {
-  if (source.workspaceId !== destinationWorkspaceId) return MCP_COPY.movedFromAnotherWorkspace;
+}): Promise<string | null> {
+  if (source.workspaceId !== destinationWorkspaceId) return null;
   const sourceProject = (await source.listProjects()).find(({ id }) => id === source.projectId);
   if (sourceProject === undefined) throw new Error('a project is listed in its own workspace');
   return MCP_COPY.movedFrom(sourceProject.name);
@@ -43,7 +43,7 @@ export async function moveTask({
   openTasksMax: number;
   source: DurableObjectStub<ProjectStore>;
   sourceProjectId: string;
-  arrivalNote: string;
+  arrivalNote: string | null;
   destination: DurableObjectStub<ProjectStore>;
   isDestinationListed: () => Promise<boolean>;
   actor: Actor;

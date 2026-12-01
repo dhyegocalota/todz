@@ -200,7 +200,6 @@ export const MCP_COPY = {
   reservedKey: 'This idempotency key is reserved for moves: choose another.',
   moved: 'Moved',
   movedFrom: (projectName: string) => `Moved from ${projectName}`,
-  movedFromAnotherWorkspace: 'Moved from another workspace',
   movedTo: ({ projectName, shortId }: { projectName: string; shortId: string }) => `to ${projectName} as ${shortId}`,
   projectNotInWorkspace: 'That project is not another project of this workspace.',
   currentProject: ' · this project',

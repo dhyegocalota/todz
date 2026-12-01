@@ -79,7 +79,9 @@ export function updateTask({
     .map(({ field }) => field);
   if (changedFields.length === 0) return task;
   const now = clock.now();
-  const updatedTask: Task = { ...task, title, notes, dueDate, recurrence, orderKey, updatedAt: now };
+  const isRecurrenceChanged = changedFields.includes(TaskField.Recurrence);
+  const nextOccurrenceNumber = isRecurrenceChanged ? null : task.nextOccurrenceNumber;
+  const updatedTask: Task = { ...task, title, notes, dueDate, recurrence, nextOccurrenceNumber, orderKey, updatedAt: now };
   store.replaceTask(updatedTask);
   store.appendHistory({ number, entry: { at: now, actor, action: HistoryAction.Updated, fields: changedFields, note: null } });
   return updatedTask;
