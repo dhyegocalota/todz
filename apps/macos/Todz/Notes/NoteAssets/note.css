@@ -3,6 +3,7 @@
   --text: -apple-system-label;
   --secondary-text: -apple-system-secondary-label;
   --separator: -apple-system-separator;
+  --accent: -apple-system-control-accent;
   --fill: rgba(0, 0, 0, 0.045);
   --code-keyword: #cf222e;
   --code-string: #0a3069;

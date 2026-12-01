@@ -13,7 +13,10 @@ private let contentSecurityPolicy = [
 ].joined(separator: "; ")
 
 public enum NotePage {
-    public static func html(markdown: String, accent: NoteAccent) -> String {
+    public static let heightMessage = "noteHeight"
+    public static let address = "\(NoteAsset.scheme):///"
+
+    public static func html(markdown: String) -> String {
         let body = NoteHTML.body(markdown: markdown)
         let head = [
             "<!doctype html>",
@@ -24,7 +27,6 @@ public enum NotePage {
             "<meta name=\"referrer\" content=\"no-referrer\">",
             "<meta name=\"color-scheme\" content=\"light dark\">",
             "<link rel=\"stylesheet\" href=\"\(NoteAsset.stylesheet.address)\">",
-            "<style>:root { --accent: \(accent.cssValue); }</style>",
             "</head>",
             "<body>",
             body,

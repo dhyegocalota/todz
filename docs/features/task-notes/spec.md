@@ -35,7 +35,7 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 
 ### Data flow
 
-1. Markdown to HTML happens in Swift: `NoteHTML.body(markdown:)` in TodzKit runs `cmark-gfm` (swift-cmark 0.8.0) with the table, strikethrough, autolink, tasklist and tagfilter extensions in its safe mode. `NotePage.html(markdown:accent:)` wraps the body in a document whose first element is the CSP meta tag, then the stylesheet, then the scripts the body needs (`highlight.min.js` when it has a code block, `mermaid.min.js` when it has a Mermaid block, `note.js` always).
+1. Markdown to HTML happens in Swift: `NoteHTML.body(markdown:)` in TodzKit runs `cmark-gfm` (swift-cmark 0.8.0) with the table, strikethrough, autolink, tasklist and tagfilter extensions in its safe mode. `NotePage.html(markdown:)` wraps the body in a document whose first element is the CSP meta tag, then the stylesheet, then the scripts the body needs (`highlight.min.js` when it has a code block, `mermaid.min.js` when it has a Mermaid block, `note.js` always).
 2. `NoteView` (app) hosts one `WKWebView` per shown note with a non-persistent data store, a `todz-note:` scheme handler that serves only the bundled assets by name, a navigation delegate that allows only the page's own load and hands every link to `NSWorkspace` after `NoteLink.isOpenable`, and one script message, the page height, which sizes the view. Scrolling passes through to the list or inspector around it.
 3. `note.js` highlights code blocks, turns `language-mermaid` blocks into diagrams with `securityLevel: 'strict'` and the light or dark theme, reports the height on every resize, and re-renders the diagrams when the appearance changes.
 4. `NoteExcerpt.of(markdown:)` walks the same cmark tree and keeps text: headings, paragraphs, list items, table cells, image alt text and code; a Mermaid block becomes a `.diagram` part; raw HTML is dropped; whitespace collapses; the result stops at 160 characters. The widget snapshot carries the excerpt, so the extension never parses Markdown; views turn `.diagram` into the localized word.
@@ -44,7 +44,7 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 
 ### Interfaces
 
-- TodzKit: `NoteHTML`, `NotePage`, `NoteAccent`, `NoteAsset`, `NoteExcerpt`, `NoteExcerptPart`, `TaskExpansion`, `TaskMarkdown`, `AppModel.duplicate(task:)`, `WidgetSnapshotTask.notesExcerpt`.
+- TodzKit: `NoteHTML`, `NotePage`, `NoteAsset`, `NoteExcerpt`, `NoteExcerptPart`, `TaskExpansion`, `TaskMarkdown`, `AppModel.duplicate(task:)`, `WidgetSnapshotTask.notesExcerpt`.
 - App: `NoteView`, `NoteSchemeHandler`, the `NoteAssets` folder (vendored `highlight.min.js` 11.12.0 and its GitHub themes, `mermaid.min.js` 12.3.0, `note.css`, `note.js`), `ExpandedTaskRow`, `MenuBarExpandedRow`, `TaskCopyButton`, `NotesExcerptLine`, Task menu and context menu items.
 - Copy: "Diagram", "Copy as Markdown", "Duplicate", "Edit Notes", "Done Editing", "Preview" in all ten languages.
 

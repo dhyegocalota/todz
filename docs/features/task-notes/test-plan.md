@@ -21,7 +21,6 @@ Every checkbox states the input and the exact expected outcome. A ticked box car
 - [ ] Edge: Mermaid — input: a `mermaid` fence with `A --> B`; expected: `<code class="language-mermaid">` with `A --&gt; B`
 - [ ] `NotePageTests` — input: a note with no code; expected: the first element of `<head>` after the charset is the CSP meta whose content is exactly ADR 0134's policy, a no-referrer meta, `note.css`, `note.js`, and neither `highlight.min.js` nor `mermaid.min.js`
 - [ ] `NotePageTests` — input: a note with a `swift` fence and a `mermaid` fence; expected: both scripts, highlight before Mermaid before `note.js`
-- [ ] `NotePageTests` — input: accent red 0.0, green 0.478, blue 1.0; expected: `--accent: #007AFF`
 - [ ] `NotePageTests` — every `src` and `href` the page itself adds starts with `todz-note:`
 - [ ] `NoteExcerptTests` — input: `# Plan\n\nShip **today**.\n\n- [ ] Draft`; expected text `Plan Ship today. Draft`
 - [ ] Edge: Mermaid only — input: a `mermaid` fence; expected parts `[.diagram]`, text with word "Diagram" → `Diagram`

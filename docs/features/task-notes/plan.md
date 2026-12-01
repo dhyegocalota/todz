@@ -24,8 +24,8 @@ G1 and G2 run in parallel: they share no file. G3 waits for both, because it cal
 
 ### G1
 
-- [ ] **Step 1:** red: `NoteHTMLTests` (headings, task checkboxes, tables, fenced code with its language class, raw HTML dropped, `javascript:` emptied, `mermaid` kept as `language-mermaid`) and `NotePageTests` (CSP meta first, scripts only when needed, accent variable, no remote URL); stubs throw `not implemented`.
-- [ ] **Step 2:** green: swift-cmark 0.8.0 in `Package.swift`; `NoteHTML`, `NotePage`, `NoteAccent`, `NoteAsset`.
+- [ ] **Step 1:** red: `NoteHTMLTests` (headings, task checkboxes, tables, fenced code with its language class, raw HTML dropped, `javascript:` emptied, `mermaid` kept as `language-mermaid`) and `NotePageTests` (CSP meta first, scripts only when needed, no remote URL); stubs throw `not implemented`.
+- [ ] **Step 2:** green: swift-cmark 0.8.0 in `Package.swift`; `NoteHTML`, `NotePage`, `NoteAsset`.
 - [ ] **Step 3:** red: `NoteExcerptTests` (syntax stripped, Mermaid as `.diagram`, raw HTML dropped, whitespace collapsed, 160-character bound, nil for blank notes).
 - [ ] **Step 4:** green: `NoteExcerpt` over the cmark tree.
 - [ ] **Step 5:** red: `notes-assets.test.ts` pins the SHA-256 of every vendored file and that the folder holds nothing else; then vendor the files, `.prettierignore` and the `.gitleaks.toml` path allowlist for the two minified files.
