@@ -1,0 +1,49 @@
+---
+title: Tareas recurrentes
+description: Repite una tarea cada día, en días laborables, cada semana, cada mes o cada pocos días, y qué pasa cuando la completas o la deshaces.
+---
+
+Una tarea recurrente vuelve después de que la completas. Dale una repetición a una tarea y todz añade la siguiente por ti.
+
+## Las repeticiones
+
+| Repetición | Cuándo | El agente envía |
+| --- | --- | --- |
+| Diaria | Todos los días | `{"kind":"daily"}` |
+| Días laborables | De lunes a viernes | `{"kind":"weekdays"}` |
+| Semanal | Los días que elijas | `{"kind":"weekly","days":["monday","thursday"]}` |
+| Mensual | Un día del 1 al 31 | `{"kind":"monthly","day":31}` |
+| Cada N días | Cada N días, con N de 1 a 365 | `{"kind":"every_n_days","interval":3}` |
+
+Un mes más corto que el día elegido usa su último día, y el siguiente mes largo vuelve al día elegido, así que el 31 sigue siendo el 31. Los días de la semana se llaman `monday` a `sunday`.
+
+## Completar una
+
+Completar una tarea recurrente la marca como hecha y añade la siguiente en el mismo proyecto, en el mismo lugar de la lista, con el mismo título, las mismas notas y la misma repetición, con vencimiento en la fecha siguiente.
+
+La fecha siguiente es la primera fecha que cumple la repetición después de la más tardía entre el vencimiento de la tarea y hoy. Hoy sigue la zona horaria de tu cuenta, en Ajustes.
+
+| Repetición | Vencimiento | Completada | Siguiente vence |
+| --- | --- | --- | --- |
+| Diaria | Hoy | Hoy | Mañana |
+| Diaria | Hace tres días | Hoy | Mañana |
+| Semanal los lunes y jueves | Lunes | Lunes | Jueves |
+| Diaria | Viernes | Miércoles, antes de tiempo | Sábado |
+
+Una tarea vencida nunca deja una acumulación de días perdidos. Una tarea sin fecha de vencimiento recibe su primera fecha el día en que la completas.
+
+## Deshacer
+
+Reabrir la tarea hecha, con el deshacer de la app o el `reopen` de un agente, recupera la siguiente mientras no la hayas tocado. Una vez que editaste, reordenaste o completaste la siguiente, se queda, y la tarea reabierta ya no se repite. Nunca acabas con dos copias que se repiten.
+
+## Dejar de repetir
+
+Quita la repetición de la tarea. Un agente envía `"recurrence": null` con `update`.
+
+## En la app
+
+Una tarea recurrente muestra un símbolo de repetición en su fila, y defines la repetición donde editas la tarea. Los widgets y la barra de menús muestran las tareas recurrentes como cualquier otra.
+
+## Para agentes
+
+`add` (en cada tarea) y `update` reciben `recurrence`, con las formas de la tabla de arriba. `show` y `list` la imprimen, y `done` nombra la siguiente ocurrencia. Un rango roto (ningún día, un día fuera de 1 a 31, un intervalo fuera de 1 a 365) se rechaza y no se escribe nada. Las herramientas están en [Herramientas MCP](/es/mcp-tools).

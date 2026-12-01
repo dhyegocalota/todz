@@ -7,13 +7,13 @@ private let staggerIndexes = Array(0 ... 12)
 private let instantUnderReduceMotion: [MotionMoment] = [.reorder, .press, .hover, .focus]
 private let crossfadedUnderReduceMotion: [MotionMoment] = [
     .listInsert, .listRemove, .complete, .uncomplete, .workspaceSwitch, .popoverOpen, .sheetPresent, .busySwap,
-    .stageChange, .disclosure, .countChange, .ringFill, .upNextSwap, .banner, .skeletonToRows, .expand,
+    .stageChange, .disclosure, .countChange, .ringFill, .upNextSwap, .banner, .skeletonToRows, .notchPeek, .notchOpen, .notchClose, .expand,
 ]
 private let restingTokens: [MotionMoment: MotionToken] = [
     .listInsert: .bloom, .listRemove: .snap, .complete: .draw, .uncomplete: .draw, .reorder: .settle,
     .workspaceSwitch: .snap, .popoverOpen: .bloom, .sheetPresent: .snap, .busySwap: .snap, .stageChange: .settle,
     .disclosure: .settle, .countChange: .snap, .ringFill: .settle, .upNextSwap: .settle, .banner: .snap,
-    .skeletonToRows: .crossfade, .press: .press, .hover: .snap, .focus: .snap, .expand: .reveal,
+    .skeletonToRows: .crossfade, .press: .press, .hover: .snap, .focus: .snap, .notchPeek: .settle, .notchOpen: .reveal, .notchClose: .snap, .expand: .reveal,
 ]
 private let restingTransforms: [MotionMoment: MotionTransform] = [
     .listInsert: .scale(0.96), .popoverOpen: .scale(0.96), .press: .scale(0.97),

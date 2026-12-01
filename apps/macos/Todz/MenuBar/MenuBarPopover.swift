@@ -37,6 +37,7 @@ struct MenuBarPopover: View {
         bloomCount += 1
         panel.onShown?()
         panel.onOpened?()
+        NotificationCenter.default.post(name: MenuBarPanel.didOpenNotification, object: panel)
         dayClose.popoverShown()
         morningGlance.popoverShown()
         ribbon.end()

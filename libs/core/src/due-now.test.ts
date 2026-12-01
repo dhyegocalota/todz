@@ -11,7 +11,7 @@ function setup(dueDates: Array<string | null>) {
     store,
     clock: fixedClock(CLOCK_NOW),
     actor: OWNER_ACTOR,
-    drafts: dueDates.map((dueDate) => ({ title: 'Task', notes: null, dueDate, idempotencyKey: null })),
+    drafts: dueDates.map((dueDate) => ({ title: 'Task', notes: null, dueDate, idempotencyKey: null, recurrence: null })),
   });
   return store;
 }

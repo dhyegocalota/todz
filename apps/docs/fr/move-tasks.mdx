@@ -1,0 +1,30 @@
+---
+title: Déplacer des tâches
+description: Déplacez une tâche vers un autre projet ou espace de travail, depuis l’app ou avec un agent, et ce qui la suit.
+---
+
+Déplacez une tâche quand elle a atterri dans le mauvais projet ou quand le travail change de mains.
+
+## Dans l’app
+
+Choisissez **Déplacer vers…** dans le menu contextuel d’une tâche ou dans la tâche ouverte, puis le projet. Ou faites glisser la tâche sur un projet de la barre latérale. Vous pouvez déplacer entre espaces de travail quand les deux sont affichés ; le verrouillage des espaces de travail masque les autres, voir [Confidentialité des espaces de travail](/fr/workspace-privacy).
+
+## Ce qui la suit
+
+Le titre, les notes, l’échéance, l’état (ouverte ou terminée) et, pour une tâche ouverte, sa répétition. La tâche reçoit un nouvel identifiant, comme `T-12`, à destination. Dans un même espace de travail, son historique y commence par une ligne qui nomme le projet d’origine. Entre espaces de travail, son historique commence par une simple ligne de création qui ne nomme rien, pour que rien dans un espace de travail ne dise qu’un autre existe.
+
+## Pour les agents
+
+L’outil `move` prend l’identifiant de la tâche et le projet vers lequel elle va.
+
+| Connexion | Déplace vers | Arguments |
+| --- | --- | --- |
+| Portée projet | Les autres projets de son propre espace de travail | `project` est la destination |
+| Portée propriétaire | N’importe quel projet du compte, entre espaces de travail | `project` est l’origine, `destination` est la destination |
+| Sélection | N’importe quel projet qu’elle couvre, entre espaces de travail ; les deux extrémités doivent être dans la sélection | Comme une portée propriétaire |
+
+Un projet hors de la sélection répond comme introuvable. Trouvez les identifiants de projets avec `workspaces`, ou `projects` sur une portée projet. Tous les arguments sont dans [Outils MCP](/fr/mcp-tools).
+
+## Sécurité
+
+Le déplacement ajoute d’abord la tâche à la destination, puis la supprime de l’origine. S’il s’arrête à mi-chemin, vous pouvez voir une copie un instant, jamais une perte, et réessayer le termine.

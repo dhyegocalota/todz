@@ -1,4 +1,4 @@
-import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
+import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RecurrenceKind, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
@@ -67,11 +67,20 @@ describe('ProjectStore deleteTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Remove me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY }],
+        drafts: [
+          {
+            title: 'Remove me',
+            notes: SECRET_NOTES,
+            dueDate: null,
+            idempotencyKey: IDEMPOTENCY_KEY,
+            recurrence: { kind: RecurrenceKind.Daily },
+          },
+        ],
       }),
     );
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: COMPLETION_NOTE }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: COMPLETION_NOTE, today: TODAY }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Remove me' }));
+    unwrap(await stub.deleteTask({ number: 2, confirmation: 'Remove me' }));
     const stored = await runInDurableObject(stub, (_instance, state) => ({
       task: state.storage.sql.exec('SELECT * FROM tasks').toArray(),
       history: state.storage.sql.exec('SELECT note FROM task_history').toArray(),
@@ -80,12 +89,16 @@ describe('ProjectStore deleteTask', () => {
     expect(JSON.stringify(stored)).not.toContain(SECRET_NOTES);
     expect(JSON.stringify(stored)).not.toContain(COMPLETION_NOTE);
     expect(JSON.stringify(stored)).not.toContain(IDEMPOTENCY_KEY);
-    expect(stored.task).toHaveLength(1);
+    expect(stored.task).toHaveLength(2);
+    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number])).toEqual([
+      [null, null],
+      [null, null],
+    ]);
   });
 
   test('the idempotency key of a removed task adds a new task instead of replaying it', async () => {
     const stub = newProjectStub();
-    const draft = { title: 'Import', notes: null, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY };
+    const draft = { title: 'Import', notes: null, dueDate: null, idempotencyKey: IDEMPOTENCY_KEY, recurrence: null };
     unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Import' }));
     const [added] = unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
@@ -104,7 +117,7 @@ describe('ProjectStore deleteTask', () => {
 
   test('removing an open task frees its place under the open task cap, and removing a done one does not', async () => {
     const stub = await projectWith({ titles: ['Open one', 'Done one'] });
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null, today: TODAY }));
     const openCount = () => runInDurableObject(stub, (_instance, state) => new SqliteTaskStore(state.storage.sql).countOpenTasks());
     expect(await openCount()).toBe(1);
     unwrap(await stub.deleteTask({ number: 2, confirmation: 'Done one' }));
@@ -115,7 +128,7 @@ describe('ProjectStore deleteTask', () => {
 
   test('a removed done task leaves the done list', async () => {
     const stub = await projectWith({ titles: ['Done one'] });
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [1], note: null, today: TODAY }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Done one' }));
     const list = unwrap(await stub.listTasks({ today: TODAY, filter: { ...openTasksFilter(), state: TaskState.Done } }));
     expect(list.tasks).toEqual([]);
@@ -125,7 +138,7 @@ describe('ProjectStore deleteTask', () => {
 describe('ProjectStore countActivity', () => {
   test('a tombstone counts as neither an added nor a completed task', async () => {
     const stub = await projectWith({ titles: ['Keep', 'Finished then removed', 'Removed'] });
-    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null }));
+    unwrap(await stub.completeTasks({ actor: AGENT_ACTOR, numbers: [2], note: null, today: TODAY }));
     unwrap(await stub.deleteTask({ number: 2, confirmation: 'Finished then removed' }));
     unwrap(await stub.deleteTask({ number: 3, confirmation: 'Removed' }));
     const counts = await stub.countActivity({ since: 0, until: Date.now() + MILLISECONDS_PER_DAY });
@@ -140,7 +153,7 @@ describe('ProjectStore readTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: null }],
+        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, idempotencyKey: null, recurrence: null }],
       }),
     );
     expect(unwrap(await stub.readTask({ number: 1 }))).toMatchObject({ title: 'Read me', notes: SECRET_NOTES });
