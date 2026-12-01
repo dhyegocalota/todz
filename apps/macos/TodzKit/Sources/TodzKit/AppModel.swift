@@ -59,6 +59,7 @@ import Observation
     public internal(set) var isOffline = false
     public internal(set) var agentChangeCount = 0
     public internal(set) var remindersSetCount = 0
+    public var notificationAccess = NotificationAccess.notAsked
     var isOwnerConfirmed = false
     public internal(set) var agentNudge: Bool?
     var isSavingAgentNudge = false
