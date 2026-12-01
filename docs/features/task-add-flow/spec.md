@@ -1,6 +1,6 @@
 # Task add flow
 
-**Status:** Building
+**Status:** In review
 **Tier:** 🟡 (app-side logic over the owner API; no schema, no server change; a destination memory and a two-step move that deletes a source)
 **Owner approval:** approved 2026-12-01 in the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW), items 2, 3 and 7
 **ADRs:** [0137](../../adr/0137-adding-a-task-asks-for-its-workspace-and-project-when-several-workspaces-are-visible-and-remembers-the-answer-per-surface.md), [0138](../../adr/0138-several-lines-in-quick-add-become-several-tasks-after-a-preview.md), [0139](../../adr/0139-a-task-moves-to-another-project-from-the-app-through-the-owner-move-route-between-the-projects-of-the-visible-workspaces.md)
@@ -42,9 +42,10 @@ flowchart LR
 ### Interfaces
 
 - `AddLines.titles(of:)` splits and trims (a single line keeps its characters).
-- `AddSurface` (menu bar, main window), `AddDestinationMemory` (App Group defaults), `AddDestinationOption` (workspace name, project name, project identifier), `AddDestinationList` (filter and keyboard movement).
-- `AppModel.addDestinationOptions`, `AppModel.preselectedDestination(for:fallback:)`, `AppModel.addTasks(titles:destination:surface:selection:)`.
-- `AppModel.moveTargets(of:)`, `AppModel.move(task:toProject:)`; `TaskTransfer` encodes a task key for dragging.
+- `AddSurface` (menu bar, main window), `AddDestinationMemory` (App Group defaults), `DestinationOption` (workspace name, project name, project identifier), `DestinationList` (filter and keyboard movement), `AddFlowStage` and `AddPreview` (the steps and the list preview).
+- `AppModel.destinationOptions`, `AppModel.choosesAddDestination`, `AppModel.addDestination(for:fallback:)`, `AppModel.rememberAddDestination(_:for:)`, `AppModel.addTasks(titles:projectIdentifier:dueDate:selection:)`.
+- `AppModel.moveTargets(of:)`, `AppModel.move(task:toProject:)` over `OwnerAPI.moveTask`; `TaskTransfer` encodes a task key for dragging.
+- `TaskRecurrence` and `RecurrenceWeekday` (the wire contract of ADR 0132), `RecurrenceChoice` (the editor's kinds), `AppModel.updateRecurrence(task:recurrence:)`; a completion's `next_occurrence` is placed on the board at once.
 
 ### Failure handling
 
@@ -59,7 +60,7 @@ flowchart LR
 | Which markers does a list trim, and does `[x]` create a done task? | trim `-`, `*`, `+`, `1.`, `1)`, `[ ]`; `[x]` done or open | The loop's call (ADR 0138): all of them plus `•` and `[x]`, always open | 2026-12-01 |
 | Does a bulk add send one request? | one request, or one outbox change per line | The loop's call (ADR 0138): one outbox change per line, one request is v1.4 | 2026-12-01 |
 | How does the app move a task? | compose add and delete in the app, or the owner move route | The loop's call (ADR 0139): the route of ADR 0133, so the server deploys before the Mac release | 2026-12-01 |
-| The recurrence wire contract | wait for ADR 0132 on `origin/feat/task-recurrence` | Coded against that contract when it lands; the step waits otherwise | 2026-12-01 |
+| The recurrence wire contract | wait for ADR 0132 on `origin/feat/task-recurrence` | Coded against that contract, read from that branch; absent field means not recurring | 2026-12-01 |
 
 ## Test strategy summary
 

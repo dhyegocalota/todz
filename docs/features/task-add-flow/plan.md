@@ -24,22 +24,22 @@ G1 first (red then green), then G2, G3, then G4 when the contract exists.
 
 ### G1
 
-- [ ] **Step 1:** failing tests for `AddLines`, then `AddLines`.
-- [ ] **Step 2:** failing tests for the destination list, the memory and the lock filter, then `AddSurface`, `AddDestinationMemory`, `AddDestinationOption`, `AddDestinationList`, `AppModel` destination API.
-- [ ] **Step 3:** failing tests for `addTasks` (one outbox change per line, order, refusal stops all), then the implementation.
-- [ ] **Step 4:** failing tests for move targets, `move(task:toProject:)` and `TaskTransfer`, then the implementation.
+- [x] **Step 1:** failing tests for `AddLines`, then `AddLines`.
+- [x] **Step 2:** failing tests for the destination list, the memory and the lock filter, then `AddSurface`, `AddDestinationMemory`, `DestinationOption`, `DestinationList`, `AppModel` destination API.
+- [x] **Step 3:** failing tests for `addTasks` (one outbox change per line, order, refusal stops all), then the implementation.
+- [x] **Step 4:** failing tests for move targets, `move(task:toProject:)` through the owner route and `TaskTransfer`, then the implementation.
 
 ### G2
 
-- [ ] **Step 5:** the add field's preview and destination step, all ten locales.
+- [x] **Step 5:** the add field's preview and destination step, all ten locales.
 
 ### G3
 
-- [ ] **Step 6:** "Move to…" in the context menu and expanded task, drag onto a sidebar project.
+- [x] **Step 6:** "Move to…" in the context menu, the Task menu and the expanded task, drag onto a sidebar project.
 
 ### G4
 
-- [ ] **Step 7:** recurrence decoding, encoding, editor and glyph.
+- [x] **Step 7:** recurrence decoding, encoding, editor, presets and glyph (ADR 0132 contract read from `origin/feat/task-recurrence`).
 
 ## Failure modes
 
@@ -53,7 +53,7 @@ G1 first (red then green), then G2, G3, then G4 when the contract exists.
 
 ## Z. Prove and ship
 
-- [ ] **Tester briefing:** a developer wrote `tester-briefing.md`.
+- [x] **Tester briefing:** a developer wrote `tester-briefing.md`.
 - [ ] **Tester run:** a fresh `tester` sub-agent executed `test-plan.md` and ticked every box with evidence.
 - [ ] **Reviewer:** a fresh `reviewer` sub-agent returned a verdict; refutation of the three riskiest claims is recorded in `test-plan.md`.
 - [ ] **/check-ui:** offscreen renders attached (the app is never launched).
