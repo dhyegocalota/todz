@@ -2,10 +2,12 @@ import SwiftUI
 import TodzKit
 
 private let openWindowSymbol = "arrow.up.forward.app"
+private let reminderSymbol = "bell.fill"
 
 struct NotchPeek: View {
     let appModel: AppModel
     let windowState: MainWindowState
+    let announcement: ReminderAnnouncement?
     let notchWidth: CGFloat
     let notchHeight: CGFloat
     let earRadius: CGFloat
@@ -51,7 +53,14 @@ struct NotchPeek: View {
     }
 
     @ViewBuilder private func line(day: MenuBarDay) -> some View {
-        if let upNext = day.upNext {
+        if let announcement {
+            Label(ReminderCopy.notchLine(time: announcement.dueTime, title: announcement.title), systemImage: reminderSymbol)
+                .font(.title3)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .padding(.horizontal, NotchLayout.peekHorizontalPadding)
+                .transition(.opacity)
+        } else if let upNext = day.upNext {
             Text(MenuBarCopy.peekNext(title: upNext.task.title))
                 .font(.title3)
                 .lineLimit(1)

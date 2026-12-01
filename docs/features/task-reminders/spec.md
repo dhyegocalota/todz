@@ -1,6 +1,6 @@
 # Due times and reminders
 
-**Status:** Building
+**Status:** In review
 **Tier:** 🔴
 **Owner approval:** approved 2026-12-01 in the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW), item 14: "faltou algo hiper mega importante: suportar due time tambem alem de date.. e com reminders opcionais simples (igual do calendar que ja vem pronto sabe? X minutos antes, etc.) que dai esses vao modifiar o comportamento do menubar e do notch"
 **ADRs:** [0143](../../adr/0143-a-due-time-is-a-floating-wall-clock-time-beside-the-due-date-and-a-task-carries-up-to-two-calendar-reminder-presets.md), [0144](../../adr/0144-each-mac-schedules-its-own-reminder-notifications-from-the-synced-tasks-and-the-ribbon-and-the-notch-announce-them.md)

@@ -43,7 +43,7 @@ struct NotchRoot: View {
         case .collapsed:
             EmptyView()
         case .peek:
-            NotchPeek(appModel: appModel, windowState: windowState, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height, earRadius: NotchMetrics.radii(of: .peek).ear)
+            NotchPeek(appModel: appModel, windowState: windowState, announcement: model.announcement, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height, earRadius: NotchMetrics.radii(of: .peek).ear)
         case .expanded:
             content
                 .frame(width: NotchLayout.contentWidth)

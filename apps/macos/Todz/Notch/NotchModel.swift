@@ -6,6 +6,7 @@ import TodzKit
     var stage = NotchStage.collapsed
     var frames: NotchFrames?
     var contentHeight: CGFloat?
+    var announcement: ReminderAnnouncement?
 
     var displayFrames: NotchFrames? {
         guard let frames, let contentHeight else { return frames }
