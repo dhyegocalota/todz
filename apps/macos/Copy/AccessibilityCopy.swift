@@ -5,6 +5,7 @@ enum AccessibilityCopy {
     static var rowValueDone: String { Localized.text("Done") }
     static var refreshing: String { Localized.text("Refreshing") }
     static var addTask: String { Localized.text("Add") }
+    static var notchPopover: String { Localized.text("todz, Today") }
     static var rowOpensWindow: String { Localized.text("Shows it in the todz window.") }
     static var disclosureCollapsed: String { Localized.text("Collapsed") }
     static var disclosureExpanded: String { Localized.text("Expanded") }

@@ -53,6 +53,7 @@ struct AddTaskField<Focus: Hashable>: View {
             }
         }
         .padding(.horizontal)
+        .preference(key: NotchInputHold.self, value: !title.isEmpty)
     }
 
     private var ring: some View {

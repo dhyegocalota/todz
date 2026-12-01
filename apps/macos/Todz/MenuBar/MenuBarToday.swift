@@ -158,7 +158,7 @@ struct MenuBarToday: View {
     }
 }
 
-private extension TaskListState {
+extension TaskListState {
     var todaySections: [TaskSection] {
         guard case let .rows(sections) = self else { return [] }
         return sections
