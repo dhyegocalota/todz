@@ -1,4 +1,4 @@
-import { OWNER_ACTOR, addTasks, completeTasks, listTasks, parseWallTime, updateTask } from '@todz/core';
+import { OWNER_ACTOR, type Recurrence, addTasks, completeTasks, listTasks, parseWallTime, updateTask } from '@todz/core';
 import { RecurrenceKind, ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
@@ -235,7 +235,7 @@ describe('applyProjectSchema', () => {
   });
 
   test('an insert and a replace carry the due time, reminders, recurrence and next occurrence together', async () => {
-    const recurrence = { kind: RecurrenceKind.Daily };
+    const recurrence: Recurrence = { kind: RecurrenceKind.Daily };
     const stored = await runInDurableObject(newProjectStub(), (_instance, state) => {
       const store = new SqliteTaskStore(state.storage.sql);
       const inserted = buildTask({
