@@ -9,7 +9,7 @@ import type { TaskDraft } from './task';
 import { CLOCK_NOW, TODAY, fixedClock, markTaskDone } from './test-support';
 
 function draftOf(dueDate: string | null): TaskDraft {
-  return { title: 'Task', notes: null, dueDate, idempotencyKey: null };
+  return { title: 'Task', notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null };
 }
 
 function setup(dueDates: Array<string | null>) {

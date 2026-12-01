@@ -10,7 +10,7 @@ import { normalizeIdempotencyKey, normalizeNotes, normalizeTitle } from './task-
 
 export type AddedTask = { task: Task; replayed: boolean };
 
-type ValidatedDraft = Pick<Task, 'title' | 'notes' | 'dueDate' | 'idempotencyKey'>;
+type ValidatedDraft = Pick<Task, 'title' | 'notes' | 'dueDate' | 'dueTime' | 'reminders' | 'idempotencyKey'>;
 type BatchState = {
   results: AddedTask[];
   createdTasks: Task[];
@@ -25,6 +25,8 @@ function validateDraft({ draft, index }: { draft: TaskDraft; index: number }): V
       title: normalizeTitle(draft.title),
       notes: normalizeNotes(draft.notes),
       dueDate: normalizeDueDate(draft.dueDate),
+      dueTime: null,
+      reminders: [],
       idempotencyKey: normalizeIdempotencyKey(draft.idempotencyKey),
     }),
   });

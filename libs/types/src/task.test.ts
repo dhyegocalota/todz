@@ -9,6 +9,10 @@ import {
   INBOX_PROJECT_NAME,
   ORDER_KEY_MAX_LENGTH,
   LIST_LIMIT_MAX,
+  REMINDER_ALL_DAY_TIME,
+  ReminderKind,
+  ReminderPreset,
+  TASK_REMINDERS_MAX,
   NAME_MAX_LENGTH,
   RuleIssue,
   SEARCH_TEXT_MAX_LENGTH,
@@ -31,7 +35,14 @@ describe('task enums', () => {
   });
 
   test('TaskField', () => {
-    expect({ ...TaskField }).toEqual({ Title: 'title', Notes: 'notes', DueDate: 'due_date', Order: 'order' });
+    expect({ ...TaskField }).toEqual({
+      Title: 'title',
+      Notes: 'notes',
+      DueDate: 'due_date',
+      DueTime: 'due_time',
+      Reminders: 'reminders',
+      Order: 'order',
+    });
   });
 
   test('HistoryAction', () => {
@@ -52,6 +63,28 @@ describe('task enums', () => {
     });
   });
 
+  test('ReminderPreset', () => {
+    expect(Object.values(ReminderPreset)).toEqual([
+      'at_time',
+      '5_minutes_before',
+      '10_minutes_before',
+      '15_minutes_before',
+      '30_minutes_before',
+      '1_hour_before',
+      '2_hours_before',
+      '1_day_before',
+      '2_days_before',
+      'on_the_day_at_9',
+      '1_day_before_at_9',
+      '2_days_before_at_9',
+      '1_week_before_at_9',
+    ]);
+  });
+
+  test('ReminderKind', () => {
+    expect({ ...ReminderKind }).toEqual({ Timed: 'timed', AllDay: 'all_day' });
+  });
+
   test('TaskPlacement', () => {
     expect({ ...TaskPlacement }).toEqual({ First: 'first', Last: 'last', Before: 'before', After: 'after' });
   });
@@ -63,6 +96,8 @@ describe('task enums', () => {
       NotesTooLong: 'notes_too_long',
       CompletionNoteTooLong: 'completion_note_too_long',
       DueDateInvalid: 'due_date_invalid',
+      DueTimeInvalid: 'due_time_invalid',
+      RemindersInvalid: 'reminders_invalid',
       BatchEmpty: 'batch_empty',
       BatchTooLarge: 'batch_too_large',
       IdempotencyKeyInvalid: 'idempotency_key_invalid',
@@ -102,6 +137,8 @@ describe('task constants', () => {
       NAME_MAX_LENGTH,
       INBOX_PROJECT_NAME,
       ORDER_KEY_MAX_LENGTH,
+      TASK_REMINDERS_MAX,
+      REMINDER_ALL_DAY_TIME,
     }).toEqual({
       TASK_SHORT_ID_PREFIX: 'T-',
       TASK_TITLE_MAX_LENGTH: 500,
@@ -115,6 +152,8 @@ describe('task constants', () => {
       NAME_MAX_LENGTH: 80,
       INBOX_PROJECT_NAME: 'Inbox',
       ORDER_KEY_MAX_LENGTH: 1_024,
+      TASK_REMINDERS_MAX: 2,
+      REMINDER_ALL_DAY_TIME: '09:00',
     });
   });
 });

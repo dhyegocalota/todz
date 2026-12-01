@@ -13,6 +13,8 @@ function buildTask(overrides: Partial<Task>): Task {
     title: 'Fix the login',
     notes: null,
     dueDate: '2026-11-23' as CalendarDate,
+    dueTime: null,
+    reminders: [],
     state: TaskState.Open,
     orderKey: 'a0',
     idempotencyKey: null,

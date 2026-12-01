@@ -1,6 +1,8 @@
-import type { ActorKind, DueWindow, HistoryAction, TaskField, TaskPlacement, TaskState } from '@todz/types';
+import type { ActorKind, DueWindow, HistoryAction, ReminderPreset, TaskField, TaskPlacement, TaskState } from '@todz/types';
 
 export type CalendarDate = string & { readonly calendarDate: unique symbol };
+
+export type WallTime = string & { readonly wallTime: unique symbol };
 
 export type Actor = { kind: ActorKind.Owner } | { kind: ActorKind.Agent; clientName: string };
 
@@ -9,6 +11,8 @@ export type Task = {
   title: string;
   notes: string | null;
   dueDate: CalendarDate | null;
+  dueTime: WallTime | null;
+  reminders: ReminderPreset[];
   state: TaskState;
   orderKey: string;
   idempotencyKey: string | null;
@@ -30,6 +34,8 @@ export type TaskDraft = {
   title: string;
   notes: string | null;
   dueDate: string | null;
+  dueTime: string | null;
+  reminders: ReminderPreset[];
   idempotencyKey: string | null;
 };
 
@@ -43,6 +49,8 @@ export type TaskPatch = {
   title?: string;
   notes?: string | null;
   dueDate?: string | null;
+  dueTime?: string | null;
+  reminders?: ReminderPreset[];
   placement?: Placement;
 };
 
