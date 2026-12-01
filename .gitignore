@@ -18,3 +18,4 @@ build/
 apps/macos/Todz.xcodeproj/
 apps/macos/TodzKit/.build/
 apps/macos/TodzKit/.swiftpm/
+apps/macos/TodzKit/Package.resolved
