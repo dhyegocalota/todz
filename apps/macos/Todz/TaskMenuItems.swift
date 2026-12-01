@@ -19,6 +19,9 @@ struct TaskMenuItems: View {
             .keyboardShortcut(.downArrow, modifiers: [.command, .option])
             .disabled(!canMove(.down))
         Divider()
+        if let selectedTask = model.selectedTask {
+            TaskMoveMenu(key: selectedTask, model: model)
+        }
         Button(MainWindowCopy.deleteTask) {
             guard let selectedTask = model.selectedTask else { return }
             windowState.requestDeletion(task: selectedTask, model: model)

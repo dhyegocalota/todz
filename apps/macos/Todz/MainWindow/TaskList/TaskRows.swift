@@ -24,6 +24,7 @@ struct TaskRows: View {
                     Section {
                         ForEach(section.tasks, id: \.key) { task in
                             TaskRow(task: task, item: item)
+                                .draggable(TaskTransfer.text(of: task.key))
                                 .todzEntrance(isEntering: arriving.contains(task.rowIdentity))
                                 .todzCascade(index: cascade[task.rowIdentity])
                                 .tag(task.key)
@@ -60,6 +61,7 @@ struct TaskRows: View {
             }
             .contextMenu(forSelectionType: TaskKey.self) { keys in
                 if let key = keys.first {
+                    TaskMoveMenu(key: key, model: model)
                     Button(MainWindowCopy.deleteTask) { windowState.requestDeletion(task: key, model: model) }
                 }
             } primaryAction: { keys in

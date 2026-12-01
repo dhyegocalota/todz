@@ -14,6 +14,7 @@ struct ProjectRow: View {
             .openCountBadge(model.openCount(of: item))
             .titleFlightSource(item: item)
             .tag(item)
+            .taskDropTarget(projectIdentifier: project.identifier)
             .contextMenu {
                 Button(MainWindowCopy.renameProject) {
                     windowState.sheet = .renameProject(project)

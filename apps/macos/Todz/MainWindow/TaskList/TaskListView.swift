@@ -18,7 +18,7 @@ struct TaskListView: View {
                 ErrorBanner(banner: banner)
             }
             if let destination = model.addTaskDestination(for: item), !state.isFailed {
-                AddTaskField(destination: destination, selection: .selectWhenSaved, focus: focus, focusedValue: .addField) { _ in
+                AddTaskField(destination: destination, surface: .mainWindow, selection: .selectWhenSaved, focus: focus, focusedValue: .addField) { _ in
                     focus.wrappedValue = .list
                 }
                 .disabled(!windowState.addFieldArming.isArmed)

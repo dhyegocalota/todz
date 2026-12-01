@@ -9,7 +9,12 @@ struct TaskProperties: View {
         Grid(alignment: .leadingFirstTextBaseline) {
             GridRow {
                 label(InspectorCopy.project)
-                Text(task.project.name)
+                HStack {
+                    Text(task.project.name)
+                    TaskMoveMenu(key: task.key, model: model)
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                }
             }
             GridRow {
                 label(InspectorCopy.due)
