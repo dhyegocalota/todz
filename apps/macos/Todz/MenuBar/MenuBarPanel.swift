@@ -9,9 +9,13 @@ import TodzKit
     @ObservationIgnored var onShown: (() -> Void)?
     @ObservationIgnored var onOpened: (() -> Void)?
     @ObservationIgnored var onDayClosed: (() -> Void)?
+    @ObservationIgnored var closeHandler: (() -> Void)?
+
+    static let didOpenNotification = Notification.Name("MenuBarPanelDidOpen")
 
     // NB ADR 0031: a close from code clicks the status item's own button so the next click reopens.
     func close() {
+        if let closeHandler { return closeHandler() }
         guard let window, window.isVisible else { return }
         statusItemButton?.performClick(nil)
     }
