@@ -7,6 +7,10 @@ public struct AddPreview: Equatable, Sendable {
         self.titles = titles
     }
 
+    public static func isNeeded(titleCount: Int, choosesDestination: Bool) -> Bool {
+        false
+    }
+
     public var shown: [String] {
         Array(titles.prefix(Self.shownLimit))
     }
