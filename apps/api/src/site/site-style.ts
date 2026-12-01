@@ -113,14 +113,14 @@ const ADMIN_STYLE = `.admin-card{display:flex;flex-direction:column;align-items:
 .consent-holds{display:flex;align-items:center;gap:var(--space-2);margin-block-start:var(--space-4);padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);font-size:var(--text-small);color:var(--color-text);background:var(--color-chip);text-align:start}
 .consent-holds .notice-dot{flex:none}
 .consent-modes{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit, minmax(min(100%, ${CONSENT_MODE_MIN_WIDTH}), 1fr))}
-.consent-mode{display:flex;align-items:flex-start;gap:var(--space-3);min-height:var(--size-tap);padding:var(--space-4);border:0;border-radius:var(--radius-control);font:inherit;color:var(--color-text);text-align:start;background:var(--glass-sheen), var(--glass-fill);box-shadow:var(--glass-edge), var(--shadow-card);cursor:pointer;overflow-wrap:anywhere;transition:box-shadow var(--duration-quick) var(--ease-out), transform var(--duration-quick) var(--ease-out)}
+.consent-mode{display:flex;align-items:flex-start;gap:var(--space-3);min-height:var(--size-tap);padding:var(--space-4);border:0;border-radius:var(--radius-control);font:inherit;color:var(--color-text);text-align:start;background:var(--glass-sheen), var(--glass-fill);box-shadow:var(--glass-edge), var(--shadow-card);cursor:pointer;overflow-wrap:anywhere;transition:background-color var(--duration-base) var(--ease-out), outline-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), transform var(--duration-quick) var(--ease-out)}
 .consent-mode:hover{box-shadow:var(--glass-edge), var(--shadow-glass)}
 .consent-mode:active{transform:scale(0.98)}
 .consent-mode[aria-pressed=true],.consent-mode:has(:checked){outline:2px solid var(--color-accent);outline-offset:-2px;background:var(--glass-sheen), var(--color-chip)}
 .consent-mode:focus-visible,.consent-mode:has(:focus-visible){outline:3px solid var(--color-focus);outline-offset:2px}
 .consent-mode-text{display:grid;gap:var(--space-1);min-width:0}
 .consent-mode-title{font-weight:650}
-.consent-mode-mark{display:grid;place-items:center;flex:none;width:${CONSENT_BOX_SIZE};height:${CONSENT_BOX_SIZE};margin-block-start:0.15em;border:2px solid var(--color-text-muted);border-radius:${CONSENT_MARK_RADIUS}}
+.consent-mode-mark{display:grid;place-items:center;flex:none;width:${CONSENT_BOX_SIZE};height:${CONSENT_BOX_SIZE};margin-block-start:0.15em;border:2px solid var(--color-text-muted);border-radius:${CONSENT_MARK_RADIUS};transition:background-color var(--duration-quick) var(--ease-out), border-color var(--duration-quick) var(--ease-out)}
 .consent-mode[aria-pressed=true] .consent-mode-mark{border-color:var(--color-accent);background:var(--color-accent)}
 .consent-mode[aria-pressed=true] .consent-mode-mark::after{content:'';width:${CONSENT_TICK_WIDTH};height:${CONSENT_TICK_HEIGHT};margin-block-start:-2px;border:solid var(--color-on-action);border-width:0 2px 2px 0;rotate:45deg}
 .consent-mode .consent-warning{margin:0}
@@ -149,7 +149,7 @@ const ADMIN_STYLE = `.admin-card{display:flex;flex-direction:column;align-items:
 .consent-actions .join-button{height:var(--size-tap)}
 .consent-actions .admin-action{justify-content:center}
 .consent-summary{grid-column:1 / -1;display:flex;align-items:center;gap:var(--space-2);min-width:0;font-size:var(--text-small);font-weight:600;color:var(--color-text)}
-.consent-summary::before{content:'';flex:none;width:${CONSENT_DOT_SIZE};height:${CONSENT_DOT_SIZE};border-radius:50%;background:var(--color-mint);box-shadow:0 0 0 3px rgb(140 247 208 / 0.28)}
+.consent-summary::before{content:'';flex:none;width:${CONSENT_DOT_SIZE};height:${CONSENT_DOT_SIZE};border-radius:50%;background:var(--color-mint);box-shadow:0 0 0 3px rgb(140 247 208 / 0.28);transition:background-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out)}
 .consent-summary[${CONSENT_STATE_ATTRIBUTE}=${ConsentState.None}]::before{background:none;box-shadow:inset 0 0 0 2px var(--color-text-muted)}
 .consent-summary[${CONSENT_STATE_ATTRIBUTE}=${ConsentState.Account}]::before{background:var(--color-accent);box-shadow:0 0 0 3px var(--color-chip)}
 .consent-form:has(.join-button[aria-disabled=true]) .consent-choices{opacity:${CONSENT_BUSY_OPACITY};pointer-events:none}
