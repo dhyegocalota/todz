@@ -54,6 +54,8 @@ security_seconds=${TODZ_RELEASE_SECURITY_SECONDS:-$KEYCHAIN_PROMPT_SECONDS}
 curl_seconds=${TODZ_RELEASE_CURL_SECONDS:-60}
 signature_attempts=4
 signature_retry_seconds=${TODZ_RELEASE_SIGNATURE_RETRY_SECONDS:-5}
+redirect_attempts=12
+redirect_retry_seconds=${TODZ_RELEASE_REDIRECT_RETRY_SECONDS:-5}
 rollback_message_prefix="release-mac rollback of"
 wrangler_seconds=${TODZ_RELEASE_WRANGLER_SECONDS:-120}
 deploy_seconds=${TODZ_RELEASE_DEPLOY_SECONDS:-900}
@@ -453,9 +455,13 @@ copy_build_into_site() {
 }
 
 check_production_redirect() {
-  local answer
-  answer=$(production_request /latest /dev/null)
-  [[ "${answer%% *}" == 302 && "${answer#* }" == "$download_address" ]] || fail "production check failed: /download/latest does not redirect to $download_address"
+  local attempt answer
+  for attempt in $(seq 1 "$redirect_attempts"); do
+    [[ "$attempt" -eq 1 ]] || sleep "$redirect_retry_seconds"
+    answer=$(production_request /latest /dev/null)
+    [[ "${answer%% *}" == 302 && "${answer#* }" == "$download_address" ]] && return 0
+  done
+  fail "production check failed: /download/latest does not redirect to $download_address"
 }
 
 check_production_disk_image() {
