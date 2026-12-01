@@ -28,10 +28,15 @@ private let glyphInkRight = glyphWidth - MenuBarLayout.glyphTrailingInset
         #expect(MenuBarLayout.ribbonPillInset == 6)
     }
 
+    @Test func theCountPulsePillIsAsTallAsTheRibbonPillWithHalfItsInset() {
+        #expect(MenuBarLayout.countPillInset * 2 == MenuBarLayout.ribbonPillInset)
+    }
+
     @Test func thePillWidthGrowsWithTheRevealAndKeepsTheInsetOnBothSides() {
-        let closed = MenuBarLayout.ribbonPillWidth(glyphWidth: glyphWidth, revealedWidth: 0)
-        let open = MenuBarLayout.ribbonPillWidth(glyphWidth: glyphWidth, revealedWidth: 100)
-        #expect(closed == MenuBarLayout.textOrigin(glyphWidth: glyphWidth) + 2 * MenuBarLayout.ribbonPillInset)
+        let textOrigin = MenuBarLayout.textOrigin(glyphWidth: glyphWidth)
+        let closed = MenuBarLayout.ribbonPillWidth(textOrigin: textOrigin, revealedWidth: 0)
+        let open = MenuBarLayout.ribbonPillWidth(textOrigin: textOrigin, revealedWidth: 100)
+        #expect(closed == textOrigin + 2 * MenuBarLayout.ribbonPillInset)
         #expect(open - closed == 100)
     }
 

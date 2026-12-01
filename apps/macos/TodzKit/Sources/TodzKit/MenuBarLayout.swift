@@ -6,6 +6,7 @@ public enum MenuBarLayout {
     public static let countRise = 0.5
     public static let ribbonPillHeight = 18.0
     public static let ribbonPillInset = 6.0
+    public static let countPillInset = 3.0
     public static let increasedContrastDarkening = 0.2
 
     public static var glyphSpacing: Double {
@@ -16,7 +17,7 @@ public enum MenuBarLayout {
         glyphWidth + glyphSpacing
     }
 
-    public static func ribbonPillWidth(glyphWidth: Double, revealedWidth: Double) -> Double {
-        textOrigin(glyphWidth: glyphWidth) + revealedWidth + 2 * ribbonPillInset
+    public static func ribbonPillWidth(textOrigin: Double, revealedWidth: Double) -> Double {
+        textOrigin + revealedWidth + 2 * ribbonPillInset
     }
 }
