@@ -11,6 +11,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
     public let state: TaskState
     public let workspaceIdentifier: String?
     public let workspaceName: String?
+    public let dueTime: WallTime?
+    public let hasReminders: Bool
 
     public init(
         projectIdentifier: String,
@@ -22,7 +24,9 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         isOverdue: Bool,
         state: TaskState,
         workspaceIdentifier: String? = nil,
-        workspaceName: String? = nil
+        workspaceName: String? = nil,
+        dueTime: WallTime? = nil,
+        hasReminders: Bool = false
     ) {
         self.projectIdentifier = projectIdentifier
         self.projectName = projectName
@@ -34,6 +38,12 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         self.state = state
         self.workspaceIdentifier = workspaceIdentifier
         self.workspaceName = workspaceName
+        self.dueTime = dueTime
+        self.hasReminders = hasReminders
+    }
+
+    public func isPastDue(on day: CalendarDate, at wallTime: WallTime) -> Bool {
+        false
     }
 
     public var isProjectTagShown: Bool {
