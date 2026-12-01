@@ -21,7 +21,7 @@ struct TaskMenuItems: View {
         Divider()
         if let selectedTask = model.selectedTask {
             TaskRepeatMenu(key: selectedTask, model: model)
-            TaskMoveMenu(key: selectedTask, model: model)
+            TaskMoveMenu(key: selectedTask, model: model) { Text(AddFlowCopy.moveTo) }
         }
         Button(MainWindowCopy.deleteTask) {
             guard let selectedTask = model.selectedTask else { return }

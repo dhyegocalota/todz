@@ -6,9 +6,8 @@ struct RecurrencePicker: View {
     @State private var isEditing = false
 
     var body: some View {
-        Button(RecurrenceCopy.summary(of: task.task.recurrence)) { isEditing = true }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+        Button { isEditing = true } label: { Text(RecurrenceCopy.summary(of: task.task.recurrence)).chip() }
+            .buttonStyle(.plain)
             .popover(isPresented: $isEditing) { RecurrenceEditor(task: task) }
     }
 }

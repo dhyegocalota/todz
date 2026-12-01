@@ -3,12 +3,13 @@ import TodzKit
 
 private let untitledSection = String()
 
-struct TaskMoveMenu: View {
+struct TaskMoveMenu<Label: View>: View {
     let key: TaskKey
     let model: AppModel
+    @ViewBuilder let label: () -> Label
 
     var body: some View {
-        Menu(AddFlowCopy.moveTo) {
+        Menu {
             ForEach(model.visibleWorkspaces, id: \.identifier) { workspace in
                 Section(sectionTitle(of: workspace)) {
                     ForEach(projects(of: workspace), id: \.identifier) { project in
@@ -16,6 +17,8 @@ struct TaskMoveMenu: View {
                     }
                 }
             }
+        } label: {
+            label()
         }
         .disabled(model.moveTargets(of: key).isEmpty)
     }

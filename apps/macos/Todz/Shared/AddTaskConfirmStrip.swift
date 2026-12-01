@@ -1,10 +1,9 @@
 import SwiftUI
 import TodzKit
 
-private let pendingSymbol = "circle.dotted"
+private let pendingSymbol = "circle.dashed"
 private let stripSpacing: CGFloat = 8
 private let previewLineSpacing: CGFloat = 4
-private let chipMinimumHeight: CGFloat = 28
 private let stripPadding: CGFloat = 12
 
 struct AddTaskConfirmStrip: View {
@@ -40,10 +39,15 @@ struct AddTaskConfirmStrip: View {
         let preview = AddPreview(titles: flow.titles)
         return VStack(alignment: .leading, spacing: previewLineSpacing) {
             ForEach(Array(preview.shown.enumerated()), id: \.offset) { _, title in
-                Label(title, systemImage: pendingSymbol)
-                    .font(.callout)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
+                HStack {
+                    Image(systemName: pendingSymbol)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    Text(title)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
+                .font(.callout)
             }
             if preview.hiddenCount > 0 {
                 Text(AddFlowCopy.moreTasks(count: preview.hiddenCount))
@@ -77,12 +81,12 @@ private struct DestinationChip: View {
             .pickerStyle(.inline)
             .labelsHidden()
         } label: {
-            Text(highlighted.label)
+            Text(highlighted.label).chip()
         }
         .menuStyle(.button)
-        .buttonStyle(.bordered)
-        .controlSize(.large)
-        .frame(minHeight: chipMinimumHeight)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        .fixedSize()
     }
 
     private var workspaceNames: [String] {

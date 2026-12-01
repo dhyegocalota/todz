@@ -11,10 +11,10 @@ struct TaskProperties: View {
                 label(InspectorCopy.project)
                 HStack {
                     Text(task.project.name)
-                    TaskMoveMenu(key: task.key, model: model)
+                    TaskMoveMenu(key: task.key, model: model) { Text(AddFlowCopy.moveTo).chip() }
                         .menuStyle(.button)
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
+                        .buttonStyle(.plain)
+                        .menuIndicator(.hidden)
                         .fixedSize()
                 }
             }
