@@ -20,6 +20,7 @@ enum MenuBarCopy {
     static var allDoneTitle: String { Localized.text("All done") }
     static var allDoneBody: String { Localized.text("That's everything for today. Nice work.") }
     static var more: String { Localized.text("More") }
+    static var showAllInTodz: String { Localized.text("Show all in todz") }
     static var openWindowHelp: String { Localized.text("Open todz (⌘O)") }
     static var upNextHelp: String { Localized.text("Mark the next task done (⌘↩)") }
     static var updateAvailable: String { Localized.text("Update available") }
@@ -51,6 +52,10 @@ enum MenuBarCopy {
 
     static func doneToday(count: Int) -> String {
         Localized.text("\(count) done today")
+    }
+
+    static func thisWeek(count: Int) -> String {
+        Localized.text("\(count) this week")
     }
 
     static func ribbonRemaining(left: Int, next: String) -> String {
