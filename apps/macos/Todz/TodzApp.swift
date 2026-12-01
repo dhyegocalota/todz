@@ -15,6 +15,7 @@ struct TodzApp: App {
 
     init() {
         MenuBarBadge.registerDefault(in: .standard)
+        WeekAheadPreference.registerDefault(in: .standard)
         DayClosePreference.registerDefaults(in: .standard)
         MorningGlancePreference.registerDefaults(in: .standard)
         DayTemperaturePreference.registerDefaults(in: .standard)

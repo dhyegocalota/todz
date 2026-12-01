@@ -8,6 +8,7 @@ struct MenuBarTodayRows: View {
     @Binding var isDoneTodayExpanded: Bool
     let navigate: (MenuBarDirection) -> Void
     let maximumHeight: CGFloat
+    @Environment(AppModel.self) private var model
     @State private var contentHeight: CGFloat = .zero
 
     var body: some View {
@@ -28,6 +29,9 @@ struct MenuBarTodayRows: View {
                 }
                 if showsDoneToday {
                     MenuBarDoneToday(tasks: day.doneToday, focus: focus, isExpanded: $isDoneTodayExpanded, navigate: navigate)
+                }
+                if let weekAhead = model.weekAhead, day.showsWeekAhead(weekAhead) {
+                    MenuBarWeek(weekAhead: weekAhead, focus: focus, navigate: navigate)
                 }
             }
             .padding(.top)
