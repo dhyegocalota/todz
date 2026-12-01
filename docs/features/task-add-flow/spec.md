@@ -42,7 +42,7 @@ flowchart LR
 ### Interfaces
 
 - `AddLines.titles(of:)` splits and trims (a single line keeps its characters).
-- `AddSurface` (menu bar, main window), `AddDestinationMemory` (App Group defaults), `DestinationOption` (workspace name, project name, project identifier), `DestinationList` (filter and keyboard movement), `AddFlowStage` and `AddPreview` (the steps and the list preview).
+- `AddSurface` (menu bar, main window), `AddDestinationMemory` (App Group defaults), `DestinationOption` (workspace name, project name, project identifier), `DestinationList` (filter and keyboard movement), `AddPreview` (when the inline confirm strip shows, and its five-line preview).
 - `AppModel.destinationOptions`, `AppModel.choosesAddDestination`, `AppModel.addDestination(for:fallback:)`, `AppModel.rememberAddDestination(_:for:)`, `AppModel.addTasks(titles:projectIdentifier:dueDate:selection:)`.
 - `AppModel.moveTargets(of:)`, `AppModel.move(task:toProject:)` over `OwnerAPI.moveTask`; `TaskTransfer` encodes a task key for dragging.
 - `TaskRecurrence` and `RecurrenceWeekday` (the wire contract of ADR 0132), `RecurrenceChoice` (the editor's kinds), `AppModel.updateRecurrence(task:recurrence:)`; a completion's `next_occurrence` is placed on the board at once.

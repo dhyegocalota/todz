@@ -12,7 +12,9 @@ struct TaskProperties: View {
                 HStack {
                     Text(task.project.name)
                     TaskMoveMenu(key: task.key, model: model)
-                        .menuStyle(.borderlessButton)
+                        .menuStyle(.button)
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
                         .fixedSize()
                 }
             }

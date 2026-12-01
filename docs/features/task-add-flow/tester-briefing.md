@@ -4,8 +4,8 @@ Written by the developer when its steps are done. The developer does not run `te
 
 ## What changed
 
-- `apps/macos/TodzKit` — `AddLines`, `AddFieldSubmission`, `AddFlowStage`, `AddPreview`, `DestinationOption`, `DestinationList`, `AddDestinationMemory`, `AddSurface`, `TaskTransfer`, `TaskRecurrence`, `RecurrenceWeekday`, `RecurrenceChoice`, `AppModel+AddFlow`, `AppModel+Move`, `addTasks` and `updateRecurrence` in `AppModel+Tasks`, `OwnerAPI.moveTask`, the recurrence field on tasks, patches, completions and history.
-- `apps/macos/Todz/Shared` — `AddTaskField` (preview and destination step in the one field), `AddFlow`, `AddFlowPanel`, `TaskMoveMenu`, `TaskRepeatMenu`, `TaskDropTarget`, `RecurrenceGlyph`.
+- `apps/macos/TodzKit` — `AddLines`, `AddFieldSubmission`, `AddPreview`, `DestinationOption`, `DestinationList`, `AddDestinationMemory`, `AddSurface`, `TaskTransfer`, `TaskRecurrence`, `RecurrenceWeekday`, `RecurrenceChoice`, `AppModel+AddFlow`, `AppModel+Move`, `addTasks` and `updateRecurrence` in `AppModel+Tasks`, `OwnerAPI.moveTask`, the recurrence field on tasks, patches, completions and history.
+- `apps/macos/Todz/Shared` — `AddTaskField` (preview and destination step in the one field), `AddFlow`, `AddTaskConfirmStrip`, `TaskMoveMenu`, `TaskRepeatMenu`, `TaskDropTarget`, `RecurrenceGlyph`.
 - `apps/macos/Todz/MainWindow` — Move to… and Repeat in the row context menu, a Repeat row and the Move to… control in the inspector, the repeat glyph on rows, the drop targets on the sidebar's Inbox and projects; `TaskMenuItems` gets the same two menus.
 - `apps/macos/Copy` — `AddFlowCopy`, `RecurrenceCopy`, and 21 new catalog keys in all ten locales.
 - `docs` — ADRs 0137, 0138, 0139 and this feature folder.

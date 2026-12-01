@@ -22,7 +22,7 @@ Every checkbox states the input and the exact expected outcome. A ticked box car
 - [ ] `AppModelTests+AddFlow` — lock on with two of three workspaces kept and a hidden project remembered; expected: not listed, not preselected, not stored
 - [ ] `AppModelTests+AddFlow` — three titles; expected: three requests in order with keys `key-1` to `key-3`; one title over the limit among three; expected: no change queued and the issue raised
 - [ ] `AppModelTests+AddFlow` — sign out; expected: no surface remembers a destination
-- [ ] `AddFlowStageTests`, `AddPreviewTests` — stages for 1 and 3 titles with and without a choice; the first eight titles and the rest counted
+- [ ] `AddPreviewTests` — the strip is needed for several lines or several workspaces; the first five lines shown and the rest counted
 - [ ] `AppModelTests+Move` — task moved across visible workspaces; expected: one `moveTask` request, the source gone from its board, the arrival on the destination's board and the source no longer selected
 - [ ] `AppModelTests+Move` — done task with notes and a due date; expected: the arrival keeps all three
 - [ ] `AppModelTests+Move` — an edit still waiting for the source; expected: it follows the arrival's key and shows on the arrival

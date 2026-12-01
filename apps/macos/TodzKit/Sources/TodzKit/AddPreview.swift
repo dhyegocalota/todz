@@ -1,5 +1,5 @@
 public struct AddPreview: Equatable, Sendable {
-    public static let shownLimit = 8
+    public static let shownLimit = 5
 
     public let titles: [String]
 
@@ -8,7 +8,7 @@ public struct AddPreview: Equatable, Sendable {
     }
 
     public static func isNeeded(titleCount: Int, choosesDestination: Bool) -> Bool {
-        false
+        titleCount > 1 || choosesDestination
     }
 
     public var shown: [String] {

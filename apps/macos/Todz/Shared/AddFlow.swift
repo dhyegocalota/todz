@@ -1,34 +1,21 @@
 import TodzKit
 
-enum AddFlow {
-    case preview(titles: [String])
-    case destination(titles: [String], list: DestinationList)
-
-    var titles: [String] {
-        switch self {
-        case let .preview(titles), let .destination(titles, _): titles
-        }
-    }
-
-    var isChoosingDestination: Bool {
-        guard case .destination = self else { return false }
-        return true
-    }
+struct AddFlow {
+    let titles: [String]
+    let list: DestinationList?
 
     var highlighted: DestinationOption? {
-        guard case let .destination(_, list) = self else { return nil }
-        return list.highlighted
+        list?.highlighted
     }
 
     func moving(_ direction: MenuBarDirection) -> AddFlow {
-        guard case .destination(let titles, var list) = self else { return self }
+        guard var list else { return self }
         list.moveHighlight(direction)
-        return .destination(titles: titles, list: list)
+        return AddFlow(titles: titles, list: list)
     }
 
-    func filtering(by query: String) -> AddFlow {
-        guard case .destination(let titles, var list) = self else { return self }
-        list.filter(by: query)
-        return .destination(titles: titles, list: list)
+    func selecting(_ option: DestinationOption) -> AddFlow {
+        guard let list else { return self }
+        return AddFlow(titles: titles, list: DestinationList(options: list.options, preselected: option.projectIdentifier))
     }
 }
