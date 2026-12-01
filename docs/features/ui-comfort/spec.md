@@ -1,6 +1,6 @@
 # UI comfort
 
-**Status:** Approved
+**Status:** Shipped 2026-12-01
 **Tier:** 🟡 (look and sizes across the three Mac surfaces, one new token enum, one image compositor and a coordinator change; no server, no schema, no new entitlement)
 **Owner approval:** approved 2026-12-01 (the v1.3 list the owner approved on 2026-12-01, loop PROMPT.md, v1.3 NOW), items 1, 4, 9 and 10: "o design do app, menubar e widgets tudo muito pequeno, hard to click, nada friendly… make sure que todo o UI/UX tá mais amigável e mais sexy"; "no menubar não preciso ver que veio do cursor ou whatever agent"; "o ribbon tinha que ter alguma cor pra chamar um pouco mais de atenção"; "toda vez que uma task for add, faz uma animação sucinta mas sexy no menubar pra deixar claro que o número de task aumentou ou diminuiu". Every pick is the loop's call and is recorded in [design.md](design.md).
 **ADRs:** [0129](../../adr/0129-comfort-is-one-token-set-in-todzkit-with-targets-of-28-points-in-the-app-and-24-in-the-popover-and-one-step-up-the-type-ramp.md), [0130](../../adr/0130-the-menu-bar-and-the-widgets-never-say-which-agent-made-a-task-and-the-window-still-does.md), [0131](../../adr/0131-the-ribbon-is-an-opaque-brand-accent-pill-drawn-as-a-colour-image-not-a-template.md), [0142](../../adr/0142-a-change-in-the-menu-bar-count-rolls-the-digit-with-an-accent-pulse-in-timed-frames-and-a-burst-coalesces-into-one-roll.md)
