@@ -54,8 +54,8 @@ security_seconds=${TODZ_RELEASE_SECURITY_SECONDS:-$KEYCHAIN_PROMPT_SECONDS}
 curl_seconds=${TODZ_RELEASE_CURL_SECONDS:-60}
 signature_attempts=4
 signature_retry_seconds=${TODZ_RELEASE_SIGNATURE_RETRY_SECONDS:-5}
-redirect_attempts=12
-redirect_retry_seconds=${TODZ_RELEASE_REDIRECT_RETRY_SECONDS:-5}
+propagation_attempts=12
+propagation_retry_seconds=${TODZ_RELEASE_PROPAGATION_RETRY_SECONDS:-5}
 rollback_message_prefix="release-mac rollback of"
 wrangler_seconds=${TODZ_RELEASE_WRANGLER_SECONDS:-120}
 deploy_seconds=${TODZ_RELEASE_DEPLOY_SECONDS:-900}
@@ -456,8 +456,8 @@ copy_build_into_site() {
 
 check_production_redirect() {
   local attempt answer
-  for attempt in $(seq 1 "$redirect_attempts"); do
-    [[ "$attempt" -eq 1 ]] || sleep "$redirect_retry_seconds"
+  for attempt in $(seq 1 "$propagation_attempts"); do
+    [[ "$attempt" -eq 1 ]] || sleep "$propagation_retry_seconds"
     answer=$(production_request /latest /dev/null)
     [[ "${answer%% *}" == 302 && "${answer#* }" == "$download_address" ]] && return 0
   done
@@ -465,15 +465,28 @@ check_production_redirect() {
 }
 
 check_production_disk_image() {
-  local code
-  code=$(production_code "/$version/$disk_image_name" "$check_directory/$disk_image_name" "$check_directory/headers")
+  local attempt code=""
+  for attempt in $(seq 1 "$propagation_attempts"); do
+    [[ "$attempt" -eq 1 ]] || sleep "$propagation_retry_seconds"
+    code=$(production_code "/$version/$disk_image_name" "$check_directory/$disk_image_name" "$check_directory/headers")
+    [[ "$code" == 200 ]] && break
+  done
   [[ "$code" == 200 ]] || fail "production check failed: the disk image answered $code"
   tr -d '\r' < "$check_directory/headers" | grep -qi "^content-disposition: attachment; filename=\"$disk_image_name\"$" || fail "production check failed: the disk image is not served as a download"
 }
 
+is_served_sum_matching() {
+  [[ "$(production_code "/$version/$disk_image_name.sha256" "$check_directory/$disk_image_name.sha256")" == 200 ]] || return 1
+  (cd "$check_directory" && "$SHASUM_BINARY" -a 256 -c "$disk_image_name.sha256" > /dev/null 2>&1)
+}
+
 check_production_sum() {
-  production_code "/$version/$disk_image_name.sha256" "$check_directory/$disk_image_name.sha256" > /dev/null
-  (cd "$check_directory" && "$SHASUM_BINARY" -a 256 -c "$disk_image_name.sha256" > /dev/null 2>&1) || fail "production check failed: the served sum does not match the disk image"
+  local attempt is_matching=false
+  for attempt in $(seq 1 "$propagation_attempts"); do
+    [[ "$attempt" -eq 1 ]] || sleep "$propagation_retry_seconds"
+    is_served_sum_matching && is_matching=true && break
+  done
+  [[ "$is_matching" == true ]] || fail "production check failed: the served sum does not match the disk image"
   cmp -s "$check_directory/$disk_image_name.sha256" "$build_directory/$disk_image_name.sha256" || fail "production check failed: the served sum is not the build's"
 }
 
@@ -488,9 +501,18 @@ check_production_signature() {
   fail "production check failed: the served signature does not verify"
 }
 
-check_production_appcast() {
+is_served_appcast_the_build() {
   production_code /appcast.xml "$check_directory/appcast.xml" > /dev/null
-  cmp -s "$check_directory/appcast.xml" "$build_directory/appcast.xml" || fail "production check failed: the served appcast differs from the build's"
+  cmp -s "$check_directory/appcast.xml" "$build_directory/appcast.xml"
+}
+
+check_production_appcast() {
+  local attempt
+  for attempt in $(seq 1 "$propagation_attempts"); do
+    [[ "$attempt" -eq 1 ]] || sleep "$propagation_retry_seconds"
+    is_served_appcast_the_build && return 0
+  done
+  fail "production check failed: the served appcast differs from the build's"
 }
 
 check_production() {
