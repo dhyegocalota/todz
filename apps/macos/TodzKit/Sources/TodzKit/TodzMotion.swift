@@ -13,7 +13,7 @@ private struct TodzAnimationModifier<Value: Equatable>: ViewModifier {
 private let reducedPressDimmedOpacity = 0.7
 
 extension MotionSpec {
-    public var animation: Animation? {
+    fileprivate var animation: Animation? {
         guard let token else { return nil }
         return token.animation.delay(Double(delayMilliseconds) / millisecondsPerSecond)
     }
@@ -137,7 +137,31 @@ private struct TodzEntranceModifier: ViewModifier {
     }
 }
 
+private struct TodzScrollIntoViewModifier<Identifier: Hashable>: ViewModifier {
+    let proxy: ScrollViewProxy
+    let identifier: Identifier
+    let moment: MotionMoment
+    let trigger: Bool
+    @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
+
+    func body(content: Content) -> some View {
+        content.onChange(of: trigger) { _, isTriggered in
+            guard isTriggered else { return }
+            Task { scroll() }
+        }
+    }
+
+    private func scroll() {
+        let animation = isReduceMotionOn ? nil : MotionSpec.of(moment, isReduceMotionOn: false, index: 0).animation
+        withAnimation(animation) { proxy.scrollTo(identifier, anchor: .top) }
+    }
+}
+
 extension View {
+    public func todzScrollIntoView(_ identifier: some Hashable, in proxy: ScrollViewProxy, moment: MotionMoment, when trigger: Bool) -> some View {
+        modifier(TodzScrollIntoViewModifier(proxy: proxy, identifier: identifier, moment: moment, trigger: trigger))
+    }
+
     public func todzAnimation(_ token: MotionToken, value: some Equatable) -> some View {
         modifier(TodzAnimationModifier(token: token, value: value))
     }

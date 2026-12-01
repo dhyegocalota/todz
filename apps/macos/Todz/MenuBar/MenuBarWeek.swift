@@ -11,7 +11,6 @@ struct MenuBarWeek: View {
     let navigate: (MenuBarDirection) -> Void
     let scroll: ScrollViewProxy
     @AppStorage(WeekAheadPreference.storageKey) private var isExpanded = WeekAheadPreference.isExpandedByDefault
-    @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
 
     var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
@@ -38,14 +37,6 @@ struct MenuBarWeek: View {
         }
         .todzMotion(.disclosure, value: isExpanded)
         .todzMotion(.disclosure, value: weekAhead.shownKeys)
-        .onChange(of: isExpanded) { _, isExpanded in
-            guard isExpanded else { return }
-            Task { scrollToStrip() }
-        }
-    }
-
-    private func scrollToStrip() {
-        let animation = isReduceMotionOn ? nil : MotionSpec.of(.disclosure, isReduceMotionOn: false, index: 0).animation
-        withAnimation(animation) { scroll.scrollTo(Self.stripAnchor, anchor: .top) }
+        .todzScrollIntoView(Self.stripAnchor, in: scroll, moment: .disclosure, when: isExpanded)
     }
 }
