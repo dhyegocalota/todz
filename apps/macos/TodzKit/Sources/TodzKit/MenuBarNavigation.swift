@@ -5,7 +5,10 @@ public enum MenuBarFocus: Hashable, Sendable {
     case doneToday
 
     public var focusedTask: TaskKey? {
-        fatalError("focusedTask is not implemented")
+        switch self {
+        case let .row(key), let .openTitle(key): key
+        case .composer, .doneToday: nil
+        }
     }
 }
 
