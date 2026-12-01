@@ -9,7 +9,7 @@ Un client MCP se connecte au serveur todz uniquement avec OAuth : ajoutez l’U
 - Une **portée propriétaire** contient tout le compte : ses espaces de travail, ses projets et chaque tâche, si bien qu’une seule connexion expose tout ce que l’app sait faire. Elle n’est jamais présélectionnée sur l’écran de consentement, et vous la déconnectez dans **Réglages** › **Apps connectées**. Elle n’atteint aucun autre compte.
 - Une **sélection** contient les espaces de travail et les projets que vous avez cochés, et chaque projet d’un espace de travail coché, y compris les nouveaux. Elle reçoit les outils de tâches et l’outil des espaces de travail, qui ne liste que ce qu’elle couvre, et aucun des outils qui créent, renomment ou suppriment un espace de travail ou un projet, ni ceux qui modifient les réglages. Vous pouvez réduire une sélection dans **Réglages** › **Apps connectées**.
 
-Avec une portée propriétaire et avec une sélection, chaque outil de tâches prend un argument `project` obligatoire : l’identifiant du projet sur lequel il travaille, fourni par `workspaces`. Il n’y a pas de projet par défaut. Un projet d’un autre compte répond exactement comme un projet qui n’existe pas, et un déplacement exige que les deux projets soient dans la sélection et dans un même espace de travail. Un projet hors d’une sélection répond de la même façon. Une portée projet n’a pas d’argument `project`, sauf que `move` y prend la destination.
+Avec une portée propriétaire et avec une sélection, chaque outil de tâches prend un argument `project` obligatoire : l’identifiant du projet sur lequel il travaille, fourni par `workspaces`. Il n’y a pas de projet par défaut. Un projet d’un autre compte répond exactement comme un projet qui n’existe pas. Une portée projet déplace dans l’espace de travail de son projet, une portée propriétaire déplace vers n’importe quel projet du compte, et une sélection déplace vers n’importe quel projet qu’elle couvre, entre espaces de travail, avec les deux extrémités dans la sélection. Une portée projet n’a pas d’argument `project`, sauf que `move` y prend la destination.
 
 Chaque suppression demande un argument `confirm` contenant le nom actuel (le titre actuel d’une tâche) ; quand il diffère, rien n’est supprimé.
 
@@ -36,6 +36,7 @@ Ajoute une ou plusieurs tâches. Donnez à chacune une idempotency_key pour rend
 | `title`           | texte          | Titre court.                                                                 |
 | `notes`           | texte ou null  | Notes en Markdown.                                                           |
 | `due_date`        | texte ou null  | Date du calendrier, AAAA-MM-JJ.                                              |
+| `recurrence`      | objet ou null  | Comment la tâche se répète, ou null : daily, weekdays, weekly avec days (monday à sunday), monthly avec day (1 à 31) ou every_n_days avec interval (1 à 365). Voir [Tâches récurrentes](/fr/recurring-tasks). |
 | `idempotency_key` | texte ou null  | Toute chaîne propre à cette tâche ; la répéter renvoie la tâche déjà ajoutée. |
 
 ## list
@@ -56,7 +57,7 @@ Liste les tâches par état, fenêtre d’échéance et texte, dans l’ordre ma
 
 **Portée :** portée projet et portée propriétaire.
 
-Affiche une tâche avec son état, sa date d’échéance et ses notes.
+Affiche une tâche avec son état, sa date d’échéance, sa récurrence et ses notes.
 
 | Argument  | Type   | Description                                                                  |
 | --------- | ------ | ---------------------------------------------------------------------------- |
@@ -78,7 +79,7 @@ Affiche ce qui est arrivé à une tâche, de la plus ancienne à la plus récent
 
 **Portée :** portée projet et portée propriétaire.
 
-Change le titre, les notes, la date d’échéance ou la place dans l’ordre d’une tâche. null efface les notes ou la date d’échéance.
+Change le titre, les notes, la date d’échéance, la récurrence ou la place dans l’ordre d’une tâche. null efface les notes, la date d’échéance ou la récurrence.
 
 | Argument    | Type           | Description                                                                |
 | ----------- | -------------- | -------------------------------------------------------------------------- |
@@ -87,6 +88,7 @@ Change le titre, les notes, la date d’échéance ou la place dans l’ordre d�
 | `title`     | texte          | Titre court.                                                               |
 | `notes`     | texte ou null  | Notes en Markdown.                                                         |
 | `due_date`  | texte ou null  | Date du calendrier, AAAA-MM-JJ.                                            |
+| `recurrence` | objet ou null  | Comment la tâche se répète, ou null : daily, weekdays, weekly avec days (monday à sunday), monthly avec day (1 à 31) ou every_n_days avec interval (1 à 365). Voir [Tâches récurrentes](/fr/recurring-tasks). |
 | `placement` | objet          | Où déplacer la tâche : `first`, `last`, ou `before` ou `after` une ancre.  |
 | `kind`      | texte          | Dans `placement` : `first`, `last`, `before` ou `after`.                   |
 | `anchor`    | texte          | Dans `placement`, avec `before` et `after` : l’identifiant de l’autre tâche. |
@@ -95,7 +97,7 @@ Change le titre, les notes, la date d’échéance ou la place dans l’ordre d�
 
 **Portée :** portée projet et portée propriétaire.
 
-Termine une ou plusieurs tâches, avec une note facultative de ce qui a été fait.
+Termine une ou plusieurs tâches, avec une note facultative de ce qui a été fait. Une tâche récurrente reçoit son occurrence suivante, que la réponse nomme.
 
 | Argument  | Type            | Description                                                                  |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -107,7 +109,7 @@ Termine une ou plusieurs tâches, avec une note facultative de ce qui a été fa
 
 **Portée :** portée projet et portée propriétaire.
 
-Rouvre une ou plusieurs tâches terminées.
+Rouvre une ou plusieurs tâches terminées. Rouvrir une tâche récurrente reprend son occurrence suivante tant que celle-ci est intacte.
 
 | Argument  | Type            | Description                                                                  |
 | --------- | --------------- | ---------------------------------------------------------------------------- |
@@ -130,7 +132,7 @@ Supprime définitivement une tâche. Donnez son titre actuel comme confirm ; ri
 
 **Portée :** portée projet et portée propriétaire.
 
-Déplace une tâche vers un autre projet du même espace de travail. La tâche y reçoit un nouvel identifiant. Trouvez les identifiants de projets avec projects. Le Mac du propriétaire affiche le déplacement après sa prochaine mise à jour.
+Déplace une tâche vers un autre projet : de son propre espace de travail sur une connexion de projet, de n’importe quel espace de travail que la connexion atteint dans les autres cas. La tâche y reçoit un nouvel identifiant et garde ses notes, son échéance et sa récurrence. Trouvez les identifiants de projets avec projects ou workspaces. Le Mac du propriétaire affiche le déplacement après sa prochaine mise à jour.
 
 | Argument      | Type   | Description                                                                                         |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------- |

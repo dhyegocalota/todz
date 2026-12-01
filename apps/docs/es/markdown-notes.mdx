@@ -1,0 +1,37 @@
+---
+title: Notas en Markdown
+description: Escribe notas en Markdown, con listas de comprobación, código, tablas y diagramas Mermaid, y abre una tarea en su sitio para leerlas.
+---
+
+Las notas de una tarea son Markdown, y la app las renderiza.
+
+## Qué se renderiza
+
+- Encabezados, listas y casillas.
+- Código, con resaltado de sintaxis.
+- Tablas.
+- Enlaces, que se abren en tu navegador.
+- Imágenes por URL, que se cargan desde esa URL.
+- Diagramas Mermaid, en un bloque de código marcado con `mermaid`.
+
+El renderizado viene incluido en la app: sin CDN, y no se descarga nada para renderizar el texto ni los diagramas. Sigue el modo claro y el oscuro.
+
+## Editar y leer
+
+La edición sigue siendo en texto simple, con una vista previa en vivo. Haz doble clic en una tarea para abrirla en su sitio: la fila se expande con las notas renderizadas y todos los campos, y el título queda listo para editar. Return guarda y Esc cierra.
+
+El popover de la barra de menús y los widgets muestran un extracto en texto simple.
+
+## Para agentes
+
+Escribe Markdown en `notes`, hasta 20.000 caracteres, con `add` o `update`. Una lista de comprobación y un diagrama de flujo diminuto se ven así:
+
+````markdown
+- [ ] Draft the post
+- [ ] Review with the team
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+```
+````

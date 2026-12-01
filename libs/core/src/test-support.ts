@@ -26,6 +26,7 @@ export function seedTasks({ store, count }: { store: TaskStore; count: number })
         notes: null,
         dueDate: null,
         idempotencyKey: null,
+        recurrence: null,
       })),
     }).map((added) => added.task);
   });

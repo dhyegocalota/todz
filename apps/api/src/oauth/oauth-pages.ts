@@ -26,21 +26,27 @@ import { SITE_STYLE } from '../site/site-style';
 import type { ProjectRecord, WorkspaceRecord } from '../owner-records';
 import type { AuthorizationRequest } from './oauth-authorization-request';
 import {
+  CONSENT_CHOOSE_ATTRIBUTE,
+  CONSENT_COUNT_SLOT,
   CONSENT_GROUP_ATTRIBUTE,
   CONSENT_HIDE_LABEL_ATTRIBUTE,
   CONSENT_OWNER_ATTRIBUTE,
+  CONSENT_PICKER_ATTRIBUTE,
   CONSENT_PROJECTS_ATTRIBUTE,
   CONSENT_PROJECT_ATTRIBUTE,
   CONSENT_SCRIPT,
   CONSENT_SELECT_ALL_ATTRIBUTE,
   CONSENT_SELECT_ALL_ROW_ATTRIBUTE,
   CONSENT_SHOW_LABEL_ATTRIBUTE,
+  CONSENT_STATE_ATTRIBUTE,
   CONSENT_SUMMARY_ATTRIBUTE,
   CONSENT_TOGGLE_ATTRIBUTE,
+  CONSENT_TOGGLE_TEXT_ATTRIBUTE,
   CONSENT_TREE_ATTRIBUTE,
   CONSENT_WORDS_ATTRIBUTE,
   CONSENT_WORKSPACE_ATTRIBUTE,
   CONSENT_WORKSPACE_ID_ATTRIBUTE,
+  ConsentState,
 } from './oauth-consent-script';
 import { OAUTH_COPY_BY_LANGUAGE, type OAuthCopy } from './oauth-copy';
 import { GrantScopeKind, WORKSPACE_PROJECT_SEPARATOR } from './oauth-grant-scope';
@@ -53,6 +59,10 @@ const TITLE_ID = 'oauth-title';
 const EMAIL_ID = 'oauth-email';
 const CODE_ID = 'oauth-code';
 const HOLDINGS_SEPARATOR = '; ';
+const HOST_SLOT = '{{host}}';
+const PICKER_ID = 'consent-picker';
+const WORKSPACE_NAME_ID_PREFIX = 'consent-workspace-';
+const PROJECTS_ID_PREFIX = 'consent-projects-';
 const CODE_SCRIPTS = [PAGE_SCRIPT, EMAIL_CODE_SCRIPT];
 const CONSENT_SCRIPTS = [PAGE_SCRIPT, CONSENT_SCRIPT];
 
@@ -309,25 +319,32 @@ function choiceBoxHtml({ value, attributes, labelHtml }: { value: string; attrib
 }
 
 function projectChoiceHtml({ project, workspace }: { project: ProjectRecord; workspace: WorkspaceRecord }): string {
-  const label = `${workspace.name}${WORKSPACE_PROJECT_SEPARATOR}${project.name}`;
+  const workspacePrefix = `${workspace.name}${WORKSPACE_PROJECT_SEPARATOR}`;
   return choiceBoxHtml({
     value: wordOfScope({ kind: GrantScopeKind.Project, projectId: project.id }),
     attributes: `${CONSENT_PROJECT_ATTRIBUTE} ${CONSENT_WORKSPACE_ID_ATTRIBUTE}="${escapedHtml(workspace.id)}"`,
-    labelHtml: `<span>${escapedHtml(label)}</span>`,
+    labelHtml: `<span><span class="visually-hidden">${escapedHtml(workspacePrefix)}</span>${escapedHtml(project.name)}</span>`,
   });
 }
 
-function workspaceGroupHtml({ listing, copy }: { listing: WorkspaceListing; copy: OAuthCopy }): string {
+function countTextOf({ one, many, count }: { one: string; many: string; count: number }): string {
+  return (count === 1 ? one : many).replace(CONSENT_COUNT_SLOT, String(count));
+}
+
+function workspaceGroupHtml({ listing, index, copy }: { listing: WorkspaceListing; index: number; copy: OAuthCopy }): string {
   const { workspace, projects } = listing;
+  const nameId = `${WORKSPACE_NAME_ID_PREFIX}${index}`;
+  const projectsId = `${PROJECTS_ID_PREFIX}${index}`;
+  const projectCount = countTextOf({ one: copy.consent.summaryProjectOne, many: copy.consent.summaryProjectMany, count: projects.length });
   const workspaceBox = choiceBoxHtml({
     value: wordOfScope({ kind: GrantScopeKind.Workspace, workspaceId: workspace.id }),
     attributes: `${CONSENT_WORKSPACE_ATTRIBUTE} ${CONSENT_WORKSPACE_ID_ATTRIBUTE}="${escapedHtml(workspace.id)}"`,
-    labelHtml: `<span>${escapedHtml(workspace.name)}<small class="consent-warning">${escapedHtml(copy.consent.workspaceIncludes)}</small></span>`,
+    labelHtml: `<span><span id="${nameId}" class="consent-name">${escapedHtml(workspace.name)}</span><small class="consent-warning">${escapedHtml(projectCount)}</small><small class="consent-warning consent-later">${escapedHtml(copy.consent.workspaceIncludes)}</small></span>`,
   });
-  const toggle = `<button class="admin-action consent-toggle" type="button" ${CONSENT_TOGGLE_ATTRIBUTE} ${CONSENT_SHOW_LABEL_ATTRIBUTE}="${escapedHtml(copy.consent.showProjects)}" ${CONSENT_HIDE_LABEL_ATTRIBUTE}="${escapedHtml(copy.consent.hideProjects)}" aria-expanded="true" hidden>${escapedHtml(copy.consent.hideProjects)}</button>`;
+  const toggle = `<button class="consent-toggle" type="button" ${CONSENT_TOGGLE_ATTRIBUTE} ${CONSENT_SHOW_LABEL_ATTRIBUTE}="${escapedHtml(copy.consent.showProjects)}" ${CONSENT_HIDE_LABEL_ATTRIBUTE}="${escapedHtml(copy.consent.hideProjects)}" aria-expanded="true" aria-controls="${projectsId}" aria-describedby="${nameId}" hidden><span class="visually-hidden" ${CONSENT_TOGGLE_TEXT_ATTRIBUTE}>${escapedHtml(copy.consent.hideProjects)}</span></button>`;
   return `<div class="consent-group" ${CONSENT_GROUP_ATTRIBUTE}>
 <div class="consent-row">${workspaceBox}${toggle}</div>
-<div class="consent-projects" ${CONSENT_PROJECTS_ATTRIBUTE}>
+<div id="${projectsId}" class="consent-projects" ${CONSENT_PROJECTS_ATTRIBUTE} role="group" aria-labelledby="${nameId}">
 ${projects.map((project) => projectChoiceHtml({ project, workspace })).join('\n')}
 </div>
 </div>`;
@@ -345,26 +362,43 @@ function summaryWordsOf(copy: OAuthCopy): Record<string, string> {
   };
 }
 
-function selectionTreeHtml({ listings, copy }: { listings: WorkspaceListing[]; copy: OAuthCopy }): string {
-  const selectAll = `<div ${CONSENT_SELECT_ALL_ROW_ATTRIBUTE} hidden><label class="consent-choice"><input type="checkbox" ${CONSENT_SELECT_ALL_ATTRIBUTE}><span>${escapedHtml(copy.consent.selectAll)}</span></label></div>`;
-  const groups = listings.map((listing) => workspaceGroupHtml({ listing, copy })).join('\n');
-  const summary = `<p class="consent-summary" aria-live="polite" ${CONSENT_SUMMARY_ATTRIBUTE} ${CONSENT_WORDS_ATTRIBUTE}="${escapedHtml(JSON.stringify(summaryWordsOf(copy)))}" hidden></p>`;
-  return `<p class="consent-warning">${escapedHtml(copy.consent.selectionHint)}</p>
+function summaryHtml(copy: OAuthCopy): string {
+  return `<p class="consent-summary" aria-live="polite" aria-atomic="true" ${CONSENT_SUMMARY_ATTRIBUTE} ${CONSENT_WORDS_ATTRIBUTE}="${escapedHtml(JSON.stringify(summaryWordsOf(copy)))}" ${CONSENT_STATE_ATTRIBUTE}="${ConsentState.None}" hidden></p>`;
+}
+
+function pickerHtml({ listings, copy }: { listings: WorkspaceListing[]; copy: OAuthCopy }): string {
+  const selectAll = `<div class="consent-select-all" ${CONSENT_SELECT_ALL_ROW_ATTRIBUTE} hidden><label class="consent-choice"><input type="checkbox" ${CONSENT_SELECT_ALL_ATTRIBUTE}><span>${escapedHtml(copy.consent.selectAll)}</span></label></div>`;
+  const groups = listings.map((listing, index) => workspaceGroupHtml({ listing, index, copy })).join('\n');
+  return `<div id="${PICKER_ID}" class="consent-picker" ${CONSENT_PICKER_ATTRIBUTE}>
+<p class="consent-warning">${escapedHtml(copy.consent.selectionHint)}</p>
 <div class="consent-tree" ${CONSENT_TREE_ATTRIBUTE}>
 ${selectAll}
 ${groups}
 </div>
-${summary}`;
+</div>`;
+}
+
+function modeTextHtml({ title, body }: { title: string; body: string }): string {
+  return `<span class="consent-mode-text"><span class="consent-mode-title">${escapedHtml(title)}</span><small class="consent-warning">${escapedHtml(body)}</small></span>`;
+}
+
+function chooseModeHtml(copy: OAuthCopy): string {
+  return `<button class="consent-mode" type="button" ${CONSENT_CHOOSE_ATTRIBUTE} aria-pressed="false" aria-controls="${PICKER_ID}" hidden><span class="consent-mode-mark" aria-hidden="true"></span>${modeTextHtml({ title: copy.consent.chooseTitle, body: copy.consent.chooseBody })}</button>`;
 }
 
 function ownerChoiceHtml(copy: OAuthCopy): string {
-  return `<label class="consent-choice consent-owner"><input type="checkbox" name="${OAuthField.Choice}" value="${OAuthScope.Owner}" ${CONSENT_OWNER_ATTRIBUTE}><span>${escapedHtml(copy.consent.ownerLabel)}<small class="consent-warning">${escapedHtml(copy.consent.ownerWarning)}</small></span></label>`;
+  return `<label class="consent-mode consent-owner"><input type="checkbox" name="${OAuthField.Choice}" value="${OAuthScope.Owner}" ${CONSENT_OWNER_ATTRIBUTE}>${modeTextHtml({ title: copy.consent.ownerLabel, body: copy.consent.ownerWarning })}</label>`;
 }
 
-function redirectLineOf({ redirectUri, copy }: { redirectUri: string; copy: OAuthCopy }): string {
-  const host = redirectHostOf(redirectUri);
-  if (isLoopbackRedirectUri(redirectUri)) return copy.consent.loopbackRedirectOf(host);
-  return copy.consent.redirectOf(host);
+function modesHtml({ copy, isSelectable }: { copy: OAuthCopy; isSelectable: boolean }): string {
+  const chooseMode = isSelectable ? chooseModeHtml(copy) : '';
+  return `<div class="consent-modes">${chooseMode}${ownerChoiceHtml(copy)}</div>`;
+}
+
+function redirectLineHtml({ redirectUri, copy }: { redirectUri: string; copy: OAuthCopy }): string {
+  const hostHtml = `<span class="consent-host">${escapedHtml(redirectHostOf(redirectUri))}</span>`;
+  const line = isLoopbackRedirectUri(redirectUri) ? copy.consent.loopbackRedirectOf(HOST_SLOT) : copy.consent.redirectOf(HOST_SLOT);
+  return escapedHtml(line).replace(HOST_SLOT, () => hostHtml);
 }
 
 function heldLabelOf({ scope, copy }: { scope: NamedScope; copy: OAuthCopy }): string {
@@ -378,7 +412,7 @@ function heldLineHtml({ clientName, held, copy }: { clientName: string; held: Na
   const isAccount = (scope: NamedScope) => scope.kind === GrantScopeKind.Account;
   const ordered = [...held.filter((scope) => !isAccount(scope)), ...held.filter(isAccount)];
   const labels = [...new Set(ordered.map((scope) => heldLabelOf({ scope, copy })))];
-  return `<p class="consent-holds">${escapedHtml(copy.consent.holdsOf({ clientName, held: labels.join(HOLDINGS_SEPARATOR) }))}</p>\n`;
+  return `<p class="consent-holds"><span class="notice-dot" aria-hidden="true"></span>${escapedHtml(copy.consent.holdsOf({ clientName, held: labels.join(HOLDINGS_SEPARATOR) }))}</p>\n`;
 }
 
 // NB ADR 0126: the page is a tree of plain checkboxes the form posts without script; the owner scope is never preselected and no task count is shown.
@@ -401,23 +435,24 @@ export function consentPageOf({
   const selectable = listings.filter(({ projects }) => projects.length > 0);
   const isProjectOffered = offeredScopes[OAuthScope.Project];
   const isSelectable = isProjectOffered && selectable.length > 0;
-  const selectionTree = isSelectable ? selectionTreeHtml({ listings: selectable, copy }) : '';
+  const picker = isSelectable ? pickerHtml({ listings: selectable, copy }) : '';
   const isWithoutProjects = isProjectOffered && selectable.length === 0;
   const noProjectsLine = isWithoutProjects ? `<p class="admin-body">${escapedHtml(copy.consent.noProjects)}</p>` : '';
-  const ownerChoice = offeredScopes[OAuthScope.Owner] ? ownerChoiceHtml(copy) : '';
+  const modes = offeredScopes[OAuthScope.Owner] ? modesHtml({ copy, isSelectable }) : '';
   const hiddenInputs = [...params.entries(), [OAuthField.FormToken, formToken]]
     .map(([name, value]) => hiddenInputHtml({ name: String(name), value: String(value) }))
     .join('\n');
   const content = `<h1 id="${TITLE_ID}" class="admin-title">${escapedHtml(copy.consent.titleOf(client.name))}</h1>
-<p class="admin-body">${escapedHtml(redirectLineOf({ redirectUri, copy }))}</p>
+<p class="admin-body">${redirectLineHtml({ redirectUri, copy })}</p>
 ${heldLineHtml({ clientName: client.name, held, copy })}<form class="${JOIN_FORM_CLASS} consent-form" method="post" action="${OAuthPath.Authorize}">
 ${hiddenInputs}
 <fieldset class="consent-choices">
 <legend class="consent-legend">${escapedHtml(copy.consent.legend)}</legend>
-${noProjectsLine}${selectionTree}
-${ownerChoice}
+${noProjectsLine}${modes}
+${picker}
 </fieldset>
 <div class="consent-actions">
+${summaryHtml(copy)}
 <button class="admin-action" type="submit" name="${OAuthField.Decision}" value="${OAuthDecision.Deny}" formnovalidate>${escapedHtml(copy.consent.deny)}</button>
 <button class="${JOIN_BUTTON_CLASS}" type="submit" name="${OAuthField.Decision}" value="${OAuthDecision.Approve}" data-submitting="${escapedHtml(copy.consent.approving)}">${escapedHtml(copy.consent.approve)}</button>
 </div>

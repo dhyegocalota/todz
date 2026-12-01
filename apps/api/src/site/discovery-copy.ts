@@ -35,6 +35,7 @@ export const TOOL_PARAMETERS: Record<McpToolName, ToolParameter[]> = {
     { name: 'notes', text: MCP_COPY.fields.notes },
     { name: 'due_date', text: MCP_COPY.fields.dueDate },
     { name: 'idempotency_key', text: MCP_COPY.fields.idempotencyKey },
+    { name: 'recurrence', text: MCP_COPY.fields.recurrence },
   ],
   [McpToolName.List]: [
     { name: 'state', text: MCP_COPY.fields.state },
@@ -49,6 +50,7 @@ export const TOOL_PARAMETERS: Record<McpToolName, ToolParameter[]> = {
     { name: 'title', text: MCP_COPY.fields.title },
     { name: 'notes', text: MCP_COPY.fields.notes },
     { name: 'due_date', text: MCP_COPY.fields.dueDate },
+    { name: 'recurrence', text: MCP_COPY.fields.recurrence },
     { name: 'placement', text: MCP_COPY.fields.placement },
   ],
   [McpToolName.Done]: [

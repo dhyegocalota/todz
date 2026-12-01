@@ -31,6 +31,10 @@ import {
 
 const OTHER_PORT_LOOPBACK_URI = 'http://127.0.0.1:51000/callback';
 const SESSION_COOKIE = '__Host-todz_oauth';
+const CONSENT_FORM_PATTERN = /<form class="join-form consent-form" method="post" action="\/oauth\/authorize">([\s\S]*?)<\/form>/;
+const NAME_ATTRIBUTE_PATTERN = /\sname="([^"]+)"/g;
+const TAG_PATTERN = /<[^>]+>/g;
+const PROJECT_COUNT_PATTERN = /<small class="consent-warning">(\d+) projects?<\/small>/g;
 
 async function freshRequest(fields: Record<string, string> = {}): Promise<URLSearchParams> {
   const clientId = await registerClient({ metadata: clientMetadata({ redirect_uris: [LOOPBACK_REDIRECT_URI, HTTPS_REDIRECT_URI] }) });
@@ -68,7 +72,13 @@ async function workspaceIdOf(projectId: string): Promise<string> {
 }
 
 function choiceLabelOf({ html, choice }: { html: string; choice: string }): string | undefined {
-  return new RegExp(`value="${choice}"[^>]*><span>([^<]*)</span>`).exec(html)?.[1];
+  return new RegExp(`value="${choice}"[^>]*>(.*?)</label>`).exec(html)?.[1]?.replace(TAG_PATTERN, '');
+}
+
+function consentFormOf(html: string): string {
+  const form = CONSENT_FORM_PATTERN.exec(html)?.[1];
+  if (form === undefined) throw new Error('the page has no consent form posting to authorize');
+  return form;
 }
 
 function withParams({ params, changes }: { params: URLSearchParams; changes: Record<string, string | null> }): URLSearchParams {
@@ -195,16 +205,16 @@ describe('the consent screen', () => {
     expect(html).toContain('127.0.0.1');
     expect(html).toContain('this computer');
     expect(choicesOf(html)).toEqual([
+      'owner',
       workspaceChoiceOf(workspaceId),
       projectChoiceOf(owner.projectId),
       projectChoiceOf(siblingId),
-      'owner',
     ]);
     expect(html).not.toMatch(/name="choice" value="[^"]+" checked/);
     expect(html).toContain('Your whole account (owner scope)');
     expect(html).toContain('It can read and change every task, and create, rename and delete every workspace and project.');
     expect(html).toContain('Includes all of its projects, now and later');
-    expect(html).toContain('data-consent-summary');
+    expect(html).toContain('<p class="consent-summary"');
   });
 
   test('the tree script is hashed under the strict policy, with no inline handler and no unsafe-inline', async () => {
@@ -316,6 +326,106 @@ describe('the consent screen', () => {
 
     expect(choicesOf(html)).toEqual(['owner']);
     expect(html).not.toMatch(/value="owner" checked/);
+  });
+
+  test('leads with two cards, a script-only Choose and the whole account, above the tree', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    const chooseAt = html.indexOf(
+      '<button class="consent-mode" type="button" data-consent-choose aria-pressed="false" aria-controls="consent-picker" hidden>',
+    );
+    const ownerAt = html.indexOf(
+      '<label class="consent-mode consent-owner"><input type="checkbox" name="choice" value="owner" data-consent-owner>',
+    );
+    const pickerAt = html.indexOf('<div id="consent-picker" class="consent-picker" data-consent-picker>');
+    expect(chooseAt).toBeGreaterThan(-1);
+    expect(ownerAt).toBeGreaterThan(chooseAt);
+    expect(pickerAt).toBeGreaterThan(ownerAt);
+    expect(html).toContain('Choose workspaces and projects');
+    expect(html).toContain('Only what you tick below.');
+  });
+
+  test('a client that asked for project scope only gets the tree without the cards', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest({ scope: 'project' });
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect(html).not.toContain('class="consent-modes"');
+    expect(html).not.toContain('data-consent-choose aria-pressed');
+    expect(html).toContain('class="consent-picker" data-consent-picker>');
+  });
+
+  test('a client that asked for owner scope only gets the whole-account card alone, beside a live summary', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest({ scope: 'owner' });
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect(html).toContain('<div class="consent-modes"><label class="consent-mode consent-owner">');
+    expect(html).not.toContain('data-consent-choose aria-pressed');
+    expect(html).not.toContain('class="consent-picker" data-consent-picker>');
+    expect(html).toContain('<p class="consent-summary"');
+  });
+
+  test('the live summary starts at nothing chosen inside the decision bar, before Deny and Approve', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect(html).toMatch(
+      /<div class="consent-actions">\n<p class="consent-summary" aria-live="polite" aria-atomic="true" data-consent-summary data-words="[^"]+" data-state="none" hidden><\/p>\n<button class="admin-action" type="submit" name="decision" value="deny" formnovalidate>/,
+    );
+  });
+
+  test('each workspace row says how many projects it holds, and each project row shows its name under a hidden workspace prefix', async () => {
+    const owner = await seededOwner();
+    await seedSiblingProject({ projectId: owner.projectId, name: 'Website' });
+    await nameProjectAndWorkspace({ projectId: owner.projectId, projectName: 'Inbox', workspaceName: 'Launch' });
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect([...html.matchAll(PROJECT_COUNT_PATTERN)].map((match) => Number(match[1]))).toEqual([
+      choicesOf(html).filter((choice) => choice.startsWith('project:')).length,
+    ]);
+    expect(html).toContain('<span><span class="visually-hidden">Launch › </span>Inbox</span>');
+  });
+
+  test('the return host sits in its own chip inside the return line', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect(html).toContain(
+      '<p class="admin-body">After you answer, todz sends you back to <span class="consent-host">127.0.0.1</span>, an app on this computer.</p>',
+    );
+  });
+
+  test('every workspace toggle is a script-only button that names its action without changing the label it describes', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    expect(html).toMatch(
+      /<button class="consent-toggle" type="button" data-consent-toggle data-show-label="Show projects" data-hide-label="Hide projects" aria-expanded="true" aria-controls="consent-projects-0" aria-describedby="consent-workspace-0" hidden><span class="visually-hidden" data-consent-toggle-text>Hide projects<\/span><\/button>/,
+    );
+    expect(html).toContain(
+      '<div id="consent-projects-0" class="consent-projects" data-consent-projects role="group" aria-labelledby="consent-workspace-0">',
+    );
   });
 
   test('a page answer forbids framing and allows forms only to itself and the redirect origin', async () => {
@@ -468,6 +578,34 @@ describe('a decision comes only from the consent form the server rendered', () =
 
     expect(response.status).toBe(400);
     expect(response.headers.get('Location')).toBeNull();
+  });
+
+  test('the consent form posts to authorize only its hidden fields, the choices and the decision', async () => {
+    const owner = await seededOwner();
+    await seedSiblingProject({ projectId: owner.projectId, name: 'Website' });
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const html = await consentPage({ browser, params });
+
+    const form = consentFormOf(html);
+    const postedNames = [...new Set([...form.matchAll(NAME_ATTRIBUTE_PATTERN)].map((match) => match[1]))].sort();
+    expect(postedNames).toEqual([...Object.keys(hiddenFieldsOf(form)), 'choice', 'decision'].sort());
+    expect(form.match(/<input type="checkbox" name="choice"/g)).toHaveLength(choicesOf(html).length);
+  });
+
+  test('Deny and Approve are the only buttons that submit, each posting its decision, and only Deny skips validation', async () => {
+    const owner = await seededOwner();
+    const params = await freshRequest();
+    const browser = await signedInBrowser({ params, email: owner.email });
+
+    const form = consentFormOf(await consentPage({ browser, params }));
+
+    const submitButtons = form.match(/<button [^>]*type="submit"[^>]*>/g)!;
+    expect(submitButtons).toHaveLength(2);
+    expect(submitButtons.find((button) => button.includes('value="deny"'))).toMatch(/name="decision" value="deny" formnovalidate/);
+    expect(submitButtons.find((button) => button.includes('value="approve"'))).not.toContain('formnovalidate');
+    expect(form.match(/<button [^>]*>/g)!.filter((button) => !/type="(submit|button)"/.test(button))).toEqual([]);
   });
 
   test('Deny never yields a code, whatever choice the body carries', async () => {

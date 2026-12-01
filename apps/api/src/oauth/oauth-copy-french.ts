@@ -30,6 +30,8 @@ export const OAUTH_COPY_FRENCH: OAuthCopy = {
     redirectOf: (host: string) => `Après votre réponse, todz vous renvoie vers ${host}.`,
     loopbackRedirectOf: (host: string) => `Après votre réponse, todz vous renvoie vers ${host}, une app sur cet ordinateur.`,
     legend: 'À quoi peut-elle accéder ?',
+    chooseTitle: 'Choisir des espaces de travail et des projets',
+    chooseBody: 'Seulement ce que vous cochez ci-dessous.',
     ownerLabel: 'Tout votre compte (portée propriétaire)',
     ownerWarning:
       'Il peut lire et modifier toutes les tâches, et créer, renommer et supprimer tous les espaces de travail et tous les projets.',

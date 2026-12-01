@@ -30,6 +30,8 @@ export const OAUTH_COPY_KOREAN: OAuthCopy = {
     redirectOf: (host: string) => `응답하면 todz가 ${host}(으)로 돌려보내요.`,
     loopbackRedirectOf: (host: string) => `응답하면 todz가 ${host}(으)로 돌려보내요. 이 컴퓨터에 있는 앱이에요.`,
     legend: '무엇에 접근할 수 있나요?',
+    chooseTitle: '워크스페이스와 프로젝트 선택',
+    chooseBody: '아래에서 체크한 항목만 허용합니다.',
     ownerLabel: '계정 전체(소유자 범위)',
     ownerWarning: '모든 작업을 읽고 바꿀 수 있고, 모든 워크스페이스와 프로젝트를 만들고 이름을 바꾸고 삭제할 수 있어요.',
     noProjects: '아직 프로젝트가 없어요. todz 앱에서 하나 만든 다음 다시 오세요.',

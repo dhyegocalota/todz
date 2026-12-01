@@ -9,13 +9,13 @@ import { AGENT_ACTOR, TODAY, newProjectStub, openTasksFilter, unwrap } from './t
 type ProjectStub = DurableObjectStub<ProjectStore>;
 
 const SOURCE_PROJECT_ID = 'source-project';
-const SOURCE_PROJECT_NAME = 'Source';
+const ARRIVAL_NOTE = 'Moved from Source';
 const EDITED_NOTES = 'edited while moving';
 const TABLE_COUNT_QUERY = "SELECT count(*) AS total FROM sqlite_master WHERE type = 'table' AND name = 'tasks'";
 
 async function projectWithCarry(): Promise<ProjectStub> {
   const stub = newProjectStub();
-  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, idempotencyKey: null }];
+  const drafts = [{ title: 'Carry', notes: 'first notes', dueDate: null, idempotencyKey: null, recurrence: null }];
   unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts }));
   return stub;
 }
@@ -64,10 +64,11 @@ function move({
   return moveTask({
     source,
     sourceProjectId: SOURCE_PROJECT_ID,
-    sourceProjectName: SOURCE_PROJECT_NAME,
+    arrivalNote: ARRIVAL_NOTE,
     destination,
     openTasksMax: PROJECT_OPEN_TASKS_MAX,
     isDestinationListed,
+    today: TODAY,
     actor: AGENT_ACTOR,
     number: 1,
   });

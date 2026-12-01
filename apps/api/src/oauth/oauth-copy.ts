@@ -39,6 +39,8 @@ export const OAUTH_COPY = {
     redirectOf: (host: string) => `After you answer, todz sends you back to ${host}.`,
     loopbackRedirectOf: (host: string) => `After you answer, todz sends you back to ${host}, an app on this computer.`,
     legend: 'What may it reach?',
+    chooseTitle: 'Choose workspaces and projects',
+    chooseBody: 'Only what you tick below.',
     ownerLabel: 'Your whole account (owner scope)',
     ownerWarning: 'It can read and change every task, and create, rename and delete every workspace and project.',
     noProjects: 'You have no projects yet. Create one in the todz app, then come back.',

@@ -79,6 +79,7 @@ private let cacheFolderName = "Cache"
         isMotionReduced: { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
     )
     private(set) lazy var ribbon = makeRibbon()
+    private(set) lazy var notch = makeNotch()
     lazy var ribbonScheduler = RibbonScheduler(coordinator: ribbon, model: model)
     private lazy var morningGlancePresenter: MorningGlancePresenter = {
         let presenter = MorningGlancePresenter(windowState: windowState)
@@ -108,6 +109,7 @@ private let cacheFolderName = "Cache"
         decideLaunchSurfaceStart(notification)
         workspaceShortcuts.start()
         workspaceLockMonitor.start()
+        notch.start()
         observeWidgetRequests()
         observeDayChanges()
         startUsageSharing()

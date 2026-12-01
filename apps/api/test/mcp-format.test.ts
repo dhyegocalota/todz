@@ -69,8 +69,8 @@ describe('the write answers', () => {
 
   test('a completed and an already done task', () => {
     const completed = [
-      { task: buildTask({ number: 1, title: 'One' }), alreadyDone: false },
-      { task: buildTask({ number: 2, title: 'Two' }), alreadyDone: true },
+      { task: buildTask({ number: 1, title: 'One' }), alreadyDone: false, nextOccurrence: null },
+      { task: buildTask({ number: 2, title: 'Two' }), alreadyDone: true, nextOccurrence: null },
     ];
     expect(completedAnswer(completed)).toBe('Done T-1 One\nAlready done T-2 Two');
   });

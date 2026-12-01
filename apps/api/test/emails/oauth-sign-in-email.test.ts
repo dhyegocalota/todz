@@ -4,7 +4,7 @@ import { EmailTemplateName, generatedEmailsOf } from '../../scripts/emails/gener
 import { EmailSlot } from '../../src/emails/email-slot';
 import type { GeneratedEmail } from '../../src/emails/generated-email';
 
-const SUBJECT = 'Approve an app for todz';
+const SUBJECT = `${EmailSlot.Code} is your code to approve an app for todz`;
 const HEADING = 'Approve an app for todz';
 const INTRO = 'An app asked to connect to your todz account. Use the button in the browser where you started to choose what it may reach.';
 const ACTION = 'Continue in the browser';

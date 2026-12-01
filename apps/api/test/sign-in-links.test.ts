@@ -337,7 +337,7 @@ describe('POST /owner/sign-in-links through the cloudflare sender', () => {
     expect(response.status).toBe(ACCEPTED_STATUS);
     const mail = messageSent(sent);
     expect(mail.to).toBe(email);
-    expect(mail.subject).toBe('Your todz sign-in link');
+    expect(mail.subject).toMatch(/^[0-9]{6} is your todz sign-in code$/);
     const link = LINK_PATTERN.exec(mail.text)?.[0];
     expect(link).toBeDefined();
     expect(mail.html).toContain(`href="${link?.replaceAll('&', '&amp;')}"`);

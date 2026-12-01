@@ -30,6 +30,8 @@ export const OAUTH_COPY_ARABIC: OAuthCopy = {
     redirectOf: (host: string) => `بعد أن تجيب، يعيدك todz إلى ${host}.`,
     loopbackRedirectOf: (host: string) => `بعد أن تجيب، يعيدك todz إلى ${host}، وهو تطبيق على هذا الكمبيوتر.`,
     legend: 'إلى ماذا يمكنه الوصول؟',
+    chooseTitle: 'اختيار مساحات العمل والمشاريع',
+    chooseBody: 'فقط ما تحدده أدناه.',
     ownerLabel: 'حسابك كله (نطاق المالك)',
     ownerWarning: 'يمكنه قراءة كل مهمة وتغييرها، وإنشاء كل مساحة عمل ومشروع وإعادة تسميته وحذفه.',
     noProjects: 'ليس لديك مشاريع بعد. أنشئ واحدًا في تطبيق todz، ثم عد إلى هنا.',
