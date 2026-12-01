@@ -44,6 +44,12 @@ private let unsafeLinks = ["javascript:alert(1)", "file:///etc/hosts", "vbscript
         #expect(html.contains("<img src=\"https://todz.app/screen.png\" alt=\"the screen\" />"))
     }
 
+    @Test func rendersFootnotes() {
+        let html = NoteHTML.body(markdown: "Shipped in 0.3[^1].\n\n[^1]: See the release notes.")
+        #expect(html.contains("<section class=\"footnotes\""))
+        #expect(!html.contains("[^1]"))
+    }
+
     @Test func dropsRawHTML() {
         let html = NoteHTML.body(markdown: "Hi <script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n<iframe src=\"https://evil.test\"></iframe>")
         #expect(!html.contains("<script"))

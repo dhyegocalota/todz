@@ -30,6 +30,11 @@ private let blankNotes: [String?] = [nil, "", "   \n\n  "]
         #expect(excerpt.text(diagramWord: diagramWord) == "Step Owner Draft Ana See the site, the screen and npm test. let answer = 42")
     }
 
+    @Test func keepsFootnoteTextWithoutItsMarker() throws {
+        let excerpt = try #require(NoteExcerpt.of(markdown: "Shipped in 0.3[^1].\n\n[^1]: See the release notes."))
+        #expect(excerpt.text(diagramWord: diagramWord) == "Shipped in 0.3. See the release notes.")
+    }
+
     @Test func dropsRawHTML() throws {
         let excerpt = try #require(NoteExcerpt.of(markdown: "Hi <b>there</b>\n\n<div>hidden</div>"))
         #expect(excerpt.text(diagramWord: diagramWord) == "Hi there")
