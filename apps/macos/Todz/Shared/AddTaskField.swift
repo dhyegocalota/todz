@@ -60,6 +60,8 @@ struct AddTaskField<Focus: Hashable>: View {
                     .foregroundStyle(.red)
             }
         }
+        .todzMotion(.disclosure, value: flow?.isChoosingDestination)
+        .todzMotion(.disclosure, value: flow?.titles)
         .padding(.horizontal)
     }
 

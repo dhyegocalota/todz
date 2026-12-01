@@ -7,6 +7,7 @@ private let rowVerticalPadding: CGFloat = 4
 private let rowHorizontalPadding: CGFloat = 8
 private let highlightOpacity: Double = 0.18
 private let maximumDestinationHeight: CGFloat = 180
+private let minimumRowHeight: CGFloat = 28
 private let workspaceSeparator = "›"
 
 struct AddFlowPanel: View {
@@ -132,6 +133,7 @@ private struct AddDestinationRow: View {
         .lineLimit(1)
         .padding(.horizontal, rowHorizontalPadding)
         .padding(.vertical, rowVerticalPadding)
+        .frame(minHeight: minimumRowHeight)
         .background(isHighlighted ? Color.accentColor.opacity(highlightOpacity) : Color.clear, in: RoundedRectangle(cornerRadius: FormMetrics.fieldCornerRadius, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture(perform: onChoose)
