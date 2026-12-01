@@ -45,7 +45,7 @@ struct WidgetTaskRow: View {
             .strikethrough(task.isDone)
             .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
         guard let excerptText else { return title }
-        return title + Text(excerptSeparator + excerptText).foregroundStyle(.secondary)
+        return title + Text(excerptSeparator + excerptText).foregroundStyle(Color.secondary)
     }
 
     private var excerptText: String? {
