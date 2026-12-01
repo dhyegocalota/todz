@@ -15,7 +15,7 @@ struct WorkspaceSwitcher: View {
             .font(.headline)
             .frame(minHeight: ComfortMetrics.HitTarget.window)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(isMainWindow ? ComfortMetrics.Spacing.large : .zero)
     }
 
     private var chrome: WorkspaceChrome {

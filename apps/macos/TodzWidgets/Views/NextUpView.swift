@@ -33,7 +33,7 @@ struct NextUpView: View {
     }
 
     private func labeled(@ViewBuilder _ body: () -> some View) -> some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.extraSmall) {
             HStack {
                 WidgetBrandGlyph()
                 Text(WidgetCopy.nextUp)

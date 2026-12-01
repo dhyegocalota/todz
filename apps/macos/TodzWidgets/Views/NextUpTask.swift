@@ -3,6 +3,7 @@ import TodzKit
 import WidgetKit
 
 private let titleLineLimit = 3
+private let overdueLineLimit = 2
 
 struct NextUpTask: View {
     let task: WidgetSnapshotTask
@@ -16,8 +17,8 @@ struct NextUpTask: View {
     }
 
     private var content: some View {
-        VStack(alignment: .leading) {
-            VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.extraSmall) {
+            VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.extraSmall) {
                 Text(task.title)
                     .font(.title3)
                     .fontWeight(.semibold)
@@ -48,7 +49,7 @@ struct NextUpTask: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
         case let (.some, .some(dueText)) where task.isOverdue:
-            WidgetOverdueLabel(text: dueText)
+            WidgetOverdueLabel(text: dueText, lineLimit: overdueLineLimit)
         case let (.some, .some(dueText)):
             Text(dueText)
                 .font(.callout)

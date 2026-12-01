@@ -22,14 +22,15 @@ struct WidgetTaskRow: View {
                         .truncationMode(.tail)
                         .strikethrough(task.isDone)
                         .foregroundStyle(task.isDone ? Color.secondary : Color.primary)
+                        .layoutPriority(1)
                     Spacer()
                     if let overdueText {
-                        WidgetOverdueLabel(text: overdueText)
+                        WidgetOverdueLabel(text: overdueText, showsText: false)
                     }
                     if let tagText {
                         Text(tagText)
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.secondary)
                             .lineLimit(1)
                             .truncationMode(.tail)
                     }

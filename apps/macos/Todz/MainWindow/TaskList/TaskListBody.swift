@@ -27,9 +27,13 @@ struct TaskListBody: View {
 
     private var emptyState: some View {
         ContentUnavailableView {
-            Label(item.emptyTitle, systemImage: item.symbol)
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(Color.accentColor)
+            Label {
+                Text(item.emptyTitle)
+            } icon: {
+                Image(systemName: item.symbol)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.accentColor)
+            }
         } description: {
             Text(item.emptyBody)
         } actions: {
