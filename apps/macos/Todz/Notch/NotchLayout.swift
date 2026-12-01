@@ -11,7 +11,8 @@ enum NotchLayout {
     static let shadowOffset: CGFloat = 8
     static let contrastStrokeOpacity = 0.25
     static let contrastStrokeWidth: CGFloat = 1
-    static let peekBottomPadding: CGFloat = 8
+    static let peekEarPadding: CGFloat = 12
+    static let peekEarSpacing: CGFloat = 6
     static let peekHorizontalPadding: CGFloat = 12
 
     static func panelFrame(of stage: NotchStage, in frames: NotchFrames) -> CGRect {

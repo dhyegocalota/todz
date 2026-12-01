@@ -60,6 +60,10 @@ enum MenuBarCopy {
         Localized.text("Last one: \(next)")
     }
 
+    static func peekNext(title: String) -> String {
+        Localized.text("Next: \(title)")
+    }
+
     static func ribbonTask(_ task: RibbonTask) -> String {
         guard let number = task.number else { return task.title }
         return "\(TaskRowCopy.shortId(number: number)) \(task.title)"

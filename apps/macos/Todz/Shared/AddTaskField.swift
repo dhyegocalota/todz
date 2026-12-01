@@ -19,7 +19,7 @@ struct AddTaskField<Focus: Hashable>: View {
         VStack(alignment: .leading) {
             HStack {
                 Text(Image(systemName: addSymbol))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.accentColor)
                     .accessibilityHidden(true)
                 TextField(MainWindowCopy.addPlaceholder, text: $title)
                     .textFieldStyle(.plain)

@@ -4,6 +4,7 @@ import TodzKit
 struct NotchRoot: View {
     let model: NotchModel
     let appModel: AppModel
+    let windowState: MainWindowState
     let content: AnyView
     let onInputHold: (Bool) -> Void
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
@@ -27,7 +28,7 @@ struct NotchRoot: View {
                     .fill(Color.black)
                     .overlay { outline(radii: radii) }
                     .shadow(color: .black.opacity(isExpanded ? NotchLayout.shadowOpacity : 0), radius: NotchLayout.shadowRadius, y: NotchLayout.shadowOffset)
-                stageContent(notchHeight: frames.collapsed.height)
+                stageContent(frames: frames)
             }
             .frame(width: size.width, height: size.height, alignment: .top)
             .id(isReduceMotionOn ? model.stage : nil)
@@ -35,32 +36,20 @@ struct NotchRoot: View {
         }
     }
 
-    @ViewBuilder private func stageContent(notchHeight: CGFloat) -> some View {
+    @ViewBuilder private func stageContent(frames: NotchFrames) -> some View {
         switch model.stage {
         case .collapsed:
             EmptyView()
         case .peek:
-            peekLine
-                .frame(maxHeight: .infinity, alignment: .bottom)
-                .padding(.bottom, NotchLayout.peekBottomPadding)
+            NotchPeek(appModel: appModel, windowState: windowState, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height)
         case .expanded:
             content
                 .frame(width: NotchLayout.contentWidth)
                 .environment(\.colorScheme, .dark)
-                .padding(.top, notchHeight)
+                .padding(.top, frames.collapsed.height)
                 .frame(maxHeight: .infinity, alignment: .top)
                 .onPreferenceChange(NotchInputHold.self, perform: onInputHold)
                 .transition(.opacity)
-        }
-    }
-
-    @ViewBuilder private var peekLine: some View {
-        if let line = peekText {
-            Text(line)
-                .font(.callout)
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .padding(.horizontal, NotchLayout.peekHorizontalPadding)
         }
     }
 
@@ -69,12 +58,6 @@ struct NotchRoot: View {
             NotchShape(earRadius: radii.ear, bottomRadius: radii.bottom)
                 .stroke(Color.white.opacity(NotchLayout.contrastStrokeOpacity), lineWidth: NotchLayout.contrastStrokeWidth)
         }
-    }
-
-    private var peekText: String? {
-        if let ribbon = appModel.ribbonContent { return MenuBarCopy.ribbon(ribbon) }
-        guard appModel.todayHeadingCount == 0 else { return nil }
-        return MenuBarCopy.allDoneTitle
     }
 
     private var moment: MotionMoment {

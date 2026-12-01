@@ -6,6 +6,7 @@ extension AppDelegate {
         NotchController(
             preference: NotchPreference(defaults: .standard, domainName: AppConfiguration.defaultsDomain),
             appModel: model,
+            windowState: windowState,
             menuBarPanel: panel,
             pause: { try await Task.sleep(for: $0) },
             makeContent: { [self] contentPanel in

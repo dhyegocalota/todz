@@ -5,6 +5,7 @@ import TodzKit
 @MainActor final class NotchController {
     private let preference: NotchPreference
     private let appModel: AppModel
+    private let windowState: MainWindowState
     private let menuBarPanel: MenuBarPanel
     private let contentPanel: MenuBarPanel
     private let pause: (Duration) async throws -> Void
@@ -21,12 +22,14 @@ import TodzKit
     init(
         preference: NotchPreference,
         appModel: AppModel,
+        windowState: MainWindowState,
         menuBarPanel: MenuBarPanel,
         pause: @escaping (Duration) async throws -> Void,
         makeContent: @escaping (MenuBarPanel) -> AnyView
     ) {
         self.preference = preference
         self.appModel = appModel
+        self.windowState = windowState
         self.menuBarPanel = menuBarPanel
         self.pause = pause
         self.makeContent = makeContent
@@ -86,7 +89,7 @@ import TodzKit
 
     private func makePanel() -> NotchPanel {
         let notchPanel = NotchPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        let view = NotchHostingView(rootView: NotchRoot(model: model, appModel: appModel, content: makeContent(contentPanel), onInputHold: { [weak self] in self?.send(.inputHoldChanged(isHeld: $0)) }))
+        let view = NotchHostingView(rootView: NotchRoot(model: model, appModel: appModel, windowState: windowState, content: makeContent(contentPanel), onInputHold: { [weak self] in self?.send(.inputHoldChanged(isHeld: $0)) }))
         view.onPointer = { [weak self] isInside in self?.send(isInside ? .pointerEntered : .pointerExited) }
         notchPanel.contentView = view
         notchPanel.isOpaque = false

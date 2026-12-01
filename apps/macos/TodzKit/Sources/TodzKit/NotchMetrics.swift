@@ -52,8 +52,8 @@ public enum NotchMetrics {
     public static func radii(of stage: NotchStage) -> NotchRadii {
         switch stage {
         case .collapsed: NotchRadii(ear: 6, bottom: 8)
-        case .peek: NotchRadii(ear: 8, bottom: 16)
-        case .expanded: NotchRadii(ear: 12, bottom: 28)
+        case .peek: NotchRadii(ear: 12, bottom: 16)
+        case .expanded: NotchRadii(ear: 16, bottom: 28)
         }
     }
 
