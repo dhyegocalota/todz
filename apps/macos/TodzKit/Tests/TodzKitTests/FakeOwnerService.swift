@@ -169,6 +169,7 @@ struct StatusFailure: Sendable {
             case let .notes(notes): task.notes = notes
             case let .dueDate(dueDate): task.dueDate = dueDate
             case .placement: task.orderKey += "V"
+            case let .recurrence(recurrence): task.recurrence = recurrence
             }
         }
     }
@@ -202,8 +203,18 @@ struct StatusFailure: Sendable {
                 task.state = .done
                 task.completedAt = task.updatedAt
             }
-            return CompletedTask(task: task, alreadyDone: false)
+            return CompletedTask(task: task, alreadyDone: false, nextOccurrence: nextOccurrence(after: task, projectIdentifier: projectIdentifier))
         }
+    }
+
+    private func nextOccurrence(after completed: TaskRecord, projectIdentifier: String) -> TaskRecord? {
+        guard let recurrence = completed.recurrence else { return nil }
+        let held = tasksOfProject[projectIdentifier, default: []]
+        var next = MutableTask(number: held.count + 1, title: completed.title, updatedAt: tick())
+        next.notes = completed.notes
+        next.recurrence = recurrence
+        tasksOfProject[projectIdentifier] = held + [next.record]
+        return next.record
     }
 
     func reopenTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [ReopenedTask] {

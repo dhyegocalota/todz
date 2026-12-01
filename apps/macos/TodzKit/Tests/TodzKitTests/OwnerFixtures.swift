@@ -39,10 +39,18 @@ enum OwnerFixtures {
     static let agentActorJSON = "{\"kind\":\"agent\",\"client_name\":\"\(agentClientName)\"}"
 
     static func openTaskJSON(number: Int, state: String = "open") -> String {
+        taskJSON(number: number, state: state, extraFields: "")
+    }
+
+    static func recurringTaskJSON(number: Int, recurrenceJSON: String) -> String {
+        taskJSON(number: number, state: "open", extraFields: ",\"recurrence\":\(recurrenceJSON)")
+    }
+
+    private static func taskJSON(number: Int, state: String, extraFields: String) -> String {
         """
         {"number":\(number),"title":"Call the bank","notes":null,"due_date":"2026-11-24","state":"\(state)",\
         "order_key":"a0","idempotency_key":null,"created_by":\(ownerActorJSON),\
-        "created_at":\(createdAtMilliseconds),"updated_at":\(updatedAtMilliseconds),"completed_at":null}
+        "created_at":\(createdAtMilliseconds),"updated_at":\(updatedAtMilliseconds),"completed_at":null\(extraFields)}
         """
     }
 
@@ -75,7 +83,8 @@ enum OwnerFixtures {
             createdBy: .owner,
             createdAt: date(milliseconds: createdAtMilliseconds),
             updatedAt: date(milliseconds: updatedAtMilliseconds),
-            completedAt: nil
+            completedAt: nil,
+            recurrence: nil
         )
     }
 
@@ -91,7 +100,8 @@ enum OwnerFixtures {
             createdBy: .agent(clientName: agentClientName),
             createdAt: date(milliseconds: createdAtMilliseconds),
             updatedAt: date(milliseconds: updatedAtMilliseconds),
-            completedAt: date(milliseconds: completedAtMilliseconds)
+            completedAt: date(milliseconds: completedAtMilliseconds),
+            recurrence: nil
         )
     }
 

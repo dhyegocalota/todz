@@ -3,5 +3,6 @@ public enum TaskWriteField: Hashable, Sendable {
     case notes
     case dueDate
     case order
+    case recurrence
     case state
 }

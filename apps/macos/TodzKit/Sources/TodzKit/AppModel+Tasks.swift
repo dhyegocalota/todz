@@ -62,6 +62,8 @@ extension AppModel {
         enqueue(.field(key, .dueDate(dueDate)))
     }
 
+    public func updateRecurrence(task key: TaskKey, recurrence: TaskRecurrence?) async {}
+
     public func move(task key: TaskKey, placement: TaskPlacement) async {
         enqueue(.field(key, .placement(placement)))
     }

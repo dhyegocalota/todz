@@ -164,6 +164,9 @@ private func workspaceJSON(identifier: String, inboxIdentifier: String) -> Strin
         (TaskPatch.dueDate(nil), "{\"due_date\":null}"),
         (TaskPatch.placement(.first), "{\"placement\":{\"kind\":\"first\"}}"),
         (TaskPatch.placement(.after(anchor: 2)), "{\"placement\":{\"kind\":\"after\",\"anchor\":2}}"),
+        (TaskPatch.recurrence(.daily), "{\"recurrence\":{\"kind\":\"daily\"}}"),
+        (TaskPatch.recurrence(.everyNDays(interval: 3)), "{\"recurrence\":{\"kind\":\"every_n_days\",\"interval\":3}}"),
+        (TaskPatch.recurrence(nil), "{\"recurrence\":null}"),
     ])
     func updateTaskPatchesOneField(patch: TaskPatch, sentJSON: String) async throws {
         let body = "{\"task\":\(OwnerFixtures.openTaskJSON(number: 3))}"
@@ -193,7 +196,7 @@ private func workspaceJSON(identifier: String, inboxIdentifier: String) -> Strin
         try expectOnlyRequest(
             ExpectedRequest(method: "POST", path: "/owner/projects/\(projectIdentifier)/tasks/complete", session: session, body: ["numbers": [4]])
         )
-        #expect(completed == [CompletedTask(task: OwnerFixtures.doneTask(number: 4, idempotencyKey: idempotencyKey), alreadyDone: false)])
+        #expect(completed == [CompletedTask(task: OwnerFixtures.doneTask(number: 4, idempotencyKey: idempotencyKey), alreadyDone: false, nextOccurrence: nil)])
     }
 
     @Test func reopenTasksSendsTheNumbers() async throws {

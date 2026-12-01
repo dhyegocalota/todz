@@ -111,6 +111,7 @@ public struct TaskRecord: Codable, Sendable, Equatable {
     public let createdAt: Date
     public let updatedAt: Date
     public let completedAt: Date?
+    public let recurrence: TaskRecurrence?
 }
 
 public struct HistoryEntry: Decodable, Sendable, Equatable {
