@@ -55,7 +55,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue(dueDate: task.dueDate, day: day),
             state: task.state,
             workspaceIdentifier: workspace.identifier,
-            workspaceName: workspace.name
+            workspaceName: workspace.name,
+            notesExcerpt: NoteExcerpt.of(markdown: task.notes)
         )
     }
 
@@ -85,7 +86,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue,
             state: state,
             workspaceIdentifier: workspaceIdentifier,
-            workspaceName: workspaceName
+            workspaceName: workspaceName,
+            notesExcerpt: notesExcerpt
         )
     }
 
