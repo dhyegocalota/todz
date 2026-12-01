@@ -6,7 +6,7 @@ import { InMemoryTaskStore } from './in-memory-task-store';
 import { nextTask } from './next-task';
 import type { TaskStore } from './ports';
 import type { TaskDraft } from './task';
-import { CLOCK_NOW, TODAY, fixedClock, markTaskDone } from './test-support';
+import { CLOCK_NOW, TIME_NOW, TODAY, fixedClock, markTaskDone } from './test-support';
 
 function draftOf(dueDate: string | null): TaskDraft {
   return { title: 'Task', notes: null, dueDate, dueTime: null, reminders: [], idempotencyKey: null };
@@ -19,19 +19,19 @@ function setup(dueDates: Array<string | null>) {
 }
 
 function nextNumber(store: InMemoryTaskStore) {
-  return nextTask({ store, today: TODAY })?.number;
+  return nextTask({ store, today: TODAY, time: TIME_NOW })?.number;
 }
 
 describe('nextTask', () => {
   test('an empty project has no next task', () => {
-    expect(nextTask({ store: new InMemoryTaskStore(), today: TODAY })).toBeNull();
+    expect(nextTask({ store: new InMemoryTaskStore(), today: TODAY, time: TIME_NOW })).toBeNull();
   });
 
   test('a project with only done tasks has no next task', () => {
     const store = setup([null, '2026-11-23']);
     markTaskDone({ store, number: 1 });
     markTaskDone({ store, number: 2 });
-    expect(nextTask({ store, today: TODAY })).toBeNull();
+    expect(nextTask({ store, today: TODAY, time: TIME_NOW })).toBeNull();
   });
 
   test('overdue wins over due today, undated and upcoming even with the last order key', () => {
@@ -64,7 +64,7 @@ describe('nextTask', () => {
     const openTasks = store.listTasksInState(TaskState.Open);
     const numbersBefore = openTasks.map((task) => task.number);
     const sharingStore: TaskStore = Object.assign(Object.create(store), { listTasksInState: () => openTasks });
-    nextTask({ store: sharingStore, today: TODAY });
+    nextTask({ store: sharingStore, today: TODAY, time: TIME_NOW });
     expect(openTasks.map((task) => task.number)).toEqual(numbersBefore);
   });
 
@@ -72,6 +72,6 @@ describe('nextTask', () => {
     const store = setup(['2026-11-20', null]);
     markTaskDone({ store, number: 1 });
     expect(nextNumber(store)).toBe(2);
-    expect(nextTask({ store, today: TODAY })?.state).toBe(TaskState.Open);
+    expect(nextTask({ store, today: TODAY, time: TIME_NOW })?.state).toBe(TaskState.Open);
   });
 });

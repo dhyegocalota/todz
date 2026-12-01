@@ -25,6 +25,11 @@ function remindersInvalid(): RuleViolation {
   return new RuleViolation({ issue: RuleIssue.RemindersInvalid });
 }
 
+export function parseWallTime(text: string): WallTime | null {
+  if (!WALL_TIME_PATTERN.test(text)) return null;
+  return text as WallTime;
+}
+
 export function reminderKindOf(dueTime: WallTime | null): ReminderKind {
   if (dueTime === null) return ReminderKind.AllDay;
   return ReminderKind.Timed;

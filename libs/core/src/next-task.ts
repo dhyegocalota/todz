@@ -2,7 +2,7 @@ import { DueWindow, TaskState } from '@todz/types';
 import { dueWindowOf } from './calendar-date';
 import type { TaskStore } from './ports';
 import { SORTS_AFTER, SORTS_BEFORE, SORTS_EQUAL, compareOrderKeys } from './project-tasks';
-import type { CalendarDate, Task } from './task';
+import type { CalendarDate, Task, WallTime } from './task';
 
 const RANK_DUE_NOW = 0;
 const RANK_UNDATED = 1;
@@ -22,13 +22,13 @@ function compareDueDates(left: Task, right: Task): number {
   return SORTS_EQUAL;
 }
 
-function rankOf({ task, today }: { task: Task; today: CalendarDate }): number {
-  return RANK_OF_WINDOW[dueWindowOf({ dueDate: task.dueDate, today })];
+function rankOf({ task, today, time }: { task: Task; today: CalendarDate; time: WallTime }): number {
+  return RANK_OF_WINDOW[dueWindowOf({ dueDate: task.dueDate, dueTime: task.dueTime, today, time })];
 }
 
-export function nextTask({ store, today }: { store: TaskStore; today: CalendarDate }): Task | null {
+export function nextTask({ store, today, time }: { store: TaskStore; today: CalendarDate; time: WallTime }): Task | null {
   const [first] = [...store.listTasksInState(TaskState.Open)].sort((left, right) => {
-    const rankDifference = rankOf({ task: left, today }) - rankOf({ task: right, today });
+    const rankDifference = rankOf({ task: left, today, time }) - rankOf({ task: right, today, time });
     if (rankDifference !== SORTS_EQUAL) return rankDifference;
     const dueDateOrder = compareDueDates(left, right);
     if (dueDateOrder !== SORTS_EQUAL) return dueDateOrder;
