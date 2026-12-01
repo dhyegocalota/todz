@@ -236,7 +236,7 @@ describe('moving inside a selection', () => {
     expect(moved.isError).toBeUndefined();
   });
 
-  test('a move to a sibling that is not selected is refused as not another project of the workspace', async () => {
+  test('a move to a sibling that is not selected is refused as unknown', async () => {
     const { ownerId, firstProjectId, secondProjectId, fourthProjectId } = await fixture();
     const client = await connectedSelection({
       ownerId,
@@ -250,22 +250,41 @@ describe('moving inside a selection', () => {
       args: { project: firstProjectId, id: 'T-1', destination: secondProjectId },
     });
 
-    expect(refused).toEqual({ text: MCP_COPY.projectNotInWorkspace, isError: true });
+    expect(refused).toEqual(OUTSIDE_THE_SET);
     expect((await callTool({ client, name: McpToolName.List, args: { project: firstProjectId } })).text).toContain('Travel');
   });
 
-  test('a move across workspaces is refused even when both ends are selected', async () => {
+  test('a move across workspaces lands when both ends are selected', async () => {
     const { ownerId, firstProjectId, thirdProjectId } = await fixture();
     const client = await connectedSelection({ ownerId, scopes: [projectScope(firstProjectId), projectScope(thirdProjectId)] });
     await addTask({ client, project: firstProjectId });
 
-    const refused = await callTool({
+    const moved = await callTool({
       client,
       name: McpToolName.Move,
       args: { project: firstProjectId, id: 'T-1', destination: thirdProjectId },
     });
 
-    expect(refused).toEqual({ text: MCP_COPY.projectNotInWorkspace, isError: true });
+    expect(moved.isError).toBeUndefined();
+    expect((await callTool({ client, name: McpToolName.List, args: { project: thirdProjectId } })).text).toContain('Travel');
+    expect((await callTool({ client, name: McpToolName.Show, args: { project: thirdProjectId, id: 'T-1' } })).text).toContain(
+      MCP_COPY.movedFromAnotherWorkspace,
+    );
+  });
+
+  test('a move into a workspace outside the selection is refused as unknown', async () => {
+    const { ownerId, firstProjectId, fourthProjectId } = await fixture();
+    const client = await connectedSelection({ ownerId, scopes: [projectScope(firstProjectId)] });
+    await addTask({ client, project: firstProjectId });
+
+    const refused = await callTool({
+      client,
+      name: McpToolName.Move,
+      args: { project: firstProjectId, id: 'T-1', destination: fourthProjectId },
+    });
+
+    expect(refused).toEqual(OUTSIDE_THE_SET);
+    expect((await callTool({ client, name: McpToolName.List, args: { project: firstProjectId } })).text).toContain('Travel');
   });
 
   test('a move from a project outside the set is refused as unknown', async () => {
