@@ -1,9 +1,10 @@
 import { type Placement, type TaskDraft, type TaskPatch, parseShortId } from '@todz/core';
-import { DueWindow, LIST_LIMIT_DEFAULT, ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
+import { DueWindow, LIST_LIMIT_DEFAULT, TaskPlacement, TaskState } from '@todz/types';
 import { z } from 'zod';
 import { MCP_COPY } from './mcp-copy';
 import { MOVE_KEY_PREFIX } from './move-task';
 import { RecurrenceSchema } from './recurrence-schema';
+import { RemindersSchema } from './reminders-schema';
 import { fieldPatchOf } from './task-field-patch';
 
 function isFreeKey(key: string): boolean {
@@ -19,7 +20,7 @@ export const AddArgumentsSchema = z.object({
       notes: z.string().nullable().default(null).describe(MCP_COPY.fields.notes),
       due_date: z.string().nullable().default(null).describe(MCP_COPY.fields.dueDate),
       due_time: z.string().nullable().default(null).describe(MCP_COPY.fields.dueTime),
-      reminders: z.array(z.enum(ReminderPreset)).default([]).describe(MCP_COPY.fields.reminders),
+      reminders: RemindersSchema.default([]).describe(MCP_COPY.fields.reminders),
       idempotency_key: z.string().refine(isFreeKey, MCP_COPY.reservedKey).nullable().default(null).describe(MCP_COPY.fields.idempotencyKey),
       recurrence: RecurrenceSchema.nullable().default(null).describe(MCP_COPY.fields.recurrence),
     }),
@@ -44,7 +45,7 @@ export const UpdateArgumentsSchema = z.object({
   notes: z.string().nullable().optional().describe(MCP_COPY.fields.notes),
   due_date: z.string().nullable().optional().describe(MCP_COPY.fields.dueDate),
   due_time: z.string().nullable().optional().describe(MCP_COPY.fields.dueTime),
-  reminders: z.array(z.enum(ReminderPreset)).optional().describe(MCP_COPY.fields.reminders),
+  reminders: RemindersSchema.optional().describe(MCP_COPY.fields.reminders),
   recurrence: RecurrenceSchema.nullable().optional().describe(MCP_COPY.fields.recurrence),
   placement: PlacementSchema.optional().describe(MCP_COPY.fields.placement),
 });
