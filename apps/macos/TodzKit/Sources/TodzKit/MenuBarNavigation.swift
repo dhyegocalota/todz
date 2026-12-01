@@ -1,7 +1,15 @@
 public enum MenuBarFocus: Hashable, Sendable {
     case composer
     case row(TaskKey)
+    case openTitle(TaskKey)
     case doneToday
+
+    public var focusedTask: TaskKey? {
+        switch self {
+        case let .row(key), let .openTitle(key): key
+        case .composer, .doneToday: nil
+        }
+    }
 }
 
 public enum MenuBarDirection: Sendable {

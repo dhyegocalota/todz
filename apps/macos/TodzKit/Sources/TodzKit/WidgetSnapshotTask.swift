@@ -11,6 +11,7 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
     public let state: TaskState
     public let workspaceIdentifier: String?
     public let workspaceName: String?
+    public let notesExcerpt: NoteExcerpt?
 
     public init(
         projectIdentifier: String,
@@ -22,7 +23,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         isOverdue: Bool,
         state: TaskState,
         workspaceIdentifier: String? = nil,
-        workspaceName: String? = nil
+        workspaceName: String? = nil,
+        notesExcerpt: NoteExcerpt? = nil
     ) {
         self.projectIdentifier = projectIdentifier
         self.projectName = projectName
@@ -34,6 +36,7 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
         self.state = state
         self.workspaceIdentifier = workspaceIdentifier
         self.workspaceName = workspaceName
+        self.notesExcerpt = notesExcerpt
     }
 
     public var isProjectTagShown: Bool {
@@ -52,7 +55,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue(dueDate: task.dueDate, day: day),
             state: task.state,
             workspaceIdentifier: workspace.identifier,
-            workspaceName: workspace.name
+            workspaceName: workspace.name,
+            notesExcerpt: NoteExcerpt.of(markdown: task.notes)
         )
     }
 
@@ -82,7 +86,8 @@ public struct WidgetSnapshotTask: Codable, Equatable, Sendable {
             isOverdue: isOverdue,
             state: state,
             workspaceIdentifier: workspaceIdentifier,
-            workspaceName: workspaceName
+            workspaceName: workspaceName,
+            notesExcerpt: notesExcerpt
         )
     }
 
