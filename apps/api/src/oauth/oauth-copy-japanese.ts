@@ -30,6 +30,8 @@ export const OAUTH_COPY_JAPANESE: OAuthCopy = {
     redirectOf: (host: string) => `回答すると、todzは${host}に戻します。`,
     loopbackRedirectOf: (host: string) => `回答すると、todzは${host}（このコンピュータ上のアプリ）に戻します。`,
     legend: 'どこまで使えるようにしますか？',
+    chooseTitle: 'ワークスペースとプロジェクトを選ぶ',
+    chooseBody: '下でチェックしたものだけ。',
     ownerLabel: 'アカウント全体（オーナースコープ）',
     ownerWarning: 'すべてのタスクの読み取りと変更、およびすべてのワークスペースとプロジェクトの作成、名前変更、削除ができます。',
     noProjects: 'プロジェクトがまだありません。todzアプリで作成してから、戻ってきてください。',
