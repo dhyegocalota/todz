@@ -3,7 +3,9 @@ import {
   COMPLETION_NOTE_MAX_LENGTH,
   IDEMPOTENCY_KEY_MAX_LENGTH,
   LIST_LIMIT_MAX,
+  MONTH_DAY_MAX,
   NAME_MAX_LENGTH,
+  RECURRENCE_INTERVAL_MAX,
   RuleIssue,
   SEARCH_TEXT_MAX_LENGTH,
   TASK_BATCH_MAX_SIZE,
@@ -160,6 +162,7 @@ export const MCP_COPY = {
       'The task was moved once already and has changed since: nothing was moved. Look at the destination project before moving it again.',
     [RuleIssue.TaskChanged]: 'The task was edited while it was being moved: nothing was moved. Move it again.',
     [RuleIssue.DestinationGone]: 'The destination project was deleted while the task was being moved: nothing was moved.',
+    [RuleIssue.RecurrenceInvalid]: `The recurrence is not valid: weekly needs at least one day, monthly a day from 1 to ${MONTH_DAY_MAX}, every_n_days an interval from 1 to ${RECURRENCE_INTERVAL_MAX}.`,
   } satisfies Record<RuleIssue, string>,
   taskIdInvalid: `Not a task id: use one like ${EXAMPLE_TASK_ID}.`,
   apiKeysRemoved: (mcpUrl: string) =>
