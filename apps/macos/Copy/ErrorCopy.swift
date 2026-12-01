@@ -11,6 +11,7 @@ enum ErrorCopy {
     static var titleEmpty: String { Localized.text("A task needs a title.") }
     static var titleTooLong: String { Localized.text("Titles can be up to \(TaskLimits.titleMaxLength.formatted(.number.locale(Localized.locale))) characters.") }
     static var notesTooLong: String { Localized.text("Notes can be up to \(TaskLimits.notesMaxLength.formatted(.number.locale(Localized.locale))) characters.") }
+    static var batchTooLarge: String { Localized.text("Add up to \(TaskLimits.batchMaxSize.formatted(.number.locale(Localized.locale))) tasks at a time.") }
     static var nameEmpty: String { Localized.text("Add a name.") }
     static var nameTooLong: String { Localized.text("Names can be up to \(TaskLimits.nameMaxLength.formatted(.number.locale(Localized.locale))) characters.") }
     static var dueDateInvalid: String { Localized.text("That date isn't valid.") }

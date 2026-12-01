@@ -92,7 +92,7 @@ extension AppModel {
             let completed = try await request {
                 try await service.completeTasks(session: $0, projectIdentifier: key.projectIdentifier, numbers: [key.number])
             }
-            return completed.map(\.task)
+            return completed.flatMap { [$0.task] + [$0.nextOccurrence].compactMap { $0 } }
         case let .state(key, .open, _):
             let reopened = try await request {
                 try await service.reopenTasks(session: $0, projectIdentifier: key.projectIdentifier, numbers: [key.number])
@@ -177,7 +177,7 @@ extension AppModel {
         select(added, projectIdentifier: projectIdentifier, idempotencyKey: draft.idempotencyKey)
     }
 
-    private func place(_ task: TaskRecord, projectIdentifier: String) {
+    func place(_ task: TaskRecord, projectIdentifier: String) {
         guard isShown(projectIdentifier: projectIdentifier) else {
             keepInProjectFile(task, projectIdentifier: projectIdentifier)
             return

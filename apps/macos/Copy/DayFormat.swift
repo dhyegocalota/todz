@@ -8,6 +8,10 @@ enum DayFormat {
         day.start(in: timeZone).formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: Localized.locale, timeZone: timeZone))
     }
 
+    static func weekdayAndDay(day: CalendarDate, timeZone: TimeZone) -> String {
+        day.start(in: timeZone).formatted(Date.FormatStyle(locale: Localized.locale, timeZone: timeZone).weekday(.wide).day())
+    }
+
     static func short(day: CalendarDate, today: CalendarDate, timeZone: TimeZone) -> String {
         let dayAndMonth = Date.FormatStyle(locale: Localized.locale, timeZone: timeZone).day().month(.abbreviated)
         let isThisYear = day.year == today.year

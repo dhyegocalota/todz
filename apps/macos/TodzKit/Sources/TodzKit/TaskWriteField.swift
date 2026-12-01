@@ -5,5 +5,6 @@ public enum TaskWriteField: Hashable, Sendable {
     case dueTime
     case reminders
     case order
+    case recurrence
     case state
 }

@@ -1,0 +1,8 @@
+# 0138. Several lines in quick add become several tasks after a preview
+
+- Status: Accepted (the loop's call)
+- Date: 2026-12-01
+- Deciders: Claude (the build loop's call, under the owner's order of 2026-12-01: "posso também colocar uma lista de tasks separadas por breaklines e já vai cadastrar bonitinho")
+- Inspired by: [0137](0137-adding-a-task-asks-for-its-workspace-and-project-when-several-workspaces-are-visible-and-remembers-the-answer-per-surface.md)
+
+The loop's call: a pasted or typed (Shift-Return adds a line break) text with more than one non-empty line is a list. Each non-empty line is one task title after trimming its white space and one leading list marker: `-`, `*`, `+`, `•`, `1.`, `1)` (any number of digits), and a checkbox `[ ]`, `[x]` or `[X]` after the marker or alone. A checked box still creates an open task, because the list is being added, not reported. A text with a single line is a title and keeps its characters, so "1. Intro" typed alone stays "1. Intro". Return on a list shows a preview "Add 5 tasks" with the titles (the first eight, then "and N more"); a second Return confirms and goes on to the destination step of ADR 0137 when several workspaces are visible, Escape returns to the text. A line the rules refuse (too long) stops the whole list with the issue shown, so nothing is added half. The app writes one outbox change per line, in line order, each with its own idempotency key: the owner API accepts several drafts in one request, but the outbox is one change per draft so that an offline list survives a relaunch and each line retries on its own; one request for the whole list is a v1.4 improvement. The MCP `add` tool already takes several drafts, so agents have parity.

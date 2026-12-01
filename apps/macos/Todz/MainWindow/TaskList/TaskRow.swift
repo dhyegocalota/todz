@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let spokenSeparator = ", "
+
 struct TaskRow: View {
     let task: BoardTask
     let item: SidebarItem
@@ -19,6 +21,9 @@ struct TaskRow: View {
                 }
             }
             Spacer()
+            if let recurrence = task.task.recurrence {
+                RecurrenceGlyph(recurrence: recurrence)
+            }
             Text(TaskRowCopy.shortId(number: task.task.number))
                 .font(.callout)
                 .monospacedDigit()
@@ -32,7 +37,7 @@ struct TaskRow: View {
         .help(task.task.title)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
-        .accessibilityValue(details.spokenValue(state: spokenState, today: model.today, wallTime: model.wallTime))
+        .accessibilityValue(spokenValue)
         .accessibilityActions {
             Button(task.isDone ? MainWindowCopy.markNotDone : MainWindowCopy.markDone) {
                 windowState.toggleDone(task: task.key, item: item, model: model)
@@ -50,6 +55,12 @@ struct TaskRow: View {
 
     private var details: TaskRowDetails {
         TaskRowDetails(task: task, item: item, today: model.today)
+    }
+
+    private var spokenValue: String {
+        let spoken = details.spokenValue(state: spokenState, today: model.today, wallTime: model.wallTime)
+        guard let recurrence = task.task.recurrence else { return spoken }
+        return [spoken, RecurrenceCopy.summary(of: recurrence)].joined(separator: spokenSeparator)
     }
 
     private var isSelected: Bool {

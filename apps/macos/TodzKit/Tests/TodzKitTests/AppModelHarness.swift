@@ -57,6 +57,7 @@ final class HarnessClock {
     let probes = ProbeRecorder()
     let authenticator = FakeAuthenticator()
     let lockPreference: WorkspaceLockPreference
+    let destinationMemory: AddDestinationMemory
     let servers: FakeServers
     let defaultURL: ServerAddress
     let preference: ServerPreference
@@ -79,6 +80,7 @@ final class HarnessClock {
         if let storedServer { defaults.set(storedServer, forKey: harnessServerKey) }
         let preference = ServerPreference(defaults: defaults, domainName: defaultsName)
         lockPreference = WorkspaceLockPreference(defaults: defaults, domainName: defaultsName)
+        destinationMemory = AddDestinationMemory(defaults: defaults)
         lockPreference.store(isOn: isWorkspaceLockOn)
         let servers = FakeServers(service: service, signals: signals)
         let probes = probes
@@ -114,6 +116,7 @@ final class HarnessClock {
             breadcrumbs: LaunchBreadcrumbs(folder: breadcrumbFolder, now: { clock.now }, maxByteCount: LaunchBreadcrumbs.standardMaxByteCount),
             cacheScheduler: cacheScheduler,
             workspaceLock: WorkspaceLock(preference: lockPreference, authenticator: authenticator, now: { clock.now }),
+            destinationMemory: destinationMemory,
             widgetStore: widgets,
             reloadWidgets: { MainActor.assumeIsolated { widgets.recordReload() } },
             timeZone: timeZone,

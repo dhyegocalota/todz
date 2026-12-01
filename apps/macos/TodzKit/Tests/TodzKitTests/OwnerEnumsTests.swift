@@ -26,7 +26,7 @@ private func decodedRawValues<Value: Decodable & RawRepresentable<String>>(_ typ
     }
 
     @Test func taskFieldDecodesEveryRawValueOfLibsTypes() throws {
-        let rawValues = ["title", "notes", "due_date", "due_time", "reminders", "order"]
+        let rawValues = ["title", "notes", "due_date", "due_time", "reminders", "order", "recurrence"]
         #expect(try decodedRawValues(TaskField.self, rawValues: rawValues) == rawValues)
         #expect(TaskField.allCases.map(\.rawValue) == rawValues)
     }
@@ -49,7 +49,7 @@ private func decodedRawValues<Value: Decodable & RawRepresentable<String>>(_ typ
             "batch_empty", "batch_too_large", "idempotency_key_invalid", "client_name_invalid", "task_number_invalid",
             "nothing_to_update", "placement_anchor_invalid", "search_text_too_long", "limit_invalid", "name_empty",
             "name_too_long", "title_invalid", "notes_invalid", "completion_note_invalid", "name_invalid",
-            "order_key_too_long", "confirmation_mismatch",
+            "order_key_too_long", "confirmation_mismatch", "move_conflict", "task_changed", "destination_gone", "recurrence_invalid",
         ]
         #expect(try decodedRawValues(RuleIssue.self, rawValues: rawValues) == rawValues)
         #expect(RuleIssue.allCases.map(\.rawValue) == rawValues)

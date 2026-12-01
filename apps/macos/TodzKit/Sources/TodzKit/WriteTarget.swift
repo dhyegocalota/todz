@@ -8,25 +8,26 @@ public enum WriteTarget: Hashable, Sendable {
     case newTask(projectIdentifier: String)
     case taskField(TaskKey, TaskWriteField)
     case taskRemoval(TaskKey)
+    case taskMove(TaskKey)
 
     var belongsToTheActiveWorkspace: Bool {
         switch self {
         case .newWorkspace, .workspaceName, .workspaceRemoval: false
-        case .newProject, .projectName, .projectRemoval, .newTask, .taskField, .taskRemoval: true
+        case .newProject, .projectName, .projectRemoval, .newTask, .taskField, .taskRemoval, .taskMove: true
         }
     }
 
     var keepsItsAnswerAcrossASwitch: Bool {
         switch self {
         case .newWorkspace, .workspaceName, .workspaceRemoval, .newProject, .projectName, .projectRemoval: true
-        case .newTask, .taskField, .taskRemoval: false
+        case .newTask, .taskField, .taskRemoval, .taskMove: false
         }
     }
 
     var goneBanner: AppBanner {
         switch self {
         case .newWorkspace, .workspaceName, .workspaceRemoval, .newProject: .workspaceGone
-        case .projectName, .projectRemoval, .newTask, .taskField, .taskRemoval: .projectGone
+        case .projectName, .projectRemoval, .newTask, .taskField, .taskRemoval, .taskMove: .projectGone
         }
     }
 }

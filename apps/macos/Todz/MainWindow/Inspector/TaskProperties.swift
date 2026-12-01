@@ -9,7 +9,14 @@ struct TaskProperties: View {
         Grid(alignment: .leadingFirstTextBaseline) {
             GridRow {
                 label(InspectorCopy.project)
-                Text(task.project.name)
+                HStack {
+                    Text(task.project.name)
+                    TaskMoveMenu(key: task.key, model: model) { Text(AddFlowCopy.moveTo).chip() }
+                        .menuStyle(.button)
+                        .buttonStyle(.plain)
+                        .menuIndicator(.hidden)
+                        .fixedSize()
+                }
             }
             GridRow {
                 label(InspectorCopy.due)
@@ -18,6 +25,10 @@ struct TaskProperties: View {
                     DueTimeChip(task: task)
                     ReminderChip(task: task)
                 }
+            }
+            GridRow {
+                label(RecurrenceCopy.repeatTitle)
+                RecurrencePicker(task: task)
             }
             GridRow {
                 label(InspectorCopy.added)

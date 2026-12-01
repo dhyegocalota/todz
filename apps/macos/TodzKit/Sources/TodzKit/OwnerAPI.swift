@@ -75,6 +75,7 @@ public protocol OwnerService: Sendable {
     func addTasks(session: String, projectIdentifier: String, drafts: [TaskDraft]) async throws -> [AddedTask]
     func updateTask(session: String, projectIdentifier: String, number: Int, patch: TaskPatch) async throws -> TaskRecord
     func deleteTask(session: String, projectIdentifier: String, number: Int, title: String) async throws
+    func moveTask(session: String, projectIdentifier: String, number: Int, destinationIdentifier: String) async throws -> TaskRecord
     func completeTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [CompletedTask]
     func reopenTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [ReopenedTask]
     func readHistory(session: String, projectIdentifier: String, number: Int) async throws -> [HistoryEntry]
@@ -231,6 +232,12 @@ public struct OwnerAPI: OwnerService {
     public func deleteTask(session: String, projectIdentifier: String, number: Int, title: String) async throws {
         let path = taskPath(projectIdentifier: projectIdentifier, number: number)
         _ = try await send(OwnerRequest(method: .delete, path: path, session: session, body: DeleteTaskBody(title: title)))
+    }
+
+    public func moveTask(session: String, projectIdentifier: String, number: Int, destinationIdentifier: String) async throws -> TaskRecord {
+        let path = "\(taskPath(projectIdentifier: projectIdentifier, number: number))/move"
+        let request = try OwnerRequest(method: .post, path: path, session: session, body: MoveTaskBody(destination: destinationIdentifier))
+        return try await answer(TaskAnswer.self, to: request).task
     }
 
     public func completeTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [CompletedTask] {

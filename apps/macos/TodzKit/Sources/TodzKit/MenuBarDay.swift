@@ -36,6 +36,11 @@ public struct MenuBarDay: Equatable, Sendable {
         queue = isClosingDay ? open : Array(open.dropFirst())
     }
 
+    public func showsWeekAhead(_ weekAhead: WeekAhead?) -> Bool {
+        guard let weekAhead, !weekAhead.isEmpty else { return false }
+        return screen == .active || screen == .allDone || screen == .empty
+    }
+
     private static func screen(hasNothingLeft: Bool, hasDoneToday: Bool, isClosingDay: Bool, load: MenuBarLoad) -> MenuBarScreen {
         guard load != .failed else { return .failed }
         guard load != .loading else { return .loading }

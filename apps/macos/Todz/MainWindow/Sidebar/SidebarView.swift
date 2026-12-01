@@ -23,6 +23,7 @@ struct SidebarView: View {
                             .openCountBadge(model.openCount(of: item))
                             .titleFlightSource(item: item)
                             .tag(item)
+                            .taskDropTarget(projectIdentifier: item == .inbox ? inboxIdentifier : nil)
                     }
                 }
             }
@@ -40,6 +41,10 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .environment(\.sidebarRowSize, SidebarRowSize.comfortable(from: systemRowSize))
+    }
+
+    private var inboxIdentifier: String? {
+        workspace.projects.first(where: \.isInbox)?.identifier
     }
 
     private var projects: [Project] {

@@ -6,6 +6,7 @@ public struct AddedTask: Decodable, Sendable, Equatable {
 public struct CompletedTask: Decodable, Sendable, Equatable {
     public let task: TaskRecord
     public let alreadyDone: Bool
+    public let nextOccurrence: TaskRecord?
 }
 
 public struct ReopenedTask: Decodable, Sendable, Equatable {

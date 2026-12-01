@@ -171,6 +171,7 @@ struct StatusFailure: Sendable {
             case let .dueTime(dueTime): task.dueTime = dueTime
             case let .reminders(reminders): task.reminders = reminders
             case .placement: task.orderKey += "V"
+            case let .recurrence(recurrence): task.recurrence = recurrence
             }
         }
     }
@@ -183,6 +184,20 @@ struct StatusFailure: Sendable {
         tasksOfProject[projectIdentifier] = tasks.filter { $0.number != number }
     }
 
+    func moveTask(session: String, projectIdentifier: String, number: Int, destinationIdentifier: String) async throws -> TaskRecord {
+        try await record(.moveTask(session: session, projectIdentifier: projectIdentifier, number: number, destination: destinationIdentifier))
+        let tasks = tasksOfProject[projectIdentifier, default: []]
+        guard let source = tasks.first(where: { $0.number == number }) else { throw OwnerAPIError.notFound }
+        let held = tasksOfProject[destinationIdentifier, default: []]
+        var arrived = MutableTask(source)
+        arrived.number = held.count + 1
+        arrived.updatedAt = tick()
+        arrived.idempotencyKey = nil
+        tasksOfProject[destinationIdentifier] = held + [arrived.record]
+        tasksOfProject[projectIdentifier] = tasks.filter { $0.number != number }
+        return arrived.record
+    }
+
     func completeTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [CompletedTask] {
         try await record(.completeTasks(session: session, projectIdentifier: projectIdentifier, numbers: numbers))
         return try numbers.map { number in
@@ -190,8 +205,18 @@ struct StatusFailure: Sendable {
                 task.state = .done
                 task.completedAt = task.updatedAt
             }
-            return CompletedTask(task: task, alreadyDone: false)
+            return CompletedTask(task: task, alreadyDone: false, nextOccurrence: nextOccurrence(after: task, projectIdentifier: projectIdentifier))
         }
+    }
+
+    private func nextOccurrence(after completed: TaskRecord, projectIdentifier: String) -> TaskRecord? {
+        guard let recurrence = completed.recurrence else { return nil }
+        let held = tasksOfProject[projectIdentifier, default: []]
+        var next = MutableTask(number: held.count + 1, title: completed.title, updatedAt: tick())
+        next.notes = completed.notes
+        next.recurrence = recurrence
+        tasksOfProject[projectIdentifier] = held + [next.record]
+        return next.record
     }
 
     func reopenTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [ReopenedTask] {

@@ -11,9 +11,11 @@ extension RuleIssue {
         case .dueDateInvalid: ErrorCopy.dueDateInvalid
         case .dueTimeInvalid: ErrorCopy.dueTimeInvalid
         case .remindersInvalid: ErrorCopy.remindersInvalid
-        case .completionNoteTooLong, .batchEmpty, .batchTooLarge, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
+        case .batchTooLarge: ErrorCopy.batchTooLarge
+        case .completionNoteTooLong, .batchEmpty, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
             .nothingToUpdate, .placementAnchorInvalid, .searchTextTooLong, .limitInvalid, .titleInvalid, .notesInvalid,
-            .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch:
+            .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch, .moveConflict, .taskChanged, .destinationGone,
+            .recurrenceInvalid:
             ErrorCopy.ruleUnexpected
         }
     }

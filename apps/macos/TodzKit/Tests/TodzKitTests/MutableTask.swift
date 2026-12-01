@@ -17,6 +17,7 @@ struct MutableTask {
     var createdAt: Date
     var updatedAt: Date
     var completedAt: Date?
+    var recurrence: TaskRecurrence?
 
     init(
         number: Int,
@@ -40,6 +41,7 @@ struct MutableTask {
         self.createdAt = fixedInstant
         self.updatedAt = updatedAt
         self.completedAt = completedAt
+        self.recurrence = nil
     }
 
     init(_ task: TaskRecord) {
@@ -56,6 +58,7 @@ struct MutableTask {
         createdAt = task.createdAt
         updatedAt = task.updatedAt
         completedAt = task.completedAt
+        recurrence = task.recurrence
     }
 
     var record: TaskRecord {
@@ -72,7 +75,8 @@ struct MutableTask {
             createdBy: createdBy,
             createdAt: createdAt,
             updatedAt: updatedAt,
-            completedAt: completedAt
+            completedAt: completedAt,
+            recurrence: recurrence
         )
     }
 }

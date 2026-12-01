@@ -47,7 +47,7 @@ extension OwnerModelsTests {
         let idempotencyKey = UUID().uuidString.lowercased()
         let json = "{\"tasks\":[{\"task\":\(OwnerFixtures.doneTaskJSON(number: 2, idempotencyKey: idempotencyKey)),\"already_done\":false}]}"
         let completed = try OwnerFixtures.decoded(CompletedTasksAnswer.self, from: json).tasks
-        #expect(completed == [CompletedTask(task: OwnerFixtures.doneTask(number: 2, idempotencyKey: idempotencyKey), alreadyDone: false)])
+        #expect(completed == [CompletedTask(task: OwnerFixtures.doneTask(number: 2, idempotencyKey: idempotencyKey), alreadyDone: false, nextOccurrence: nil)])
     }
 
     @Test func unwrapsTheReopenedTasksAnswer() throws {

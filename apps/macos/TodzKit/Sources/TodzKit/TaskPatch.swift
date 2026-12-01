@@ -7,6 +7,7 @@ public enum TaskPatch: Codable, Sendable, Equatable {
     case dueTime(WallTime?)
     case reminders([ReminderPreset])
     case placement(TaskPlacement)
+    case recurrence(TaskRecurrence?)
 
     enum CodingKeys: String, CodingKey {
         case title
@@ -15,6 +16,7 @@ public enum TaskPatch: Codable, Sendable, Equatable {
         case dueTime
         case reminders
         case placement
+        case recurrence
     }
 
     public init(from decoder: any Decoder) throws {
@@ -35,6 +37,8 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             self = .reminders(try container.decode([ReminderPreset].self, forKey: .reminders))
         case .placement:
             self = .placement(try container.decode(TaskPlacement.self, forKey: .placement))
+        case .recurrence:
+            self = .recurrence(try container.decodeIfPresent(TaskRecurrence.self, forKey: .recurrence))
         }
     }
 
@@ -53,6 +57,8 @@ public enum TaskPatch: Codable, Sendable, Equatable {
             try container.encode(reminders, forKey: .reminders)
         case let .placement(placement):
             try container.encode(placement, forKey: .placement)
+        case let .recurrence(recurrence):
+            try container.encode(recurrence, forKey: .recurrence)
         }
     }
 
@@ -64,6 +70,7 @@ public enum TaskPatch: Codable, Sendable, Equatable {
         case .dueTime: .dueTime
         case .reminders: .reminders
         case .placement: .order
+        case .recurrence: .recurrence
         }
     }
 }

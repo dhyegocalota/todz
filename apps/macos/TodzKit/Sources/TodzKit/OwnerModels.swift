@@ -113,6 +113,7 @@ public struct TaskRecord: Codable, Sendable, Equatable {
     public let createdAt: Date
     public let updatedAt: Date
     public let completedAt: Date?
+    public let recurrence: TaskRecurrence?
 }
 
 extension TaskRecord {
@@ -130,6 +131,7 @@ extension TaskRecord {
         case createdAt
         case updatedAt
         case completedAt
+        case recurrence
     }
 
     // NB ADR 0143: a task without due_time and reminders comes from a server that has neither.
@@ -148,7 +150,8 @@ extension TaskRecord {
             createdBy: try container.decode(ChangeActor.self, forKey: .createdBy),
             createdAt: try container.decode(Date.self, forKey: .createdAt),
             updatedAt: try container.decode(Date.self, forKey: .updatedAt),
-            completedAt: try container.decodeIfPresent(Date.self, forKey: .completedAt)
+            completedAt: try container.decodeIfPresent(Date.self, forKey: .completedAt),
+            recurrence: try container.decodeIfPresent(TaskRecurrence.self, forKey: .recurrence)
         )
     }
 }

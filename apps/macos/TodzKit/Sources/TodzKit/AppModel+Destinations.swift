@@ -9,8 +9,8 @@ extension AppModel {
         }
     }
 
-    public func reveal(task key: TaskKey) {
-        selectedItem = .today
+    public func reveal(task key: TaskKey, in item: SidebarItem = .today) {
+        selectedItem = item
         selectedTask = key
     }
 }
