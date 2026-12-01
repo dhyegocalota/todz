@@ -10,7 +10,7 @@ The surface is native macOS: no browser, so no Playwright. Visual proof comes fr
 - [ ] `WeekAheadTests` — input: weeks across the autumn and spring clock changes and a year end; expected: seven calendar days
 - [ ] `AppModelTests` — input: two workspaces, one hidden, then All, then lock on; expected: only shown workspaces' tasks
 - [ ] `WeekAheadPreferenceTests` — input: fresh defaults; expected: collapsed, an owner choice survives registering
-- [ ] `MenuBarDayTests` — input: each screen with and without upcoming tasks; expected: shown only on active and all done, hidden when empty
+- [ ] `MenuBarDayTests` — input: each screen with and without upcoming tasks; expected: shown on active, all done and empty, hidden when closing the day, loading, failed or nothing upcoming
 - [ ] `MenuBarNavigationTests` — input: strip collapsed and expanded; expected: strip and rows follow Done today
 - [ ] `AppModelTests` — input: reveal in Upcoming; expected: Upcoming selected with the task
 

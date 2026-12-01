@@ -21,7 +21,8 @@ The popover shows Today only. The owner wants a glance at the week ahead without
 ## Non-goals
 
 - Pending (not yet synced) adds are not counted or listed.
-- The strip does not appear on the empty, day closed, loading or failed screens, nor while closing the day.
+- The strip does not appear on the day closed, loading or failed screens, nor while closing the day. It does appear under the empty Today state.
+- Expanding scrolls the strip's header to the top (disclosure motion, instant under Reduce Motion); "Show all in todz" is a keyboard target.
 - A due time on the row waits for item 14: the row's meta line is shared, so the time lands there when the model has one.
 
 ## Design

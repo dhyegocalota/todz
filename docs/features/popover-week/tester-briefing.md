@@ -8,6 +8,7 @@ Hypotheses to check (never launch the app on screen; use the renderer and tests)
 - The strip count equals the tasks due in the window across shown workspaces only.
 - Collapsed by default on a fresh defaults store; an expanded choice is remembered.
 - Completing a week row (checkbox) removes it; clicking a row opens the window on Upcoming with the task selected.
-- With nothing upcoming, while closing the day, and on the empty screen the strip is absent.
+- With nothing upcoming, or while closing the day, the strip is absent; under the empty Today state it shows.
+- Expanding scrolls the strip header to the top; "Show all in todz" takes focus with the arrows and Return opens Upcoming.
 
-Known limits: no due time shown (the model has none until item 14); "Show all in todz" is not a keyboard target; expanding does not auto-scroll the popover to the strip; pending adds are not listed. `pnpm verify` stops at its doctor (chromium missing); the Swift tests and `pnpm --filter @todz/repository-shape test` were run directly.
+Known limits: no due time shown (the model has none until item 14); pending adds are not listed. `pnpm verify` stops at its doctor (chromium missing); the Swift tests and `pnpm --filter @todz/repository-shape test` were run directly.
