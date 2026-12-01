@@ -54,6 +54,10 @@ extension AppModel {
         enqueue(.field(key, .dueDate(dueDate)))
     }
 
+    public func updateDueTime(task key: TaskKey, dueTime: WallTime?) async {}
+
+    public func updateReminders(task key: TaskKey, reminders: [ReminderPreset]) async {}
+
     public func move(task key: TaskKey, placement: TaskPlacement) async {
         enqueue(.field(key, .placement(placement)))
     }
