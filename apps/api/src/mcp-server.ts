@@ -40,8 +40,9 @@ import {
   taskNumbers,
 } from './mcp-tool-arguments';
 import { calendarDateInTimeZone } from './owner-today';
-import { moveTask } from './move-task';
+import { arrivalNoteOf, moveTask } from './move-task';
 import type { ProjectResult } from './project-result';
+import type { ProjectRecord } from './owner-records';
 import type { GrantProject, GrantWorkspace } from './project-routing';
 import type { ProjectStore } from './project-store';
 import { batchFailureOf, completionFailureOf, draftsFailureOf, fieldsFailureOf } from './write-rules';
@@ -258,28 +259,33 @@ async function refusedAnswer({
   return errorAnswer(refusal);
 }
 
+type MoveDestination = { record: ProjectRecord; project: DurableObjectStub<ProjectStore>; workspaceId: string };
+
+type OpenDestination = () => Promise<MoveDestination | null>;
+
 async function moveRun({
   scope,
   id,
-  destinationId,
+  openDestination,
+  unreachableText,
   ctx,
 }: {
   scope: McpServerScope;
   id: string;
-  destinationId: string;
+  openDestination: OpenDestination;
+  unreachableText: string;
   ctx: ServerContext;
 }): Promise<CallToolResult> {
   const { project, clientNameOf, limits, refusalTextOf } = scope;
   const number = parseShortId(id);
   if (number === null) return errorAnswer(MCP_COPY.taskIdInvalid);
-  const sibling = await scope.workspace.openSibling(destinationId);
-  if (sibling === null) return errorAnswer(MCP_COPY.projectNotInWorkspace);
+  const destination = await openDestination();
+  if (destination === null) return errorAnswer(unreachableText);
   return asAgent({
     clientNameOf,
     ctx,
     write: async (actor) => {
-      const sourceProject = (await scope.workspace.listProjects()).find((record) => record.id === scope.workspace.projectId);
-      if (sourceProject === undefined) throw new Error('a project grant is in its own workspace');
+      const arrivalNote = await arrivalNoteOf({ source: scope.workspace, destinationWorkspaceId: destination.workspaceId });
       const read = await project.readTask({ number });
       if (!read.ok) return errorAnswer(failureText(read.failure));
       const bytes = textBytesOf([read.value.title, read.value.notes]);
@@ -289,28 +295,64 @@ async function moveRun({
         openTasksMax: limits[FairUseLimit.OpenTasks],
         source: project,
         sourceProjectId: scope.workspace.projectId,
-        sourceProjectName: sourceProject.name,
-        destination: sibling.project,
-        isDestinationListed: async () => (await scope.workspace.openSibling(destinationId)) !== null,
+        arrivalNote,
+        destination: destination.project,
+        isDestinationListed: async () => (await openDestination()) !== null,
         actor,
         number,
         today: scope.today,
       });
-      return resultAnswer({ result, answer: (moved) => movedAnswer({ moved, projectName: sibling.record.name }) });
+      return resultAnswer({ result, answer: (moved) => movedAnswer({ moved, projectName: destination.record.name }) });
     },
   });
+}
+
+function siblingDestination({ scope, destinationId }: { scope: McpServerScope; destinationId: string }): OpenDestination {
+  return async () => {
+    const sibling = await scope.workspace.openSibling(destinationId);
+    if (sibling === null) return null;
+    return { ...sibling, workspaceId: scope.workspace.workspaceId };
+  };
+}
+
+// NB ADR 0133: an owner grant or a selection moves to any project it reaches, across workspaces.
+function reachedDestination({
+  access,
+  sourceId,
+  destinationId,
+}: {
+  access: OwnerTaskAccess;
+  sourceId: string;
+  destinationId: string;
+}): OpenDestination {
+  return async () => {
+    if (destinationId === sourceId) return null;
+    const destinationScope = await access.scopeOf(destinationId);
+    if (destinationScope === null) return null;
+    const record = (await destinationScope.workspace.listProjects()).find(({ id }) => id === destinationId);
+    if (record === undefined) return null;
+    return { record, project: destinationScope.project, workspaceId: destinationScope.workspace.workspaceId };
+  };
 }
 
 function registerMoveTool({ server, access }: { server: McpServer; access: TaskAccess }): void {
   const definition = { description: MCP_COPY.tools[McpToolName.Move], annotations: annotationsOf(McpToolName.Move) };
   if (access.kind === TaskAccessKind.Project) {
-    server.registerTool(McpToolName.Move, { ...definition, inputSchema: MoveArgumentsSchema }, ({ id, project }, ctx) =>
-      moveRun({ scope: access.scope, id, destinationId: project, ctx }),
-    );
+    server.registerTool(McpToolName.Move, { ...definition, inputSchema: MoveArgumentsSchema }, ({ id, project }, ctx) => {
+      const openDestination = siblingDestination({ scope: access.scope, destinationId: project });
+      return moveRun({ scope: access.scope, id, openDestination, unreachableText: MCP_COPY.projectNotInWorkspace, ctx });
+    });
     return;
   }
   server.registerTool(McpToolName.Move, { ...definition, inputSchema: OwnerMoveArgumentsSchema }, ({ id, project, destination }, ctx) =>
-    inOwnedProject({ access, projectId: project, run: (scope) => moveRun({ scope, id, destinationId: destination, ctx }) }),
+    inOwnedProject({
+      access,
+      projectId: project,
+      run: (scope) => {
+        const openDestination = reachedDestination({ access, sourceId: project, destinationId: destination });
+        return moveRun({ scope, id, openDestination, unreachableText: MCP_COPY.accountNotFound, ctx });
+      },
+    }),
   );
 }
 

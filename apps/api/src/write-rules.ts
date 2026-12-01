@@ -1,9 +1,11 @@
 import {
+  type Recurrence,
   type TaskDraft,
   assertBatchSize,
   normalizeCompletionNote,
   normalizeName,
   normalizeNotes,
+  normalizeRecurrence,
   normalizeTitle,
   validateDrafts,
 } from '@todz/core';
@@ -19,10 +21,19 @@ export function draftsFailureOf(drafts: TaskDraft[]): ProjectFailure | null {
   return failureOf(() => validateDrafts(drafts));
 }
 
-export function fieldsFailureOf({ title, notes }: { title?: string; notes?: string | null }): ProjectFailure | null {
+export function fieldsFailureOf({
+  title,
+  notes,
+  recurrence,
+}: {
+  title?: string;
+  notes?: string | null;
+  recurrence?: Recurrence | null;
+}): ProjectFailure | null {
   return failureOf(() => {
     if (title !== undefined) normalizeTitle(title);
     if (notes !== undefined) normalizeNotes(notes);
+    if (recurrence !== undefined) normalizeRecurrence(recurrence);
   });
 }
 

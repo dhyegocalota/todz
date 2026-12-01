@@ -1,5 +1,5 @@
-import { type Actor, OWNER_ACTOR, type Task, agentActor, parseCalendarDate } from '@todz/core';
-import { ActorKind, HistoryAction, Language, TaskField, TaskState } from '@todz/types';
+import { type Actor, OWNER_ACTOR, type Recurrence, type Task, agentActor, parseCalendarDate } from '@todz/core';
+import { ActorKind, HistoryAction, Language, RecurrenceKind, TaskField, TaskState, Weekday } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { actorJson, historyEntryJson, ownerJson, projectJson, taskJson, workspaceJson } from '../src/owner-json';
 import { CLOCK_NOW } from './task-fixtures';
@@ -107,11 +107,19 @@ describe('taskJson', () => {
       created_at: CLOCK_NOW,
       updated_at: CLOCK_NOW + 1,
       completed_at: null,
+      recurrence: null,
     });
   });
 
+  test('carries the recurrence in its wire shape and never the next occurrence number', () => {
+    const recurrence: Recurrence = { kind: RecurrenceKind.Weekly, days: [Weekday.Monday, Weekday.Thursday] };
+    const json = taskJson(openTask({ recurrence, nextOccurrenceNumber: 8 }));
+    expect(json.recurrence).toEqual({ kind: 'weekly', days: ['monday', 'thursday'] });
+    expect(Object.keys(json)).not.toContain('next_occurrence_number');
+  });
+
   test('keeps absent notes, due date and idempotency key as null', () => {
-    expect(taskJson(openTask({ notes: null, dueDate: null, idempotencyKey: null, recurrence: null }))).toMatchObject({
+    expect(taskJson(openTask({ notes: null, dueDate: null, idempotencyKey: null }))).toMatchObject({
       notes: null,
       due_date: null,
       idempotency_key: null,

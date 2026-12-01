@@ -1,18 +1,38 @@
-import type { Actor, Task } from '@todz/core';
+import type { Actor, Recurrence, Task } from '@todz/core';
 import { RuleIssue, TaskState } from '@todz/types';
 import { MCP_COPY } from './mcp-copy';
 import { type ProjectFailure, type ProjectResult, ProjectFailureKind } from './project-result';
+import type { GrantWorkspace } from './project-routing';
 import type { ProjectStore } from './project-store';
 
 export const MOVE_KEY_PREFIX = 'move:';
 
 export type MovedTask = { task: Task; arrived: Task };
 
+// NB ADR 0133: an arrival names its source project only inside one workspace, so a workspace the lock hides is never named.
+export async function arrivalNoteOf({
+  source,
+  destinationWorkspaceId,
+}: {
+  source: GrantWorkspace;
+  destinationWorkspaceId: string;
+}): Promise<string> {
+  if (source.workspaceId !== destinationWorkspaceId) return MCP_COPY.movedFromAnotherWorkspace;
+  const sourceProject = (await source.listProjects()).find(({ id }) => id === source.projectId);
+  if (sourceProject === undefined) throw new Error('a project is listed in its own workspace');
+  return MCP_COPY.movedFrom(sourceProject.name);
+}
+
+function carriedRecurrence(task: Task): Recurrence | null {
+  if (task.state === TaskState.Open) return task.recurrence;
+  return null;
+}
+
 // NB ADR 0102: a move adds to the destination first under a key naming the source task, then deletes the source, so a failure leaves a copy and a retry finishes the move.
 export async function moveTask({
   source,
   sourceProjectId,
-  sourceProjectName,
+  arrivalNote,
   destination,
   isDestinationListed,
   openTasksMax,
@@ -23,7 +43,7 @@ export async function moveTask({
   openTasksMax: number;
   source: DurableObjectStub<ProjectStore>;
   sourceProjectId: string;
-  sourceProjectName: string;
+  arrivalNote: string;
   destination: DurableObjectStub<ProjectStore>;
   isDestinationListed: () => Promise<boolean>;
   actor: Actor;
@@ -39,10 +59,10 @@ export async function moveTask({
       notes: task.notes,
       dueDate: task.dueDate,
       idempotencyKey: `${MOVE_KEY_PREFIX}${sourceProjectId}:${number}`,
-      recurrence: null,
+      recurrence: carriedRecurrence(task),
     },
   ];
-  const added = await destination.addTasks({ actor, drafts, openTasksMax, arrivalNote: MCP_COPY.movedFrom(sourceProjectName) });
+  const added = await destination.addTasks({ actor, drafts, openTasksMax, arrivalNote });
   if (!added.ok) return added;
   const [addition] = added.value;
   if (addition === undefined) throw new Error('adding one task answers one task');

@@ -9,7 +9,7 @@ import { AGENT_ACTOR, TODAY, newProjectStub, openTasksFilter, unwrap } from './t
 type ProjectStub = DurableObjectStub<ProjectStore>;
 
 const SOURCE_PROJECT_ID = 'source-project';
-const SOURCE_PROJECT_NAME = 'Source';
+const ARRIVAL_NOTE = 'Moved from Source';
 const EDITED_NOTES = 'edited while moving';
 const TABLE_COUNT_QUERY = "SELECT count(*) AS total FROM sqlite_master WHERE type = 'table' AND name = 'tasks'";
 
@@ -64,7 +64,7 @@ function move({
   return moveTask({
     source,
     sourceProjectId: SOURCE_PROJECT_ID,
-    sourceProjectName: SOURCE_PROJECT_NAME,
+    arrivalNote: ARRIVAL_NOTE,
     destination,
     openTasksMax: PROJECT_OPEN_TASKS_MAX,
     isDestinationListed,

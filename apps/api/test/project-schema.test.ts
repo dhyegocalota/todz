@@ -274,7 +274,9 @@ describe('applyProjectSchema', () => {
     expect(observed.before.indexes).not.toEqual(expect.arrayContaining(VERSION_THREE_INDEXES));
     expect(observed.versions).toEqual([LATEST_VERSION]);
     expect(observed.indexes).toEqual(expect.arrayContaining(VERSION_THREE_INDEXES));
-    expect(observed.tasks).toEqual(observed.before.tasks.map((task) => ({ ...(task as object), deleted_at: null })));
+    expect(observed.tasks).toEqual(
+      observed.before.tasks.map((task) => ({ ...(task as object), deleted_at: null, recurrence: null, next_occurrence_number: null })),
+    );
     expect(observed.history).toEqual(observed.before.history);
   });
 

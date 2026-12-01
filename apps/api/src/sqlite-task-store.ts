@@ -1,7 +1,8 @@
-import { type Actor, type HistoryEntry, OWNER_ACTOR, type Task, type TaskStore, parseCalendarDate } from '@todz/core';
+import { type Actor, type HistoryEntry, OWNER_ACTOR, type Recurrence, type Task, type TaskStore, parseCalendarDate } from '@todz/core';
 import { ActorKind, HistoryAction, TaskField, TaskState } from '@todz/types';
 import { enumValueOf } from './enum-value';
 import { parsedJson } from './parsed-json';
+import { RecurrenceSchema } from './recurrence-schema';
 
 type TaskRow = {
   number: number;
@@ -16,6 +17,8 @@ type TaskRow = {
   created_at: number;
   updated_at: number;
   completed_at: number | null;
+  recurrence: string | null;
+  next_occurrence_number: number | null;
 };
 
 type ChangedTaskRow = TaskRow & { change_number: number; deleted_at: number | null };
@@ -34,7 +37,7 @@ type HistoryRow = {
 };
 
 const TASK_COLUMNS =
-  'number, title, notes, due_date, state, order_key, idempotency_key, created_by_kind, created_by_client, created_at, updated_at, completed_at';
+  'number, title, notes, due_date, state, order_key, idempotency_key, created_by_kind, created_by_client, created_at, updated_at, completed_at, recurrence, next_occurrence_number';
 const FIRST_CHANGE_NUMBER = 1;
 const HISTORY_COLUMNS = 'at, actor_kind, actor_client, action, fields, note';
 const ADDED_COUNT_QUERY = 'SELECT count(*) AS total FROM tasks WHERE created_at >= ? AND created_at < ? AND deleted_at IS NULL';
@@ -112,6 +115,18 @@ function dueDateOf({ raw, taskNumber }: { raw: string | null; taskNumber: number
   return dueDate;
 }
 
+function recurrenceOf({ raw, taskNumber }: { raw: string | null; taskNumber: number }): Recurrence | null {
+  if (raw === null) return null;
+  const parsed = RecurrenceSchema.safeParse(parsedJson(raw));
+  if (!parsed.success) throw invalidColumn({ column: 'tasks.recurrence', taskNumber });
+  return parsed.data;
+}
+
+function recurrenceText(recurrence: Recurrence | null): string | null {
+  if (recurrence === null) return null;
+  return JSON.stringify(recurrence);
+}
+
 function fieldsOf({ raw, taskNumber }: { raw: string; taskNumber: number }): TaskField[] {
   const column = 'task_history.fields';
   const parsed = parsedJson(raw);
@@ -139,8 +154,8 @@ function taskOf(row: TaskRow): Task {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     completedAt: row.completed_at,
-    recurrence: null,
-    nextOccurrenceNumber: null,
+    recurrence: recurrenceOf({ raw: row.recurrence, taskNumber }),
+    nextOccurrenceNumber: row.next_occurrence_number,
   };
 }
 
@@ -248,7 +263,7 @@ export class SqliteTaskStore implements TaskStore {
 
   insertTask(task: Task): void {
     this.sql.exec(
-      `INSERT INTO tasks (${TASK_COLUMNS}, change_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO tasks (${TASK_COLUMNS}, change_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       task.number,
       task.title,
       task.notes,
@@ -261,6 +276,8 @@ export class SqliteTaskStore implements TaskStore {
       task.createdAt,
       task.updatedAt,
       task.completedAt,
+      recurrenceText(task.recurrence),
+      task.nextOccurrenceNumber,
       this.takeChangeNumber(),
     );
     this.raiseCounterTo(task.number);
@@ -270,7 +287,7 @@ export class SqliteTaskStore implements TaskStore {
   replaceTask(task: Task): void {
     const previous = this.findTask(task.number);
     this.sql.exec(
-      'UPDATE tasks SET title = ?, notes = ?, due_date = ?, state = ?, order_key = ?, updated_at = ?, completed_at = ?, change_number = ? WHERE number = ?',
+      'UPDATE tasks SET title = ?, notes = ?, due_date = ?, state = ?, order_key = ?, updated_at = ?, completed_at = ?, recurrence = ?, next_occurrence_number = ?, change_number = ? WHERE number = ?',
       task.title,
       task.notes,
       task.dueDate,
@@ -278,6 +295,8 @@ export class SqliteTaskStore implements TaskStore {
       task.orderKey,
       task.updatedAt,
       task.completedAt,
+      recurrenceText(task.recurrence),
+      task.nextOccurrenceNumber,
       this.takeChangeNumber(),
       task.number,
     );

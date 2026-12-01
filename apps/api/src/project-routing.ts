@@ -30,6 +30,7 @@ export type SiblingProject = { record: ProjectRecord; project: DurableObjectStub
 
 export type GrantWorkspace = {
   projectId: string;
+  workspaceId: string;
   listProjects: () => Promise<ProjectRecord[]>;
   openSibling: (projectId: string) => Promise<SiblingProject | null>;
 };
@@ -93,6 +94,7 @@ function grantWorkspaceOf({ env, record, isCovered }: { env: Env; record: GrantP
   const { projectId, workspaceId } = record;
   return {
     projectId,
+    workspaceId,
     listProjects: async () => (await listWorkspaceProjects({ directory: env.DIRECTORY, workspaceId })).filter(({ id }) => isCovered(id)),
     openSibling: async (siblingId) => {
       if (siblingId === projectId) return null;
@@ -215,7 +217,7 @@ export async function openOwnedGrantProject({
   return grantProjectOf({ env, record, isCovered: EVERY_PROJECT });
 }
 
-// NB ADR 0126: a selection reaches a project only when the project is listed or its workspace is, and it belongs to the grant's owner; moves stay inside one workspace and inside the selection.
+// NB ADR 0126: a selection reaches a project only when the project is listed or its workspace is, and it belongs to the grant's owner; a move needs both ends inside the selection (ADR 0133).
 export async function openCoveredGrantProject({
   env,
   owner,
