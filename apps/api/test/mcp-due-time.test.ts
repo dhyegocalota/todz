@@ -1,5 +1,5 @@
 import type { Client } from '@modelcontextprotocol/client';
-import { DueWindow, ReminderPreset, RuleIssue, TaskState } from '@todz/types';
+import { DueWindow, ReminderPreset, RuleIssue, TASK_REMINDERS_MAX, TaskState } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { MCP_COPY, McpToolName } from '../src/mcp-copy';
 import { calendarDateInTimeZone, wallTimeInTimeZone } from '../src/owner-today';
@@ -85,6 +85,20 @@ describe('due time and reminders through MCP', () => {
       args: { tasks: [{ title: 'Call the bank', due_date: DUE_DAY, reminders: ['3_minutes_before'] }] },
     });
     expect(answer.isError).toBe(true);
+    expect((await callTool({ client, name: McpToolName.List, args: {} })).text).not.toContain('Call the bank');
+  });
+
+  test('more reminders than a task holds is an argument error on add and update, before any dedupe', async () => {
+    const client = await connectedClient();
+    const reminders = Array.from({ length: TASK_REMINDERS_MAX + 1 }, () => ReminderPreset.AtTime);
+    const added = await callTool({
+      client,
+      name: McpToolName.Add,
+      args: { tasks: [{ title: 'Call the bank', due_date: DUE_DAY, due_time: '14:30', reminders }] },
+    });
+    expect(added.isError).toBe(true);
+    await callTool({ client, name: McpToolName.Add, args: { tasks: [{ title: 'Pay the rent', due_date: DUE_DAY, due_time: '14:30' }] } });
+    expect((await callTool({ client, name: McpToolName.Update, args: { id: 'T-1', reminders } })).isError).toBe(true);
     expect((await callTool({ client, name: McpToolName.List, args: {} })).text).not.toContain('Call the bank');
   });
 

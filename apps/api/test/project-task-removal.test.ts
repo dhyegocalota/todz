@@ -1,4 +1,12 @@
-import { MILLISECONDS_PER_DAY, PROJECT_OPEN_TASKS_MAX, RecurrenceKind, RuleIssue, TaskPlacement, TaskState } from '@todz/types';
+import {
+  MILLISECONDS_PER_DAY,
+  PROJECT_OPEN_TASKS_MAX,
+  RecurrenceKind,
+  ReminderPreset,
+  RuleIssue,
+  TaskPlacement,
+  TaskState,
+} from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { ProjectFailureKind } from '../src/project-result';
@@ -71,9 +79,9 @@ describe('ProjectStore deleteTask', () => {
           {
             title: 'Remove me',
             notes: SECRET_NOTES,
-            dueDate: null,
-            dueTime: null,
-            reminders: [],
+            dueDate: TODAY,
+            dueTime: '14:30',
+            reminders: [ReminderPreset.AtTime],
             idempotencyKey: IDEMPOTENCY_KEY,
             recurrence: { kind: RecurrenceKind.Daily },
           },
@@ -92,15 +100,23 @@ describe('ProjectStore deleteTask', () => {
     expect(JSON.stringify(stored)).not.toContain(COMPLETION_NOTE);
     expect(JSON.stringify(stored)).not.toContain(IDEMPOTENCY_KEY);
     expect(stored.task).toHaveLength(2);
-    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number])).toEqual([
-      [null, null],
-      [null, null],
+    expect(stored.task.map((row) => [row.recurrence, row.next_occurrence_number, row.due_date, row.due_time, row.reminders])).toEqual([
+      [null, null, null, null, '[]'],
+      [null, null, null, null, '[]'],
     ]);
   });
 
   test('the idempotency key of a removed task adds a new task instead of replaying it', async () => {
     const stub = newProjectStub();
-    const draft = { title: 'Import', notes: null, dueDate: null, dueTime: null, reminders: [], idempotencyKey: IDEMPOTENCY_KEY, recurrence: null };
+    const draft = {
+      title: 'Import',
+      notes: null,
+      dueDate: null,
+      dueTime: null,
+      reminders: [],
+      idempotencyKey: IDEMPOTENCY_KEY,
+      recurrence: null,
+    };
     unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
     unwrap(await stub.deleteTask({ number: 1, confirmation: 'Import' }));
     const [added] = unwrap(await stub.addTasks({ openTasksMax: PROJECT_OPEN_TASKS_MAX, actor: AGENT_ACTOR, drafts: [draft] }));
@@ -155,7 +171,9 @@ describe('ProjectStore readTask', () => {
       await stub.addTasks({
         openTasksMax: PROJECT_OPEN_TASKS_MAX,
         actor: AGENT_ACTOR,
-        drafts: [{ title: 'Read me', notes: SECRET_NOTES, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null }],
+        drafts: [
+          { title: 'Read me', notes: SECRET_NOTES, dueDate: null, dueTime: null, reminders: [], idempotencyKey: null, recurrence: null },
+        ],
       }),
     );
     expect(unwrap(await stub.readTask({ number: 1 }))).toMatchObject({ title: 'Read me', notes: SECRET_NOTES });

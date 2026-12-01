@@ -1,4 +1,4 @@
-import { ReminderPreset, RuleIssue, TaskField } from '@todz/types';
+import { ReminderPreset, RuleIssue, TASK_REMINDERS_MAX, TaskField } from '@todz/types';
 import { describe, expect, test } from 'vitest';
 import { HttpStatus } from '../src/http-status';
 import { type OwnedProject, createOwnedProject, projectCall } from './owner-client';
@@ -107,5 +107,22 @@ describe('due time and reminders on the owner API', () => {
     const response = await updateTask({ project, number, body: { reminders: [ReminderPreset.OnTheDayAtNine] } });
     expect(response.status).toBe(HttpStatus.Unprocessable);
     expect(await response.json()).toEqual({ error: 'rule_violated', issue: RuleIssue.RemindersInvalid, index: null });
+  });
+
+  test('an add with more reminders than a task holds answers 400 before any dedupe', async () => {
+    const project = await createOwnedProject();
+    const reminders = Array.from({ length: TASK_REMINDERS_MAX + 1 }, () => ReminderPreset.AtTime);
+    const response = await addTasks({ project, tasks: [{ title: 'Call', due_date: DUE_DAY, due_time: '14:30', reminders }] });
+    expect(response.status).toBe(HttpStatus.BadRequest);
+    expect(await response.json()).toEqual(INVALID_REQUEST);
+  });
+
+  test('a patch with more reminders than a task holds answers 400 before any dedupe', async () => {
+    const project = await createOwnedProject();
+    const { number } = await timedTask(project);
+    const reminders = Array.from({ length: TASK_REMINDERS_MAX + 1 }, () => ReminderPreset.AtTime);
+    const response = await updateTask({ project, number, body: { reminders } });
+    expect(response.status).toBe(HttpStatus.BadRequest);
+    expect(await response.json()).toEqual(INVALID_REQUEST);
   });
 });

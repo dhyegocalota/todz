@@ -122,6 +122,13 @@ describe('completing a recurring task', () => {
     expect(taskOf(2)).toMatchObject({ dueDate: '2026-12-02', dueTime: '14:30', reminders });
   });
 
+  test('an untimed occurrence keeps its all-day reminders and no time, so the kinds never mix', () => {
+    const reminders = [ReminderPreset.OnTheDayAtNine];
+    const { complete, taskOf } = setup([draftOf({ dueDate: TODAY, reminders, recurrence: DAILY })]);
+    complete({ numbers: [1] });
+    expect(taskOf(2)).toMatchObject({ dueTime: null, reminders });
+  });
+
   test('completing the occurrence creates the one after it', () => {
     const { complete, taskOf } = setup([draftOf({ dueDate: TODAY, recurrence: DAILY })]);
     complete({ numbers: [1] });

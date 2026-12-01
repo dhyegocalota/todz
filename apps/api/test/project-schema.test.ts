@@ -1,5 +1,5 @@
 import { OWNER_ACTOR, addTasks, completeTasks, listTasks, parseWallTime, updateTask } from '@todz/core';
-import { ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
+import { RecurrenceKind, ReminderPreset, TaskPlacement, TaskState } from '@todz/types';
 import { runInDurableObject } from 'cloudflare:test';
 import { describe, expect, test } from 'vitest';
 import { MIGRATIONS, PROJECT_SCHEMA_VERSION, VERSION_ONE_STATEMENTS, applyMigrations, applyProjectSchema } from '../src/project-schema';
@@ -219,6 +219,54 @@ describe('applyProjectSchema', () => {
       return store.findTask(1);
     });
     expect(task).toMatchObject({ dueTime: '14:30', reminders: [ReminderPreset.AtTime] });
+  });
+
+  test('version 6 is the recurrence migration and version 7 appends the due time and reminders', () => {
+    const statementsOf = (version: number) =>
+      MIGRATIONS.filter((migration) => migration.version === version)
+        .flatMap((migration) => migration.statements)
+        .join('\n');
+    expect(statementsOf(VERSION_SIX)).toContain('recurrence');
+    expect(statementsOf(VERSION_SIX)).not.toContain('due_time');
+    expect(statementsOf(VERSION_SIX)).not.toContain('reminders');
+    expect(statementsOf(LATEST_VERSION)).toContain('ADD COLUMN due_time');
+    expect(statementsOf(LATEST_VERSION)).toContain('ADD COLUMN reminders');
+    expect(statementsOf(LATEST_VERSION)).not.toContain('recurrence');
+  });
+
+  test('an insert and a replace carry the due time, reminders, recurrence and next occurrence together', async () => {
+    const recurrence = { kind: RecurrenceKind.Daily };
+    const stored = await runInDurableObject(newProjectStub(), (_instance, state) => {
+      const store = new SqliteTaskStore(state.storage.sql);
+      const inserted = buildTask({
+        dueDate: calendarDate('2026-12-04'),
+        dueTime: wallTime('14:30'),
+        reminders: [ReminderPreset.AtTime],
+        recurrence,
+      });
+      store.insertTask(inserted);
+      const afterInsert = store.findTask(1);
+      store.replaceTask({
+        ...inserted,
+        dueTime: wallTime('16:00'),
+        reminders: [ReminderPreset.OneHourBefore, ReminderPreset.OneDayBefore],
+        recurrence: null,
+        nextOccurrenceNumber: 2,
+      });
+      return { afterInsert, afterReplace: store.findTask(1) };
+    });
+    expect(stored.afterInsert).toMatchObject({
+      dueTime: '14:30',
+      reminders: [ReminderPreset.AtTime],
+      recurrence,
+      nextOccurrenceNumber: null,
+    });
+    expect(stored.afterReplace).toMatchObject({
+      dueTime: '16:00',
+      reminders: [ReminderPreset.OneHourBefore, ReminderPreset.OneDayBefore],
+      recurrence: null,
+      nextOccurrenceNumber: 2,
+    });
   });
 
   test('a stored reminder list that does not parse throws like any corrupt column', async () => {
