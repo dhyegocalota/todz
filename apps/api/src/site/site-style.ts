@@ -102,7 +102,7 @@ const ADMIN_STYLE = `.admin-card{display:flex;flex-direction:column;align-items:
 .empty-title{font-size:var(--text-title);line-height:1.3;font-weight:650}
 .empty-body{margin-top:var(--space-2);color:var(--color-text-muted)}
 .admin-card:has(.consent-form){width:min(100% - 2 * var(--space-side), ${CONSENT_MEASURE})}
-.admin-card:has(.consent-form) .final-icon{width:${CONSENT_ICON_SIZE};height:${CONSENT_ICON_SIZE}}
+.admin-card:has(.consent-form) > svg{width:${CONSENT_ICON_SIZE};height:${CONSENT_ICON_SIZE}}
 .consent-form{width:100%;max-width:none;margin-block-start:var(--space-5);text-align:start}
 .consent-form input[type=checkbox]{flex:none;width:${CONSENT_BOX_SIZE};height:${CONSENT_BOX_SIZE};margin:0.15em 0 0;accent-color:var(--color-accent);cursor:pointer}
 .consent-form input,.consent-form button{scroll-margin-block-end:calc(var(--size-tap) * 3)}
