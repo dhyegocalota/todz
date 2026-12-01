@@ -45,8 +45,9 @@ Notes are written mostly by agents, in GitHub-flavoured Markdown, often with a c
 ### Interfaces
 
 - TodzKit: `NoteHTML`, `NotePage`, `NoteAsset`, `NoteExcerpt`, `NoteExcerptPart`, `TaskExpansion`, `TaskMarkdown`, `AppModel.duplicate(task:)`, `WidgetSnapshotTask.notesExcerpt`.
-- App: `NoteView`, `NoteSchemeHandler`, the `NoteAssets` folder (vendored `highlight.min.js` 11.12.0 and its GitHub themes, `mermaid.min.js` 12.3.0, `note.css`, `note.js`), `ExpandedTaskRow`, `MenuBarExpandedRow`, `TaskCopyButton`, `NotesExcerptLine`, Task menu and context menu items.
-- Copy: "Diagram", "Copy as Markdown", "Duplicate", "Edit Notes", "Done Editing", "Preview" in all ten languages.
+- TodzKit also: `MenuBarFocus.openTitle(_:)` and `focusedTask`.
+- App: `NoteView`, `NoteWebView`, `NotePageCoordinator`, `NoteSchemeHandler`, the `NoteAssets` folder (vendored `highlight.min.js` 11.12.0 and `mermaid.min.js` 12.3.0 with their licences, `note.css`, `note.js`), `OpenableTaskRow`, `ExpandedTaskRow`, `MenuBarExpandedRow`, `TaskActionButtons`, `FieldCaret`, a generic `TitleField`, `CopyButton` moved to Shared, Task menu and context menu items.
+- Copy: "Diagram", "Copy as Markdown", "Duplicate", "Edit Notes", "Preview" in all ten languages.
 
 ### Failure handling
 

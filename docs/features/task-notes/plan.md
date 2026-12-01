@@ -14,7 +14,8 @@
 |-------|-------------|---------------------|
 | G1 renderer | `apps/macos/TodzKit/Package.swift`, `TodzKit/Sources/TodzKit/Note*.swift`, their tests, `apps/macos/Todz/Notes/`, `Inspector/NotesEditor.swift`, `Inspector/NotesPreview.swift`, `tools/repository-shape/src/notes-assets.test.ts`, `.prettierignore`, `.gitleaks.toml` | lead |
 | G2 task logic | `TodzKit/Sources/TodzKit/TaskExpansion.swift`, `TaskMarkdown.swift`, `AppModel+Duplicate.swift`, their tests | `developer-1` |
-| G3 surfaces | `TaskList/ExpandedTaskRow.swift`, `TaskList/TaskRows.swift`, `MainWindowState.swift`, `MainWindowFocus.swift`, `TaskMenuItems.swift`, `Shared/TaskCopyButton.swift`, `Shared/NotesExcerptLine.swift`, `MenuBar/MenuBarRow.swift`, `MenuBar/MenuBarExpandedRow.swift`, `WidgetSnapshotTask.swift`, `TodzWidgets/Views/*`, `Copy/NotesCopy.swift`, `Copy/Localizable.xcstrings` | lead, strings by `developer-2` |
+| G3 surfaces | `TaskList/OpenableTaskRow.swift`, `TaskList/ExpandedTaskRow.swift`, `TaskList/TaskRows.swift`, `Inspector/TitleField.swift`, `MainWindowState.swift`, `MainWindowFocus.swift`, `TaskMenuItems.swift`, `Shared/TaskActionButtons.swift`, `Shared/CopyButton.swift`, `Shared/FieldCaret.swift`, `MenuBar/MenuBarRow.swift`, `MenuBar/MenuBarExpandedRow.swift`, `MenuBar/MenuBarPopover.swift`, `MenuBarNavigation.swift` | lead |
+| G4 widgets and copy | `WidgetSnapshotTask.swift`, `TodzWidgets/Views/WidgetTaskRow.swift`, `TodzWidgets/Views/NextUpTask.swift`, `Copy/Localizable.xcstrings` | `developer-2` |
 
 ## Sequencing
 
@@ -24,27 +25,27 @@ G1 and G2 run in parallel: they share no file. G3 waits for both, because it cal
 
 ### G1
 
-- [ ] **Step 1:** red: `NoteHTMLTests` (headings, task checkboxes, tables, fenced code with its language class, raw HTML dropped, `javascript:` emptied, `mermaid` kept as `language-mermaid`) and `NotePageTests` (CSP meta first, scripts only when needed, no remote URL); stubs throw `not implemented`.
-- [ ] **Step 2:** green: swift-cmark 0.8.0 in `Package.swift`; `NoteHTML`, `NotePage`, `NoteAsset`.
-- [ ] **Step 3:** red: `NoteExcerptTests` (syntax stripped, Mermaid as `.diagram`, raw HTML dropped, whitespace collapsed, 160-character bound, nil for blank notes).
-- [ ] **Step 4:** green: `NoteExcerpt` over the cmark tree.
-- [ ] **Step 5:** red: `notes-assets.test.ts` pins the SHA-256 of every vendored file and that the folder holds nothing else; then vendor the files, `.prettierignore` and the `.gitleaks.toml` path allowlist for the two minified files.
-- [ ] **Step 6:** `NoteView`, `NoteSchemeHandler`, `note.css`, `note.js`; `NotesEditor` renders through `NoteView` and shows a live preview while editing; `NotesPreview` deleted.
+- [x] **Step 1:** red: `NoteHTMLTests` (headings, task checkboxes, tables, fenced code with its language class, raw HTML dropped, `javascript:` emptied, `mermaid` kept as `language-mermaid`) and `NotePageTests` (CSP meta first, scripts only when needed, no remote URL); stubs throw `not implemented`.
+- [x] **Step 2:** green: swift-cmark 0.8.0 in `Package.swift`; `NoteHTML`, `NotePage`, `NoteAsset`.
+- [x] **Step 3:** red: `NoteExcerptTests` (syntax stripped, Mermaid as `.diagram`, raw HTML dropped, whitespace collapsed, 160-character bound, nil for blank notes).
+- [x] **Step 4:** green: `NoteExcerpt` over the cmark tree.
+- [x] **Step 5:** red: `notes-assets.test.ts` pins the SHA-256 of every vendored file and that the folder holds nothing else; then vendor the files, `.prettierignore` and the `.gitleaks.toml` path allowlist for the two minified files.
+- [x] **Step 6:** `NoteView`, `NoteSchemeHandler`, `note.css`, `note.js`; `NotesEditor` renders through `NoteView` and shows a live preview while editing; `NotesPreview` deleted.
 
 ### G2
 
-- [ ] **Step 7:** red: `TaskExpansionTests`; green: `TaskExpansion`.
-- [ ] **Step 8:** red: `TaskMarkdownTests`; green: `TaskMarkdown`.
-- [ ] **Step 9:** red: `AppModelTests+Duplicate`; green: `AppModel.duplicate(task:)`.
+- [x] **Step 7:** red: `TaskExpansionTests`; green: `TaskExpansion`.
+- [x] **Step 8:** red: `TaskMarkdownTests`; green: `TaskMarkdown`.
+- [x] **Step 9:** red: `AppModelTests+Duplicate`; green: `AppModel.duplicate(task:)`.
 
 ### G3
 
-- [ ] **Step 10:** red: `WidgetSnapshotTests` for `notesExcerpt`; green: the field, decoded as absent from older snapshots.
-- [ ] **Step 11:** the window: `ExpandedTaskRow`, primary action opens in place, Esc and selection collapse, ⌘C through `onCopyCommand`, ⌘D, context menu and Task menu items.
-- [ ] **Step 12:** the popover: excerpt line, double-click opens `MenuBarExpandedRow`, ⌘C and ⌘D on a focused row, context menu items.
-- [ ] **Step 13:** the widgets: excerpt after the title in Today rows and under the title in Next Up.
-- [ ] **Step 14:** the copy in all ten languages; `mac-catalog.test.ts` green.
-- [ ] **Step 15:** offscreen renders before and after; `tester-briefing.md`.
+- [x] **Step 10:** red: `WidgetSnapshotTests` for `notesExcerpt`; green: the field, decoded as absent from older snapshots.
+- [x] **Step 11:** the window: `ExpandedTaskRow`, primary action opens in place, Esc and selection collapse, ⌘C through `onCopyCommand`, ⌘D, context menu and Task menu items.
+- [x] **Step 12:** the popover: excerpt line, double-click opens `MenuBarExpandedRow`, ⌘C and ⌘D on a focused row, context menu items.
+- [x] **Step 13:** the widgets: excerpt after the title in Today rows and under the title in Next Up.
+- [x] **Step 14:** the copy in all ten languages; `mac-catalog.test.ts` green.
+- [x] **Step 15:** offscreen renders before and after; `tester-briefing.md`.
 
 ## Failure modes
 
@@ -61,7 +62,7 @@ G1 and G2 run in parallel: they share no file. G3 waits for both, because it cal
 
 ## Z. Prove and ship
 
-- [ ] **Tester briefing:** a developer wrote `tester-briefing.md`.
+- [x] **Tester briefing:** a developer wrote `tester-briefing.md`.
 - [ ] **Tester run:** a fresh `tester` sub-agent executed `test-plan.md` and ticked every box with evidence.
 - [ ] **Reviewer:** a fresh `reviewer` sub-agent returned a verdict; refutation of the three riskiest claims is recorded in `test-plan.md`.
 - [ ] **/check-ui:** offscreen renders attached (no Playwright surface: the change is the Mac app).
