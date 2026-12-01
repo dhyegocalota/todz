@@ -7,7 +7,7 @@ import type { GeneratedEmail } from '../../src/emails/generated-email';
 const COLOR_SCHEME_META = '<meta name="color-scheme" content="light dark"';
 const LOCKUP_URL = `${EmailSlot.Origin}/brand/todz-lockup.png`;
 const IMAGE_TAG_PATTERN = /<img[^>]*>/;
-const SUBJECT = 'Sign in to the todz admin';
+const SUBJECT = `${EmailSlot.Code} is your todz admin sign-in code`;
 const HEADING = 'Sign in to the admin';
 const INTRO = 'Use the button to sign in to the todz admin.';
 const ACTION = 'Sign in';
