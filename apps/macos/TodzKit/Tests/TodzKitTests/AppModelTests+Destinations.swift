@@ -51,6 +51,16 @@ extension AppModelTests {
         #expect(harness.model.selectedTask == key)
     }
 
+    @Test func revealingATaskFromTheWeekAheadSelectsItInUpcoming() async throws {
+        let harness = try AppModelHarness()
+        harness.seedWorkspace(name: "acme")
+        await harness.signedIn()
+        let key = TaskKey(projectIdentifier: "acme-inbox", number: 3)
+        harness.model.reveal(task: key, in: .upcoming)
+        #expect(harness.model.selectedItem == .upcoming)
+        #expect(harness.model.selectedTask == key)
+    }
+
     @Test func revealingTwoTasksKeepsTheLastOne() async throws {
         let harness = try AppModelHarness()
         harness.seedWorkspace(name: "acme")
