@@ -20,6 +20,7 @@ struct TodzApp: App {
         DayTemperaturePreference.registerDefaults(in: .standard)
         UsageSharingPreference.registerDefaults(in: .standard)
         RibbonPreference.registerDefaults(in: .standard)
+        NotchPreference.registerDefaults(in: .standard)
         MenuBarOnlyPreference.registerDefaults(in: .standard)
         RespectFocusPreference.registerDefaults(in: .standard)
         WorkspaceShortcutsPreference.registerDefaults(in: .standard)
