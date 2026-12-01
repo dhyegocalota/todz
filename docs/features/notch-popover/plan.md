@@ -23,18 +23,18 @@ G1 first, red then green. G2 after G1. G3 with G2.
 
 ### G1
 
-- [ ] **Step 1:** failing tests for `NotchPreference`, `NotchMetrics`, `NotchPresence`, `NotchVisibility` and the three motion moments, with stubs that throw.
-- [ ] **Step 2:** implement the pure types until the suites are green.
+- [x] **Step 1:** failing tests for `NotchPreference`, `NotchMetrics`, `NotchPresence`, `NotchVisibility` and the three motion moments, with stubs that return inert values.
+- [x] **Step 2:** implement the pure types until the suites are green.
 
 ### G2
 
-- [ ] **Step 3:** `NotchShape`, `NotchPanel`, `NotchController` and the hosting content in `apps/macos/Todz/Notch`.
-- [ ] **Step 4:** the Settings row, the app delegate wiring, the close handler on `MenuBarPanel` and the input-hold preference in `AddTaskField`.
+- [x] **Step 3:** `NotchShape`, `NotchPanel`, `NotchController` and the hosting content in `apps/macos/Todz/Notch`.
+- [x] **Step 4:** the Settings row, the app delegate wiring, the close handler on `MenuBarPanel` and the input-hold preference in `AddTaskField`.
 
 ### G3
 
-- [ ] **Step 5:** the copy keys and all ten locales.
-- [ ] **Step 6:** the offscreen renders, the tester briefing, `pnpm verify`.
+- [x] **Step 5:** the copy keys and all ten locales.
+- [x] **Step 6:** the offscreen renders, the tester briefing, `pnpm verify`.
 
 ## Failure modes
 
