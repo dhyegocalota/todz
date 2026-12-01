@@ -1,10 +1,15 @@
 import SwiftUI
 
-struct NotchShape: Shape {
-    var earRadius: CGFloat
-    var bottomRadius: CGFloat
+public struct NotchShape: Shape {
+    public var earRadius: CGFloat
+    public var bottomRadius: CGFloat
 
-    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+    public init(earRadius: CGFloat, bottomRadius: CGFloat) {
+        self.earRadius = earRadius
+        self.bottomRadius = bottomRadius
+    }
+
+    public var animatableData: AnimatablePair<CGFloat, CGFloat> {
         get { AnimatablePair(earRadius, bottomRadius) }
         set {
             earRadius = newValue.first
@@ -12,7 +17,7 @@ struct NotchShape: Shape {
         }
     }
 
-    func path(in rect: CGRect) -> Path {
+    public func path(in rect: CGRect) -> Path {
         var path = Path()
         path.move(to: CGPoint(x: rect.minX, y: rect.minY))
         path.addQuadCurve(to: CGPoint(x: rect.minX + earRadius, y: rect.minY + earRadius), control: CGPoint(x: rect.minX + earRadius, y: rect.minY))

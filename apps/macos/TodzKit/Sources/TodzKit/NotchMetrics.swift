@@ -32,6 +32,12 @@ public struct NotchRadii: Equatable, Sendable {
     public let bottom: CGFloat
 }
 
+extension NotchFrames {
+    public func hugging(contentHeight: CGFloat) -> NotchFrames {
+        self
+    }
+}
+
 public enum NotchMetrics {
     public static func notchScreen(among screens: [NotchScreen]) -> NotchScreen? {
         screens.first { frames(for: $0) != nil }

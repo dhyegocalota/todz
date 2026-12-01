@@ -84,7 +84,27 @@ private func frames(of screen: NotchScreen) throws -> NotchFrames {
 
     @Test func theRadiiGrowWithTheStage() {
         #expect(NotchMetrics.radii(of: .collapsed) == NotchRadii(ear: 6, bottom: 8))
-        #expect(NotchMetrics.radii(of: .peek) == NotchRadii(ear: 12, bottom: 16))
-        #expect(NotchMetrics.radii(of: .expanded) == NotchRadii(ear: 16, bottom: 28))
+        #expect(NotchMetrics.radii(of: .peek) == NotchRadii(ear: 16, bottom: 16))
+        #expect(NotchMetrics.radii(of: .expanded) == NotchRadii(ear: 20, bottom: 28))
+    }
+}
+
+@Suite struct NotchFramesHuggingTests {
+    @Test func theExpandedFrameHugsItsContentBelowTheNotchAndStaysFlushWithTheTop() throws {
+        let full = try frames(of: notchedScreen())
+        let hugged = full.hugging(contentHeight: 100)
+        #expect(hugged.expanded == CGRect(x: full.expanded.minX, y: screenHeight - notchHeight - 100, width: full.expanded.width, height: notchHeight + 100))
+        #expect(hugged.collapsed == full.collapsed)
+        #expect(hugged.peek == full.peek)
+    }
+
+    @Test func aTallContentIsCappedAtTheExpandedFrame() throws {
+        let full = try frames(of: notchedScreen())
+        #expect(full.hugging(contentHeight: 5000).expanded == full.expanded)
+    }
+
+    @Test func noContentLeavesJustTheNotchRow() throws {
+        let full = try frames(of: notchedScreen())
+        #expect(full.hugging(contentHeight: 0).expanded.height == notchHeight)
     }
 }
