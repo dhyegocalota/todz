@@ -10,9 +10,11 @@ public struct NotchPreference {
         domain = PersistentDomain(defaults: defaults, name: domainName)
     }
 
-    public static func registerDefaults(in defaults: UserDefaults) {}
+    public static func registerDefaults(in defaults: UserDefaults) {
+        defaults.register(defaults: [isOnStorageKey: isOnByDefault])
+    }
 
     public var isOn: Bool {
-        false
+        domain.value(forKey: Self.isOnStorageKey) as? Bool == true
     }
 }

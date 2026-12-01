@@ -1,5 +1,12 @@
 import CoreGraphics
 
+private let peekSideExtension: CGFloat = 80
+private let peekExtraHeight: CGFloat = 32
+private let expandedWidth: CGFloat = 440
+private let expandedContentMaximumHeight: CGFloat = 560
+private let expandedContentVisibleShare: CGFloat = 0.6
+private let halfDivisor: CGFloat = 2
+
 public enum NotchStage: CaseIterable, Sendable {
     case collapsed
     case peek
@@ -27,14 +34,30 @@ public struct NotchRadii: Equatable, Sendable {
 
 public enum NotchMetrics {
     public static func notchScreen(among screens: [NotchScreen]) -> NotchScreen? {
-        nil
+        screens.first { frames(for: $0) != nil }
     }
 
     public static func frames(for screen: NotchScreen) -> NotchFrames? {
-        nil
+        guard screen.safeAreaTop > 0, let leftWidth = screen.auxiliaryTopLeftWidth, let rightWidth = screen.auxiliaryTopRightWidth else { return nil }
+        let notchWidth = screen.frame.width - leftWidth - rightWidth
+        let centerX = screen.frame.minX + leftWidth + notchWidth / halfDivisor
+        let expandedHeight = screen.safeAreaTop + min(expandedContentMaximumHeight, expandedContentVisibleShare * screen.visibleFrame.height)
+        return NotchFrames(
+            collapsed: flushWithTop(of: screen, centerX: centerX, width: notchWidth, height: screen.safeAreaTop),
+            peek: flushWithTop(of: screen, centerX: centerX, width: notchWidth + 2 * peekSideExtension, height: screen.safeAreaTop + peekExtraHeight),
+            expanded: flushWithTop(of: screen, centerX: centerX, width: expandedWidth, height: expandedHeight)
+        )
     }
 
     public static func radii(of stage: NotchStage) -> NotchRadii {
-        NotchRadii(ear: 0, bottom: 0)
+        switch stage {
+        case .collapsed: NotchRadii(ear: 6, bottom: 8)
+        case .peek: NotchRadii(ear: 8, bottom: 16)
+        case .expanded: NotchRadii(ear: 12, bottom: 28)
+        }
+    }
+
+    private static func flushWithTop(of screen: NotchScreen, centerX: CGFloat, width: CGFloat, height: CGFloat) -> CGRect {
+        CGRect(x: centerX - width / halfDivisor, y: screen.frame.maxY - height, width: width, height: height)
     }
 }
