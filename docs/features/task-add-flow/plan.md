@@ -4,7 +4,7 @@
 **Tier:** 🟡
 **Seam:** `AddTaskField` (the one add field of the window and the popover), `AppModel+Destinations`, `AppModel+Tasks`, the task row context menu and the sidebar project row
 **Assumptions (decided, owner can override):**
-- The owner API has no move route, so the app composes add then delete (ADR 0139).
+- The app moves through the owner move route of ADR 0133 (ADR 0139); the server is deployed before the Mac release.
 - Multi-line text arrives by paste or Shift-Return in the one-line add field (ADR 0138).
 
 ## File map

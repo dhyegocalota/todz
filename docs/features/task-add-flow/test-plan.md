@@ -20,8 +20,8 @@ Every checkbox states the input and the exact expected outcome. A ticked box car
 - [ ] `AddDestinationTests` — arrow movement wraps at both ends
 - [ ] `AppModelTests+AddTasks` — three titles to a project; expected: three outbox changes in order with distinct keys, one request each
 - [ ] `AppModelTests+AddTasks` — one title over the limit among three; expected: nothing enqueued and the issue is raised
-- [ ] `AppModelTests+Move` — open task moved across visible workspaces; expected: add under `move:<source>:<number>` then delete with the title, source gone, copy shown
-- [ ] `AppModelTests+Move` — done task; expected: the copy is completed
+- [ ] `AppModelTests+Move` — open task moved across visible workspaces; expected: one `moveTask` request, the source gone from its board, the arrival on the destination's board
+- [ ] `AppModelTests+Move` — done task with notes and a due date; expected: the arrival keeps all three
 - [ ] `AppModelTests+Move` — same project, locked-away destination; expected: refused, no request
 - [ ] `AppModelTests+Move` — the add fails offline; expected: nothing deleted, banner raised
 - [ ] `TaskTransferTests` — round trip of a task key and a foreign string; expected: the key, and nil

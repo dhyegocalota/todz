@@ -235,7 +235,9 @@ public struct OwnerAPI: OwnerService {
     }
 
     public func moveTask(session: String, projectIdentifier: String, number: Int, destinationIdentifier: String) async throws -> TaskRecord {
-        throw OwnerAPIError.unexpected(status: 0)
+        let path = "\(taskPath(projectIdentifier: projectIdentifier, number: number))/move"
+        let request = try OwnerRequest(method: .post, path: path, session: session, body: MoveTaskBody(destination: destinationIdentifier))
+        return try await answer(TaskAnswer.self, to: request).task
     }
 
     public func completeTasks(session: String, projectIdentifier: String, numbers: [Int]) async throws -> [CompletedTask] {

@@ -75,6 +75,10 @@ extension AppModel {
             }
         }
         guard isDeleted != nil else { return keepChangedTask(key) }
+        forget(task: key)
+    }
+
+    func forget(task key: TaskKey) {
         board.remove(projectIdentifier: key.projectIdentifier, numbers: [key.number])
         outbox = outbox.droppingChanges(taskKey: key, isHeadSent: headInFlightSession == session)
         keepOutbox()
