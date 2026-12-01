@@ -82,6 +82,8 @@ import Observation
         }
     }
 
+    public func announce(_ announcement: ReminderAnnouncement) {}
+
     public func end() {
         running?.cancel()
         running = nil

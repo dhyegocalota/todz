@@ -1,6 +1,7 @@
 public enum RibbonContent: Equatable, Sendable {
     case remaining(left: Int, next: RibbonTask)
     case last(RibbonTask)
+    case reminder(RibbonTask, time: WallTime?)
 
     public static func of(open: [BoardTask]?) -> RibbonContent? {
         guard let open, let first = open.first else { return nil }
