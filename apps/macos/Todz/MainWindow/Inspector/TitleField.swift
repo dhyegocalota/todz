@@ -1,16 +1,34 @@
 import SwiftUI
 import TodzKit
 
-struct TitleField: View {
+struct TitleField<Field: Hashable>: View {
     let task: BoardTask
-    let focus: FocusState<MainWindowFocus?>.Binding
+    let focus: FocusState<Field?>.Binding
+    let field: Field
+    let restingField: Field
+    let movesCaretToEndOnFocus: Bool
+    let onSubmitted: () -> Void
+    let onEscaped: () -> Void
     @Environment(AppModel.self) private var model
     @State private var draft: String
     @State private var localIssue: RuleIssue?
 
-    init(task: BoardTask, focus: FocusState<MainWindowFocus?>.Binding) {
+    init(
+        task: BoardTask,
+        focus: FocusState<Field?>.Binding,
+        field: Field,
+        restingField: Field,
+        movesCaretToEndOnFocus: Bool = false,
+        onSubmitted: @escaping () -> Void = {},
+        onEscaped: @escaping () -> Void = {}
+    ) {
         self.task = task
         self.focus = focus
+        self.field = field
+        self.restingField = restingField
+        self.movesCaretToEndOnFocus = movesCaretToEndOnFocus
+        self.onSubmitted = onSubmitted
+        self.onEscaped = onEscaped
         _draft = State(initialValue: task.task.title)
     }
 
@@ -20,8 +38,8 @@ struct TitleField: View {
                 .textFieldStyle(.plain)
                 .font(.title2)
                 .fontWeight(.semibold)
-                .focused(focus, equals: .inspectorTitle)
-                .onSubmit(commit)
+                .focused(focus, equals: field)
+                .onSubmit(submit)
                 .onExitCommand(perform: restore)
             if let shownIssue {
                 Text(shownIssue.copy)
@@ -29,12 +47,17 @@ struct TitleField: View {
             }
         }
         .onChange(of: focus.wrappedValue) { previous, current in
-            let isLeavingTheField = previous == .inspectorTitle && current != .inspectorTitle
+            let isLeavingTheField = previous == field && current != field
             guard isLeavingTheField else { return }
             commit()
         }
+        .onChange(of: focus.wrappedValue) { _, current in
+            let isArrivingAtTheEnd = current == field && movesCaretToEndOnFocus
+            guard isArrivingAtTheEnd else { return }
+            Task { FieldCaret.moveToEnd() }
+        }
         .onChange(of: task.task.title) { previous, saved in
-            let isOwnerTyping = focus.wrappedValue == .inspectorTitle && draft != previous
+            let isOwnerTyping = focus.wrappedValue == field && draft != previous
             guard !isOwnerTyping else { return }
             draft = saved
         }
@@ -46,10 +69,17 @@ struct TitleField: View {
         return localIssue
     }
 
+    private func submit() {
+        commit()
+        guard localIssue == nil else { return }
+        onSubmitted()
+    }
+
     private func restore() {
         draft = task.task.title
         localIssue = nil
-        focus.wrappedValue = .list
+        focus.wrappedValue = restingField
+        onEscaped()
     }
 
     private func commit() {

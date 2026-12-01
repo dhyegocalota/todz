@@ -9,21 +9,22 @@ private let hiddenOpacity: Double = 0
 
 struct CopyButton: View {
     let text: String
-    let item: String
+    let title: String
+    let spokenTitle: String
     @State private var copyCount = 0
     @State private var isCopied = false
 
     var body: some View {
         Button(action: copy) {
             ZStack {
-                Label(KeyScreenCopy.copy, systemImage: copySymbol)
+                Label(title, systemImage: copySymbol)
                     .opacity(isCopied ? hiddenOpacity : shownOpacity)
                 Label(KeyScreenCopy.copied, systemImage: copiedSymbol)
                     .opacity(isCopied ? shownOpacity : hiddenOpacity)
             }
         }
         .todzMotion(.busySwap, value: isCopied)
-        .accessibilityLabel(KeyScreenCopy.copyItem(item: item))
+        .accessibilityLabel(spokenTitle)
         .task(id: copyCount) { await endCopied() }
     }
 

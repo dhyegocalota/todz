@@ -13,7 +13,7 @@ const DIAGRAM_FONT = '-apple-system, system-ui, sans-serif';
 const darkScheme = window.matchMedia(DARK_SCHEME_QUERY);
 
 function reportHeight() {
-  window.webkit.messageHandlers[HEIGHT_MESSAGE].postMessage(Math.ceil(document.documentElement.scrollHeight));
+  window.webkit.messageHandlers[HEIGHT_MESSAGE].postMessage(Math.ceil(document.body.getBoundingClientRect().height));
 }
 
 function highlightCode() {

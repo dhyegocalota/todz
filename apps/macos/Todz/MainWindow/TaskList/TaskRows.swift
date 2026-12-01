@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let duplicateKey: KeyEquivalent = "d"
+
 private struct ShownSignature: Equatable {
     let count: Int
     let lastKey: TaskKey?
@@ -23,7 +25,7 @@ struct TaskRows: View {
                 ForEach(sections) { section in
                     Section {
                         ForEach(section.tasks, id: \.key) { task in
-                            TaskRow(task: task, item: item)
+                            OpenableTaskRow(task: task, item: item, focus: focus)
                                 .todzEntrance(isEntering: arriving.contains(task.rowIdentity))
                                 .todzCascade(index: cascade[task.rowIdentity])
                                 .tag(task.key)
@@ -51,24 +53,38 @@ struct TaskRows: View {
                 focus.wrappedValue = .list
             }
             .onKeyPress(.space) {
+                guard isListFocused else { return .ignored }
                 toggleSelectedTask()
                 return .handled
             }
             .onKeyPress(keys: [.delete, .deleteForward]) { press in
+                guard isListFocused else { return .ignored }
                 deleteOnChord(press)
                 return .handled
             }
+            .onKeyPress(keys: [duplicateKey]) { press in
+                let isDuplicateChord = isListFocused && press.modifiers == .command
+                guard isDuplicateChord, let selectedTask = model.selectedTask else { return .ignored }
+                Task { await model.duplicate(task: selectedTask) }
+                return .handled
+            }
+            .onCopyCommand(perform: copiedSelection)
+            .onExitCommand { windowState.expansion.apply(.escaped) }
             .contextMenu(forSelectionType: TaskKey.self) { keys in
                 if let key = keys.first {
+                    Button(TaskActionCopy.copyAsMarkdown) { copy(task: key) }
+                    Button(TaskActionCopy.duplicate) { Task { await model.duplicate(task: key) } }
+                    Divider()
                     Button(MainWindowCopy.deleteTask) { windowState.requestDeletion(task: key, model: model) }
                 }
             } primaryAction: { keys in
-                guard !keys.isEmpty else { return }
-                windowState.openInspectorTitle()
+                guard let key = keys.first else { return }
+                windowState.openInPlace(task: key)
             }
             .onAppear { PerfProbe.shared?.rowsAppeared() }
             .task { await ScrollWalk.run(sections: sections, proxy: proxy) }
             .onChange(of: model.selectedTask) { _, selectedTask in
+                windowState.expansion.apply(.selected(selectedTask))
                 guard let selectedTask else { return }
                 Task { proxy.scrollTo(selectedTask) }
             }
@@ -89,6 +105,20 @@ struct TaskRows: View {
 
     private var shownSignature: ShownSignature {
         ShownSignature(count: sections.reduce(0) { $0 + $1.tasks.count }, lastKey: sections.last?.tasks.last?.key)
+    }
+
+    private var isListFocused: Bool {
+        focus.wrappedValue == .list
+    }
+
+    private func copiedSelection() -> [NSItemProvider] {
+        guard isListFocused, let selectedBoardTask = model.selectedBoardTask else { return [] }
+        return [NSItemProvider(object: TaskMarkdown.of(selectedBoardTask) as NSString)]
+    }
+
+    private func copy(task key: TaskKey) {
+        guard let task = model.boardTask(key) else { return }
+        Pasteboard.copy(text: TaskMarkdown.of(task))
     }
 
     private func toggleSelectedTask() {
