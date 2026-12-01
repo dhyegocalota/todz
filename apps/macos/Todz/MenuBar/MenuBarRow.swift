@@ -2,6 +2,7 @@ import SwiftUI
 import TodzKit
 
 private let dayCloseOutcomes: [String: LingerOutcome] = ["d": .done, "t": .dueTomorrow, "n": .noDueDate]
+private let duplicateKey: KeyEquivalent = "d"
 
 struct MenuBarRow: View {
     let task: BoardTask
@@ -16,6 +17,15 @@ struct MenuBarRow: View {
     @State private var isHovered = false
 
     var body: some View {
+        if isOpen {
+            MenuBarExpandedRow(task: task, focus: focus)
+        }
+        if !isOpen {
+            collapsed
+        }
+    }
+
+    private var collapsed: some View {
         padded
             .background(isShaded ? AnyShapeStyle(.fill.quaternary) : AnyShapeStyle(Color.clear), in: shape)
             .overlay { shape.strokeBorder(Color.accentColor, lineWidth: FormMetrics.focusRingWidth).opacity(isFocused ? 1 : 0) }
@@ -24,6 +34,7 @@ struct MenuBarRow: View {
             .padding(.horizontal)
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
+            .onTapGesture(count: 2, perform: open)
             .onTapGesture(perform: reveal)
             .focusable()
             .focused(focus, equals: .row(task.key))
@@ -47,6 +58,12 @@ struct MenuBarRow: View {
                 Task { TaskDeletionPrompt.confirm(task, model: model) }
                 return .handled
             }
+            .onKeyPress(keys: [duplicateKey]) { press in
+                guard press.modifiers == .command else { return .ignored }
+                duplicate()
+                return .handled
+            }
+            .onCopyCommand { [NSItemProvider(object: TaskMarkdown.of(task) as NSString)] }
             .onKeyPress(characters: CharacterSet(charactersIn: dayCloseOutcomes.keys.joined())) { press in
                 let isActionable = isActing && press.modifiers.isEmpty && dayClose.acceptsKeyActions
                 guard isActionable, let outcome = dayCloseOutcomes[press.characters] else { return .ignored }
@@ -54,6 +71,9 @@ struct MenuBarRow: View {
                 return .handled
             }
             .contextMenu {
+                Button(TaskActionCopy.copyAsMarkdown) { Pasteboard.copy(text: TaskMarkdown.of(task)) }
+                Button(TaskActionCopy.duplicate, action: duplicate)
+                Divider()
                 Button(MainWindowCopy.deleteTask) { TaskDeletionPrompt.confirm(task, model: model) }
             }
     }
@@ -85,6 +105,13 @@ struct MenuBarRow: View {
             VStack(alignment: .leading) {
                 TaskRowTitle(title: task.task.title, isDone: task.isDone)
                     .font(isUpNext ? .headline : .body)
+                if let excerpt {
+                    Text(excerpt)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
                 if meta.hasSubline {
                     MenuBarRowMetaLine(meta: meta)
                 }
@@ -133,6 +160,15 @@ struct MenuBarRow: View {
         focus.wrappedValue == .row(task.key)
     }
 
+    private var isOpen: Bool {
+        windowState.menuBarExpansion.isOpen(task.key)
+    }
+
+    private var excerpt: String? {
+        guard !task.isDone else { return nil }
+        return NoteExcerpt.of(markdown: task.task.notes)?.text(diagramWord: NotesCopy.diagram)
+    }
+
     private var isActing: Bool {
         let isLingering = windowState.lingers.outcome(of: task.key) != nil
         return dayClose.isClosingDay && !task.isDone && !isLingering
@@ -154,6 +190,14 @@ struct MenuBarRow: View {
     private func act(_ outcome: LingerOutcome) {
         windowState.closeDay(task: task.key, outcome: outcome, model: model)
         AccessibilityNotification.Announcement(AccessibilityCopy.announcement(of: outcome)).post()
+    }
+
+    private func open() {
+        windowState.menuBarExpansion.apply(.opened(task.key))
+    }
+
+    private func duplicate() {
+        Task { await model.duplicate(task: task.key) }
     }
 
     private func reveal() {
