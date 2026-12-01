@@ -15,14 +15,8 @@ struct TaskDropTarget: ViewModifier {
     }
 
     private func accept(_ texts: [String], _ location: CGPoint) -> Bool {
-        guard let projectIdentifier else { return false }
-        let keys = texts.compactMap(TaskTransfer.key(of:))
-        guard !keys.isEmpty else { return false }
-        Task {
-            for key in keys {
-                await model.move(task: key, toProject: projectIdentifier)
-            }
-        }
+        guard let projectIdentifier, let key = texts.lazy.compactMap(TaskTransfer.key(of:)).first else { return false }
+        Task { await model.move(task: key, toProject: projectIdentifier) }
         return true
     }
 }

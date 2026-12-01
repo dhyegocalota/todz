@@ -34,6 +34,7 @@ struct AddTaskField<Focus: Hashable>: View {
                     .onKeyPress(keys: [.return], action: breakLine)
                     .onChange(of: title, closePreview)
                     .onChange(of: filter) { flow = flow?.filtering(by: filter) }
+                    .onChange(of: model.destinationOptions, closeFlow)
                     .onChange(of: destination) {
                         title = clearedTitle
                         filter = clearedTitle

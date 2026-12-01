@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let untitledSection = String()
+
 struct TaskMoveMenu: View {
     let key: TaskKey
     let model: AppModel
@@ -19,7 +21,7 @@ struct TaskMoveMenu: View {
     }
 
     private func sectionTitle(of workspace: Workspace) -> String {
-        model.choosesAddDestination ? workspace.name : ""
+        model.choosesAddDestination ? workspace.name : untitledSection
     }
 
     private func projects(of workspace: Workspace) -> [Project] {

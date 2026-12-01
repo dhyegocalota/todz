@@ -62,6 +62,14 @@ public struct Outbox: Codable, Sendable, Equatable {
         return (Outbox(changes: counted), isAtLimit: attempts >= attemptLimit)
     }
 
+    func changes(taskKey: TaskKey, isHeadSent: Bool) -> [PendingChange] {
+        let dropped = changes.enumerated().filter { index, waiting in
+            let isTheSentHead = isHeadSent && index == changes.startIndex
+            return !isTheSentHead && waiting.change.taskKey == taskKey
+        }
+        return dropped.map(\.element.change)
+    }
+
     public func droppingChanges(taskKey: TaskKey, isHeadSent: Bool) -> Outbox {
         let kept = changes.enumerated().filter { index, waiting in
             let isTheSentHead = isHeadSent && index == changes.startIndex

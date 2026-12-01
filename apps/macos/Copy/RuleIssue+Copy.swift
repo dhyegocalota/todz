@@ -9,7 +9,8 @@ extension RuleIssue {
         case .nameEmpty: ErrorCopy.nameEmpty
         case .nameTooLong: ErrorCopy.nameTooLong
         case .dueDateInvalid: ErrorCopy.dueDateInvalid
-        case .completionNoteTooLong, .batchEmpty, .batchTooLarge, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
+        case .batchTooLarge: ErrorCopy.batchTooLarge
+        case .completionNoteTooLong, .batchEmpty, .idempotencyKeyInvalid, .clientNameInvalid, .taskNumberInvalid,
             .nothingToUpdate, .placementAnchorInvalid, .searchTextTooLong, .limitInvalid, .titleInvalid, .notesInvalid,
             .completionNoteInvalid, .nameInvalid, .orderKeyTooLong, .confirmationMismatch, .recurrenceInvalid:
             ErrorCopy.ruleUnexpected

@@ -50,7 +50,9 @@ flowchart LR
 ### Failure handling
 
 - A refused title (too long) stops a list before anything is added and shows the issue under the field.
-- A move that cannot reach the server fails with the usual banner; a retry converges through the shared idempotency key; a source edited meanwhile is kept and the banner says the task changed.
+- A list longer than the server's batch of 50 is refused whole with its own message.
+- A move that cannot reach the server fails with the usual banner and the task stays where it was; edits still waiting for the task follow it to its new project.
+- The destination step closes when the visible projects change (the lock returning), so a hidden project is never confirmed.
 - A remembered destination whose project vanished falls back to the surface's own destination.
 
 ## Open questions → answers

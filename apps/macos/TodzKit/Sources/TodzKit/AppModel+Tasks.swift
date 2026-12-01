@@ -5,7 +5,7 @@ extension AppModel {
 
     // NB ADR 0138: a list is checked whole before any line is queued, and each line is its own outbox change, in order.
     public func addTasks(titles: [String], projectIdentifier: String, dueDate: CalendarDate?, selection: AddedTaskSelection = .keepSelection) async {
-        let issue = titles.lazy.compactMap(TextCheck.issue(ofTitle:)).first
+        let issue = RuleCheck.issue(ofBatch: titles)
         ruleIssues[.newTask(projectIdentifier: projectIdentifier)] = issue
         guard issue == nil else { return }
         let selectsWhenSaved = selection == .selectWhenSaved && titles.count == 1

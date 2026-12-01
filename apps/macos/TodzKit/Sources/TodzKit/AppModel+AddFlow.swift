@@ -18,6 +18,8 @@ extension AppModel {
     }
 
     public func rememberAddDestination(_ destination: AddTaskDestination, for surface: AddSurface) {
+        let isVisible = destinationOptions.contains { $0.projectIdentifier == destination.projectIdentifier }
+        guard isVisible else { return }
         destinationMemory.remember(projectIdentifier: destination.projectIdentifier, for: surface)
     }
 }

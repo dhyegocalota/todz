@@ -17,6 +17,10 @@ public struct AddDestinationMemory {
         defaults.set(projectIdentifier, forKey: storageKey(of: surface))
     }
 
+    public func forget() {
+        AddSurface.allCases.forEach { defaults.removeObject(forKey: storageKey(of: $0)) }
+    }
+
     private func storageKey(of surface: AddSurface) -> String {
         storageKeyPrefix + surface.rawValue
     }

@@ -360,6 +360,7 @@ import Observation
     func eraseLocalData() {
         eraseWidgets()
         outbox = Outbox()
+        destinationMemory.forget()
         clearSession()
         phase = .signedOut(notice: nil)
     }

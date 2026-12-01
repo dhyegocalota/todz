@@ -1,6 +1,8 @@
 import SwiftUI
 import TodzKit
 
+private let spokenSeparator = ", "
+
 struct TaskRow: View {
     let task: BoardTask
     let item: SidebarItem
@@ -49,7 +51,7 @@ struct TaskRow: View {
     private var spokenValue: String {
         let spoken = details.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone)
         guard let recurrence = task.task.recurrence else { return spoken }
-        return "\(spoken), \(RecurrenceCopy.summary(of: recurrence))"
+        return [spoken, RecurrenceCopy.summary(of: recurrence)].joined(separator: spokenSeparator)
     }
 
     private var spokenState: String {

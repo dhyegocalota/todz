@@ -9,11 +9,14 @@ extension AppModel {
         let isDestinationVisible = moveTargets(of: key).contains { $0.projectIdentifier == destinationIdentifier }
         guard isDestinationVisible, !isInLockedWorkspace(projectIdentifier: key.projectIdentifier) else { return refuseAsLocked() }
         guard board.task(projectIdentifier: key.projectIdentifier, number: key.number) != nil else { return }
+        let waiting = outbox.changes(taskKey: key, isHeadSent: headInFlightSession == session)
         let arrived = await write(target: .taskMove(key), retry: { await self.move(task: key, toProject: destinationIdentifier) }) { session in
             try await service.moveTask(session: session, projectIdentifier: key.projectIdentifier, number: key.number, destinationIdentifier: destinationIdentifier)
         }
         guard let arrived else { return }
         place(arrived, projectIdentifier: destinationIdentifier)
         forget(task: key)
+        let arrivalKey = TaskKey(projectIdentifier: destinationIdentifier, number: arrived.number)
+        waiting.forEach { enqueue($0.rekeyed(to: arrivalKey)) }
     }
 }

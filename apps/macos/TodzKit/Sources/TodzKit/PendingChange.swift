@@ -53,6 +53,14 @@ public enum PendingChange: Codable, Sendable, Equatable {
         }
     }
 
+    func rekeyed(to key: TaskKey) -> PendingChange {
+        switch self {
+        case .add: self
+        case let .field(_, patch): .field(key, patch)
+        case let .state(_, state, at): .state(key, state, at: at)
+        }
+    }
+
     public var projectIdentifier: String {
         switch self {
         case let .add(projectIdentifier, _): projectIdentifier
