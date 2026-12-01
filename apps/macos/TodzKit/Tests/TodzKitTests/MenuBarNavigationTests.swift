@@ -69,6 +69,14 @@ private let allTargets: [MenuBarFocus] = [.composer, row(1), row(2), .doneToday]
         #expect(MenuBarNavigation.next(from: .weekAhead, direction: .up, in: expanded) == .doneToday)
     }
 
+    @Test func theShowAllLinkIsTheLastTargetWhenRowsAreHidden() {
+        let keys = [TaskKey(projectIdentifier: "inbox", number: 1)]
+        let weekKeys = [TaskKey(projectIdentifier: "inbox", number: 20)]
+        let targets = MenuBarNavigation.targets(hasComposer: false, rows: keys, hasDoneToday: false, doneRows: [], hasWeekAhead: true, weekRows: weekKeys, hasWeekShowAll: true)
+        #expect(targets == [row(1), .weekAhead, row(20), .weekShowAll])
+        #expect(MenuBarNavigation.next(from: row(20), direction: .down, in: targets) == .weekShowAll)
+    }
+
     @Test func withoutAWeekStripTheTargetsAreUnchanged() {
         let keys = [TaskKey(projectIdentifier: "inbox", number: 1)]
         #expect(MenuBarNavigation.targets(hasComposer: true, rows: keys, hasDoneToday: false, doneRows: []) == [.composer, row(1)])
