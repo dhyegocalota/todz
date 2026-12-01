@@ -3788,67 +3788,67 @@
         }
       }
     },
-    "Add notes": {
+    "Add notes. Markdown and Mermaid work.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add notes"
+            "value": "Add notes. Markdown and Mermaid work."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar notas"
+            "value": "Adicione notas. Markdown e Mermaid funcionam."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir notas"
+            "value": "Añade notas. Admite Markdown y Mermaid."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen hinzufügen"
+            "value": "Notizen hinzufügen. Markdown und Mermaid funktionieren."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter des notes"
+            "value": "Ajoutez des notes. Markdown et Mermaid fonctionnent."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メモを追加"
+            "value": "メモを追加。Markdown と Mermaid が使えます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "메모 추가"
+            "value": "메모를 추가하세요. Markdown과 Mermaid를 쓸 수 있어요."
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "添加备注"
+            "value": "添加备注。支持 Markdown 和 Mermaid。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف ملاحظات"
+            "value": "أضف ملاحظات. يعمل Markdown وMermaid."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नोट्स जोड़ें"
+            "value": "नोट्स जोड़ें। Markdown और Mermaid काम करते हैं।"
           }
         }
       }
@@ -11064,67 +11064,67 @@
         }
       }
     },
-    "Edit Notes": {
+    "Edit": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Notes"
+            "value": "Edit"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar notas"
+            "value": "Editar"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar notas"
+            "value": "Editar"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen bearbeiten"
+            "value": "Bearbeiten"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifier les notes"
+            "value": "Modifier"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メモを編集"
+            "value": "編集"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "메모 편집"
+            "value": "편집"
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "编辑备注"
+            "value": "编辑"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تعديل الملاحظات"
+            "value": "تعديل"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नोट्स संपादित करें"
+            "value": "संपादित करें"
           }
         }
       }
@@ -17946,6 +17946,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "todz में आज खोलें"
+          }
+        }
+      }
+    },
+    "Open in todz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in todz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no todz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en todz"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In todz öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans todz"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todz で開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todz에서 열기"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 todz 中打开"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في todz"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todz में खोलें"
           }
         }
       }

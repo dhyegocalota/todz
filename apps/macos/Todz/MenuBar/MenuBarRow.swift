@@ -3,6 +3,7 @@ import TodzKit
 
 private let dayCloseOutcomes: [String: LingerOutcome] = ["d": .done, "t": .dueTomorrow, "n": .noDueDate]
 private let duplicateKey: KeyEquivalent = "d"
+private let openWindowKey: KeyEquivalent = "o"
 
 struct MenuBarRow: View {
     let task: BoardTask
@@ -17,12 +18,15 @@ struct MenuBarRow: View {
     @State private var isHovered = false
 
     var body: some View {
-        if isOpen {
-            MenuBarExpandedRow(task: task, focus: focus)
+        Group {
+            if isOpen {
+                MenuBarExpandedRow(task: task, focus: focus, reveal: reveal)
+            }
+            if !isOpen {
+                collapsed
+            }
         }
-        if !isOpen {
-            collapsed
-        }
+        .todzMotion(.expand, value: isOpen)
     }
 
     private var collapsed: some View {
@@ -35,13 +39,13 @@ struct MenuBarRow: View {
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
             .onTapGesture(count: 2, perform: open)
-            .onTapGesture(perform: reveal)
+            .simultaneousGesture(TapGesture().onEnded(focusRow))
             .focusable()
             .focused(focus, equals: .row(task.key))
             .focusEffectDisabled()
             .onKeyPress(.return) {
                 guard dayClose.acceptsKeyActions else { return .ignored }
-                reveal()
+                open()
                 return .handled
             }
             .onKeyPress(.space) {
@@ -58,12 +62,17 @@ struct MenuBarRow: View {
                 Task { TaskDeletionPrompt.confirm(task, model: model) }
                 return .handled
             }
+            .onKeyPress(keys: [openWindowKey]) { press in
+                guard press.modifiers == .command else { return .ignored }
+                reveal()
+                return .handled
+            }
             .onKeyPress(keys: [duplicateKey]) { press in
                 guard press.modifiers == .command else { return .ignored }
                 duplicate()
                 return .handled
             }
-            .onCopyCommand { [NSItemProvider(object: TaskMarkdown.of(task) as NSString)] }
+            .onCopyCommand { [Pasteboard.itemProvider(markdown: TaskMarkdown.of(task))] }
             .onKeyPress(characters: CharacterSet(charactersIn: dayCloseOutcomes.keys.joined())) { press in
                 let isActionable = isActing && press.modifiers.isEmpty && dayClose.acceptsKeyActions
                 guard isActionable, let outcome = dayCloseOutcomes[press.characters] else { return .ignored }
@@ -71,8 +80,9 @@ struct MenuBarRow: View {
                 return .handled
             }
             .contextMenu {
-                Button(TaskActionCopy.copyAsMarkdown) { Pasteboard.copy(text: TaskMarkdown.of(task)) }
+                Button(TaskActionCopy.copyAsMarkdown) { Pasteboard.copy(markdown: TaskMarkdown.of(task)) }
                 Button(TaskActionCopy.duplicate, action: duplicate)
+                Button(TaskActionCopy.openInTodz, action: reveal)
                 Divider()
                 Button(MainWindowCopy.deleteTask) { TaskDeletionPrompt.confirm(task, model: model) }
             }
@@ -128,10 +138,10 @@ struct MenuBarRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(task.task.title)
         .accessibilityValue(meta.spokenValue(state: spokenState, today: model.today, timeZone: model.timeZone))
-        .accessibilityHint(AccessibilityCopy.rowOpensWindow)
-        .accessibilityAction(.default, reveal)
+        .accessibilityAction(.default, open)
         .accessibilityActions {
             Button(task.isDone ? MainWindowCopy.markNotDone : MainWindowCopy.markDone, action: toggleDone)
+            Button(TaskActionCopy.openInTodz, action: reveal)
             if isActing {
                 Button(AccessibilityCopy.tomorrowLabel(title: task.task.title)) { act(.dueTomorrow) }
                 Button(AccessibilityCopy.noDateLabel(title: task.task.title)) { act(.noDueDate) }
@@ -190,6 +200,10 @@ struct MenuBarRow: View {
     private func act(_ outcome: LingerOutcome) {
         windowState.closeDay(task: task.key, outcome: outcome, model: model)
         AccessibilityNotification.Announcement(AccessibilityCopy.announcement(of: outcome)).post()
+    }
+
+    private func focusRow() {
+        focus.wrappedValue = .row(task.key)
     }
 
     private func open() {

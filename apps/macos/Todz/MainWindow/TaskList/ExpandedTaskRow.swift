@@ -1,6 +1,14 @@
 import SwiftUI
 import TodzKit
 
+private let cardCornerRadius: CGFloat = 12
+private let cardPadding: CGFloat = 16
+private let sectionSpacing: CGFloat = 16
+private let cardShadowOpacity: Double = 0.08
+private let cardShadowRadius: CGFloat = 12
+private let cardShadowOffset: CGFloat = 4
+private let strokeWidth: CGFloat = 1
+
 struct ExpandedTaskRow: View {
     let task: BoardTask
     let item: SidebarItem
@@ -9,7 +17,7 @@ struct ExpandedTaskRow: View {
     @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: sectionSpacing) {
             HStack(alignment: .firstTextBaseline) {
                 TaskCheckbox(task: task, item: item)
                 TitleField(
@@ -22,14 +30,26 @@ struct ExpandedTaskRow: View {
                     onEscaped: collapse
                 )
                 Text(TaskRowCopy.shortId(number: task.task.number))
+                    .font(.callout)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
             TaskProperties(task: task)
+            Divider()
             NotesEditor(task: task, unsavedNotes: model.unsavedNotes[task.key])
+            Divider()
             TaskActionButtons(task: task)
         }
-        .padding(.vertical)
+        .padding(cardPadding)
+        .background(.background, in: card)
+        .overlay { card.strokeBorder(Color(nsColor: .separatorColor), lineWidth: strokeWidth) }
+        .shadow(color: .black.opacity(cardShadowOpacity), radius: cardShadowRadius, y: cardShadowOffset)
+        .padding(.vertical, cardShadowOffset)
+        .selectionDisabled()
+    }
+
+    private var card: RoundedRectangle {
+        RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous)
     }
 
     private func endTitleEditing() {

@@ -8,9 +8,9 @@ private let shownOpacity: Double = 1
 private let hiddenOpacity: Double = 0
 
 struct CopyButton: View {
-    let text: String
     let title: String
     let spokenTitle: String
+    let write: () -> Void
     @State private var copyCount = 0
     @State private var isCopied = false
 
@@ -29,7 +29,7 @@ struct CopyButton: View {
     }
 
     private func copy() {
-        Pasteboard.copy(text: text)
+        write()
         isCopied = true
         copyCount += 1
         AccessibilityNotification.Announcement(KeyScreenCopy.copied).post()

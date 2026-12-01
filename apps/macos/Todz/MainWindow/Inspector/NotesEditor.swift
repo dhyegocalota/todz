@@ -69,8 +69,8 @@ struct NotesEditor: View {
     @ViewBuilder private var reading: some View {
         if let notes = task.task.notes {
             NoteView(markdown: notes)
-            Button(NotesCopy.editNotes, systemImage: editSymbol, action: beginEditing)
-                .buttonStyle(.borderless)
+            Button(NotesCopy.edit, systemImage: editSymbol, action: beginEditing)
+                .buttonStyle(TaskActionButtonStyle())
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
         if task.task.notes == nil {

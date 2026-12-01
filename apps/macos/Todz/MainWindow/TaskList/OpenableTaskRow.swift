@@ -8,12 +8,15 @@ struct OpenableTaskRow: View {
     @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
-        if isOpen {
-            ExpandedTaskRow(task: task, item: item, focus: focus)
+        Group {
+            if isOpen {
+                ExpandedTaskRow(task: task, item: item, focus: focus)
+            }
+            if !isOpen {
+                TaskRow(task: task, item: item)
+            }
         }
-        if !isOpen {
-            TaskRow(task: task, item: item)
-        }
+        .todzMotion(.expand, value: isOpen)
     }
 
     private var isOpen: Bool {

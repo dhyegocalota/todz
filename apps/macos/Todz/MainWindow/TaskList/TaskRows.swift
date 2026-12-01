@@ -113,12 +113,12 @@ struct TaskRows: View {
 
     private func copiedSelection() -> [NSItemProvider] {
         guard isListFocused, let selectedBoardTask = model.selectedBoardTask else { return [] }
-        return [NSItemProvider(object: TaskMarkdown.of(selectedBoardTask) as NSString)]
+        return [Pasteboard.itemProvider(markdown: TaskMarkdown.of(selectedBoardTask))]
     }
 
     private func copy(task key: TaskKey) {
         guard let task = model.boardTask(key) else { return }
-        Pasteboard.copy(text: TaskMarkdown.of(task))
+        Pasteboard.copy(markdown: TaskMarkdown.of(task))
     }
 
     private func toggleSelectedTask() {

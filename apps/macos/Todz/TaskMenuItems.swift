@@ -21,7 +21,7 @@ struct TaskMenuItems: View {
         Divider()
         Button(TaskActionCopy.copyAsMarkdown) {
             guard let selectedBoardTask = model.selectedBoardTask else { return }
-            Pasteboard.copy(text: TaskMarkdown.of(selectedBoardTask))
+            Pasteboard.copy(markdown: TaskMarkdown.of(selectedBoardTask))
         }
         .disabled(!isTaskSelected)
         Button(TaskActionCopy.duplicate) {

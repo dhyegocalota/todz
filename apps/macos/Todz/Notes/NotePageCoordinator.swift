@@ -28,6 +28,7 @@ import WebKit
         let isOwnPageLoad = navigationAction.navigationType == .other && navigationAction.request.url == pageAddress && navigationAction.targetFrame?.isMainFrame == true
         guard !isOwnPageLoad else { return .allow }
         guard navigationAction.navigationType == .linkActivated else { return .cancel }
+        guard !isJumpWithinPage(navigationAction.request.url) else { return .allow }
         openOutside(navigationAction.request.url)
         return .cancel
     }
@@ -36,6 +37,12 @@ import WebKit
         guard !hasReloadedAfterCrash, let loadedPage else { return }
         load(loadedPage, in: webView)
         hasReloadedAfterCrash = true
+    }
+
+    private func isJumpWithinPage(_ url: URL?) -> Bool {
+        guard let url, url.fragment != nil, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
+        components.fragment = nil
+        return components.url == pageAddress
     }
 
     private func openOutside(_ url: URL?) {

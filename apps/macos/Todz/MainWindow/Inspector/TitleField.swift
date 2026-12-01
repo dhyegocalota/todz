@@ -6,6 +6,7 @@ struct TitleField<Field: Hashable>: View {
     let focus: FocusState<Field?>.Binding
     let field: Field
     let restingField: Field
+    let font: Font
     let movesCaretToEndOnFocus: Bool
     let onSubmitted: () -> Void
     let onEscaped: () -> Void
@@ -18,6 +19,7 @@ struct TitleField<Field: Hashable>: View {
         focus: FocusState<Field?>.Binding,
         field: Field,
         restingField: Field,
+        font: Font = .title2,
         movesCaretToEndOnFocus: Bool = false,
         onSubmitted: @escaping () -> Void = {},
         onEscaped: @escaping () -> Void = {}
@@ -26,6 +28,7 @@ struct TitleField<Field: Hashable>: View {
         self.focus = focus
         self.field = field
         self.restingField = restingField
+        self.font = font
         self.movesCaretToEndOnFocus = movesCaretToEndOnFocus
         self.onSubmitted = onSubmitted
         self.onEscaped = onEscaped
@@ -36,7 +39,7 @@ struct TitleField<Field: Hashable>: View {
         VStack(alignment: .leading) {
             TextField(task.task.title, text: $draft, axis: .vertical)
                 .textFieldStyle(.plain)
-                .font(.title2)
+                .font(font)
                 .fontWeight(.semibold)
                 .focused(focus, equals: field)
                 .onSubmit(submit)
