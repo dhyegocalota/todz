@@ -57,4 +57,20 @@ private let allTargets: [MenuBarFocus] = [.composer, row(1), row(2), .doneToday]
         #expect(MenuBarNavigation.next(from: .doneToday, direction: .down, in: targets) == row(7))
         #expect(MenuBarNavigation.next(from: row(8), direction: .up, in: targets) == row(7))
     }
+
+    @Test func theWeekStripFollowsDoneTodayAndItsExpandedRowsFollowTheStrip() {
+        let keys = [TaskKey(projectIdentifier: "inbox", number: 1)]
+        let weekKeys = [TaskKey(projectIdentifier: "inbox", number: 20), TaskKey(projectIdentifier: "inbox", number: 21)]
+        let collapsed = MenuBarNavigation.targets(hasComposer: true, rows: keys, hasDoneToday: true, doneRows: [], hasWeekAhead: true, weekRows: [])
+        let expanded = MenuBarNavigation.targets(hasComposer: true, rows: keys, hasDoneToday: true, doneRows: [], hasWeekAhead: true, weekRows: weekKeys)
+        #expect(collapsed == [.composer, row(1), .doneToday, .weekAhead])
+        #expect(expanded == [.composer, row(1), .doneToday, .weekAhead, row(20), row(21)])
+        #expect(MenuBarNavigation.next(from: .weekAhead, direction: .down, in: expanded) == row(20))
+        #expect(MenuBarNavigation.next(from: .weekAhead, direction: .up, in: expanded) == .doneToday)
+    }
+
+    @Test func withoutAWeekStripTheTargetsAreUnchanged() {
+        let keys = [TaskKey(projectIdentifier: "inbox", number: 1)]
+        #expect(MenuBarNavigation.targets(hasComposer: true, rows: keys, hasDoneToday: false, doneRows: []) == [.composer, row(1)])
+    }
 }
