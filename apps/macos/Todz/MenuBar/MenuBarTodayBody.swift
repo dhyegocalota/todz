@@ -1,8 +1,6 @@
 import SwiftUI
 import TodzKit
 
-private let emptySymbol = "sun.max"
-
 struct MenuBarTodayBody: View {
     let state: TaskListState
     let day: MenuBarDay
@@ -20,9 +18,7 @@ struct MenuBarTodayBody: View {
                 failure
             case .dayClosed:
                 centeredLines(title: MenuBarCopy.dayClosedTitle, detail: MenuBarCopy.dayClosedBody)
-            case .empty:
-                empty
-            case .closingDay, .allDone, .active:
+            case .empty, .closingDay, .allDone, .active:
                 MenuBarTodayRows(day: day, pendingTasks: pendingTasks, focus: focus, isDoneTodayExpanded: $isDoneTodayExpanded, navigate: navigate, maximumHeight: maximumHeight)
             }
         }
@@ -34,21 +30,6 @@ struct MenuBarTodayBody: View {
             FailureView(banner: loadFailure)
                 .padding(.vertical)
         }
-    }
-
-    private var empty: some View {
-        ContentUnavailableView {
-            Label {
-                Text(MainWindowCopy.todayEmptyTitle)
-            } icon: {
-                Image(systemName: emptySymbol)
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(Color.accentColor)
-            }
-        } description: {
-            Text(MainWindowCopy.todayEmptyBody)
-        }
-        .padding(.vertical)
     }
 
     private var pendingTasks: [PendingTask] {

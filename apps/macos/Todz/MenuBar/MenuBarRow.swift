@@ -8,6 +8,7 @@ private let openWindowKey: KeyEquivalent = "o"
 struct MenuBarRow: View {
     let task: BoardTask
     let isUpNext: Bool
+    var item: SidebarItem = .today
     let focus: FocusState<MenuBarFocus?>.Binding
     let navigate: (MenuBarDirection) -> Void
     @Environment(AppModel.self) private var model
@@ -111,7 +112,7 @@ struct MenuBarRow: View {
 
     private var line: some View {
         HStack(alignment: .firstTextBaseline) {
-            TaskCheckbox(task: task, item: .today, hitTarget: isUpNext ? ComfortMetrics.HitTarget.window : ComfortMetrics.HitTarget.popover, symbolFont: isUpNext ? .title2 : .title3)
+            TaskCheckbox(task: task, item: item, hitTarget: isUpNext ? ComfortMetrics.HitTarget.window : ComfortMetrics.HitTarget.popover, symbolFont: isUpNext ? .title2 : .title3)
             VStack(alignment: .leading) {
                 TaskRowTitle(title: task.task.title, isDone: task.isDone)
                     .font(isUpNext ? .title2.weight(.semibold) : .title3)
@@ -188,7 +189,7 @@ struct MenuBarRow: View {
     }
 
     private func toggleDone() {
-        windowState.toggleDone(task: task.key, item: .today, model: model)
+        windowState.toggleDone(task: task.key, item: item, model: model)
     }
 
     private func act(_ outcome: LingerOutcome) {
@@ -209,7 +210,7 @@ struct MenuBarRow: View {
     }
 
     private func reveal() {
-        model.reveal(task: task.key)
+        model.reveal(task: task.key, in: item)
         windowState.isInspectorPresented = true
         panel.openMainWindow(openWindow)
     }
