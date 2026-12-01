@@ -1,6 +1,6 @@
 import type { OAuthSignInEmailCopy } from './oauth-sign-in-email-copy';
 export const OAUTH_SIGN_IN_EMAIL_COPY_HINDI: OAuthSignInEmailCopy = {
-  subject: 'todz के लिए किसी ऐप को मंज़ूरी दें',
+  subjectOf: (code: string) => `${code} todz के लिए किसी ऐप को मंज़ूरी देने का आपका कोड है`,
   preview: 'todz के लिए किसी ऐप को मंज़ूरी देने का आपका लिंक। यह एक बार चलता है।',
   heading: 'todz के लिए किसी ऐप को मंज़ूरी दें',
   intro:
@@ -9,5 +9,6 @@ export const OAUTH_SIGN_IN_EMAIL_COPY_HINDI: OAuthSignInEmailCopy = {
   fallback: 'गलत ब्राउज़र में खुल रहा है? यह लिंक उसी ब्राउज़र में पेस्ट करें जहाँ आपने माँगा था:',
   footer:
     'यह लिंक एक बार चलता है, जल्द समाप्त हो जाता है और सिर्फ़ उसी ब्राउज़र में खुलता है जहाँ आपने इसे माँगा था। अगर आपने नहीं माँगा, तो इस ईमेल को अनदेखा करें: कुछ भी कनेक्ट नहीं हुआ है।',
-  codeLabel: 'या जहाँ आपने लिंक माँगा था वहाँ यह कोड डालें। यह एक बार काम करता है और लिंक के साथ ही समाप्त हो जाता है।',
+  codeLead: 'आपका साइन-इन कोड है:',
+  codeNote: 'इसे वहाँ डालें जहाँ आपने लिंक माँगा था। यह एक बार काम करता है और लिंक के साथ ही समाप्त हो जाता है।',
 };
