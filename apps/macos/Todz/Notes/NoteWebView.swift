@@ -17,6 +17,7 @@ final class NoteWebView: WKWebView {
         navigationDelegate = coordinator
         allowsBackForwardNavigationGestures = false
         allowsMagnification = false
+        allowsLinkPreview = false
         setValue(false, forKey: drawsBackgroundKey)
     }
 

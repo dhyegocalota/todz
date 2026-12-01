@@ -27,6 +27,7 @@ import WebKit
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
         let isOwnPageLoad = navigationAction.navigationType == .other && navigationAction.request.url == pageAddress && navigationAction.targetFrame?.isMainFrame == true
         guard !isOwnPageLoad else { return .allow }
+        guard navigationAction.navigationType == .linkActivated else { return .cancel }
         openOutside(navigationAction.request.url)
         return .cancel
     }
