@@ -29,7 +29,7 @@ struct NoteExcerptCollector {
         guard event == CMARK_EVENT_ENTER else { return }
         switch cmark_node_get_type(node) {
         case CMARK_NODE_TEXT, CMARK_NODE_CODE: pendingText += Self.literal(of: node)
-        case CMARK_NODE_SOFTBREAK, CMARK_NODE_LINEBREAK: pendingText += blockSeparator
+        case CMARK_NODE_SOFTBREAK, CMARK_NODE_LINEBREAK, CMARK_NODE_HTML_INLINE: pendingText += blockSeparator
         case CMARK_NODE_CODE_BLOCK: takeCodeBlock(node)
         default: return
         }
@@ -46,10 +46,15 @@ struct NoteExcerptCollector {
     }
 
     private mutating func flush() {
-        let collapsed = pendingText.split(whereSeparator: \.isWhitespace).joined(separator: blockSeparator)
+        let visible = pendingText.filter { !Self.isInvisible($0) }
+        let collapsed = visible.split(whereSeparator: \.isWhitespace).joined(separator: blockSeparator)
         pendingText = ""
         guard !collapsed.isEmpty else { return }
         parts.append(.text(collapsed))
+    }
+
+    private static func isInvisible(_ character: Character) -> Bool {
+        character.unicodeScalars.allSatisfy { $0.properties.generalCategory == .format }
     }
 
     private static func literal(of node: UnsafeMutablePointer<cmark_node>) -> String {
