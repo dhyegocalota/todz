@@ -143,3 +143,4 @@ A `Proposed` ADR moves to `Accepted` by editing its status line and date. Any ot
 | [0126](0126-a-grant-holds-a-set-of-scopes-chosen-on-a-consent-tree-and-narrowed-in-settings.md) | A grant holds a set of scopes chosen on a consent tree and narrowed in Settings | Accepted | 2026-11-27 |
 | [0127](0127-the-sign-in-mail-carries-a-six-digit-code-beside-the-link-and-guesses-are-capped-per-request-and-per-address.md) | The sign-in mail carries a six digit code beside the link, and guesses are capped per request and per address | Accepted | 2026-11-27 |
 | [0128](0128-a-click-switches-adding-is-explicit-and-a-locked-session-keeps-the-set-it-locked-with.md) | A click switches, adding is explicit, and a locked session keeps the set it locked with | Accepted | 2026-11-27 |
+| [0141](0141-a-sign-in-mail-names-its-code-in-the-subject-and-once-in-each-part.md) | A sign-in mail names its code in the subject and once in each part | Accepted | 2026-12-01 |

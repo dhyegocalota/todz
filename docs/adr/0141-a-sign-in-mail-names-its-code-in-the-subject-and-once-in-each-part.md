@@ -1,0 +1,8 @@
+# 0141. A sign-in mail names its code in the subject and once in each part
+
+- Status: Accepted (the loop's call)
+- Date: 2026-12-01
+- Deciders: Claude (the build loop's call, under the owner's order of 2026-12-01 "no email de código, faz o botão copy code do Gmail aparecer")
+- Inspired by: [0127](0127-the-sign-in-mail-carries-a-six-digit-code-beside-the-link-and-guesses-are-capped-per-request-and-per-address.md), [0042](0042-emails-are-react-email-templates-rendered-at-build-time-into-a-generated-module.md)
+
+The loop's call: Gmail offers its Copy code chip only on a mail it classifies as a one-time code, so the three code mails (the app sign-in, the OAuth browser sign-in and the admin sign-in) name the code in the subject, "482913 is your todz sign-in code", in all ten languages, and say it once in the html and once in the text, as one plain text run right after the phrase "Your sign-in code is" in the same paragraph (the code is one span shown on its own line by style, never an image and never one cell per digit), with the note on what to do with it underneath; the html title is the heading so the code is not repeated, and the text part puts every link on a line of its own. The cost is that the code now shows in notification previews and on a lock screen, where the link never did; ADR 0127's caps (fifteen minutes, single use, bound to the asking browser or Mac, five misses per request and ten per address a day) are what make a code seen over a shoulder worth no more than the inbox it arrived in, and every major code mail makes the same trade. Keeping the subject code-free and relying on the body alone was the alternative; Gmail's classifier then rarely offers the chip, which is the one thing the owner asked for.
