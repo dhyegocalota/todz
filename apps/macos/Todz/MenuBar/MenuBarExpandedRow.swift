@@ -1,9 +1,6 @@
 import SwiftUI
 import TodzKit
 
-private let cardCornerRadius: CGFloat = 12
-private let cardPadding: CGFloat = 12
-private let sectionSpacing: CGFloat = 8
 private let excerptLineLimit = 4
 private let openSymbol = "arrow.up.forward.app"
 
@@ -15,10 +12,9 @@ struct MenuBarExpandedRow: View {
     @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
-        VStack(alignment: .leading, spacing: sectionSpacing) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.small) {
             HStack(alignment: .firstTextBaseline) {
-                TaskCheckbox(task: task, item: .today)
-                    .font(.title3)
+                TaskCheckbox(task: task, item: .today, hitTarget: ComfortMetrics.HitTarget.popover)
                 TitleField(
                     task: task,
                     focus: focus,
@@ -48,8 +44,8 @@ struct MenuBarExpandedRow: View {
                     .help(TaskActionCopy.openInTodz)
             }
         }
-        .padding(cardPadding)
-        .background(.fill.quaternary, in: RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous))
+        .padding(ComfortMetrics.Spacing.medium)
+        .background(.fill.quaternary, in: RoundedRectangle(cornerRadius: ComfortMetrics.Radius.card, style: .continuous))
         .padding(.horizontal)
         .onChange(of: focus.wrappedValue) { _, current in
             guard let current else { return }

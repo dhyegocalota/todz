@@ -1,6 +1,6 @@
 # Rich notes, a task that opens in place, and Copy and Duplicate
 
-**Status:** In review
+**Status:** Shipped 2026-12-01
 **Tier:** 🟡
 **Owner approval:** approved 2026-12-01 as items 5, 6 and 8 of the v1.3 list the owner approved on 2026-12-01 (loop PROMPT.md, v1.3 NOW): "cria cron, e só para com tudo pronto; tudo aprovado, me surpreenda. não quero aprovar nada, go."
 **ADRs:** [0134](../../adr/0134-notes-render-as-github-markdown-in-a-locked-down-web-view-with-bundled-highlighting-and-mermaid.md), [0135](../../adr/0135-a-double-click-opens-a-task-in-place-with-its-title-in-edit-mode.md), [0136](../../adr/0136-copy-puts-a-task-on-the-clipboard-as-markdown-and-duplicate-adds-a-copy-through-the-add-path.md)

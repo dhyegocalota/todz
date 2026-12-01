@@ -3,6 +3,9 @@ import SwiftUI
 import TodzKit
 
 private let renderFailure = "a glyph and a count always render into an image"
+private let accentFailure = "the accent color ships in the asset catalog"
+private let accentName = "AccentColor"
+private let pulseFlashOpacity = 0.35
 
 @MainActor enum MenuBarCountImage {
     // NB ADR 0065: the status item drops SwiftUI alpha, so the glyph and the count are drawn into one template image with the count at the step's opacity.
@@ -19,11 +22,12 @@ private let renderFailure = "a glyph and a count always render into an image"
     }
 
     // NB ADR 0106: a roll frame draws both counts in the width of the wider one, clipped to one line, so the item resizes only when the roll ends.
+    // NB ADR 0142: a frame with a pulse is drawn white on an opaque accent pill and is not a template; a frame without one is the template count.
     static func renderRoll(presentation: CountRollPresentation, opacity: Double, displayScale: CGFloat) -> NSImage {
         let frame = presentation.frame
         let isOutgoingWider = presentation.outgoing.count > presentation.incoming.count
         let widest = isOutgoingWider ? presentation.outgoing : presentation.incoming
-        let content = HStack(spacing: MenuBarLayout.glyphSpacing) {
+        let rolling = HStack(spacing: MenuBarLayout.glyphSpacing) {
             Image(menuBarGlyphName)
             ZStack(alignment: .leading) {
                 Text(widest).hidden()
@@ -39,8 +43,26 @@ private let renderFailure = "a glyph and a count always render into an image"
             .offset(y: -MenuBarLayout.countRise)
             .opacity(opacity)
         }
-        .foregroundStyle(.black)
-        return template(of: content, displayScale: displayScale)
+        guard frame.pulse > 0 else { return template(of: rolling.foregroundStyle(.black), displayScale: displayScale) }
+        return pill(of: rolling, pulse: frame.pulse, displayScale: displayScale)
+    }
+
+    private static func pill(of content: some View, pulse: Double, displayScale: CGFloat) -> NSImage {
+        guard let accent = NSColor(named: accentName) else { preconditionFailure(accentFailure) }
+        let pill = content
+            .fontWeight(.medium)
+            .foregroundStyle(.white)
+            .padding(.horizontal, MenuBarLayout.countPillInset)
+            .frame(height: MenuBarLayout.ribbonPillHeight)
+            .background {
+                Capsule().fill(Color(nsColor: accent))
+                Capsule().fill(Color.white.opacity(pulse * pulseFlashOpacity))
+            }
+        let renderer = ImageRenderer(content: pill)
+        renderer.scale = displayScale
+        guard let image = renderer.nsImage else { preconditionFailure(renderFailure) }
+        image.isTemplate = false
+        return image
     }
 
     private static func template(of content: some View, displayScale: CGFloat) -> NSImage {

@@ -28,6 +28,8 @@ struct TaskRows: View {
                             OpenableTaskRow(task: task, item: item, focus: focus)
                                 .todzEntrance(isEntering: arriving.contains(task.rowIdentity))
                                 .todzCascade(index: cascade[task.rowIdentity])
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(rowInsets)
                                 .tag(task.key)
                         }
                         .onMove(perform: section.hasManualOrder ? { move(section: section, source: $0, offset: $1) } : nil)
@@ -35,6 +37,8 @@ struct TaskRows: View {
                             PendingTaskRow(task: pendingTask, item: item)
                                 .todzEntrance(isEntering: arriving.contains(pendingTask.rowIdentity))
                                 .todzCascade(index: cascade[pendingTask.rowIdentity])
+                                .listRowSeparator(.hidden)
+                                .listRowInsets(rowInsets)
                                 .selectionDisabled()
                         }
                     } header: {
@@ -89,6 +93,15 @@ struct TaskRows: View {
                 Task { proxy.scrollTo(selectedTask) }
             }
         }
+    }
+
+    private var rowInsets: EdgeInsets {
+        EdgeInsets(
+            top: ComfortMetrics.Spacing.extraSmall,
+            leading: ComfortMetrics.Spacing.small,
+            bottom: ComfortMetrics.Spacing.extraSmall,
+            trailing: ComfortMetrics.Spacing.small
+        )
     }
 
     private var orderedIdentities: [RowIdentity] {

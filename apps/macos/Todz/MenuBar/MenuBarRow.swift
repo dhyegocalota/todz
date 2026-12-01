@@ -31,10 +31,8 @@ struct MenuBarRow: View {
 
     private var collapsed: some View {
         padded
-            .background(isShaded ? AnyShapeStyle(.fill.quaternary) : AnyShapeStyle(Color.clear), in: shape)
-            .overlay { shape.strokeBorder(Color.accentColor, lineWidth: FormMetrics.focusRingWidth).opacity(isFocused ? 1 : 0) }
-            .todzMotion(.focus, value: isFocused)
-            .todzMotion(.hover, value: isHovered)
+            .background(isUpNext ? AnyShapeStyle(.fill.quaternary) : AnyShapeStyle(Color.clear), in: shape)
+            .rowHighlight(isHovered: isHovered, isFocused: isFocused)
             .padding(.horizontal)
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
@@ -90,12 +88,15 @@ struct MenuBarRow: View {
 
     @ViewBuilder private var padded: some View {
         if isUpNext {
-            stack.padding()
+            stack
+                .padding(ComfortMetrics.Spacing.medium)
+                .frame(minHeight: ComfortMetrics.RowHeight.popoverCard)
         }
         if !isUpNext {
             stack
-                .padding(.horizontal, FormMetrics.fieldHorizontalPadding)
-                .padding(.vertical, FormMetrics.fieldVerticalPadding)
+                .padding(.horizontal, ComfortMetrics.Spacing.medium)
+                .padding(.vertical, ComfortMetrics.Spacing.small)
+                .frame(minHeight: ComfortMetrics.RowHeight.popoverRow)
         }
     }
 
@@ -110,14 +111,13 @@ struct MenuBarRow: View {
 
     private var line: some View {
         HStack(alignment: .firstTextBaseline) {
-            TaskCheckbox(task: task, item: .today)
-                .font(isUpNext ? .title2 : .body)
+            TaskCheckbox(task: task, item: .today, hitTarget: isUpNext ? ComfortMetrics.HitTarget.window : ComfortMetrics.HitTarget.popover, symbolFont: isUpNext ? .title2 : .title3)
             VStack(alignment: .leading) {
                 TaskRowTitle(title: task.task.title, isDone: task.isDone)
-                    .font(isUpNext ? .headline : .body)
+                    .font(isUpNext ? .title2.weight(.semibold) : .title3)
                 if let excerpt {
                     Text(excerpt)
-                        .font(.subheadline)
+                        .font(.callout)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.tail)
@@ -127,10 +127,8 @@ struct MenuBarRow: View {
                 }
             }
             Spacer()
-            if let agentName = meta.agentName {
-                MenuBarAgentMark(agentName: agentName)
-            }
             Text(TaskRowCopy.shortId(number: task.task.number))
+                .font(.callout)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .opacity(isHovered || isFocused ? 1 : 0)
@@ -159,11 +157,7 @@ struct MenuBarRow: View {
     }
 
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: FormMetrics.fieldCornerRadius, style: .continuous)
-    }
-
-    private var isShaded: Bool {
-        isUpNext || isHovered
+        RoundedRectangle(cornerRadius: ComfortMetrics.Radius.card, style: .continuous)
     }
 
     private var isFocused: Bool {

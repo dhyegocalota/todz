@@ -20,6 +20,7 @@ struct MenuBarDayCloseActions: View {
     private func row(outcome: LingerOutcome?) -> some View {
         HStack {
             Image(systemName: checkboxSymbol)
+                .frame(width: ComfortMetrics.HitTarget.popover)
                 .hidden()
             if let outcome {
                 Text(MenuBarCopy.result(of: outcome))
@@ -28,7 +29,7 @@ struct MenuBarDayCloseActions: View {
                 actionButtons
             }
         }
-        .font(.subheadline)
+        .font(.callout)
         .foregroundStyle(.secondary)
         .todzEntrance()
     }

@@ -1,12 +1,6 @@
 import SwiftUI
 import TodzKit
 
-private let cardCornerRadius: CGFloat = 12
-private let cardPadding: CGFloat = 16
-private let sectionSpacing: CGFloat = 16
-private let cardShadowOpacity: Double = 0.08
-private let cardShadowRadius: CGFloat = 12
-private let cardShadowOffset: CGFloat = 4
 private let strokeWidth: CGFloat = 1
 
 struct ExpandedTaskRow: View {
@@ -17,7 +11,7 @@ struct ExpandedTaskRow: View {
     @Environment(MainWindowState.self) private var windowState
 
     var body: some View {
-        VStack(alignment: .leading, spacing: sectionSpacing) {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.large) {
             HStack(alignment: .firstTextBaseline) {
                 TaskCheckbox(task: task, item: item)
                 TitleField(
@@ -40,16 +34,16 @@ struct ExpandedTaskRow: View {
             Divider()
             TaskActionButtons(task: task)
         }
-        .padding(cardPadding)
+        .padding(ComfortMetrics.Spacing.large)
         .background(.background, in: card)
         .overlay { card.strokeBorder(Color(nsColor: .separatorColor), lineWidth: strokeWidth) }
-        .shadow(color: .black.opacity(cardShadowOpacity), radius: cardShadowRadius, y: cardShadowOffset)
-        .padding(.vertical, cardShadowOffset)
+        .shadow(color: .black.opacity(ComfortMetrics.CardShadow.opacity), radius: ComfortMetrics.CardShadow.radius, y: ComfortMetrics.CardShadow.offset)
+        .padding(.vertical, ComfortMetrics.CardShadow.offset)
         .selectionDisabled()
     }
 
     private var card: RoundedRectangle {
-        RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous)
+        RoundedRectangle(cornerRadius: ComfortMetrics.Radius.card, style: .continuous)
     }
 
     private func endTitleEditing() {

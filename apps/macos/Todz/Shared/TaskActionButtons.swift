@@ -2,14 +2,13 @@ import SwiftUI
 import TodzKit
 
 private let duplicateSymbol = "plus.square.on.square"
-private let actionSpacing: CGFloat = 8
 
 struct TaskActionButtons: View {
     let task: BoardTask
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: actionSpacing) {
+        HStack(spacing: ComfortMetrics.Spacing.small) {
             CopyButton(title: TaskActionCopy.copy, spokenTitle: TaskActionCopy.copyAsMarkdown) {
                 Pasteboard.copy(markdown: TaskMarkdown.of(task))
             }
