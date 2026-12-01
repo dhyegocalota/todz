@@ -1,7 +1,12 @@
 public enum MenuBarFocus: Hashable, Sendable {
     case composer
     case row(TaskKey)
+    case openTitle(TaskKey)
     case doneToday
+
+    public var focusedTask: TaskKey? {
+        fatalError("focusedTask is not implemented")
+    }
 }
 
 public enum MenuBarDirection: Sendable {
