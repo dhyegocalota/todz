@@ -84,7 +84,7 @@ private func frames(of screen: NotchScreen) throws -> NotchFrames {
 
     @Test func theRadiiGrowWithTheStage() {
         #expect(NotchMetrics.radii(of: .collapsed) == NotchRadii(ear: 6, bottom: 8))
-        #expect(NotchMetrics.radii(of: .peek) == NotchRadii(ear: 8, bottom: 16))
-        #expect(NotchMetrics.radii(of: .expanded) == NotchRadii(ear: 12, bottom: 28))
+        #expect(NotchMetrics.radii(of: .peek) == NotchRadii(ear: 12, bottom: 16))
+        #expect(NotchMetrics.radii(of: .expanded) == NotchRadii(ear: 16, bottom: 28))
     }
 }
