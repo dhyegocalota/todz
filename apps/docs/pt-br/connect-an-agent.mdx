@@ -1,33 +1,15 @@
 ---
 title: Conectar um agente
-description: Conecte o Claude Code, o Claude.ai ou o Codex ao todz com OAuth. As chaves de API foram removidas.
+description: Adicione o todz ao Claude Code, ao Claude.ai ou ao Codex e entre com OAuth.
 ---
 
-O servidor MCP do todz em `https://api.todz.app/mcp` autentica clientes com OAuth do MCP. Adicione a URL ao seu cliente. A primeira chamada abre o navegador, e é lá que você aprova o app. OAuth é a única forma de conectar.
+Adicione o servidor MCP do todz, `https://api.todz.app/mcp`, ao seu cliente. A primeira chamada abre o navegador, onde você entra na conta e escolhe o que o cliente pode acessar. No seu próprio servidor, use o endereço dele. A tela **Conectar um agente** do app para Mac mostra as mesmas configurações, prontas para copiar.
 
-Se você roda o seu próprio servidor, use a URL dele no lugar de `https://api.todz.app/mcp`.
+<Note>
+  OAuth é a única forma de conectar. As chaves de API foram removidas em 2026-11-27: um cliente que ainda envia uma recebe `401`. Remova o cabeçalho `Authorization` dele e conecte de novo como abaixo.
+</Note>
 
-## Mudança incompatível: as chaves de API foram removidas
-
-Em 2026-11-27 o todz removeu as chaves de API. As chaves de projeto e as chaves de proprietário pararam de funcionar, e o servidor apagou todas as chaves guardadas. Um cliente que ainda envia uma chave recebe `401` com um aviso que aponta para esta página.
-
-Para reconectar um agente que usava uma chave, rode `claude mcp add --transport http todz https://api.todz.app/mcp` e entre na conta, como abaixo. Remova o antigo cabeçalho `Authorization` e a variável `TODZ_API_KEY`, se você definiu uma. A tela **Conectar um agente** do app para Mac sumiu na mesma atualização.
-
-## Entre com OAuth
-
-1. Digite o e-mail do seu todz e passe pela verificação.
-2. Abra o link de acesso do e-mail **no mesmo navegador**.
-3. Leia a tela de consentimento: ela diz o nome do app e para onde ele te leva de volta.
-4. Marque o que o app pode acessar: workspaces inteiros, ou só alguns dos projetos deles, de qualquer workspace. Nada vem selecionado, e uma linha mostra o que o mesmo app já tem. Ou marque **Sua conta inteira (escopo de proprietário)**, que avisa: "Ele pode ler e alterar todas as tarefas, e criar, renomear e excluir todos os workspaces e projetos."
-5. Aprove ou negue.
-
-Um projeto dá as ferramentas de tarefa, e os outros projetos do workspace dele para `move` e `projects`. Vários projetos ou workspaces dão só as ferramentas de tarefa, cada uma recebendo o id `project` vindo de `workspaces`, que lista só o que você marcou: um workspace marcado cobre todos os projetos dele, os novos também, e um projeto fora da seleção responde como não encontrado. Um escopo de proprietário dá as ferramentas da conta e as mesmas ferramentas de tarefa para todos os projetos da conta. O histórico de uma tarefa mostra o app pelo nome com que ele se registrou. Em **Ajustes** › **Apps conectados** você pode reduzir o que um app acessa, ou revogá-lo. Veja [Ferramentas MCP](/pt-br/mcp-tools).
-
-Os tokens de acesso duram uma hora e se renovam sozinhos. Os tokens de atualização duram 30 dias e giram a cada uso; uma nova tentativa recebe um par novo até o token novo ser usado, e um token já usado que volte depois disso desconecta o app. O todz guarda os tokens apenas como hashes. O uso justo e o limite do cloud valem para todo app conectado.
-
-Para desconectar um app, abra **Ajustes** › **Apps conectados** no app para Mac. O app para na hora.
-
-Os endereços de redirecionamento precisam ser `https` ou um endereço de loopback (`127.0.0.1`, `localhost`, `[::1]`). Esquemas personalizados são recusados, como a especificação exige.
+## Adicione o servidor
 
 ### Claude Code
 
@@ -35,7 +17,7 @@ Os endereços de redirecionamento precisam ser `https` ou um endereço de loopba
 claude mcp add --transport http todz https://api.todz.app/mcp
 ```
 
-Depois rode `/mcp` no Claude Code e escolha todz para entrar. O Claude Code abre o navegador.
+Depois rode `/mcp` no Claude Code e escolha todz para entrar.
 
 ### Claude.ai e Claude Desktop
 
@@ -58,4 +40,25 @@ codex mcp login todz
 
 ### Cursor
 
-O Cursor entra em servidores MCP com um endereço `cursor://`, que a especificação do MCP não permite e que o todz recusa. O Cursor não consegue se conectar ao todz até passar a entrar com um endereço `https` ou de loopback.
+O Cursor entra em servidores MCP com um endereço `cursor://`, que a especificação do MCP não permite e que o todz recusa. O Cursor não consegue se conectar até passar a entrar com um endereço `https` ou de loopback.
+
+## O que você aprova
+
+1. Digite o e-mail do seu todz e abra o link de acesso do e-mail **no mesmo navegador**.
+2. A tela de consentimento diz o nome do app e para onde ele te leva de volta.
+3. Marque o que o app pode acessar: workspaces inteiros ou projetos avulsos, de qualquer workspace. Nada vem selecionado. **Sua conta inteira (escopo de proprietário)** avisa: "Ele pode ler e alterar todas as tarefas, e criar, renomear e excluir todos os workspaces e projetos."
+4. Aprove ou negue.
+
+O que você marca define as ferramentas que o agente recebe:
+
+- **Um projeto:** as ferramentas de tarefa desse projeto, mais `projects` e `move` dentro do workspace dele.
+- **Vários projetos ou workspaces:** as ferramentas de tarefa de cada um, com cada chamada indicando o seu `project` vindo de `workspaces`. Um workspace marcado cobre também os projetos novos dele; o que está fora da seleção responde como não encontrado.
+- **Sua conta inteira:** todas as ferramentas, inclusive criar, renomear e excluir workspaces e projetos.
+
+O histórico de uma tarefa mostra o app que a alterou. Todas as ferramentas estão em [Ferramentas MCP](/pt-br/mcp-tools).
+
+## Gerencie e desconecte
+
+**Ajustes** › **Apps conectados** no app para Mac lista cada app com o que ele acessa. **Limitar a…** reduz esse acesso, e **Desconectar** faz o app sair na hora.
+
+Os tokens de acesso duram uma hora e se renovam sozinhos; os tokens de atualização duram 30 dias e giram a cada uso. O todz guarda os tokens apenas como hashes. Os endereços de redirecionamento precisam ser `https` ou de loopback (`127.0.0.1`, `localhost`, `[::1]`). O [uso justo](/pt-br/fair-use) vale para todo app conectado.

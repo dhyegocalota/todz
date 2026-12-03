@@ -1,22 +1,16 @@
 ---
 title: Install on Mac
-description: Download todz for Mac, open it, verify the signature, or build it from source.
+description: Download, verify and open todz for Mac, keep it updated, build it from source or remove it.
 ---
 
 todz for Mac is not in the App Store and not notarized by Apple yet, so macOS asks you to allow it the first time. **Download for Mac** on todz.app leads to [todz.app/download](https://todz.app/download), which serves the latest release; sections 1 and 2 apply. To build it yourself instead, see section 5.
 
-<Warning>
-  The app is not notarized. Apple has not scanned it, so macOS refuses to open it the first time. Open it from System Settings, as in the next section.
-</Warning>
-
 ## 1. Download and open it
 
-From todz.app, choose **Download for Mac**:
-
-1. Verify the download with section 2 before you open it. Then download the disk image, open it and drag `Todz.app` into Applications.
-2. Open `Todz.app`. macOS refuses the first time.
-3. Open **System Settings** › **Privacy & Security**, scroll to **Security**, find the line about `Todz` and click **Open Anyway**.
-4. Confirm with your password and open the app again.
+1. Download the disk image. Verify the download with section 2 before you open it.
+2. Open the disk image and drag `Todz.app` into Applications.
+3. Open `Todz.app`. macOS refuses the first time.
+4. Open **System Settings** › **Privacy & Security**, scroll to **Security**, find the line about `Todz` and click **Open Anyway**, then confirm with your password.
 
 macOS asks once; later launches open normally. `spctl --assess` rejects the app because it is not notarized; that is expected, and the checks below are how you know what you run instead.
 
@@ -68,7 +62,9 @@ The output holds `TeamIdentifier=XFWR794VS8`, `flags=0x10000(runtime)` and, in t
 
 ## 4. Updates
 
-The app updates itself in the background; [Updates](/updates) says how, and how to turn it off.
+The app updates itself. By default it checks once a day through Sparkle, downloads a new version in the background and installs it when you quit or reopen todz. Sparkle verifies each update against a key inside the app before it installs. Turn this off with **Update todz automatically** in todz › Settings; **Check for Updates…** in the todz menu works either way.
+
+The official app updates from todz.app's signed appcast whatever server it points at: the server you choose and the app's updates are independent.
 
 ## 5. Build it from source
 
@@ -92,3 +88,11 @@ ditto -c -k --keepParent apps/macos/build/Build/Products/Release/Todz.app Todz.z
 ```
 
 Check that the copy is the zip you made by running `shasum -a 256 Todz.zip` on both Macs. A matching sum proves only that the copy is the zip you made, not who built it.
+
+## 6. Uninstall
+
+1. Quit todz, then drag `Todz.app` from Applications to the Trash. Its widgets leave the widget gallery with it.
+2. Delete the app's data container, `~/Library/Containers/dev.todz.Todz`.
+3. Delete the container the app shares with its widgets, `~/Library/Group Containers/XFWR794VS8.dev.todz`.
+
+Your tasks stay on the server; only this Mac's copy is erased. To delete them too, [delete their workspaces](/workspaces#delete-and-rename) before you uninstall.

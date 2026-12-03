@@ -15,7 +15,7 @@ export const LANDING_COPY_CHINESE: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz：你的任务，与你的智能体共享',
-    description: '原生 Mac 待办清单，Claude Code、Codex 和 Cursor 通过 MCP 协同处理。菜单栏、小组件、离线同步。',
+    description: '原生 Mac 待办清单，Claude Code、Claude.ai 和 Codex 通过 MCP 协同处理。菜单栏、小组件、离线同步。',
   },
   shell: {
     skipLink: '跳到正文',
@@ -43,7 +43,7 @@ export const LANDING_COPY_CHINESE: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 或更高版本',
     title: '你的任务，与你的智能体共享。',
-    lead: '原生 Mac 待办清单，Claude Code、Codex 和 Cursor 通过 MCP 协同处理。',
+    lead: '原生 Mac 待办清单，Claude Code、Claude.ai 和 Codex 通过 MCP 协同处理。',
   },
   download: {
     button: '下载 Mac 版',
@@ -142,7 +142,7 @@ export const LANDING_COPY_CHINESE: LandingCopy = {
     },
     agents: {
       title: '智能体通过 MCP 添加任务',
-      body: 'Claude Code、Codex 和 Cursor 可以读取、添加和完成你的任务。每一次更改都会注明是谁做的。',
+      body: 'Claude Code、Claude.ai 和 Codex 可以读取、添加和完成你的任务。每一次更改都会注明是谁做的。',
     },
     offline: {
       title: '离线可用，处处同步',
@@ -150,7 +150,7 @@ export const LANDING_COPY_CHINESE: LandingCopy = {
     },
     lock: {
       title: '隐私优先的工作区',
-      body: '每个工作区在你的屏幕和小组件中都保持独立。Touch ID 守护每一次切换。',
+      body: '每个工作区在你的屏幕和小组件中都保持独立。Touch ID 可以守护切换到其他工作区。',
     },
   },
   howItWorks: {

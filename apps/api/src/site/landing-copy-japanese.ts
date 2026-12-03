@@ -15,7 +15,7 @@ export const LANDING_COPY_JAPANESE: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz：あなたのタスクを、エージェントと共有',
-    description: 'Claude Code、Codex、CursorがMCP経由で扱える、ネイティブMacのToDoリスト。メニューバー、ウィジェット、オフライン同期。',
+    description: 'Claude Code、Claude.ai、CodexがMCP経由で扱える、ネイティブMacのToDoリスト。メニューバー、ウィジェット、オフライン同期。',
   },
   shell: {
     skipLink: 'コンテンツへスキップ',
@@ -43,7 +43,7 @@ export const LANDING_COPY_JAPANESE: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14以降',
     title: 'あなたのタスクを、エージェントと共有。',
-    lead: 'Claude Code、Codex、CursorがMCP経由で扱える、ネイティブMacのToDoリスト。',
+    lead: 'Claude Code、Claude.ai、CodexがMCP経由で扱える、ネイティブMacのToDoリスト。',
   },
   download: {
     button: 'Mac版をダウンロード',
@@ -142,7 +142,7 @@ export const LANDING_COPY_JAPANESE: LandingCopy = {
     },
     agents: {
       title: 'エージェントがMCPでタスクを追加',
-      body: 'Claude Code、Codex、Cursorがタスクを読み、追加し、完了します。すべての変更に、誰が行ったかが記録されます。',
+      body: 'Claude Code、Claude.ai、Codexがタスクを読み、追加し、完了します。すべての変更に、誰が行ったかが記録されます。',
     },
     offline: {
       title: 'オフラインでも使え、どこでも同期',
@@ -150,7 +150,7 @@ export const LANDING_COPY_JAPANESE: LandingCopy = {
     },
     lock: {
       title: 'プライバシーを第一にしたワークスペース',
-      body: '各ワークスペースは、画面でもウィジェットでも分かれたままです。切り替えるたびに、Touch IDが守ります。',
+      body: '各ワークスペースは、画面でもウィジェットでも分かれたままです。Touch IDで、ほかのワークスペースへの切り替えを守ることもできます。',
     },
   },
   howItWorks: {

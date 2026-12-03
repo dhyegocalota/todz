@@ -1,33 +1,15 @@
 ---
 title: Connect an agent
-description: Sign Claude Code, Claude.ai or Codex in to todz with OAuth. API keys were removed.
+description: Add todz to Claude Code, Claude.ai or Codex, and sign it in with OAuth.
 ---
 
-The todz MCP server at `https://api.todz.app/mcp` signs clients in with MCP OAuth. Add the URL to your client. The first call opens your browser, and you approve the app there. OAuth is the only way to connect.
+Add the todz MCP server, `https://api.todz.app/mcp`, to your client. The first call opens your browser, where you sign in and choose what the client may reach. On your own server, use its address instead. The **Connect an Agent** screen of the Mac app shows the same setups, ready to copy.
 
-If you run your own server, use its URL in place of `https://api.todz.app/mcp`.
+<Note>
+  OAuth is the only way to connect. API keys were removed on 2026-11-27: a client that still sends one gets `401`. Remove its `Authorization` header and connect again as below.
+</Note>
 
-## Breaking change: API keys were removed
-
-On 2026-11-27 todz removed API keys. Project keys and owner keys stopped working, and the server deleted every stored key. A client that still sends a key gets `401` with a pointer to this page.
-
-To reconnect an agent that used a key, run `claude mcp add --transport http todz https://api.todz.app/mcp` and sign in, as below. Remove the old `Authorization` header, and the `TODZ_API_KEY` variable if you set one. The **Connect an Agent** screen of the Mac app is gone in the same update.
-
-## Sign in with OAuth
-
-1. Enter your todz email and pass the check.
-2. Open the sign-in link from the mail **in the same browser**.
-3. Read the consent screen: it names the app and where it sends you back.
-4. Tick what the app may reach: whole workspaces, or only some of their projects, from any workspace. Nothing is preselected, and a line names what the same app already holds. Or tick **Your whole account (owner scope)**, which warns "It can read and change every task, and create, rename and delete every workspace and project."
-5. Approve, or Deny.
-
-One project gives the task tools, and the other projects of its workspace for `move` and `projects`. Several projects or workspaces give the task tools only, each taking the `project` id from `workspaces`, which lists only what you ticked: a ticked workspace covers all of its projects, new ones included, and a project outside the selection answers as not found. An owner scope gives the account tools and the same task tools for every project of the account. The history of a task names the app by the name it registered. In **Settings** › **Connected apps** you can narrow what an app reaches, or revoke it. See [MCP tools](/mcp-tools).
-
-Access tokens last one hour and renew themselves. Refresh tokens last 30 days and rotate on every use; a retry gets a fresh pair until the new token is used, and a spent one used after that disconnects the app. todz stores tokens only as digests. Fair use and the cloud cap apply to every connected app.
-
-To disconnect an app, open **Settings** › **Connected apps** in the Mac app. The app stops at once.
-
-Redirect addresses must be `https` or a loopback address (`127.0.0.1`, `localhost`, `[::1]`). Custom schemes are refused, as the specification requires.
+## Add the server
 
 ### Claude Code
 
@@ -35,7 +17,7 @@ Redirect addresses must be `https` or a loopback address (`127.0.0.1`, `localhos
 claude mcp add --transport http todz https://api.todz.app/mcp
 ```
 
-Then run `/mcp` in Claude Code and choose todz to sign in. Claude Code opens the browser.
+Then run `/mcp` in Claude Code and choose todz to sign in.
 
 ### Claude.ai and Claude Desktop
 
@@ -58,4 +40,25 @@ codex mcp login todz
 
 ### Cursor
 
-Cursor signs in to MCP servers with a `cursor://` address, which the MCP specification does not allow and todz refuses. Cursor cannot connect to todz until it signs in with an `https` or loopback address.
+Cursor signs in to MCP servers with a `cursor://` address, which the MCP specification does not allow and todz refuses. Cursor cannot connect until it signs in with an `https` or loopback address.
+
+## What you approve
+
+1. Enter your todz email and open the sign-in link from the mail **in the same browser**.
+2. The consent screen names the app and where it sends you back.
+3. Tick what the app may reach: whole workspaces or single projects, from any workspace. Nothing is preselected. **Your whole account (owner scope)** warns "It can read and change every task, and create, rename and delete every workspace and project."
+4. Approve, or Deny.
+
+What you tick decides the tools the agent gets:
+
+- **One project:** the task tools for that project, plus `projects` and `move` within its workspace.
+- **Several projects or workspaces:** the task tools for each, every call naming its `project` from `workspaces`. A ticked workspace covers its new projects too; anything outside the selection answers as not found.
+- **Your whole account:** every tool, including creating, renaming and deleting workspaces and projects.
+
+The history of a task names the app that changed it. Every tool is in [MCP tools](/mcp-tools).
+
+## Manage and disconnect
+
+**Settings** › **Connected apps** in the Mac app lists every app with what it reaches. **Limit to…** narrows it, and **Disconnect** signs it out at once.
+
+Access tokens last one hour and renew themselves; refresh tokens last 30 days and rotate on every use. todz stores tokens only as digests. Redirect addresses must be `https` or loopback (`127.0.0.1`, `localhost`, `[::1]`). [Fair use](/fair-use) applies to every connected app.

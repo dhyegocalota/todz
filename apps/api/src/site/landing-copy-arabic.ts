@@ -15,7 +15,7 @@ export const LANDING_COPY_ARABIC: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz: مهامك يتشاركها وكلاؤك',
-    description: 'قائمة مهام أصلية لـ Mac يعمل عليها Claude Code وCodex وCursor عبر MCP. شريط القوائم والويدجت والمزامنة دون اتصال.',
+    description: 'قائمة مهام أصلية لـ Mac يعمل عليها Claude Code وClaude.ai وCodex عبر MCP. شريط القوائم والويدجت والمزامنة دون اتصال.',
   },
   shell: {
     skipLink: 'انتقل إلى المحتوى',
@@ -43,7 +43,7 @@ export const LANDING_COPY_ARABIC: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 أو أحدث',
     title: 'مهامك، يتشاركها وكلاؤك.',
-    lead: 'قائمة مهام أصلية لـ Mac يعمل عليها Claude Code وCodex وCursor عبر MCP.',
+    lead: 'قائمة مهام أصلية لـ Mac يعمل عليها Claude Code وClaude.ai وCodex عبر MCP.',
   },
   download: {
     button: 'تنزيل لـ Mac',
@@ -142,7 +142,7 @@ export const LANDING_COPY_ARABIC: LandingCopy = {
     },
     agents: {
       title: 'الوكلاء يضيفون المهام عبر MCP',
-      body: 'يقرأ Claude Code وCodex وCursor مهامك ويضيفونها وينجزونها. وكل تغيير يذكر من أجراه.',
+      body: 'يقرأ Claude Code وClaude.ai وCodex مهامك ويضيفونها وينجزونها. وكل تغيير يذكر من أجراه.',
     },
     offline: {
       title: 'يعمل دون اتصال، ويزامن في كل مكان',
@@ -150,7 +150,7 @@ export const LANDING_COPY_ARABIC: LandingCopy = {
     },
     lock: {
       title: 'مساحات عمل تضع الخصوصية أولًا',
-      body: 'تبقى كل مساحة عمل منفصلة على شاشتك وفي ويدجتك. ويحرس Touch ID كل تبديل.',
+      body: 'تبقى كل مساحة عمل منفصلة على شاشتك وفي ويدجتك. ويمكن لـ Touch ID أن يحرس التبديل إلى الأخرى.',
     },
   },
   howItWorks: {
