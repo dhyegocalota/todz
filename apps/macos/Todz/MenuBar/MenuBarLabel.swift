@@ -14,7 +14,7 @@ struct MenuBarLabel: View {
     @Environment(ReminderAnnouncer.self) private var announcer
     @Environment(\.openWindow) private var openWindow
     @Environment(\.displayScale) private var displayScale
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(StatusBarAppearance.self) private var statusBarAppearance
     @AppStorage(MenuBarBadge.storageKey) private var isCountEnabled = MenuBarBadge.isEnabledByDefault
     @AppStorage(OverdueFlagPreference.isOnStorageKey) private var isOverdueFlagOn = OverdueFlagPreference.isOnByDefault
     @State private var isContrastIncreased = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
@@ -30,12 +30,14 @@ struct MenuBarLabel: View {
             openCount: openCount
         )
         let overdueCount = isOverdueFlagOn ? announcer.overdueCount : 0
-        let overdueDot = overdueCount > 0 ? OverdueDotStyle(colorScheme: colorScheme, isContrastIncreased: isContrastIncreased) : nil
+        let overdueDot = overdueStyle(overdueCount: overdueCount)
         content(badgeText: badgeText, countOpacity: countOpacity, overdueDot: overdueDot)
             .accessibilityLabel(accessibilityLabel(badgeText: badgeText, openCount: openCount, overdueCount: overdueCount, presentation: ribbon.presentation))
             .task { await model.launch() }
+            .onChange(of: overdueCount, initial: true) { statusBarAppearance.refresh() }
             .onChange(of: badgeText) { previous, next in
                 countRoll.roll(from: previous, to: next)
+                statusBarAppearance.refresh()
             }
             .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification)) { _ in
                 isContrastIncreased = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
@@ -87,6 +89,11 @@ struct MenuBarLabel: View {
         case (nil, nil, nil):
             Image(menuBarGlyphName)
         }
+    }
+
+    private func overdueStyle(overdueCount: Int) -> OverdueDotStyle? {
+        guard overdueCount > 0, let appearance = statusBarAppearance.appearance else { return nil }
+        return OverdueDotStyle(appearance: appearance, isContrastIncreased: isContrastIncreased)
     }
 
     private func accessibilityLabel(badgeText: String?, openCount: Int?, overdueCount: Int, presentation: RibbonPresentation?) -> String {

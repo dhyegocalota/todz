@@ -38448,61 +38448,493 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, %lld left today, %lld overdue"
+            "value": "todz, %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld left today"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld left today"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld overdue"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld overdue"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, %lld restantes hoje, %lld atrasadas"
+            "value": "todz, %#@left@ hoje, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restantes"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld atrasada"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld atrasadas"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, quedan %lld hoy, %lld vencidas"
+            "value": "todz, %#@left@ hoy, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "queda %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "quedan %lld"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld vencida"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld vencidas"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, heute noch %lld, %lld überfällig"
+            "value": "todz, %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "heute noch %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "heute noch %lld"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld überfällig"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld überfällig"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, %lld restantes aujourd’hui, %lld en retard"
+            "value": "todz, %#@left@ aujourd’hui, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restantes"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld en retard"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld en retard"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz、今日の残り%lld件、期限切れ%lld件"
+            "value": "todz、%#@left@、%#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "今日の残り%lld件"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "期限切れ%lld件"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, 오늘 %lld개 남음, 기한 지남 %lld개"
+            "value": "todz, %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "오늘 %lld개 남음"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "기한 지남 %lld개"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz，今天还剩 %lld 项，%lld 项已逾期"
+            "value": "todz，%#@left@，%#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "今天还剩 %lld 项"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 项已逾期"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz، المتبقي اليوم: %lld، المتأخرة: %lld"
+            "value": "todz، %#@left@، %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  },
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي اليوم: %lld"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, आज %lld बाकी, %lld बकाया"
+            "value": "todz, %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आज %lld बाकी"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आज %lld बाकी"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बकाया"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बकाया"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -39151,61 +39583,493 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, Today: %lld left, %lld overdue"
+            "value": "todz, Today: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld left"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld left"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld overdue"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld overdue"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, Hoje: %lld restantes, %lld atrasadas"
+            "value": "todz, Hoje: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restantes"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld atrasada"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld atrasadas"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, Hoy: quedan %lld, %lld vencidas"
+            "value": "todz, Hoy: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "queda %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "quedan %lld"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld vencida"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld vencidas"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, Heute: %lld übrig, %lld überfällig"
+            "value": "todz, Heute: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld übrig"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld übrig"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld überfällig"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld überfällig"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, Aujourd’hui : %lld restantes, %lld en retard"
+            "value": "todz, Aujourd’hui : %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restante"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld restantes"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld en retard"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld en retard"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz、今日：残り%lld件、期限切れ%lld件"
+            "value": "todz、今日：%#@left@、%#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "残り%lld件"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "期限切れ%lld件"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, 오늘: %lld개 남음, 기한 지남 %lld개"
+            "value": "todz, 오늘: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld개 남음"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "기한 지남 %lld개"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "zh": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz，今天：还剩 %lld 项，%lld 项已逾期"
+            "value": "todz，今天：%#@left@，%#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "还剩 %lld 项"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 项已逾期"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz، اليوم، المتبقي: %lld، المتأخرة: %lld"
+            "value": "todz، اليوم، %#@left@، %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  },
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتبقي: %lld"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  },
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "المتأخرة: %lld"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "todz, आज: %lld बाकी, %lld बकाया"
+            "value": "todz, आज: %#@left@, %#@overdue@"
+          },
+          "substitutions": {
+            "left": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बाकी"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बाकी"
+                    }
+                  }
+                }
+              }
+            },
+            "overdue": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बकाया"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld बकाया"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
