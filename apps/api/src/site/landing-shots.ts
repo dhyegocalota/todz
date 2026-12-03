@@ -46,10 +46,10 @@ export const LANDING_SHOTS: Record<LandingShot, ShotFile> = {
   }),
   [LandingShot.WidgetMedium]: shotOf({
     path: '/landing/widgets/03-medium-today.png',
-    width: 920,
-    height: 532,
-    crop: { x: 131, y: 111, width: 658, height: 310 },
-    webpWidths: [408, 816],
+    width: 762,
+    height: 414,
+    crop: { x: 52, y: 52, width: 658, height: 310 },
+    webpWidths: [381, 762],
   }),
   [LandingShot.AgentTasks]: shotOf({
     path: '/landing/mac-sync/01-agent-add-live.png',
