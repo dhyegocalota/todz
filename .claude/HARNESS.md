@@ -6,7 +6,7 @@
 AGENTS.md            facts and conventions, pointers to this file          (CLAUDE.md, GEMINI.md link here)
 .claude/HARNESS.md   this file: the process
 .agents/roles/       agent role bodies (one source for .claude/agents and .codex/agents)
-.agents/skills/      skills: vendored superpowers subset + feature, adr, learning, verify, check-ui, open-pr, scenario, deploy
+.agents/skills/      skills: vendored superpowers subset + feature, adr, learning, verify, docs-sweep, check-ui, open-pr, scenario, deploy
 .agents/hooks/       hook scripts (one source for .claude/settings.json and .codex/hooks.json)
 docs/features/<slug> spec.md + plan.md + test-plan.md for every feature or fix
 docs/adr/            decisions            docs/learnings/   dated traps
@@ -77,6 +77,7 @@ Both plans are reviewed by a sub-agent before building (`reviewer` role, lens: "
 - Stuck after three honest attempts → `systematic-debugging` skill, then escalate to the owner with evidence.
 - **Nothing temporary reaches `main`.** Spikes, prototypes, walks, notes and any scratch folder an agent creates live in the scratchpad or a throwaway worktree, never in the repository. The root holds only the entries `delivery-docs.test.ts` lists, and no path may carry a segment such as `spike`, `poc`, `scratch`, `tmp`, `playground`, `sandbox` or `wip`; a new root entry is added to that list in the same PR, where the reviewer sees it.
 - **Docs move with the code.** A change that makes a README or the `AGENTS.md` layout wrong updates it in the same commit. A package README states purpose only, never commands, configuration or behaviour the code already shows, and links the folders it names so a rename fails CI. The `remind-docs.sh` Stop hook names the documents that describe uncommitted changes; update them or say why none applies.
+- **Uncompiled artifacts move with the code.** Docs pages in all ten languages, screenshots, the website's copy, runbooks, release notes, scenarios and brand assets are never compiled, so no test notices when they go stale. Every branch runs the `docs-sweep` skill before its PR, the docs lane included, and again after any change the owner or an agent can see. The skill maps the diff to each of them and updates every affected one in the same branch: a stale screenshot is retaken from the current build, never left for later. It then writes the `## Docs sweep` table into the PR body. A surface that has to wait for another branch names that branch or PR.
 
 **Parallel lanes.** When the lead runs several developers at once:
 
@@ -118,7 +119,7 @@ Both plans are reviewed by a sub-agent before building (`reviewer` role, lens: "
 3. Reviewer verdict `YES` (or `WITH RESERVATIONS` acknowledged by the owner).
 3b. Security verdict `CLEAR` or `NOT APPLICABLE`; `FINDINGS` at `CRITICAL` or `IMPORTANT` goes back to Build. The verdict line goes into the PR body under `## Security`.
 4. **Visual explainer, every PR.** The body carries a `## Visual explainer` section for humans: one row per user-visible change with an annotated screenshot or a before/after pair, one sentence each, and one Mermaid diagram per data-flow change; a server-only PR states "No user-visible change" and still draws its data flow. The reviewer checks that it matches the diff. UI touched → `/check-ui` recorded: the `recorder` role captures screenshots and a `recordVideo` walk, converts with ffmpeg to `.mp4` and `.gif`, attaches them with `scripts/pr-media.sh <pull request> <files>`, which runs `gh pr edit --attach` so GitHub stores each file under `user-attachments`, and embeds the Markdown lines it prints. Media stays in the git-ignored `.pr-media/`.
-5. Learnings and docs sweep (section 8, and the documents that describe every path in `git diff --name-only origin/main...HEAD`). "Nothing learned" and "no doc affected" are valid answers, stated out loud.
+5. Learnings (section 8), then the `docs-sweep` skill over `git diff --name-only origin/main...HEAD`. Its `## Docs sweep` table goes into the PR body, one row per surface. "Nothing learned" and a `no` row with its reason are valid answers, stated out loud; a missing table stops the PR.
 6. Merge sensitivity. The reviewer's blast radius and verdict go into the PR body verbatim; a sensitive PR gets its human checklist written before the PR opens.
 7. Conventional Commit, push, `gh pr create` with `.github/pull_request_template.md`.
 8. **The hosted `verify` run is the merge gate** (ADR 0084, amending ADR 0005). `verify.yml` runs on every pull request to `main`, filtered by path, and its `ci-ok` summary check passes when every job succeeded or was skipped. Before the merge, `git fetch origin` and merge `origin/main` into the branch (never rebase), wait for `ci-ok` on the head with `gh run watch <id> --exit-status`, confirm `origin/main` is still an ancestor of the head after a fresh fetch, and merge on green; a red run goes back to Build. When a head has no run after a minute, dispatch one (`gh workflow run verify.yml --ref <branch>`), never an empty commit. `/verify` stays the developer's own loop.
@@ -194,6 +195,7 @@ Routing: bulk reading and sweeps → cheapest model; implementing a decided desi
 | `adr` | skill | scaffolds a numbered ADR |
 | `learning` | skill | records or revisits a learning |
 | `/verify` | skill | `pnpm verify`: what the diff can break, once per commit, stop at first failure |
+| `/docs-sweep` | skill | maps the diff to every uncompiled artifact (READMEs, docs in ten languages, screenshots, site copy, runbooks, release notes), updates each affected one, writes the PR's `## Docs sweep` table |
 | `/check-ui` | skill | Playwright MCP walk, screenshots, video, media upload |
 | `/open-pr` | skill | the Ship gates, then the PR |
 | `/scenario` | skill | boots the stack on its own ports and walks one `docs/scenarios/<slug>.md` with one Playwright MCP server per user |
@@ -216,7 +218,7 @@ Vendored skills come from superpowers 6.4.1 (MIT); the `metadata` block in each 
 | `guard-verify-records.sh` | PreToolUse Bash, Edit/Write | blocks writing records of green commits by hand; only `scripts/verify.sh` writes them (ADR 0005) |
 | `doctor.sh` | SessionStart; `/verify` gate 0; CI `checks` | prints one line per tool the harness needs (`ok`, `missing` or `skipped`, required or optional, what is lost, the `fix:` for this platform's package manager); exit 1 when a required tool is missing. The session hooks force exit 0 so the report reaches the context |
 | `warn-conventions.sh` | PostToolUse Edit/Write | warns on `?? `, `.js'` imports, `sleep`, comments other than `// NB ADR NNNN:`, `else {` in `.ts`/`.tsx` |
-| `remind-docs.sh` | Stop | names the nearest README and the `.claude/rules/` files whose globs match each uncommitted change, when those documents did not change; each document once until the next commit |
+| `remind-docs.sh` | Stop | names the nearest README and the `.claude/rules/` files whose globs match each uncommitted change, when those documents did not change; each document once until the next commit. The wider sweep (docs in ten languages, screenshots, the site) is the `docs-sweep` skill's, before the PR |
 
 The scripts live in `.agents/hooks/` and read the tool input from stdin, in the shape both tools send (`tool_input.file_path` from Claude Code, `apply_patch` headers in `tool_input.command` from Codex). Claude Code wires them in `.claude/settings.json`, Codex in `.codex/hooks.json`; `pnpm test:hooks` runs `.agents/hooks/hooks.test.sh` against both shapes and is part of `pnpm test:unit`. The two guards exit 2 with the doctor's fix line when `jq` is absent; a guard that becomes a no-op is not a guard.
 
