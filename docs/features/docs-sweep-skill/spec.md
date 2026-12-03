@@ -1,6 +1,6 @@
 # The docs-sweep skill
 
-**Status:** In review
+**Status:** Shipped 2026-12-03
 **Tier:** 🟢
 **Owner approval:** approved 2026-12-03 by the owner's request: "já cria regras no harness aí pra atualizar as coisas que não são compiladas, tipo documentação, prints. Sempre fazer essa verificação com o skill"
 **ADRs:** none (no alternative was weighed: the owner named the mechanism, a skill run on every branch)
