@@ -858,7 +858,6 @@ The owner rotates the Keychain token after a run that went wrong, when it may ha
 | 2026-12-01 | b7e5da9 | 8 | #162 and #164 (release checks retry while the edge catches up), redeployed by `scripts/deploy-worker.sh` before each release attempt; `pnpm release:mac --version 0.3.2` deployed Version ID `6093498a-9f7c-4056-bede-9f15994a66c8`, `server 2026.12.01+b7e5da9`; `/download/latest` 302 to /download/0.3.2/Todz-0.3.2.dmg, the sum OK, the signature Good, the appcast 0.3.2. |
 | 2026-12-03 | b194f73 | 1 | Clean `main` equal to `origin/main`; `pnpm verify all` 9 gates green. |
 | 2026-12-03 | b194f73 | 2 | User API Token, one account `e2035d8e0b7173d520ccf643f6f4661c`; verify `"status":"active"`. |
-| 2026-12-03 | b194f73 | 3, 10 to 13, 15, 16, 19 to 26 | Skipped: one-time setup steps and the checks of earlier deploys. |
 | 2026-12-03 | b194f73 | 4 | `todz-directory`, uuid `dc22b1c3-1869-44a0-b805-91bf92017f19`. |
 | 2026-12-03 | b194f73 | 5 | Time Travel bookmark `0000055f-00000004-00005136-ccf39dbf04f5608c5294d00a6dd3403c`. |
 | 2026-12-03 | b194f73 | 6 | `before-b194f736.sql` written (mode 600), then deleted after step 14; the waitlist export is not repeated, its table is already dropped. |
