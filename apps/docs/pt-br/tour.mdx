@@ -1,6 +1,6 @@
 ---
 title: Um tour pelo app
-description: Os widgets, a barra de menus, os agentes, os workspaces e os Ajustes do todz para Mac, em imagens.
+description: Os widgets, a barra de menus, o notch, os agentes, os workspaces e os Ajustes do todz para Mac, em imagens.
 ---
 
 As partes do todz para Mac além da janela principal. Tudo aqui um agente também pode fazer pelas [ferramentas MCP](/pt-br/mcp-tools).
@@ -38,6 +38,22 @@ A faixa abre o que vem a seguir ao lado do ícone por alguns segundos e depois s
 Feche o dia pelo popover: Concluídas, Vence amanhã ou Sem data para cada tarefa que sobrou.
 
 ![O popover fechando o dia](/images/menubar-redesign/04-day-close-light.png)
+
+## Notch
+
+Em um MacBook com notch, ative **Popover no notch** em Ajustes › Geral. Deixe o ponteiro sobre o notch para espiar Hoje e clique nele para adicionar ou concluir tarefas. **Mostrar o que falta no notch** faz o notch crescer um pouco de cada lado: o anel do dia em um, o número de tarefas que faltam no outro.
+
+![O notch com o anel do dia e quatro tarefas restantes, em uma barra de menus clara](/images/notch-glance/01-ears-light.png)
+
+**Sinalizar tarefas atrasadas** vem ativado desde o início. Enquanto uma tarefa de Hoje está atrasada, um ponto vermelho aparece ao lado da contagem, na barra de menus e no notch.
+
+![A contagem do notch com o ponto vermelho, em uma barra de menus escura](/images/notch-glance/02-ears-overdue-dark.png)
+
+Quando uma tarefa com horário de vencimento atrasa, a barra de menus e o notch avisam uma vez: "Atrasada: T-12 Review PR", ou "3 atrasadas" quando várias atrasam no mesmo minuto. Uma tarefa com data e sem horário fica atrasada à meia-noite e recebe só o ponto. Com **Respeitar o Foco** ativado, a linha espera o Foco terminar e aparece uma vez.
+
+![A espiada do notch avisando que uma tarefa está atrasada](/images/notch-glance/03-overdue-peek-light.png)
+
+Os agentes leem a mesma lista: [`list`](/pt-br/mcp-tools) com `due: overdue` devolve o que está atrasado.
 
 ## Agentes
 
