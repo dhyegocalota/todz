@@ -1,6 +1,6 @@
 ---
 title: Visite de l’app
-description: Les widgets, la barre des menus, les agents, les espaces de travail et les Réglages de todz pour Mac, en images.
+description: Les widgets, la barre des menus, l’encoche, les agents, les espaces de travail et les Réglages de todz pour Mac, en images.
 ---
 
 Les parties de todz pour Mac au-delà de la fenêtre principale. Tout ce qui figure ici, un agent peut aussi le faire avec [les outils MCP](/fr/mcp-tools).
@@ -38,6 +38,22 @@ Le ruban déplie ce qui vient ensuite à côté du glyphe pendant quelques secon
 Clôturez la journée depuis le panneau : Terminé, Pour demain ou Sans date pour chaque tâche restante.
 
 ![Le panneau qui clôture la journée](/images/menubar-redesign/04-day-close-light.png)
+
+## Encoche
+
+Sur un MacBook avec encoche, activez **Popover de l’encoche** dans Réglages › Général. Posez le pointeur sur l’encoche pour jeter un œil à Aujourd’hui, cliquez dessus pour ajouter ou cocher des tâches. **Afficher ce qu’il reste dans l’encoche** fait grandir l’encoche un peu de chaque côté : l’anneau du jour d’un côté, le nombre de tâches restantes de l’autre.
+
+![L’encoche avec l’anneau du jour et quatre tâches restantes, sur une barre des menus claire](/images/notch-glance/01-ears-light.png)
+
+**Signaler les tâches en retard** est activé dès le départ. Tant qu’une tâche d’Aujourd’hui est en retard, un point rouge se place à côté du compteur, dans la barre des menus et dans l’encoche.
+
+![Le compteur de l’encoche avec le point rouge, sur une barre des menus sombre](/images/notch-glance/02-ears-overdue-dark.png)
+
+Quand une tâche avec une heure d’échéance prend du retard, la barre des menus et l’encoche le disent une fois : « En retard : T-12 Review PR », ou « 3 en retard » quand plusieurs prennent du retard dans la même minute. Une tâche avec une date et sans heure passe en retard à minuit et reçoit seulement le point. Avec **Respecter la concentration** activé, la ligne attend la fin du mode de concentration et s’affiche une fois.
+
+![L’aperçu de l’encoche signalant qu’une tâche est en retard](/images/notch-glance/03-overdue-peek-light.png)
+
+Les agents lisent la même liste : [`list`](/fr/mcp-tools) avec `due: overdue` renvoie ce qui est en retard.
 
 ## Agents
 
