@@ -83,6 +83,7 @@ private struct ReminderOccurrence: Hashable {
         expected.formUnion(current.reminders.filter { $0.fireAt > instant }.map(ReminderOccurrence.init))
         let nextMoments = [current.nextMoment(after: instant), board?.nextCrossing(after: instant)].compactMap { $0 }
         guard let next = nextMoments.min() else { return }
+        waiting?.cancel()
         waiting = Task { [weak self] in
             await self?.wait(seconds: next.timeIntervalSince(instant))
         }

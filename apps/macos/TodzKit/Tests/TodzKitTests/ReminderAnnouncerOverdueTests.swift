@@ -23,8 +23,11 @@ private func boardTask(_ number: Int, title: String = "Review PR", dueTime: Wall
     private(set) var moments: [OverdueMoment] = []
     private(set) var reminded: [ReminderAnnouncement] = []
 
+    var onMoment: () -> Void = {}
+
     func record(_ moment: OverdueMoment) {
         moments.append(moment)
+        onMoment()
     }
 
     func record(_ announcement: ReminderAnnouncement) {
@@ -99,6 +102,19 @@ private func boardTask(_ number: Int, title: String = "Review PR", dueTime: Wall
         #expect(bench.world.moments == [reviewPullRequest])
         bench.announcer.refresh()
         #expect(bench.world.moments == [reviewPullRequest])
+    }
+
+    @Test func aNestedRefreshLeavesExactlyOnePendingWait() async throws {
+        let bench = try OverdueBench(hour: 14, minute: 29)
+        bench.world.open = [boardTask(12, dueTime: halfPastTwo), boardTask(13, dueTime: WallTime(hour: 16, minute: 0))]
+        bench.world.onMoment = { [announcer = bench.announcer] in announcer.refresh() }
+        await bench.armed()
+        try await bench.wake(hour: 14, minute: 31)
+        for _ in 0 ..< yieldBudget {
+            await Task.yield()
+        }
+        #expect(bench.world.moments == [reviewPullRequest])
+        #expect(bench.pause.heldCount == 1)
     }
 
     @Test func theOneWaitArmsTheSoonerOfReminderAndCrossing() async throws {

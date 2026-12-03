@@ -1,7 +1,5 @@
 import Foundation
 
-private let oneMinute: TimeInterval = 60
-
 public struct OverdueBoard: Equatable, Sendable {
     public let today: CalendarDate
     private let open: [BoardTask]
@@ -39,7 +37,10 @@ public struct OverdueBoard: Equatable, Sendable {
     }
 
     public func stillOverdue(_ keys: Set<OverdueKey>) -> [OverdueCrossing] {
-        crossings.filter { keys.contains($0.key) && $0.key.dueTime < wallTime }
+        crossings.filter { crossing in
+            let isOverdue = DueRule.isOverdue(dueDate: crossing.key.dueDate, dueTime: crossing.key.dueTime, today: today, wallTime: wallTime)
+            return keys.contains(crossing.key) && isOverdue
+        }
     }
 
     private func isOverdue(_ boardTask: BoardTask) -> Bool {
@@ -48,9 +49,10 @@ public struct OverdueBoard: Equatable, Sendable {
 
     private func crossing(of boardTask: BoardTask) -> OverdueCrossing? {
         let task = boardTask.task
-        guard task.dueDate == today, let dueTime = task.dueTime else { return nil }
-        let key = OverdueKey(taskKey: TaskKey(projectIdentifier: boardTask.project.identifier, number: task.number), dueDate: today, dueTime: dueTime)
-        let crossesAt = ReminderMoment.wallClockInstant(day: today, time: dueTime, timeZone: timeZone).addingTimeInterval(oneMinute)
+        let isDueTodayOrYesterday = task.dueDate == today || task.dueDate == today.adding(days: -1)
+        guard let dueDate = task.dueDate, isDueTodayOrYesterday, let dueTime = task.dueTime else { return nil }
+        let key = OverdueKey(taskKey: TaskKey(projectIdentifier: boardTask.project.identifier, number: task.number), dueDate: dueDate, dueTime: dueTime)
+        let crossesAt = OverdueInstant.of(day: dueDate, time: dueTime, timeZone: timeZone)
         return OverdueCrossing(key: key, task: RibbonTask(number: task.number, title: task.title), crossesAt: crossesAt)
     }
 }
