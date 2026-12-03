@@ -12,7 +12,7 @@ struct NotchEarsView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            MenuBarDayRing(progress: day.progress, diameter: NotchMetrics.earRingDiameter, lineWidth: NotchMetrics.earRingLineWidth)
+            MenuBarDayRing(progress: day.progress, diameter: NotchMetrics.earRingDiameter, lineWidth: NotchMetrics.earRingLineWidth, track: NotchLayout.ringTrack(isContrastIncreased: contrast == .increased))
                 .position(x: ears.ring.midX, y: ears.ring.midY)
             if let countText {
                 count(countText)

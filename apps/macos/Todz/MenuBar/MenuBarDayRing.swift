@@ -10,13 +10,14 @@ struct MenuBarDayRing: View {
     let progress: Double
     var diameter: CGFloat = MenuBarMetrics.dayRingDiameter
     var lineWidth: CGFloat = MenuBarMetrics.dayRingLineWidth
+    var track: AnyShapeStyle = AnyShapeStyle(.fill.quaternary)
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
     @State private var isBursting = false
 
     var body: some View {
         ZStack {
             Circle()
-                .stroke(.fill.quaternary, lineWidth: lineWidth)
+                .stroke(track, lineWidth: lineWidth)
             Circle()
                 .trim(from: ringStart, to: progress)
                 .stroke(Color.accentColor, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))

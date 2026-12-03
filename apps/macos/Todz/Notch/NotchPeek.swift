@@ -40,7 +40,7 @@ struct NotchPeek: View {
 
     private func leadingEar(day: MenuBarDay) -> some View {
         HStack(spacing: NotchLayout.peekEarSpacing) {
-            MenuBarDayRing(progress: day.progress)
+            MenuBarDayRing(progress: day.progress, track: NotchLayout.ringTrack(isContrastIncreased: contrast == .increased))
                 .frame(width: MenuBarMetrics.dayRingDiameter, height: MenuBarMetrics.dayRingDiameter)
             Text(day.leftCount, format: .number)
                 .font(.title2.weight(.semibold))
