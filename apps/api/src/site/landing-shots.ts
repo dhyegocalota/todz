@@ -33,7 +33,7 @@ export const LANDING_SHOTS: Record<LandingShot, ShotFile> = {
   [LandingShot.WindowDark]: shotOf({
     path: '/landing/v1-walk/01-agent-tasks-in-a-project.png',
     width: 1600,
-    height: 851,
+    height: 852,
     crop: null,
     webpWidths: [760, 1520],
   }),
