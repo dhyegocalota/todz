@@ -856,3 +856,14 @@ The owner rotates the Keychain token after a run that went wrong, when it may ha
 | 2026-12-01 | cab0d4d | 15 | Unsolved link 429 `sign_in_refused`; `/join` 404; admin post 429 with 0 unspent links before and after. |
 | 2026-12-01 | cab0d4d | 16 | 11 × 401 then 3 × 429 `retry-after: 60`; one request after 75 s 401. |
 | 2026-12-01 | b7e5da9 | 8 | #162 and #164 (release checks retry while the edge catches up), redeployed by `scripts/deploy-worker.sh` before each release attempt; `pnpm release:mac --version 0.3.2` deployed Version ID `6093498a-9f7c-4056-bede-9f15994a66c8`, `server 2026.12.01+b7e5da9`; `/download/latest` 302 to /download/0.3.2/Todz-0.3.2.dmg, the sum OK, the signature Good, the appcast 0.3.2. |
+| 2026-12-03 | b194f73 | 1 | Clean `main` equal to `origin/main`; `pnpm verify all` 9 gates green. |
+| 2026-12-03 | b194f73 | 2 | User API Token, one account `e2035d8e0b7173d520ccf643f6f4661c`; verify `"status":"active"`. |
+| 2026-12-03 | b194f73 | 4 | `todz-directory`, uuid `dc22b1c3-1869-44a0-b805-91bf92017f19`. |
+| 2026-12-03 | b194f73 | 5 | Time Travel bookmark `0000055f-00000004-00005136-ccf39dbf04f5608c5294d00a6dd3403c`. |
+| 2026-12-03 | b194f73 | 6 | `before-b194f736.sql` written (mode 600), then deleted after step 14; the waitlist export is not repeated, its table is already dropped. |
+| 2026-12-03 | b194f73 | 7 | Nothing to apply. |
+| 2026-12-03 | b194f73 | 8 | Current Version ID `64072ef8-9d94-4001-8c8b-b568b6d8ffb4`, `server 2026.12.03+b194f73`, accepts app 0.2.4 or later. |
+| 2026-12-03 | b194f73 | 9 | One domain entry each for api, apex and www on `todz-api`; the version at 100%; `DIRECTORY` id `dc22b1c3-1869-44a0-b805-91bf92017f19`. |
+| 2026-12-03 | b194f73 | 14 | All eighteen as expected; `/health` names `2026.12.03+b194f73`; the workers.dev host times out. |
+| 2026-12-03 | b194f73 | 17 | Every discovery file, card, icon and share image 200 with the expected types; both crawlers 200; beacon 0; Lighthouse not run. |
+| 2026-12-03 | b194f73 | 8 | `pnpm release:mac --version 0.4.0` deployed Version ID `4a5214b8-0a00-470a-a46b-583310c8be85`, `server 2026.12.03+b194f73`; `/download/latest` 302 to /download/0.4.0/Todz-0.4.0.dmg, the sum OK, the signature Good, the appcast 0.4.0. |
