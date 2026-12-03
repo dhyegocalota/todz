@@ -15,7 +15,8 @@ export const LANDING_COPY_GERMAN: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz: deine Aufgaben, geteilt mit deinen Agenten',
-    description: 'Eine native Mac-To-do-Liste, die Claude Code, Codex und Cursor über MCP bearbeiten. Menüleiste, Widgets, Offline-Sync.',
+    description:
+      'Eine native Mac-To-do-Liste, die Claude Code, Claude.ai und Codex über MCP bearbeiten. Menüleiste, Widgets, Offline-Sync.',
   },
   shell: {
     skipLink: 'Zum Inhalt springen',
@@ -43,7 +44,7 @@ export const LANDING_COPY_GERMAN: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 oder neuer',
     title: 'Deine Aufgaben, geteilt mit deinen Agenten.',
-    lead: 'Eine native Mac-To-do-Liste, die Claude Code, Codex und Cursor über MCP bearbeiten.',
+    lead: 'Eine native Mac-To-do-Liste, die Claude Code, Claude.ai und Codex über MCP bearbeiten.',
   },
   download: {
     button: 'Download für Mac',
@@ -142,7 +143,7 @@ export const LANDING_COPY_GERMAN: LandingCopy = {
     },
     agents: {
       title: 'Agenten fügen Aufgaben über MCP hinzu',
-      body: 'Claude Code, Codex und Cursor lesen, fügen hinzu und erledigen deine Aufgaben. Jede Änderung zeigt, von wem sie stammt.',
+      body: 'Claude Code, Claude.ai und Codex lesen, fügen hinzu und erledigen deine Aufgaben. Jede Änderung zeigt, von wem sie stammt.',
     },
     offline: {
       title: 'Funktioniert offline, synchronisiert überall',
@@ -150,7 +151,7 @@ export const LANDING_COPY_GERMAN: LandingCopy = {
     },
     lock: {
       title: 'Workspaces mit Privatsphäre zuerst',
-      body: 'Jeder Workspace bleibt auf deinem Bildschirm und in deinen Widgets getrennt. Touch ID schützt jeden Wechsel.',
+      body: 'Jeder Workspace bleibt auf deinem Bildschirm und in deinen Widgets getrennt. Touch ID kann den Wechsel zu den anderen schützen.',
     },
   },
   howItWorks: {

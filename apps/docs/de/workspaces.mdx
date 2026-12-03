@@ -3,11 +3,11 @@ title: Workspaces
 description: Zwischen Workspaces wechseln, mehrere gleichzeitig anzeigen, die Tasten neu belegen, umbenennen und löschen.
 ---
 
-Ein Workspace enthält die Projekte eines Unternehmens und beginnt mit einer Inbox. Jeder Workspace ist von den anderen isoliert.
+Ein Workspace enthält die Projekte eines Unternehmens oder eines Bereichs und beginnt mit einer Inbox. Jeder Workspace ist von den anderen isoliert.
 
 ## Wechseln
 
-Ein einfacher Klick auf einen Workspace im Workspace-Menü des Fensters wechselt zu ihm und zeigt diesen Workspace allein. Du kannst auch die Tasten benutzen, solange todz im Vordergrund ist:
+Ein Klick auf einen Workspace im Workspace-Menü des Fensters wechselt allein zu ihm. Solange todz im Vordergrund ist, gilt:
 
 | Tasten | Aktion |
 | --- | --- |
@@ -15,55 +15,40 @@ Ein einfacher Klick auf einen Workspace im Workspace-Menü des Fensters wechselt
 | ⌃⌘[ | **Vorheriger Workspace**, am ersten springt es herum |
 | ⌃⌘] | **Nächster Workspace**, am letzten springt es herum |
 
-Ein Workspace nach dem neunten hat keine eigene Taste; gehe mit **Vorheriger Workspace** und **Nächster Workspace** zu ihm. Dieselben Tasten stehen im Untermenü **Mit Control wechseln** des Workspace-Menüs. Die Tasten ⌘1 … ⌘9 der Liste bleiben, wie sie sind.
+Einen Workspace nach dem neunten erreichst du mit **Vorheriger Workspace** und **Nächster Workspace**. Dieselben Tasten stehen im Untermenü **Mit Control wechseln** des Workspace-Menüs.
+
+<Note>
+  ⌃1–⌃9 können mit den Tasten „Zu Schreibtisch wechseln“ von Mission Control kollidieren. Sind beide an, gewinnt das System; schalte sie in den Systemeinstellungen aus.
+</Note>
 
 ## Aus jeder App wechseln
 
-**Aus jeder App wechseln** ist standardmäßig aus, damit die obigen Tasten bei den Apps bleiben, die du benutzt. Schalte es in **Workspace-Kurzbefehle** in todz › Einstellungen ein, und die Workspaces 1 … 9 wechseln aus jeder App mit ⌃⌥⌘1 … ⌃⌥⌘9. Dafür ist keine zusätzliche Berechtigung nötig.
+**Aus jeder App wechseln** in todz › Einstellungen › **Workspace-Kurzbefehle** ist standardmäßig aus. Eingeschaltet wechseln ⌃⌥⌘1 … ⌃⌥⌘9 aus jeder App zu den Workspaces 1 … 9, ohne zusätzliche Berechtigung.
 
-- Drücke in der Zeile eines Workspace auf **Aufnehmen**, dann auf die neuen Tasten; Esc bricht ab (**Abbrechen**).
-- Halte zwei von ⌃, ⌥ oder ⌘ mit der Taste gedrückt, sonst lehnt todz sie ab. Tasten, die ein anderer Workspace oder eine der obigen In-App-Tasten schon benutzt, werden abgelehnt.
-- Eine Zeile, die du nie geändert hast, folgt den Standards.
-- todz kann die Kurzbefehle anderer Apps nicht sehen. Es registriert jede Taste exklusiv: Hält eine andere App diese Taste bereits exklusiv, zeigt die Zeile **Von einer anderen App belegt**, und todz registriert sie nicht. Benutzt eine andere App dieselbe Taste auf gewöhnliche Weise, können beide reagieren, wähle also Tasten, die andere Apps nicht benutzen; der Standard ⌃⌥⌘ meidet die gängigen.
-- Vorheriger Workspace und Nächster Workspace sowie die obigen In-App-Tasten lassen sich in dieser Version nicht ändern; das Neubelegen kommt in einem späteren Release zurück.
-
-<Note>
-  Die In-App-Tasten ⌃1–⌃9 können mit den Tasten „Zu Schreibtisch wechseln“ von Mission Control kollidieren, solange todz im Vordergrund ist. Sind beide an, gewinnt das System; schalte sie in den Systemeinstellungen aus.
-</Note>
+- Um eine Taste neu zu belegen, drücke in ihrer Zeile auf **Aufnehmen**, dann auf die neuen Tasten; Esc behält die alten.
+- Eine Taste braucht zwei von ⌃, ⌥ oder ⌘. todz lehnt Tasten ab, die ein anderer Workspace oder eine In-App-Taste schon benutzt.
+- todz kann die Kurzbefehle anderer Apps nicht sehen. Hält eine andere App eine Taste exklusiv, zeigt die Zeile **Von einer anderen App belegt**; benutzt sie die Taste auf gewöhnliche Weise, können beide reagieren, wähle also Tasten, die andere Apps nicht benutzen.
+- **Vorheriger Workspace**, **Nächster Workspace** und die In-App-Tasten lassen sich noch nicht ändern.
 
 ## Mehrere Workspaces anzeigen
 
-Mehrere anzuzeigen ist ausdrücklich. Klicke mit ⌘ auf einen Workspace im Workspace-Menü oder nutze sein Untermenü **Zusätzlich anzeigen**, um ihn der Ansicht hinzuzufügen oder herauszunehmen; ein Häkchen markiert jeden Workspace in der Ansicht. **Alle Workspaces** wird angeboten, sobald mehr als ein Workspace sichtbar ist. todz merkt sich die Wahl auf diesem Mac.
+Klicke mit ⌘ auf einen Workspace im Workspace-Menü oder nutze **Zusätzlich anzeigen**, um ihn der Ansicht hinzuzufügen oder herauszunehmen; ein Häkchen markiert jeden Workspace in der Ansicht. **Alle Workspaces** zeigt jeden, auch die, die du später anlegst. todz merkt sich die Wahl auf diesem Mac.
 
-- **Alle Workspaces** schließt einen Workspace ein, den du später anlegst. Eine Auswahl, die du von Hand getroffen hast, wächst nie von selbst.
-- Den zuletzt gewählten Workspace auszuschalten ändert nichts.
-- Ein Workspace, der verschwindet, verlässt die Auswahl.
-- Eine Workspace-Taste oder die Auswahl beim ersten Start wählt genau einen Workspace.
+Bei zwei oder mehr angezeigten werden Heute, Demnächst, Inbox und Erledigt zu einer Liste über alle, und die Menüleiste, das Popover und die Widgets zeigen dieselbe Vereinigung. Jede Zeile ist vor ihrem Projekt mit ihrem Workspace markiert, wie in `Acme · Launch`.
 
-Bei zwei oder mehr angezeigten sind Heute, Demnächst, Inbox und Erledigt eine sortierte Liste über alle. Der Zähler der Menüleiste, das Popover, die Widgets, der Tagesabschluss, der Morgenüberblick und das Band zeigen dieselbe Vereinigung.
+Das schnelle Hinzufügen fragt dann zuerst nach Workspace › Projekt, wie in [Viele Aufgaben hinzufügen](/de/add-many-tasks). Eine Aufgabe, die du aus Kurzbefehle hinzufügst, landet in der Inbox des primären Workspace: des zuvor angezeigten, solange er noch angezeigt wird, sonst des ersten der Liste.
 
-Jede Zeile ist vor ihrem Projekt mit ihrem Workspace markiert, wie in `Acme · Launch`. Bei einem angezeigten Workspace wird nichts markiert. Ein Widget zeichnet dieselbe Markierung, und das Abhaken einer Aufgabe in einem Widget erledigt sie in ihrem eigenen Workspace.
-
-## Wohin eine neue Aufgabe geht
-
-In der Vereinigung geht eine Aufgabe, die du ohne Projekt hinzufügst (aus der Menüleiste, über einen Kurzbefehl oder im Tagesabschluss), in die Inbox des primären Workspace: den, der zuvor angezeigt wurde, wenn er es noch ist, sonst den ersten der Liste. Ein neues Projekt und die Schlüssel von **Agent verbinden** gehen ebenfalls in den primären Workspace. Das Ändern einer Aufgabe schreibt immer in das Projekt, zu dem die Aufgabe gehört.
-
-## Touch ID zum Wechseln des Workspace verlangen
-
-todz › Einstellungen › Datenschutz & Updates hat **Touch ID zum Wechseln des Workspace verlangen**, standardmäßig aus. Solange es an ist, wählt eine entsperrte Sitzung einen, mehrere oder alle Workspaces frei aus. Wenn die Sitzung sperrt, bleibt die in diesem Moment gewählte Auswahl sichtbar und alles andere ist verborgen. Das Wechseln innerhalb dieser Auswahl oder das Herausnehmen eines Workspace fragt nie; wer über sie hinausgreift, mit **Workspace wechseln…** (⌘K) oder indem er **Alle Workspaces** hinzufügt, dorthin wechselt oder sie wählt, wird nach Touch ID oder deinem Mac-Passwort gefragt. Bei ausgeschalteter Einstellung fragt nichts. Siehe [Workspace-Privatsphäre](/de/workspace-privacy), wo andere Workspaces verborgen bleiben, wann es wieder sperrt und was es nicht schützt.
+Um die anderen Workspaces hinter Touch ID zu verbergen, siehe [Workspace-Privatsphäre](/de/workspace-privacy).
 
 ## Löschen und umbenennen
 
-Um einen Workspace umzubenennen, wähle **Workspace umbenennen…** im Workspace-Menü oder nutze todz › Einstellungen › Workspaces. Der Name folgt den Regeln eines neuen: 1 bis 80 Zeichen, keine Steuerzeichen, getrimmt.
+**Workspace umbenennen…** und **Workspace löschen…** stehen im Workspace-Menü und in todz › Einstellungen › Workspaces. Ein Name hat 1 bis 80 Zeichen. Tippe zum Löschen den Namen des Workspace zur Bestätigung ein:
 
-Um einen Workspace zu löschen, wähle **Workspace löschen…** im Workspace-Menü oder nutze todz › Einstellungen › Workspaces. Tippe zur Bestätigung den Namen des Workspace ein.
-
-- Seine Projekte und ihre Daten werden sofort entfernt und lassen sich nicht wiederherstellen.
+- Seine Projekte, Aufgaben und seine Inbox werden sofort entfernt und lassen sich nicht wiederherstellen.
 - Jeder mit seinen Projekten verbundene Agent hört sofort auf zu arbeiten.
-- Die Inbox wird mit ihm gelöscht.
 - Löschst du den letzten Workspace, bleibt dir keiner; todz bietet an, einen anzulegen.
 
-Um ein Projekt zu löschen, klicke es in der Seitenleiste mit der rechten Maustaste an und wähle **Projekt löschen…**, tippe dann seinen Namen ein. Die Inbox kann nicht gelöscht werden. Die mit dem Projekt verbundenen Agenten hören sofort auf zu arbeiten.
+Um ein Projekt zu löschen, klicke es in der Seitenleiste mit der rechten Maustaste an, wähle **Projekt löschen…** und tippe seinen Namen ein. Die Inbox kann nicht gelöscht werden.
 
 <Note>
   Jeder Mac verwirft die gelöschten Daten, sobald er das nächste Mal vom Server hört.

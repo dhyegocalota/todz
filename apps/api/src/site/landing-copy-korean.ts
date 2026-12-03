@@ -15,7 +15,7 @@ export const LANDING_COPY_KOREAN: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz: 에이전트와 함께 쓰는 나의 할 일',
-    description: 'Claude Code, Codex, Cursor가 MCP로 다루는 네이티브 Mac 할 일 목록. 메뉴 막대, 위젯, 오프라인 동기화.',
+    description: 'Claude Code, Claude.ai, Codex가 MCP로 다루는 네이티브 Mac 할 일 목록. 메뉴 막대, 위젯, 오프라인 동기화.',
   },
   shell: {
     skipLink: '본문으로 건너뛰기',
@@ -43,7 +43,7 @@ export const LANDING_COPY_KOREAN: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 이상',
     title: '에이전트와 함께 쓰는 나의 할 일.',
-    lead: 'Claude Code, Codex, Cursor가 MCP로 다루는 네이티브 Mac 할 일 목록.',
+    lead: 'Claude Code, Claude.ai, Codex가 MCP로 다루는 네이티브 Mac 할 일 목록.',
   },
   download: {
     button: 'Mac용 다운로드',
@@ -142,7 +142,7 @@ export const LANDING_COPY_KOREAN: LandingCopy = {
     },
     agents: {
       title: '에이전트가 MCP로 작업을 추가해요',
-      body: 'Claude Code, Codex, Cursor가 작업을 읽고, 추가하고, 끝내요. 모든 변경에는 누가 했는지 남아요.',
+      body: 'Claude Code, Claude.ai, Codex가 작업을 읽고, 추가하고, 끝내요. 모든 변경에는 누가 했는지 남아요.',
     },
     offline: {
       title: '오프라인에서도 쓰고, 어디서나 동기화돼요',
@@ -150,7 +150,7 @@ export const LANDING_COPY_KOREAN: LandingCopy = {
     },
     lock: {
       title: '개인정보 보호가 먼저인 워크스페이스',
-      body: '워크스페이스마다 화면과 위젯에서 따로 보여요. 전환할 때마다 Touch ID가 지켜 줘요.',
+      body: '워크스페이스마다 화면과 위젯에서 따로 보여요. 다른 워크스페이스로 전환할 때 Touch ID가 지켜 줄 수도 있어요.',
     },
   },
   howItWorks: {
