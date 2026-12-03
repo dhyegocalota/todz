@@ -77,6 +77,7 @@ struct TodzApp: App {
                 .environment(ribbonStrips)
                 .environment(countRoll)
                 .environment(appDelegate.reminderAnnouncer)
+                .environment(appDelegate.statusBarAppearance)
                 .environment(appDelegate.updater)
         }
         .menuBarExtraStyle(.window)
