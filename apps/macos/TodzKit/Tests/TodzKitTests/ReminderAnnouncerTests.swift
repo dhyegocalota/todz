@@ -24,6 +24,7 @@ private let firstKey = TaskKey(projectIdentifier: ReminderFixtures.projectIdenti
 
     init(hour: Int, minute: Int) throws {
         let timeZone = try ReminderFixtures.zone(harnessTimeZoneIdentifier)
+        let domain = try EmptyDomain()
         self.timeZone = timeZone
         let clock = clock
         let pause = pause
@@ -33,7 +34,10 @@ private let firstKey = TaskKey(projectIdentifier: ReminderFixtures.projectIdenti
             now: { clock.now },
             pause: { try await pause.pause($0) },
             plan: { ReminderPlan(tasks: world.tasks, timeZone: timeZone) },
-            announce: { world.record($0) }
+            overdue: { nil },
+            ledger: OverdueFlagPreference(defaults: domain.defaults, domainName: domain.name),
+            announce: { world.record($0) },
+            announceOverdue: { _ in }
         )
         try at(hour: hour, minute: minute)
     }

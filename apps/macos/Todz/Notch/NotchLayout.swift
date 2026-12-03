@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import TodzKit
 
 enum NotchLayout {
@@ -11,10 +12,16 @@ enum NotchLayout {
     static let shadowOffset: CGFloat = 8
     static let contrastStrokeOpacity = 0.25
     static let contrastStrokeWidth: CGFloat = 1
+    static let ringTrackOpacity = 0.25
+    static let ringTrackContrastOpacity = 0.45
     static let peekEarInset: CGFloat = 12
     static let peekTargetSize: CGFloat = 28
     static let peekEarSpacing: CGFloat = 6
     static let peekHorizontalPadding: CGFloat = 12
+
+    static func ringTrack(isContrastIncreased: Bool) -> AnyShapeStyle {
+        AnyShapeStyle(Color.white.opacity(isContrastIncreased ? ringTrackContrastOpacity : ringTrackOpacity))
+    }
 
     static func panelFrame(of stage: NotchStage, in frames: NotchFrames) -> CGRect {
         let frame = frames.frame(of: stage)

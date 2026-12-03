@@ -1,6 +1,6 @@
 ---
 title: Eine Tour durch die App
-description: Die Widgets, die Menüleiste, Agenten, Workspaces und die Einstellungen von todz für Mac, in Bildern.
+description: Die Widgets, die Menüleiste, der Notch, Agenten, Workspaces und die Einstellungen von todz für Mac, in Bildern.
 ---
 
 Die Teile von todz für Mac jenseits des Hauptfensters. Alles hier kann ein Agent auch über [die MCP-Tools](/de/mcp-tools) erreichen.
@@ -38,6 +38,22 @@ Das Band klappt neben dem Symbol für ein paar Sekunden aus, was als Nächstes a
 Schließe den Tag im Popover ab: Erledigt, Morgen oder Kein Datum für jede übrige Aufgabe.
 
 ![Das Popover beim Tagesabschluss](/images/menubar-redesign/04-day-close-light.png)
+
+## Notch
+
+Schalte auf einem MacBook mit Notch **Notch-Popover** in Einstellungen › Allgemein ein. Halte den Zeiger auf den Notch, um einen Blick auf Heute zu werfen, und klicke darauf, um Aufgaben hinzuzufügen oder abzuhaken. **Verbleibendes im Notch zeigen** lässt den Notch auf jeder Seite ein Stück wachsen: auf der einen der Tagesring, auf der anderen die Zahl der übrigen Aufgaben.
+
+![Der Notch mit dem Tagesring und vier übrigen Aufgaben, auf einer hellen Menüleiste](/images/notch-glance/01-ears-light.png)
+
+**Überfällige Aufgaben markieren** ist von Anfang an an. Solange eine Aufgabe von Heute überfällig ist, sitzt ein roter Punkt neben der Zahl, in der Menüleiste und im Notch.
+
+![Die Zahl im Notch mit dem roten Punkt, auf einer dunklen Menüleiste](/images/notch-glance/02-ears-overdue-dark.png)
+
+Wenn eine Aufgabe mit Fälligkeitszeit zu spät ist, sagen es die Menüleiste und der Notch einmal: „Überfällig: T-12 Review PR“ oder „3 überfällig“, wenn mehrere in derselben Minute zu spät sind. Eine Aufgabe mit Datum und ohne Zeit wird um Mitternacht überfällig und bekommt nur den Punkt. Mit **Fokus respektieren** wartet die Zeile, bis der Fokus endet, und erscheint einmal.
+
+![Der Blick des Notch, der sagt, dass eine Aufgabe überfällig ist](/images/notch-glance/03-overdue-peek-light.png)
+
+Agenten lesen dieselbe Liste: [`list`](/de/mcp-tools) mit `due: overdue` liefert, was zu spät ist.
 
 ## Agenten
 

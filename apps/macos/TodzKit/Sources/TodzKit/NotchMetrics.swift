@@ -45,6 +45,32 @@ public enum NotchMetrics {
         screens.first { frames(for: $0) != nil }
     }
 
+    public static let earExtension: CGFloat = 36
+    public static let earRingDiameter: CGFloat = 18
+    public static let earRingLineWidth: CGFloat = 2.5
+
+    public static func frames(for screen: NotchScreen, showsEars: Bool) -> NotchFrames? {
+        guard let plain = frames(for: screen) else { return nil }
+        guard showsEars, let extent = earExtent(of: screen) else { return plain }
+        let collapsed = plain.collapsed.insetBy(dx: -extent, dy: 0)
+        return NotchFrames(collapsed: collapsed, peek: plain.peek, expanded: plain.expanded)
+    }
+
+    public static func ears(in screen: NotchScreen, isRightToLeft: Bool) -> NotchEars? {
+        guard let extent = earExtent(of: screen), let plain = frames(for: screen) else { return nil }
+        let bodyWidth = extent - radii(of: .collapsed).ear
+        let height = plain.collapsed.height
+        let leadingSlot = CGRect(x: radii(of: .collapsed).ear, y: 0, width: bodyWidth, height: height)
+        let trailingSlot = CGRect(x: plain.collapsed.width + 2 * extent - radii(of: .collapsed).ear - bodyWidth, y: 0, width: bodyWidth, height: height)
+        guard isRightToLeft else { return NotchEars(ring: leadingSlot, count: trailingSlot) }
+        return NotchEars(ring: trailingSlot, count: leadingSlot)
+    }
+
+    private static func earExtent(of screen: NotchScreen) -> CGFloat? {
+        guard let leftWidth = screen.auxiliaryTopLeftWidth, let rightWidth = screen.auxiliaryTopRightWidth else { return nil }
+        return min(earExtension, leftWidth, rightWidth)
+    }
+
     public static func frames(for screen: NotchScreen) -> NotchFrames? {
         guard screen.safeAreaTop > 0, let leftWidth = screen.auxiliaryTopLeftWidth, let rightWidth = screen.auxiliaryTopRightWidth else { return nil }
         let notchWidth = screen.frame.width - leftWidth - rightWidth

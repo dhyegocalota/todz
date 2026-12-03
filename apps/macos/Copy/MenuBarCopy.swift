@@ -75,11 +75,27 @@ enum MenuBarCopy {
         return "\(TaskRowCopy.shortId(number: number)) \(task.title)"
     }
 
+    static func overdueTask(_ task: RibbonTask) -> String {
+        Localized.text("Overdue: \(ribbonTask(task))")
+    }
+
+    static func overdueBatch(count: Int) -> String {
+        Localized.text("\(count) overdue")
+    }
+
+    static func overdue(_ moment: OverdueMoment) -> String {
+        switch moment {
+        case let .task(task): overdueTask(task)
+        case let .batch(count): overdueBatch(count: count)
+        }
+    }
+
     static func ribbon(_ content: RibbonContent) -> String {
         switch content {
         case let .remaining(left, next): ribbonRemaining(left: left, next: ribbonTask(next))
         case let .last(next): ribbonLast(next: ribbonTask(next))
         case let .reminder(task, time): ReminderCopy.ribbonLine(time: time, title: task.title)
+        case let .overdue(moment): overdue(moment)
         }
     }
 

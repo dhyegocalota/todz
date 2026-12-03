@@ -1,6 +1,6 @@
 ---
 title: A tour of the app
-description: The widgets, the menu bar, agents, workspaces and Settings of todz for Mac, in pictures.
+description: The widgets, the menu bar, the notch, agents, workspaces and Settings of todz for Mac, in pictures.
 ---
 
 The parts of todz for Mac beyond the main window. Everything here an agent can also reach through [the MCP tools](/mcp-tools).
@@ -38,6 +38,22 @@ The ribbon unfolds what is next beside the icon for a few seconds, then folds ba
 Close the day from the popover: Done, Due tomorrow or No date for each task left.
 
 ![The popover closing the day](/images/menubar-redesign/04-day-close-light.png)
+
+## Notch
+
+On a MacBook with a notch, turn on **Notch popover** in Settings › General. Rest the pointer on the notch to peek at Today, click it to add or check off tasks. **Show what's left in the notch** grows the notch a little on each side: the day's ring on one, the number of tasks left on the other.
+
+![The notch with the day's ring and four tasks left, on a light menu bar](/images/notch-glance/01-ears-light.png)
+
+**Flag overdue tasks** is on from the start. While a task of Today is overdue, a red dot sits beside the count, in the menu bar and in the notch.
+
+![The notch count with the red dot, on a dark menu bar](/images/notch-glance/02-ears-overdue-dark.png)
+
+When a task with a due time runs late, the menu bar and the notch say so once: "Overdue: T-12 Review PR", or "3 overdue" when several run late in the same minute. A task with a date and no time turns overdue at midnight and gets the dot only. With **Respect Focus** on, the line waits for Focus to end and shows once.
+
+![The notch peek saying a task is overdue](/images/notch-glance/03-overdue-peek-light.png)
+
+Agents read the same list: [`list`](/mcp-tools) with `due: overdue` returns what is late.
 
 ## Agents
 

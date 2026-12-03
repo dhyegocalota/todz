@@ -1,6 +1,6 @@
 # 0131. The ribbon is an opaque brand-accent pill drawn as a colour image, not a template
 
-- Status: Accepted (the loop's call)
+- Status: Accepted (the loop's call), partly superseded by [0147](0147-the-overdue-dot-is-the-one-colour-in-the-menu-bar-outside-the-ribbon-system-red-on-an-image-inked-for-the-bar.md) (the count at rest is a colour image while a task of Today is overdue)
 - Date: 2026-12-01
 - Deciders: Claude (the build loop's call, under the owner's order of 2026-12-01: "o ribbon tinha que ter alguma cor pra chamar um pouco mais de atenção")
 - Inspired by: [0071](0071-the-menu-bar-ribbon-unfolds-what-is-next-beside-the-glyph-for-a-few-seconds-as-template-frames-behind-a-setting-off-by-default.md), [0065](0065-the-day-temperature-steps-the-menu-bar-count-s-opacity-after-noon-and-washes-overdue-widget-rows-by-age-behind-a-setting.md)

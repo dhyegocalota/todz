@@ -45,7 +45,7 @@ public enum ReminderMoment {
     }
 
     // NB ADR 0144: a wall-clock time a spring-forward skips fires at the next time that exists, and a repeated one at its first occurrence.
-    private static func wallClockInstant(day: CalendarDate, time: WallTime, timeZone: TimeZone) -> Date {
+    static func wallClockInstant(day: CalendarDate, time: WallTime, timeZone: TimeZone) -> Date {
         let instant = gregorianCalendar(in: timeZone).nextDate(
             after: day.start(in: timeZone).addingTimeInterval(-oneSecond),
             matching: DateComponents(hour: time.hour, minute: time.minute, second: 0),

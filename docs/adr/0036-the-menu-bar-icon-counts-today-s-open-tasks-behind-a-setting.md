@@ -1,6 +1,6 @@
 # 0036. The menu bar icon counts Today's open tasks, behind a setting
 
-- Status: Proposed
+- Status: Proposed, partly superseded by [0147](0147-the-overdue-dot-is-the-one-colour-in-the-menu-bar-outside-the-ribbon-system-red-on-an-image-inked-for-the-bar.md) (the item stops being only a template image while a task of Today is overdue)
 - Date: 2026-11-24
 - Deciders: Claude (the build loop's call, pending the owner); Dhyego Calota (owner) asked for the count and may overturn these calls
 - Inspired by: the owner's request of 2026-11-24 ("the menu bar status item must show the number of pending tasks… behind a setting… on by default"), [ADR 0031](0031-the-menu-bar-extra-is-a-swiftui-window-over-the-app-s-one-model.md)
