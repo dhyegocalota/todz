@@ -9,13 +9,14 @@ import TodzKit
     private let menuBarPanel: MenuBarPanel
     private let contentPanel: MenuBarPanel
     private let pause: (Duration) async throws -> Void
-    private let model = NotchModel()
+    private let model: NotchModel
     private let makeContent: (MenuBarPanel) -> AnyView
     private var presence = NotchPresence()
     private var panel: NotchPanel?
     private var hostingView: NotchHostingView?
     private var timerTask: Task<Void, Never>?
     private var settleTask: Task<Void, Never>?
+    private var dayReaction: Task<Void, Never>?
     private var observations: [(center: NotificationCenter, token: any NSObjectProtocol)] = []
     private var eventMonitors: [Any] = []
 
@@ -25,8 +26,10 @@ import TodzKit
         windowState: MainWindowState,
         menuBarPanel: MenuBarPanel,
         pause: @escaping (Duration) async throws -> Void,
+        overdueCount: @escaping () -> Int,
         makeContent: @escaping (MenuBarPanel) -> AnyView
     ) {
+        model = NotchModel(overdueCount: overdueCount)
         self.preference = preference
         self.appModel = appModel
         self.windowState = windowState
@@ -54,6 +57,7 @@ import TodzKit
         observations.append((center, center.addObserver(forName: MenuBarPanel.didOpenNotification, object: menuBarPanel, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.send(.closeRequested) }
         }))
+        observeDay()
         refresh()
     }
 
@@ -61,12 +65,36 @@ import TodzKit
         let screens = NSScreen.screens.map(NotchScreen.init(screen:))
         let notchScreen = NotchMetrics.notchScreen(among: screens)
         let isShown = NotchVisibility.isShown(isOn: preference.isOn, screen: notchScreen, windowFrames: NotchWindowFrames.onScreen())
-        guard isShown, let notchScreen, let frames = NotchMetrics.frames(for: notchScreen) else { return remove() }
-        install(frames: frames)
+        guard isShown, let notchScreen, let plainFrames = NotchMetrics.frames(for: notchScreen) else { return remove() }
+        let showsEars = preference.showsEars && hasEarsContent
+        guard let frames = NotchMetrics.frames(for: notchScreen, showsEars: showsEars) else { return remove() }
+        let ears = showsEars ? NotchMetrics.ears(in: notchScreen, isRightToLeft: Localized.language.isRightToLeft) : nil
+        install(frames: frames, ears: ears, notchWidth: plainFrames.collapsed.width)
     }
 
-    private func install(frames: NotchFrames) {
+    private var hasEarsContent: Bool {
+        guard let workspace = appModel.activeWorkspace else { return false }
+        let screen = MenuBarDay.today(of: workspace, appModel: appModel, windowState: windowState).screen
+        return screen == .active || screen == .allDone
+    }
+
+    private func observeDay() {
+        withObservationTracking {
+            _ = hasEarsContent
+        } onChange: { [weak self] in
+            MainActor.assumeIsolated {
+                self?.dayReaction = Task { [weak self] in
+                    self?.refresh()
+                    self?.observeDay()
+                }
+            }
+        }
+    }
+
+    private func install(frames: NotchFrames, ears: NotchEars?, notchWidth: CGFloat) {
         if model.frames != frames { model.frames = frames }
+        if model.ears != ears { model.ears = ears }
+        if model.notchWidth != notchWidth { model.notchWidth = notchWidth }
         let notchPanel = panel ?? makePanel()
         place(notchPanel, stage: presence.stage)
         notchPanel.orderFrontRegardless()
@@ -134,10 +162,10 @@ import TodzKit
         send(isInside ? .pointerEntered : .pointerExited)
     }
 
-    func announce(_ announcement: ReminderAnnouncement) {
-        guard panel != nil else { return }
+    func announce(_ announcement: NotchAnnouncement) {
+        guard panel != nil, !menuBarPanel.isShown else { return }
         model.announcement = announcement
-        send(.reminderArrived)
+        send(.announcementArrived)
     }
 
     private func send(_ event: NotchEvent) {

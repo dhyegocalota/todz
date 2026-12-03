@@ -65,7 +65,7 @@ import TodzKit
         Task { openWindow.mainWindow() }
     }
 
-    private var statusItemButton: NSStatusBarButton? {
+    var statusItemButton: NSStatusBarButton? {
         NSApp.windows
             .compactMap(\.contentView)
             .lazy

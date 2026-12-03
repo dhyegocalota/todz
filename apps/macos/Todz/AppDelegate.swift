@@ -34,6 +34,7 @@ private let cacheFolderName = "Cache"
     let updater = AppUpdater(bundle: .main)
     let applicationsMoveOffer = ApplicationsMoveOffer(bundle: .main)
     let panel = MenuBarPanel()
+    private(set) lazy var statusBarAppearance = StatusBarAppearance(findButton: { [panel] in panel.statusItemButton })
     let gate: ProactiveGate
     var dayChangeObservation: (any NSObjectProtocol)?
     var dayTemperatureObservation: (any NSObjectProtocol)?
@@ -81,6 +82,7 @@ private let cacheFolderName = "Cache"
     )
     private(set) lazy var ribbon = makeRibbon()
     private(set) lazy var notch = makeNotch()
+    private(set) lazy var reminderAnnouncer = makeReminderAnnouncer()
     private lazy var reminderScheduler = makeReminderScheduler()
     lazy var ribbonScheduler = RibbonScheduler(coordinator: ribbon, model: model)
     private lazy var morningGlancePresenter: MorningGlancePresenter = {
@@ -112,6 +114,7 @@ private let cacheFolderName = "Cache"
         workspaceShortcuts.start()
         workspaceLockMonitor.start()
         notch.start()
+        statusBarAppearance.start()
         reminderScheduler.start()
         observeWidgetRequests()
         observeDayChanges()

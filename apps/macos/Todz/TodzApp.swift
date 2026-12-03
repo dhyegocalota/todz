@@ -22,6 +22,7 @@ struct TodzApp: App {
         UsageSharingPreference.registerDefaults(in: .standard)
         RibbonPreference.registerDefaults(in: .standard)
         NotchPreference.registerDefaults(in: .standard)
+        OverdueFlagPreference.registerDefaults(in: .standard)
         MenuBarOnlyPreference.registerDefaults(in: .standard)
         RespectFocusPreference.registerDefaults(in: .standard)
         WorkspaceShortcutsPreference.registerDefaults(in: .standard)
@@ -75,6 +76,8 @@ struct TodzApp: App {
                 .environment(ribbon)
                 .environment(ribbonStrips)
                 .environment(countRoll)
+                .environment(appDelegate.reminderAnnouncer)
+                .environment(appDelegate.statusBarAppearance)
                 .environment(appDelegate.updater)
         }
         .menuBarExtraStyle(.window)

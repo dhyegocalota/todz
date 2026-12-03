@@ -51,11 +51,33 @@ enum AccessibilityCopy {
         Localized.text("todz, \(count) left today")
     }
 
+    static func menuBarCount(count: Int, overdue: Int) -> String {
+        Localized.text("todz, \(count) left today, \(overdue) overdue")
+    }
+
+    static func menuBarOverdue(count: Int) -> String {
+        Localized.text("todz, \(count) overdue")
+    }
+
+    static func menuBarOverdueTask(_ task: RibbonTask) -> String {
+        Localized.text("todz, overdue: \(MenuBarCopy.ribbonTask(task))")
+    }
+
+    static func notchGlance(left: Int) -> String {
+        Localized.text("todz, Today: \(left) left")
+    }
+
+    static func notchGlance(left: Int, overdue: Int) -> String {
+        Localized.text("todz, Today: \(left) left, \(overdue) overdue")
+    }
+
     static func menuBarRibbon(_ content: RibbonContent) -> String {
         switch content {
         case let .remaining(left, next): Localized.text("todz, \(left) left today. Next: \(MenuBarCopy.ribbonTask(next))")
         case let .last(next): Localized.text("todz, last one today: \(MenuBarCopy.ribbonTask(next))")
         case let .reminder(task, time): Localized.text("todz, reminder: \(ReminderCopy.ribbonLine(time: time, title: task.title))")
+        case let .overdue(.task(task)): menuBarOverdueTask(task)
+        case let .overdue(.batch(count)): menuBarOverdue(count: count)
         }
     }
 

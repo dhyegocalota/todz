@@ -49,6 +49,7 @@ private let refreshingNotifications: [Notification.Name] = [
     private func observePlan() {
         withObservationTracking {
             _ = model.reminderPlan
+            _ = model.overdueBoard
         } onChange: { [weak self] in
             MainActor.assumeIsolated {
                 self?.planReaction = Task { [weak self] in

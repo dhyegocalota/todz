@@ -29,6 +29,13 @@ private func openTask(_ number: Int, title: String) -> BoardTask {
         #expect(RibbonContent.of(open: open) == .remaining(left: 3, next: RibbonTask(number: 12, title: "Review PR")))
     }
 
+    @Test func theOverdueLineCarriesItsMoment() {
+        let task = RibbonTask(number: 12, title: "Review PR")
+        #expect(RibbonContent.overdue(.task(task)) == RibbonContent.overdue(.task(task)))
+        #expect(RibbonContent.overdue(.task(task)) != RibbonContent.reminder(task, time: nil))
+        #expect(RibbonContent.overdue(.batch(count: 3)) != RibbonContent.overdue(.batch(count: 2)))
+    }
+
     @Test func oneOpenTaskIsTheLastOne() {
         #expect(RibbonContent.of(open: [openTask(12, title: "Review PR")]) == .last(RibbonTask(number: 12, title: "Review PR")))
     }

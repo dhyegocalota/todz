@@ -19,6 +19,8 @@ struct SettingsView: View {
     @AppStorage(UsageSharingPreference.isOnStorageKey) private var isUsageSharingOn = UsageSharingPreference.isOnByDefault
     @AppStorage(RibbonPreference.isOnStorageKey) private var isRibbonOn = RibbonPreference.isOnByDefault
     @AppStorage(NotchPreference.isOnStorageKey) private var isNotchPopoverOn = NotchPreference.isOnByDefault
+    @AppStorage(NotchPreference.showsEarsStorageKey) private var isNotchGlanceOn = NotchPreference.showsEarsByDefault
+    @AppStorage(OverdueFlagPreference.isOnStorageKey) private var isOverdueFlagOn = OverdueFlagPreference.isOnByDefault
     @State private var hasNotchDisplay = SettingsView.hasNotchDisplayNow
     @AppStorage(RespectFocusPreference.isOnStorageKey) private var isRespectFocusOn = RespectFocusPreference.isOnByDefault
     @AppStorage(RibbonPreference.cadenceStorageKey) private var ribbonCadenceName = RibbonPreference.cadenceByDefault.rawValue
@@ -58,6 +60,11 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .labelsHidden()
             }
+            SettingsRow(title: SettingsCopy.flagOverdue, detail: SettingsCopy.flagOverdueDetail) {
+                Toggle(SettingsCopy.flagOverdue, isOn: $isOverdueFlagOn)
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+            }
             SettingsRow(title: SettingsCopy.notchPopover, detail: hasNotchDisplay ? SettingsCopy.notchPopoverDetail : SettingsCopy.notchPopoverUnavailable) {
                 Toggle(SettingsCopy.notchPopover, isOn: $isNotchPopoverOn)
                     .toggleStyle(.switch)
@@ -65,6 +72,12 @@ struct SettingsView: View {
                     .disabled(!hasNotchDisplay)
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in hasNotchDisplay = Self.hasNotchDisplayNow }
+            SettingsRow(title: SettingsCopy.notchGlance, detail: SettingsCopy.notchGlanceDetail) {
+                Toggle(SettingsCopy.notchGlance, isOn: $isNotchGlanceOn)
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+                    .disabled(!isNotchPopoverOn || !hasNotchDisplay)
+            }
             SettingsRow(title: SettingsCopy.keepInMenuBar, detail: SettingsCopy.keepInMenuBarDetail) {
                 Toggle(SettingsCopy.keepInMenuBar, isOn: $isMenuBarOnlyOn)
                     .toggleStyle(.switch)

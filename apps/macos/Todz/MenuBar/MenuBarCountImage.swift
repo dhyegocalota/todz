@@ -9,7 +9,7 @@ private let pulseFlashOpacity = 0.35
 
 @MainActor enum MenuBarCountImage {
     // NB ADR 0065: the status item drops SwiftUI alpha, so the glyph and the count are drawn into one template image with the count at the step's opacity.
-    static func render(badgeText: String, opacity: Double, displayScale: CGFloat) -> NSImage {
+    static func render(badgeText: String, opacity: Double, displayScale: CGFloat, overdue: OverdueDotStyle?) -> NSImage {
         let content = HStack(spacing: MenuBarLayout.glyphSpacing) {
             Image(menuBarGlyphName)
             Text(badgeText)
@@ -18,12 +18,16 @@ private let pulseFlashOpacity = 0.35
                 .opacity(opacity)
         }
         .foregroundStyle(.black)
-        return template(of: content, displayScale: displayScale)
+        return template(of: content, displayScale: displayScale, overdue: overdue)
+    }
+
+    static func renderGlyph(displayScale: CGFloat, overdue: OverdueDotStyle?) -> NSImage {
+        template(of: Image(menuBarGlyphName).foregroundStyle(.black), displayScale: displayScale, overdue: overdue)
     }
 
     // NB ADR 0106: a roll frame draws both counts in the width of the wider one, clipped to one line, so the item resizes only when the roll ends.
     // NB ADR 0142: a frame with a pulse is drawn white on an opaque accent pill and is not a template; a frame without one is the template count.
-    static func renderRoll(presentation: CountRollPresentation, opacity: Double, displayScale: CGFloat) -> NSImage {
+    static func renderRoll(presentation: CountRollPresentation, opacity: Double, displayScale: CGFloat, overdue: OverdueDotStyle?) -> NSImage {
         let frame = presentation.frame
         let isOutgoingWider = presentation.outgoing.count > presentation.incoming.count
         let widest = isOutgoingWider ? presentation.outgoing : presentation.incoming
@@ -43,7 +47,7 @@ private let pulseFlashOpacity = 0.35
             .offset(y: -MenuBarLayout.countRise)
             .opacity(opacity)
         }
-        guard frame.pulse > 0 else { return template(of: rolling.foregroundStyle(.black), displayScale: displayScale) }
+        guard frame.pulse > 0 else { return template(of: rolling.foregroundStyle(.black), displayScale: displayScale, overdue: overdue) }
         return pill(of: rolling, pulse: frame.pulse, displayScale: displayScale)
     }
 
@@ -65,11 +69,12 @@ private let pulseFlashOpacity = 0.35
         return image
     }
 
-    private static func template(of content: some View, displayScale: CGFloat) -> NSImage {
+    private static func template(of content: some View, displayScale: CGFloat, overdue: OverdueDotStyle?) -> NSImage {
         let renderer = ImageRenderer(content: content)
         renderer.scale = displayScale
         guard let image = renderer.nsImage else { preconditionFailure(renderFailure) }
         image.isTemplate = true
-        return image
+        guard let overdue else { return image }
+        return OverdueDotImage.composite(template: image, ink: overdue.ink, isDarkBar: overdue.isDarkBar, isContrastIncreased: overdue.isContrastIncreased, displayScale: displayScale)
     }
 }

@@ -7,7 +7,7 @@ private func apply(_ events: [NotchEvent], to presence: NotchPresence = NotchPre
     return (current, plans.last ?? .keep)
 }
 
-private let announcing = apply([.reminderArrived]).presence
+private let announcing = apply([.announcementArrived]).presence
 
 @Suite struct NotchReminderPeekTests {
     @Test func theAnnouncementHoldsForFourSeconds() {
@@ -15,7 +15,7 @@ private let announcing = apply([.reminderArrived]).presence
     }
 
     @Test func aReminderPeeksFromCollapsedWithoutFocusAndStartsTheHold() {
-        let arrived = apply([.reminderArrived])
+        let arrived = apply([.announcementArrived])
         #expect(arrived.presence.stage == .peek)
         #expect(arrived.presence.isAnnouncing)
         #expect(!arrived.presence.isKey)
@@ -39,11 +39,11 @@ private let announcing = apply([.reminderArrived]).presence
 
     @Test func anOpenNotchIgnoresAReminder() {
         let expanded = apply([.pointerEntered, .timerElapsed(.hoverIntent), .clickedInside]).presence
-        let arrived = apply([.reminderArrived], to: expanded)
+        let arrived = apply([.announcementArrived], to: expanded)
         #expect(arrived.presence == expanded)
         #expect(arrived.plan == .keep)
         let peeking = apply([.pointerEntered, .timerElapsed(.hoverIntent)]).presence
-        #expect(apply([.reminderArrived], to: peeking).presence == peeking)
+        #expect(apply([.announcementArrived], to: peeking).presence == peeking)
     }
 
     @Test func aClickOnTheAnnouncementOpensTheNotch() {
