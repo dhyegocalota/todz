@@ -1,22 +1,16 @@
 ---
 title: Instalar no Mac
-description: Baixe o todz para Mac, abra, verifique a assinatura ou compile a partir do código-fonte.
+description: Baixe, verifique e abra o todz para Mac, mantenha-o atualizado, compile a partir do código-fonte ou remova-o.
 ---
 
 O todz para Mac não está na App Store e ainda não é notarizado pela Apple, então o macOS pede que você o autorize na primeira vez. **Baixar para Mac** no todz.app leva a [todz.app/download](https://todz.app/download), que serve a versão mais recente; valem as seções 1 e 2. Para compilar você mesmo, veja a seção 5.
 
-<Warning>
-  O app não é notarizado. A Apple não o analisou, então o macOS se recusa a abri-lo na primeira vez. Abra-o pelos Ajustes do Sistema, como na próxima seção.
-</Warning>
-
 ## 1. Baixe e abra o app
 
-No todz.app, escolha **Baixar para Mac**:
-
-1. Verifique o download com a seção 2 antes de abri-lo. Depois baixe a imagem de disco, abra-a e arraste `Todz.app` para Aplicativos.
-2. Abra o `Todz.app`. O macOS se recusa na primeira vez.
-3. Abra **Ajustes do Sistema** › **Privacidade e Segurança**, role até **Segurança**, encontre a linha sobre `Todz` e clique em **Abrir Mesmo Assim**.
-4. Confirme com a sua senha e abra o app de novo.
+1. Baixe a imagem de disco. Verifique o download com a seção 2 antes de abri-la.
+2. Abra a imagem de disco e arraste `Todz.app` para Aplicativos.
+3. Abra o `Todz.app`. O macOS se recusa na primeira vez.
+4. Abra **Ajustes do Sistema** › **Privacidade e Segurança**, role até **Segurança**, encontre a linha sobre `Todz` e clique em **Abrir Mesmo Assim**; depois confirme com a sua senha.
 
 O macOS pergunta uma vez; as aberturas seguintes são normais. O `spctl --assess` rejeita o app porque ele não é notarizado; isso é esperado, e as verificações abaixo são como você sabe o que está executando.
 
@@ -66,9 +60,11 @@ codesign -dv --verbose=4 /Applications/Todz.app
 
 A saída contém `TeamIdentifier=XFWR794VS8`, `flags=0x10000(runtime)` e, no nome do certificado, o endereço do Apple ID do proprietário.
 
-## 4. Como o app se atualiza
+## 4. Atualizações
 
-O app se atualiza sozinho em segundo plano; [Atualizações](/pt-br/install-on-mac) explica como, e como desativar.
+O app se atualiza sozinho. Por padrão ele verifica uma vez por dia pelo Sparkle, baixa a nova versão em segundo plano e a instala quando você fecha ou reabre o todz. O Sparkle verifica cada atualização com uma chave dentro do app antes de instalá-la. Desative isso com **Atualizar o todz automaticamente** em todz › Ajustes; **Buscar atualizações…** no menu do todz funciona nos dois casos.
+
+O app oficial se atualiza pelo appcast assinado do todz.app, seja qual for o servidor que ele usa: o servidor que você escolhe e as atualizações do app são independentes.
 
 ## 5. Compile a partir do código-fonte
 
@@ -92,3 +88,11 @@ ditto -c -k --keepParent apps/macos/build/Build/Products/Release/Todz.app Todz.z
 ```
 
 Confira que a cópia é o zip que você fez rodando `shasum -a 256 Todz.zip` nos dois Macs. Uma soma igual prova apenas que a cópia é o zip que você fez, não quem o compilou.
+
+## 6. Desinstale
+
+1. Feche o todz e arraste o `Todz.app` de Aplicativos para a Lixeira. Os widgets saem da galeria de widgets junto com ele.
+2. Apague o contêiner de dados do app, `~/Library/Containers/dev.todz.Todz`.
+3. Apague o contêiner que o app compartilha com os widgets, `~/Library/Group Containers/XFWR794VS8.dev.todz`.
+
+Suas tarefas continuam no servidor; só a cópia deste Mac é apagada. Para apagá-las também, [exclua os workspaces delas](/pt-br/workspaces#excluir-e-renomear) antes de desinstalar.
