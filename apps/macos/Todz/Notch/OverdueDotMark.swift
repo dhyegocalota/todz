@@ -17,15 +17,27 @@ struct OverdueDotMark: View {
     }
 }
 
+private struct OverdueDotBeside: ViewModifier {
+    let isShown: Bool
+    let isContrastIncreased: Bool
+    @State private var contentSize = CGSize.zero
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGSize.self, of: \.size) { contentSize = $0 }
+            .overlay(alignment: .topLeading) {
+                if isShown {
+                    OverdueDotMark(isContrastIncreased: isContrastIncreased)
+                        .offset(x: OverdueDot.frame(besideContentOf: contentSize, isContrastIncreased: isContrastIncreased).minX)
+                        .transition(.opacity)
+                }
+            }
+            .todzMotion(.countChange, value: isShown)
+    }
+}
+
 extension View {
     func overdueDotBesideTopTrailing(isShown: Bool, isContrastIncreased: Bool) -> some View {
-        overlay(alignment: .topTrailing) {
-            if isShown {
-                OverdueDotMark(isContrastIncreased: isContrastIncreased)
-                    .alignmentGuide(.trailing) { $0[.leading] - OverdueDot.gap }
-                    .transition(.opacity)
-            }
-        }
-        .todzMotion(.countChange, value: isShown)
+        modifier(OverdueDotBeside(isShown: isShown, isContrastIncreased: isContrastIncreased))
     }
 }

@@ -71,6 +71,6 @@ Pins (green when they landed): `ProactiveGateTests::theOverdueSurfaceIsHeldAndRe
 
 ### Gaps
 
-- Nothing in the app target was run or rendered; the dot's position uses `OverdueDot.diameter`, `contrastDiameter`, `gap` and `ringWidth` directly (a top trailing overlay), not `OverdueDot.frame(besideContentOf:isContrastIncreased:)`.
-- A count of three characters ("99+") plus the dot is wider than the 30 pt ear slot; the dot may overlap the ear flare.
+- Nothing in the app target was run or rendered. The ear and peek dots take their position from `OverdueDot.frame(besideContentOf:isContrastIncreased:)` (measured count size, top trailing); the menu bar uses `OverdueDotImage.composite`.
+- Fit in the ear: with the dot, the count and the dot are shifted left together by half the dot's footprint so the pair is centred in the 30 pt slot, and a count of three characters ("99+") steps down from callout to footnote. The tester should check the pair clears the flare at "99+" on the render.
 - The controller refreshes whenever the Today state changes, even while the ears switch is off.
