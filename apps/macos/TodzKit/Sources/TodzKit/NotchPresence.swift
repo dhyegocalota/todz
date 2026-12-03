@@ -30,7 +30,7 @@ public enum NotchEvent: Equatable, Sendable {
     case closeRequested
     case inputHoldChanged(isHeld: Bool)
     case hidden
-    case reminderArrived
+    case announcementArrived
 }
 
 public struct NotchPresence: Equatable, Sendable {
@@ -52,7 +52,7 @@ public struct NotchPresence: Equatable, Sendable {
         case .clickedOutside, .closeRequested: collapseWhenOpen()
         case let .inputHoldChanged(isHeld): inputHoldChanged(isHeld: isHeld)
         case .hidden: hidden()
-        case .reminderArrived: reminderArrived()
+        case .announcementArrived: announcementArrived()
         }
     }
 
@@ -108,7 +108,7 @@ public struct NotchPresence: Equatable, Sendable {
     }
 
     // NB ADR 0144: a reminder is the one time the notch opens by itself: a peek without focus that collapses after its hold.
-    private mutating func reminderArrived() -> NotchTimerPlan {
+    private mutating func announcementArrived() -> NotchTimerPlan {
         guard stage == .collapsed else { return .keep }
         stage = .peek
         isAnnouncing = true

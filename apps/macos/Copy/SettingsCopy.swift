@@ -6,6 +6,10 @@ enum SettingsCopy {
     static var notchPopover: String { Localized.text("Notch popover") }
     static var notchPopoverDetail: String { Localized.text("Rest the pointer on the notch to peek at Today. Click it to add or check off tasks.") }
     static var notchPopoverUnavailable: String { Localized.text("None of this Mac's displays has a notch.") }
+    static var notchGlance: String { Localized.text("Show what's left in the notch") }
+    static var notchGlanceDetail: String { Localized.text("The day's ring and the count of what's left, on each side of the notch. Works while the notch popover is on.") }
+    static var flagOverdue: String { Localized.text("Flag overdue tasks") }
+    static var flagOverdueDetail: String { Localized.text("A red dot beside the count while a task is overdue, and one line in the menu bar and the notch when a task with a time runs late.") }
     static var keepInMenuBar: String { Localized.text("Keep todz in the menu bar when closed") }
     static var keepInMenuBarDetail: String { Localized.text("With no window open, todz leaves the Dock and ⌘Tab. The menu bar, widgets and Siri keep working.") }
     static var agentNudge: String { Localized.text("Let agents mention today's tasks") }

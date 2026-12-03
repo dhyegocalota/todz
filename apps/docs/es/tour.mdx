@@ -1,6 +1,6 @@
 ---
 title: Un recorrido por la app
-description: Los widgets, la barra de menús, los agentes, los espacios de trabajo y los Ajustes de todz para Mac, en imágenes.
+description: Los widgets, la barra de menús, el notch, los agentes, los espacios de trabajo y los Ajustes de todz para Mac, en imágenes.
 ---
 
 Las partes de todz para Mac más allá de la ventana principal. Todo lo de aquí, un agente también lo puede hacer con [las herramientas MCP](/es/mcp-tools).
@@ -38,6 +38,22 @@ La cinta despliega lo que sigue junto al glifo durante unos segundos y luego se 
 Cierra el día desde el popover: Hecha, Vence mañana o Sin fecha para cada tarea que queda.
 
 ![El popover cerrando el día](/images/menubar-redesign/04-day-close-light.png)
+
+## Notch
+
+En un MacBook con notch, activa **Popover en el notch** en Ajustes › General. Deja el puntero sobre el notch para ver Hoy y haz clic para añadir o completar tareas. **Mostrar lo que queda en el notch** hace crecer el notch un poco a cada lado: el anillo del día en uno, el número de tareas que quedan en el otro.
+
+![El notch con el anillo del día y cuatro tareas por hacer, en una barra de menús clara](/images/notch-glance/01-ears-light.png)
+
+**Señalar las tareas vencidas** viene activado desde el principio. Mientras una tarea de Hoy está vencida, un punto rojo aparece junto al recuento, en la barra de menús y en el notch.
+
+![El recuento del notch con el punto rojo, en una barra de menús oscura](/images/notch-glance/02-ears-overdue-dark.png)
+
+Cuando una tarea con hora de vencimiento se retrasa, la barra de menús y el notch lo dicen una vez: "Vencida: T-12 Review PR", o "3 vencidas" cuando varias se retrasan en el mismo minuto. Una tarea con fecha y sin hora pasa a vencida a medianoche y recibe solo el punto. Con **Respetar Foco** activado, la línea espera a que termine el Foco y aparece una vez.
+
+![El vistazo del notch avisando de que una tarea está vencida](/images/notch-glance/03-overdue-peek-light.png)
+
+Los agentes leen la misma lista: [`list`](/es/mcp-tools) con `due: overdue` devuelve lo que está vencido.
 
 ## Agentes
 
