@@ -1,10 +1,10 @@
 {
   "inputs": {
-    "apps/api/public/landing/mac-app-shell/04-inspector-notes-and-history.png": "719e8fbb814ab486a78795a14d31c05575283703bdea0e63cc9e4be8e8f9a8ee",
-    "apps/api/public/landing/mac-sync/01-agent-add-live.png": "dcee598e79fd576195ef21e5d061d691ebb1898e2308da891484804eb9386532",
-    "apps/api/public/landing/menu-bar/01-today-popover.png": "5ad256024ae4bf00ce57b0be4ff45b2afe289a229f495f99b245c30ef76cc25c",
-    "apps/api/public/landing/v1-walk/01-agent-tasks-in-a-project.png": "dd2ed68db80945cbc2b7723a0e13fd2759c3403ceb4ce731f65ccd40440fbfee",
-    "apps/api/public/landing/widgets/03-medium-today.png": "08dc5bf2cfd6e88325d8648b712cdf8cf04c1cb47e3a0705d0bcf17717b98521",
+    "apps/api/public/landing/mac-app-shell/04-inspector-notes-and-history.png": "d08f5a944f27ffde2b30dd6af0596c57fc08c4ffc2d46526dc9fefeec203f52a",
+    "apps/api/public/landing/mac-sync/01-agent-add-live.png": "a8664d6f9733ac70562a7d4ec6da93b2d7049c3e42e2aa231552f4267923145e",
+    "apps/api/public/landing/menu-bar/01-today-popover.png": "41f0c1ab8039e0718fa8a72b9fa189789f088a9cf719e46e9b10183d2827e5a5",
+    "apps/api/public/landing/v1-walk/01-agent-tasks-in-a-project.png": "7d1f40accb78a3a1d0853bbe3b5c15f24543556f8755c65931402a7498dae165",
+    "apps/api/public/landing/widgets/03-medium-today.png": "ccddb0fccad2b6efe33f713b307669e805e1471b1b6bba525bac6839af389cf4",
     "apps/api/scripts/site-assets/cli.ts": "06e96f0182109b5971a759658b67bd16f89813d986ce9a7abfd4dc76bfce3da2",
     "apps/api/scripts/site-assets/ico-file.ts": "9d0a1105d55bb0ce64678ab8e9674123e811e4461778fb545b03a983fcf6230b",
     "apps/api/scripts/site-assets/png-size.ts": "17e4c72db4526d05fff88b1ebb42a0ff7d87832f1f0e723e4fa164eb3bd719b0",
