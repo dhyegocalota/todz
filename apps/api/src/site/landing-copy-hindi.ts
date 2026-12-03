@@ -15,7 +15,7 @@ export const LANDING_COPY_HINDI: LandingCopy = {
   meta: {
     siteName: 'todz',
     title: 'todz: आपके टास्क, आपके एजेंटों के साथ साझा',
-    description: 'Mac की एक नेटिव टू-डू सूची, जिस पर Claude Code, Codex और Cursor MCP से काम करते हैं। मेन्यू बार, विजेट, ऑफ़लाइन सिंक।',
+    description: 'Mac की एक नेटिव टू-डू सूची, जिस पर Claude Code, Claude.ai और Codex MCP से काम करते हैं। मेन्यू बार, विजेट, ऑफ़लाइन सिंक।',
   },
   shell: {
     skipLink: 'सीधे कंटेंट पर जाएँ',
@@ -43,7 +43,7 @@ export const LANDING_COPY_HINDI: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 या बाद का',
     title: 'आपके टास्क, आपके एजेंटों के साथ साझा।',
-    lead: 'Mac की एक नेटिव टू-डू सूची, जिस पर Claude Code, Codex और Cursor MCP से काम करते हैं।',
+    lead: 'Mac की एक नेटिव टू-डू सूची, जिस पर Claude Code, Claude.ai और Codex MCP से काम करते हैं।',
   },
   download: {
     button: 'Mac के लिए डाउनलोड करें',
@@ -142,7 +142,7 @@ export const LANDING_COPY_HINDI: LandingCopy = {
     },
     agents: {
       title: 'एजेंट MCP से टास्क जोड़ते हैं',
-      body: 'Claude Code, Codex और Cursor आपके टास्क पढ़ते, जोड़ते और पूरे करते हैं। हर बदलाव बताता है कि किसने किया।',
+      body: 'Claude Code, Claude.ai और Codex आपके टास्क पढ़ते, जोड़ते और पूरे करते हैं। हर बदलाव बताता है कि किसने किया।',
     },
     offline: {
       title: 'ऑफ़लाइन चलता है, हर जगह सिंक होता है',
@@ -150,7 +150,7 @@ export const LANDING_COPY_HINDI: LandingCopy = {
     },
     lock: {
       title: 'गोपनीयता-पहले वर्कस्पेस',
-      body: 'हर वर्कस्पेस आपकी स्क्रीन और विजेट में अलग रहता है। हर बदलाव पर Touch ID पहरा देता है।',
+      body: 'हर वर्कस्पेस आपकी स्क्रीन और विजेट में अलग रहता है। Touch ID बाकी वर्कस्पेस में स्विच करने पर पहरा दे सकता है।',
     },
   },
   howItWorks: {

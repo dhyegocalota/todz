@@ -1,30 +1,30 @@
 ---
 title: Troubleshooting
-description: The sign-in link, Gatekeeper, an older server and updates that will not install.
+description: Sign-in, an agent that cannot connect, Gatekeeper, an older server and updates that will not install.
 ---
 
 ## The sign-in link does nothing, or says it could not sign you in
 
-Open the link from the email on the same Mac that asked for it. A link opened on another Mac, or after you asked for a newer one, is refused with "Couldn't sign in with that link. Wait a minute, then open it from the email again." Ask for a new one with **Send Link** and open the newest mail.
+Open the link from the newest mail, on the same Mac that asked for it, or type the six-digit code from that mail into the app. A link opened on another Mac, or after you asked for a newer one, is refused with "Couldn't sign in with that link. Wait a minute, then open it from the email again."
 
 ## My agent cannot sign in with OAuth
 
-Open the sign-in link from the mail in the same browser where you entered your email. If the client reports a redirect error, or needs a custom address scheme, todz refuses it, so that client cannot connect yet, see [Connect an agent](/connect-an-agent).
+Open the sign-in link from the mail in the same browser where you entered your email. A client that needs a custom address scheme, such as Cursor, is refused and cannot connect yet; see [Connect an agent](/connect-an-agent).
 
-If the browser says "This link can't be used to connect an app" every time, the client is reusing a registration the server no longer knows. Clear the client's saved sign-in and connect again: in Claude Code, run `/mcp`, pick todz, then **Clear authentication**.
+If the browser says "This link can't be used to connect an app" every time, the client is reusing a registration the server no longer knows. Clear its saved sign-in and connect again: in Claude Code, run `/mcp`, pick todz, then **Clear authentication**.
 
 ## Too many tries
 
-"Too many tries. Wait a minute, then try again." means the server limited the link requests. Wait a minute, then press **Send Link** once.
+"Too many tries. Wait a minute, then try again." means the server limited the requests. Wait a minute, then press **Send Link** once.
 
 ## macOS will not open the app
 
-todz is not notarized, so macOS refuses it the first time. Open todz once and dismiss the warning, then go to **System Settings** › **Privacy & Security**, click **Open Anyway** and confirm with your password or Touch ID. See [Install on Mac](/install-on-mac#1-download-and-open-it).
+todz is not notarized, so macOS refuses it the first time. Open **System Settings** › **Privacy & Security**, click **Open Anyway** and confirm. See [Install on Mac](/install-on-mac#1-download-and-open-it).
 
 ## Server older
 
-**Server older** in the app means "This server is older than this app expects. Whoever runs it can update it." On your own server, deploy the current release; see [Self-hosting](/self-host).
+**Server older** means "This server is older than this app expects. Whoever runs it can update it." On your own server, deploy the current release; see [Self-hosting](/self-host).
 
 ## An update will not install
 
-If Sparkle says todz cannot be updated from the location it was downloaded to, drag `Todz.app` into Applications, open it from there, and check again. See [Updates](/updates).
+If Sparkle says todz cannot be updated from where it was downloaded, drag `Todz.app` into Applications, open it from there and check again. See [Install on Mac](/install-on-mac#4-updates).
