@@ -11,9 +11,12 @@ struct MenuBarLabel: View {
     @Environment(RibbonCoordinator.self) private var ribbon
     @Environment(MenuBarRibbonStripCache.self) private var ribbonStrips
     @Environment(CountRollCoordinator.self) private var countRoll
+    @Environment(ReminderAnnouncer.self) private var announcer
     @Environment(\.openWindow) private var openWindow
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.colorScheme) private var colorScheme
     @AppStorage(MenuBarBadge.storageKey) private var isCountEnabled = MenuBarBadge.isEnabledByDefault
+    @AppStorage(OverdueFlagPreference.isOnStorageKey) private var isOverdueFlagOn = OverdueFlagPreference.isOnByDefault
     @State private var isContrastIncreased = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
 
     var body: some View {
@@ -26,8 +29,10 @@ struct MenuBarLabel: View {
             isContrastIncreased: isContrastIncreased,
             openCount: openCount
         )
-        content(badgeText: badgeText, countOpacity: countOpacity)
-            .accessibilityLabel(accessibilityLabel(badgeText: badgeText, openCount: openCount, presentation: ribbon.presentation))
+        let overdueCount = isOverdueFlagOn ? announcer.overdueCount : 0
+        let overdueDot = overdueCount > 0 ? OverdueDotStyle(colorScheme: colorScheme, isContrastIncreased: isContrastIncreased) : nil
+        content(badgeText: badgeText, countOpacity: countOpacity, overdueDot: overdueDot)
+            .accessibilityLabel(accessibilityLabel(badgeText: badgeText, openCount: openCount, overdueCount: overdueCount, presentation: ribbon.presentation))
             .task { await model.launch() }
             .onChange(of: badgeText) { previous, next in
                 countRoll.roll(from: previous, to: next)
@@ -57,33 +62,38 @@ struct MenuBarLabel: View {
     }
 
     @ViewBuilder
-    private func content(badgeText: String?, countOpacity: Double) -> some View {
+    private func content(badgeText: String?, countOpacity: Double, overdueDot: OverdueDotStyle?) -> some View {
         switch ribbon.presentation {
         case let presentation?:
             MenuBarRibbonLabel(presentation: presentation, displayScale: displayScale, isContrastIncreased: isContrastIncreased, strips: ribbonStrips)
                 .equatable()
         case nil:
-            countContent(badgeText: badgeText, countOpacity: countOpacity)
+            countContent(badgeText: badgeText, countOpacity: countOpacity, overdueDot: overdueDot)
         }
     }
 
     @ViewBuilder
-    private func countContent(badgeText: String?, countOpacity: Double) -> some View {
-        switch (badgeText, countRoll.presentation) {
-        case let (_, rolling?):
-            MenuBarCountRollLabel(presentation: rolling, opacity: countOpacity, displayScale: displayScale)
+    private func countContent(badgeText: String?, countOpacity: Double, overdueDot: OverdueDotStyle?) -> some View {
+        switch (badgeText, countRoll.presentation, overdueDot) {
+        case let (_, rolling?, _):
+            MenuBarCountRollLabel(presentation: rolling, opacity: countOpacity, displayScale: displayScale, overdue: overdueDot)
                 .equatable()
-        case let (badgeText?, nil):
-            MenuBarCountLabel(badgeText: badgeText, opacity: countOpacity, displayScale: displayScale)
+        case let (badgeText?, nil, _):
+            MenuBarCountLabel(badgeText: badgeText, opacity: countOpacity, displayScale: displayScale, overdue: overdueDot)
                 .equatable()
-        case (nil, nil):
+        case let (nil, nil, overdueDot?):
+            MenuBarGlyphLabel(displayScale: displayScale, overdue: overdueDot)
+                .equatable()
+        case (nil, nil, nil):
             Image(menuBarGlyphName)
         }
     }
 
-    private func accessibilityLabel(badgeText: String?, openCount: Int?, presentation: RibbonPresentation?) -> String {
+    private func accessibilityLabel(badgeText: String?, openCount: Int?, overdueCount: Int, presentation: RibbonPresentation?) -> String {
         if let presentation { return AccessibilityCopy.menuBarRibbon(presentation.content) }
-        guard badgeText != nil, let openCount else { return MainWindowCopy.windowTitle }
-        return AccessibilityCopy.menuBarCount(count: openCount)
+        let isOverdueFlagged = overdueCount > 0
+        guard badgeText != nil, let openCount else { return isOverdueFlagged ? AccessibilityCopy.menuBarOverdue(count: overdueCount) : MainWindowCopy.windowTitle }
+        guard isOverdueFlagged else { return AccessibilityCopy.menuBarCount(count: openCount) }
+        return AccessibilityCopy.menuBarCount(count: openCount, overdue: overdueCount)
     }
 }

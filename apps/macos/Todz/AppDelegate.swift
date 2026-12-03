@@ -81,6 +81,7 @@ private let cacheFolderName = "Cache"
     )
     private(set) lazy var ribbon = makeRibbon()
     private(set) lazy var notch = makeNotch()
+    private(set) lazy var reminderAnnouncer = makeReminderAnnouncer()
     private lazy var reminderScheduler = makeReminderScheduler()
     lazy var ribbonScheduler = RibbonScheduler(coordinator: ribbon, model: model)
     private lazy var morningGlancePresenter: MorningGlancePresenter = {

@@ -3,18 +3,21 @@ import TodzKit
 
 private let openWindowSymbol = "arrow.up.forward.app"
 private let reminderSymbol = "bell.fill"
+private let overdueSymbol = "clock.badge.exclamationmark.fill"
 
 struct NotchPeek: View {
     let appModel: AppModel
     let windowState: MainWindowState
-    let announcement: ReminderAnnouncement?
+    let announcement: NotchAnnouncement?
+    let overdueCount: Int
     let notchWidth: CGFloat
     let notchHeight: CGFloat
     let earRadius: CGFloat
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         if let workspace = appModel.activeWorkspace {
-            let day = day(of: workspace)
+            let day = MenuBarDay.today(of: workspace, appModel: appModel, windowState: windowState)
             VStack(spacing: .zero) {
                 HStack(spacing: .zero) {
                     ear(alignment: .leading) { leadingEar(day: day) }
@@ -42,6 +45,7 @@ struct NotchPeek: View {
             Text(day.leftCount, format: .number)
                 .font(.title2.weight(.semibold))
                 .monospacedDigit()
+                .overdueDotBesideTopTrailing(isShown: overdueCount > 0, isContrastIncreased: contrast == .increased)
         }
     }
 
@@ -54,7 +58,7 @@ struct NotchPeek: View {
 
     @ViewBuilder private func line(day: MenuBarDay) -> some View {
         if let announcement {
-            Label(ReminderCopy.notchLine(time: announcement.dueTime, title: announcement.title), systemImage: reminderSymbol)
+            announcementLine(announcement)
                 .font(.title3)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -72,14 +76,17 @@ struct NotchPeek: View {
         }
     }
 
-    private func day(of workspace: Workspace) -> MenuBarDay {
-        let state = TaskListState.of(workspace: workspace, item: .today, model: appModel, lingers: windowState.lingers)
-        return MenuBarDay(
-            open: state.todaySections.prefix(1).flatMap(\.tasks),
-            doneToday: state.todaySections.dropFirst().flatMap(\.tasks),
-            pendingCount: state.todaySections.flatMap(\.pendingTasks).count,
-            isClosingDay: false,
-            load: state.menuBarLoad
-        )
+    @ViewBuilder private func announcementLine(_ announcement: NotchAnnouncement) -> some View {
+        switch announcement {
+        case let .reminder(reminder):
+            Label(ReminderCopy.notchLine(time: reminder.dueTime, title: reminder.title), systemImage: reminderSymbol)
+        case let .overdue(moment):
+            Label {
+                Text(MenuBarCopy.overdue(moment))
+            } icon: {
+                Image(systemName: overdueSymbol)
+                    .foregroundStyle(Color(nsColor: OverdueDot.color(isDark: true, isContrastIncreased: contrast == .increased)))
+            }
+        }
     }
 }

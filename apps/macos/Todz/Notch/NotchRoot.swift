@@ -16,12 +16,20 @@ struct NotchRoot: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .todzMotion(moment, value: model.stage)
             .todzMotion(moment, value: model.contentHeight)
+            .todzMotion(.stageChange, value: model.showsEars)
             .accessibilityElement(children: .contain)
-            .accessibilityLabel(AccessibilityCopy.notchPopover)
+            .accessibilityLabel(accessibilityLabel)
+    }
+
+    private var accessibilityLabel: String {
+        let isGlanceShown = model.stage == .collapsed && model.showsEars
+        guard isGlanceShown, let left = appModel.todayHeadingCount else { return AccessibilityCopy.notchPopover }
+        guard model.overdueCount > 0 else { return AccessibilityCopy.notchGlance(left: left) }
+        return AccessibilityCopy.notchGlance(left: left, overdue: model.overdueCount)
     }
 
     @ViewBuilder private var stageView: some View {
-        if let frames = model.displayFrames {
+        if let frames = model.displayFrames, let notchWidth = model.notchWidth {
             let size = frames.frame(of: model.stage).size
             let radii = NotchMetrics.radii(of: model.stage)
             let isExpanded = model.stage == .expanded
@@ -30,7 +38,7 @@ struct NotchRoot: View {
                     .fill(Color.black)
                     .overlay { outline(radii: radii) }
                     .shadow(color: .black.opacity(isExpanded ? NotchLayout.shadowOpacity : 0), radius: NotchLayout.shadowRadius, y: NotchLayout.shadowOffset)
-                stageContent(frames: frames)
+                stageContent(frames: frames, notchWidth: notchWidth)
             }
             .frame(width: size.width, height: size.height, alignment: .top)
             .id(isReduceMotionOn ? model.stage : nil)
@@ -38,12 +46,12 @@ struct NotchRoot: View {
         }
     }
 
-    @ViewBuilder private func stageContent(frames: NotchFrames) -> some View {
+    @ViewBuilder private func stageContent(frames: NotchFrames, notchWidth: CGFloat) -> some View {
         switch model.stage {
         case .collapsed:
-            EmptyView()
+            ears
         case .peek:
-            NotchPeek(appModel: appModel, windowState: windowState, announcement: model.announcement, notchWidth: frames.collapsed.width, notchHeight: frames.collapsed.height, earRadius: NotchMetrics.radii(of: .peek).ear)
+            NotchPeek(appModel: appModel, windowState: windowState, announcement: model.announcement, overdueCount: model.overdueCount, notchWidth: notchWidth, notchHeight: frames.collapsed.height, earRadius: NotchMetrics.radii(of: .peek).ear)
         case .expanded:
             content
                 .frame(width: NotchLayout.contentWidth)
@@ -59,8 +67,16 @@ struct NotchRoot: View {
         }
     }
 
+    @ViewBuilder private var ears: some View {
+        if let ears = model.ears, let workspace = appModel.activeWorkspace {
+            let day = MenuBarDay.today(of: workspace, appModel: appModel, windowState: windowState)
+            NotchEarsView(ears: ears, day: day, countText: day.screen == .active ? MenuBarBadge.text(openCount: appModel.todayHeadingCount, isEnabled: true) : nil, overdueCount: model.overdueCount)
+        }
+    }
+
     @ViewBuilder private func outline(radii: NotchRadii) -> some View {
-        if contrast == .increased, model.stage != .collapsed {
+        let isOutlined = model.stage != .collapsed || model.showsEars
+        if contrast == .increased, isOutlined {
             NotchShape(earRadius: radii.ear, bottomRadius: radii.bottom)
                 .stroke(Color.white.opacity(NotchLayout.contrastStrokeOpacity), lineWidth: NotchLayout.contrastStrokeWidth)
         }
