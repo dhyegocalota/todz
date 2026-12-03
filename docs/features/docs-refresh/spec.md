@@ -1,6 +1,6 @@
 # Docs refresh
 
-**Status:** Approved
+**Status:** Shipped 2026-12-03
 **Lane:** docs
 **Tier:** 🟢 (docs text, site copy strings and the tests that pin them; no server behaviour, no app)
 **Owner approval:** the v1.4 block the owner approved on 2026-12-03 (loop PROMPT.md, v1.4 NOW): "atualiza as docs… muitos screenshots atrasados nas docs, no ReadMe… coisas na docs, no site, que daria pra reformular ou remover… já faz tudo aí" (2026-12-03)
