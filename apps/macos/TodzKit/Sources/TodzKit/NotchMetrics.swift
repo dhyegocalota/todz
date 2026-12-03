@@ -45,6 +45,18 @@ public enum NotchMetrics {
         screens.first { frames(for: $0) != nil }
     }
 
+    public static let earExtension: CGFloat = 36
+    public static let earRingDiameter: CGFloat = 18
+    public static let earRingLineWidth: CGFloat = 2.5
+
+    public static func frames(for screen: NotchScreen, showsEars: Bool) -> NotchFrames? {
+        frames(for: screen)
+    }
+
+    public static func ears(in screen: NotchScreen, isRightToLeft: Bool) -> NotchEars? {
+        nil
+    }
+
     public static func frames(for screen: NotchScreen) -> NotchFrames? {
         guard screen.safeAreaTop > 0, let leftWidth = screen.auxiliaryTopLeftWidth, let rightWidth = screen.auxiliaryTopRightWidth else { return nil }
         let notchWidth = screen.frame.width - leftWidth - rightWidth

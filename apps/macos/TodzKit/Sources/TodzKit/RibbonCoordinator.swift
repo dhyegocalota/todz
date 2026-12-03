@@ -91,6 +91,8 @@ import Observation
         start(.reminder(task, time: announcement.dueTime))
     }
 
+    public func announceOverdue(_ moment: OverdueMoment) {}
+
     public func end() {
         running?.cancel()
         running = nil

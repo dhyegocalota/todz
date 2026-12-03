@@ -31,6 +31,7 @@ public enum NotchEvent: Equatable, Sendable {
     case inputHoldChanged(isHeld: Bool)
     case hidden
     case reminderArrived
+    case announcementArrived
 }
 
 public struct NotchPresence: Equatable, Sendable {
@@ -53,6 +54,7 @@ public struct NotchPresence: Equatable, Sendable {
         case let .inputHoldChanged(isHeld): inputHoldChanged(isHeld: isHeld)
         case .hidden: hidden()
         case .reminderArrived: reminderArrived()
+        case .announcementArrived: .keep
         }
     }
 

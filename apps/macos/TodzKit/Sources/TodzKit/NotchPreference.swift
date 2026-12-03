@@ -3,6 +3,8 @@ import Foundation
 public struct NotchPreference {
     public static let isOnStorageKey = "showsNotchPopover"
     public static let isOnByDefault = false
+    public static let showsEarsStorageKey = "showsNotchGlance"
+    public static let showsEarsByDefault = false
 
     private let domain: PersistentDomain
 
@@ -16,5 +18,9 @@ public struct NotchPreference {
 
     public var isOn: Bool {
         domain.value(forKey: Self.isOnStorageKey) as? Bool == true
+    }
+
+    public var showsEars: Bool {
+        false
     }
 }

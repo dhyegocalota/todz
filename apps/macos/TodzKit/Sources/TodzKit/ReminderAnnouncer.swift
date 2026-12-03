@@ -36,26 +36,37 @@ private struct ReminderOccurrence: Hashable {
     static let catchUpWindow: TimeInterval = 5 * 60
 
     public private(set) var latest: ReminderAnnouncement?
+    public private(set) var overdueCount = 0
     @ObservationIgnored var waiting: Task<Void, Never>?
+    @ObservationIgnored var releaseTaking: Task<Void, Never>?
     @ObservationIgnored private var expected: Set<ReminderOccurrence> = []
     @ObservationIgnored private let gate: ProactiveGate
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let pause: (Duration) async throws -> Void
     @ObservationIgnored private let plan: () -> ReminderPlan
+    @ObservationIgnored private let overdue: () -> OverdueBoard?
+    @ObservationIgnored private let ledger: OverdueFlagPreference
     @ObservationIgnored private let announce: (ReminderAnnouncement) -> Void
+    @ObservationIgnored private let announceOverdue: (OverdueMoment) -> Void
 
     public init(
         gate: ProactiveGate,
         now: @escaping () -> Date,
         pause: @escaping (Duration) async throws -> Void,
         plan: @escaping () -> ReminderPlan,
-        announce: @escaping (ReminderAnnouncement) -> Void
+        overdue: @escaping () -> OverdueBoard?,
+        ledger: OverdueFlagPreference,
+        announce: @escaping (ReminderAnnouncement) -> Void,
+        announceOverdue: @escaping (OverdueMoment) -> Void
     ) {
         self.gate = gate
         self.now = now
         self.pause = pause
         self.plan = plan
+        self.overdue = overdue
+        self.ledger = ledger
         self.announce = announce
+        self.announceOverdue = announceOverdue
     }
 
     public func refresh() {

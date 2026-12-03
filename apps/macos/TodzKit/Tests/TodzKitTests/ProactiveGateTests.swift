@@ -179,6 +179,15 @@ import Testing
         #expect(gate.isQuiet)
     }
 
+    @Test func theOverdueSurfaceIsHeldAndReleasedLikeAnyOther() {
+        let gate = ProactiveGate(respectsFocus: true)
+        gate.setQuiet(true)
+        #expect(gate.admit(.overdue) == .held)
+        gate.setQuiet(false)
+        #expect(gate.claimRelease(.overdue))
+        #expect(!gate.claimRelease(.overdue))
+    }
+
     @Test func switchOffWhileHeldThenPerformFalseReleasesNothingTwice() {
         let gate = ProactiveGate(respectsFocus: true)
         gate.setQuiet(true)
