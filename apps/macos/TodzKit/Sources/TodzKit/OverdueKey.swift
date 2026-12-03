@@ -1,3 +1,7 @@
+private let prefix = "overdue"
+private let separator = "."
+private let timeSeparator = "T"
+
 public struct OverdueKey: Hashable, Sendable {
     public let taskKey: TaskKey
     public let dueDate: CalendarDate
@@ -10,6 +14,7 @@ public struct OverdueKey: Hashable, Sendable {
     }
 
     public var text: String {
-        ""
+        let instant = dueDate.text + timeSeparator + dueTime.text
+        return [prefix, taskKey.projectIdentifier, String(taskKey.number), instant].joined(separator: separator)
     }
 }

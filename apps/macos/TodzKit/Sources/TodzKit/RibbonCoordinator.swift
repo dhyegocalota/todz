@@ -84,14 +84,20 @@ import Observation
 
     // NB ADR 0144: a reminder unfolds whatever the ribbon's own switch and cadence say, and replaces a ribbon already showing.
     public func announce(_ announcement: ReminderAnnouncement) {
+        let task = RibbonTask(number: announcement.key.number, title: announcement.title)
+        unfold(.reminder(task, time: announcement.dueTime))
+    }
+
+    public func announceOverdue(_ moment: OverdueMoment) {
+        unfold(.overdue(moment))
+    }
+
+    private func unfold(_ content: RibbonContent) {
         let isInTheWay = isScreenLocked() || isPopoverVisible()
         guard !isInTheWay else { return }
         end()
-        let task = RibbonTask(number: announcement.key.number, title: announcement.title)
-        start(.reminder(task, time: announcement.dueTime))
+        start(content)
     }
-
-    public func announceOverdue(_ moment: OverdueMoment) {}
 
     public func end() {
         running?.cancel()
