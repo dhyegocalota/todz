@@ -1,6 +1,6 @@
 # 0140. The notch panel shows the popover from the one display that has a notch, and nothing elsewhere
 
-- Status: Accepted (the loop's call)
+- Status: Accepted (the loop's call), partly superseded by [0146](0146-the-collapsed-notch-grows-two-ears-with-the-day-ring-and-what-is-left-for-owners-who-turn-them-on.md) (N1, the invisible collapsed panel, for owners who turn the ears on)
 - Date: 2026-12-01
 - Deciders: Claude (the build loop's call, under the owner's request of 2026-12-01: "popover num notch-ui bem sexy (e opcional) nao atrapalha")
 - Inspired by: the ui-comfort design, § 11, [0114](0114-one-motion-system-maps-each-moment-to-a-token-and-reduce-motion-turns-it-into-a-crossfade-or-an-instant-change.md)
