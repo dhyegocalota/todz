@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { posix } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { DOCS_FOLDER_OF } from './docs-languages';
 import { bodyOf, frontMatterOf } from './front-matter';
 import { capturedNames, readRepositoryFile, repositoryFiles, repositoryPath } from './repository-files';
 
@@ -29,10 +30,8 @@ const NAVIGATION_GROUPS = [
       'workspace-privacy',
       'due-times-and-reminders',
       'keyboard-shortcuts',
-      'updates',
       'privacy',
       'troubleshooting',
-      'uninstall',
       'use-these-docs-from-your-agent',
       'open-source',
     ],
@@ -51,6 +50,8 @@ const REPOSITORY_LINKS = [
 const NOT_FOUND_TITLE = 'Page not found';
 const HOME_LINK = '](/)';
 const HOME_PATH = '/';
+const ANCHOR_SEPARATOR = '#';
+const REMOVED_PAGES = ['updates', 'uninstall'];
 const DOCS_THEME = 'mint';
 const DOCS_APPEARANCE = 'system';
 const WORDMARK = 'todz';
@@ -96,6 +97,7 @@ type DocsConfiguration = {
   navbar?: { links?: { label: string; href: string }[] };
   footer?: { links?: { header: string; items: { label: string; href: string }[] }[] };
   errors?: { '404'?: { redirect?: boolean; title?: string; description?: string } };
+  redirects?: { source: string; destination: string }[];
   navigation?: { languages?: { language: string; groups: { group: string; pages: string[] }[] }[] };
 };
 
@@ -130,6 +132,10 @@ function navigationPages(): string[] {
 
 function isMissingFile(path: string | undefined): boolean {
   return path === undefined || !existsSync(repositoryPath(posix.join(DOCS_DIRECTORY, path)));
+}
+
+function redirectPageOf(path: string): string {
+  return path.slice(HOME_PATH.length).split(ANCHOR_SEPARATOR)[0]!;
 }
 
 describe('docs.json', () => {
@@ -213,6 +219,24 @@ describe('the pages', () => {
       .map((path) => posix.relative(DOCS_DIRECTORY, path))
       .filter((path) => MARKDOWN_PATTERN.test(path) && !pages.includes(path) && !isIgnored(path));
     expect(unreachable).toEqual([]);
+  });
+
+  test('every redirect leaves a path that is no page for a page of the navigation', () => {
+    const redirects = configuration.redirects;
+    expect(redirects).toBeDefined();
+    const pages = navigationPages();
+    const strays = redirects!.filter(
+      ({ source, destination }) => pages.includes(redirectPageOf(source)) || !pages.includes(redirectPageOf(destination)),
+    );
+    expect(strays).toEqual([]);
+  });
+
+  test('every removed page redirects in every language', () => {
+    const sources = configuration.redirects!.map(({ source }) => source);
+    const expected = Object.values(DOCS_FOLDER_OF).flatMap((folder) =>
+      REMOVED_PAGES.map((page) => (folder ? `/${folder}/${page}` : `/${page}`)),
+    );
+    expect(expected.filter((path) => !sources.includes(path))).toEqual([]);
   });
 
   test('.mintignore lists the files Mintlify must not publish', () => {

@@ -35,6 +35,28 @@
       }
     ]
   },
+  "redirects": [
+    { "source": "/updates", "destination": "/install-on-mac#4-updates" },
+    { "source": "/uninstall", "destination": "/install-on-mac#6-uninstall" },
+    { "source": "/pt-br/updates", "destination": "/pt-br/install-on-mac" },
+    { "source": "/pt-br/uninstall", "destination": "/pt-br/install-on-mac" },
+    { "source": "/es/updates", "destination": "/es/install-on-mac" },
+    { "source": "/es/uninstall", "destination": "/es/install-on-mac" },
+    { "source": "/de/updates", "destination": "/de/install-on-mac" },
+    { "source": "/de/uninstall", "destination": "/de/install-on-mac" },
+    { "source": "/fr/updates", "destination": "/fr/install-on-mac" },
+    { "source": "/fr/uninstall", "destination": "/fr/install-on-mac" },
+    { "source": "/ja/updates", "destination": "/ja/install-on-mac" },
+    { "source": "/ja/uninstall", "destination": "/ja/install-on-mac" },
+    { "source": "/ko/updates", "destination": "/ko/install-on-mac" },
+    { "source": "/ko/uninstall", "destination": "/ko/install-on-mac" },
+    { "source": "/zh/updates", "destination": "/zh/install-on-mac" },
+    { "source": "/zh/uninstall", "destination": "/zh/install-on-mac" },
+    { "source": "/ar/updates", "destination": "/ar/install-on-mac" },
+    { "source": "/ar/uninstall", "destination": "/ar/install-on-mac" },
+    { "source": "/hi/updates", "destination": "/hi/install-on-mac" },
+    { "source": "/hi/uninstall", "destination": "/hi/install-on-mac" }
+  ],
   "navigation": {
     "languages": [
       {
@@ -53,10 +75,8 @@
               "workspace-privacy",
               "due-times-and-reminders",
               "keyboard-shortcuts",
-              "updates",
               "privacy",
               "troubleshooting",
-              "uninstall",
               "use-these-docs-from-your-agent",
               "open-source"
             ]
@@ -85,10 +105,8 @@
               "pt-br/workspace-privacy",
               "pt-br/due-times-and-reminders",
               "pt-br/keyboard-shortcuts",
-              "pt-br/updates",
               "pt-br/privacy",
               "pt-br/troubleshooting",
-              "pt-br/uninstall",
               "pt-br/use-these-docs-from-your-agent",
               "pt-br/open-source"
             ]
@@ -114,10 +132,8 @@
               "es/workspace-privacy",
               "es/due-times-and-reminders",
               "es/keyboard-shortcuts",
-              "es/updates",
               "es/privacy",
               "es/troubleshooting",
-              "es/uninstall",
               "es/use-these-docs-from-your-agent",
               "es/open-source"
             ]
@@ -143,10 +159,8 @@
               "de/workspace-privacy",
               "de/due-times-and-reminders",
               "de/keyboard-shortcuts",
-              "de/updates",
               "de/privacy",
               "de/troubleshooting",
-              "de/uninstall",
               "de/use-these-docs-from-your-agent",
               "de/open-source"
             ]
@@ -172,10 +186,8 @@
               "fr/workspace-privacy",
               "fr/due-times-and-reminders",
               "fr/keyboard-shortcuts",
-              "fr/updates",
               "fr/privacy",
               "fr/troubleshooting",
-              "fr/uninstall",
               "fr/use-these-docs-from-your-agent",
               "fr/open-source"
             ]
@@ -201,10 +213,8 @@
               "ja/workspace-privacy",
               "ja/due-times-and-reminders",
               "ja/keyboard-shortcuts",
-              "ja/updates",
               "ja/privacy",
               "ja/troubleshooting",
-              "ja/uninstall",
               "ja/use-these-docs-from-your-agent",
               "ja/open-source"
             ]
@@ -230,10 +240,8 @@
               "ko/workspace-privacy",
               "ko/due-times-and-reminders",
               "ko/keyboard-shortcuts",
-              "ko/updates",
               "ko/privacy",
               "ko/troubleshooting",
-              "ko/uninstall",
               "ko/use-these-docs-from-your-agent",
               "ko/open-source"
             ]
@@ -259,10 +267,8 @@
               "zh/workspace-privacy",
               "zh/due-times-and-reminders",
               "zh/keyboard-shortcuts",
-              "zh/updates",
               "zh/privacy",
               "zh/troubleshooting",
-              "zh/uninstall",
               "zh/use-these-docs-from-your-agent",
               "zh/open-source"
             ]
@@ -288,10 +294,8 @@
               "ar/workspace-privacy",
               "ar/due-times-and-reminders",
               "ar/keyboard-shortcuts",
-              "ar/updates",
               "ar/privacy",
               "ar/troubleshooting",
-              "ar/uninstall",
               "ar/use-these-docs-from-your-agent",
               "ar/open-source"
             ]
@@ -317,10 +321,8 @@
               "hi/workspace-privacy",
               "hi/due-times-and-reminders",
               "hi/keyboard-shortcuts",
-              "hi/updates",
               "hi/privacy",
               "hi/troubleshooting",
-              "hi/uninstall",
               "hi/use-these-docs-from-your-agent",
               "hi/open-source"
             ]

@@ -24,7 +24,7 @@ export const LANDING_COPY = {
   meta: {
     siteName: 'todz',
     title: 'todz: your tasks, shared with your agents',
-    description: 'A native Mac to-do list that Claude Code, Codex and Cursor work over MCP. Menu bar, widgets, offline sync.',
+    description: 'A native Mac to-do list that Claude Code, Claude.ai and Codex work over MCP. Menu bar, widgets, offline sync.',
   },
   shell: {
     skipLink: 'Skip to content',
@@ -52,7 +52,7 @@ export const LANDING_COPY = {
   hero: {
     eyebrow: 'macOS 14 or later',
     title: 'Your tasks, shared with your agents.',
-    lead: 'A native Mac to-do list that Claude Code, Codex and Cursor work over MCP.',
+    lead: 'A native Mac to-do list that Claude Code, Claude.ai and Codex work over MCP.',
   },
   download: {
     button: 'Download for Mac',
@@ -151,7 +151,7 @@ export const LANDING_COPY = {
     },
     agents: {
       title: 'Agents add tasks over MCP',
-      body: 'Claude Code, Codex and Cursor read, add and finish your tasks. Every change says who made it.',
+      body: 'Claude Code, Claude.ai and Codex read, add and finish your tasks. Every change says who made it.',
     },
     offline: {
       title: 'Works offline, syncs everywhere',
@@ -159,7 +159,7 @@ export const LANDING_COPY = {
     },
     lock: {
       title: 'Privacy-first workspaces',
-      body: 'Each workspace stays separate on your screen and in your widgets. Touch ID guards every switch.',
+      body: 'Each workspace stays separate on your screen and in your widgets. Touch ID can guard a switch to the others.',
     },
   },
   howItWorks: {

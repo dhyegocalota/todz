@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Your to-do list, shared with your AI agents.</strong><br>
-  Claude Code, Codex and Cursor add, plan and finish tasks in the same list you use on your Mac.
+  Claude Code, Claude.ai and Codex add, plan and finish tasks in the same list you use on your Mac.
 </p>
 
 <p align="center">

@@ -3,11 +3,11 @@ title: Workspaces
 description: Switch between workspaces, show several at once, rebind the keys, rename and delete.
 ---
 
-A workspace holds one company's projects and starts with an Inbox. Each workspace is isolated from the others.
+A workspace holds one company's or one area's projects and starts with an Inbox. Each workspace is isolated from the others.
 
 ## Switch
 
-A plain click on a workspace in the workspace menu of the window switches to it and shows that workspace alone. You can also use the keys while todz is in front:
+A click on a workspace in the workspace menu of the window switches to it alone. While todz is in front:
 
 | Keys | Action |
 | --- | --- |
@@ -15,55 +15,40 @@ A plain click on a workspace in the workspace menu of the window switches to it 
 | ⌃⌘[ | **Previous Workspace**, wrapping at the first |
 | ⌃⌘] | **Next Workspace**, wrapping at the last |
 
-A workspace past the ninth has no key of its own; step to it with **Previous Workspace** and **Next Workspace**. The same keys sit in the **Switch With Control** submenu of the workspace menu. The ⌘1 … ⌘9 keys of the list stay as they are.
+A workspace past the ninth is reached with **Previous Workspace** and **Next Workspace**. The same keys sit in the **Switch With Control** submenu of the workspace menu.
+
+<Note>
+  ⌃1–⌃9 can clash with Mission Control's Switch to Desktop keys. If both are on, the system wins; turn those off in System Settings.
+</Note>
 
 ## Switch from any app
 
-**Switch from any app** is off by default, so the keys above stay with the apps you use. Turn it on in **Workspace shortcuts** in todz › Settings, and the workspaces 1 … 9 switch from any app on ⌃⌥⌘1 … ⌃⌥⌘9. These need no extra permission.
+**Switch from any app** in todz › Settings › **Workspace shortcuts** is off by default. Turned on, ⌃⌥⌘1 … ⌃⌥⌘9 switch to workspaces 1 … 9 from any app, with no extra permission.
 
-- Press **Record** on a workspace's row, then the new keys; Escape cancels (**Cancel**).
-- Hold two of ⌃, ⌥ or ⌘ with the key, or todz refuses it. Keys that another workspace or one of the in-app keys above already uses are refused.
-- A row you never changed follows the defaults.
-- todz can't see other apps' shortcuts. It registers each key exclusively: if another app already holds that key exclusively, the row shows **In use by another app** and todz does not register it. If another app uses the same key in an ordinary way, both may respond, so pick keys other apps don't use; the ⌃⌥⌘ default avoids the common ones.
-- Previous Workspace and Next Workspace, and the in-app keys above, can't be changed in this version; rebinding them returns in a later release.
-
-<Note>
-  The in-app keys ⌃1–⌃9 can clash with Mission Control's Switch to Desktop keys while todz is in front. If both are on, the system wins; turn those off in System Settings.
-</Note>
+- To rebind one, press **Record** on its row, then the new keys; Escape keeps the old ones.
+- A key needs two of ⌃, ⌥ or ⌘. todz refuses keys another workspace or an in-app key already uses.
+- todz can't see other apps' shortcuts. If another app holds a key exclusively, the row shows **In use by another app**; if it uses the key in an ordinary way, both may respond, so pick keys other apps don't use.
+- **Previous Workspace**, **Next Workspace** and the in-app keys can't be changed yet.
 
 ## Show several workspaces
 
-Showing several is explicit. ⌘-click a workspace in the workspace menu, or use its **Show Alongside** submenu, to add it to the view or take it out; a checkmark marks each workspace in view. **All Workspaces** is offered whenever more than one workspace is visible. todz remembers the choice on this Mac.
+⌘-click a workspace in the workspace menu, or use **Show Alongside**, to add it to the view or take it out; a checkmark marks each one in view. **All Workspaces** shows every one, including those you create later. todz remembers the choice on this Mac.
 
-- **All Workspaces** includes a workspace you create later. A set you chose by hand never grows by itself.
-- Turning off the last chosen workspace changes nothing.
-- A workspace that disappears leaves the selection.
-- A workspace key or the first-run picker selects exactly one workspace.
+With two or more shown, Today, Upcoming, Inbox and Done become one list across them, and the menu bar, the popover and the widgets show the same union. Each row is tagged with its workspace before its project, as in `Acme · Launch`.
 
-With two or more shown, Today, Upcoming, Inbox and Done are one sorted list across them. The menu bar count, the popover, the widgets, the day close, the morning glance and the ribbon show the same union.
+Quick add then asks for the workspace › project first, as in [Add many tasks](/add-many-tasks). A task added from Shortcuts goes to the Inbox of the primary workspace: the one shown before, while it is still shown, or else the first in the list.
 
-Each row is tagged with its workspace before its project, as in `Acme · Launch`. With one workspace shown nothing is tagged. A widget draws the same tag, and ticking a task in a widget completes it in its own workspace.
-
-## Where a new task goes
-
-In the union, a task you add without naming a project (from the menu bar, a shortcut or the day close) goes to the Inbox of the primary workspace: the one that was shown before when it still is, else the first in the list. A new project and the keys of **Connect an Agent** go to the primary workspace too. Changing a task always writes to the project the task belongs to.
-
-## Require Touch ID to switch workspaces
-
-todz › Settings › Privacy & updates has **Require Touch ID to switch workspaces**, off by default. While it is on, an unlocked session selects one, several or all workspaces freely. When the session locks, the set selected at that moment stays visible and everything else is hidden. Switching within that set or taking a workspace out of it never asks; reaching outside it, with **Switch Workspace…** (⌘K) or by adding, switching to or selecting **All Workspaces**, asks for Touch ID or your Mac password. With the setting off, nothing asks. See [Workspace privacy](/workspace-privacy) for where other workspaces stay hidden, when it locks again and what it does not protect.
+To hide the other workspaces behind Touch ID, see [Workspace privacy](/workspace-privacy).
 
 ## Delete and rename
 
-To rename a workspace, choose **Rename Workspace…** in the workspace menu, or use todz › Settings › Workspaces. The name follows the rules of a new one: 1 to 80 characters, no control characters, trimmed.
+**Rename Workspace…** and **Delete Workspace…** sit in the workspace menu and in todz › Settings › Workspaces. A name has 1 to 80 characters. To delete, type the workspace name to confirm:
 
-To delete a workspace, choose **Delete Workspace…** in the workspace menu, or use todz › Settings › Workspaces. Type the workspace name to confirm.
-
-- Its projects and their data are removed at once and cannot be restored.
-- Any agent connected to its projects stops working immediately.
-- The Inbox is deleted with it.
+- Its projects, tasks and Inbox are removed at once and cannot be restored.
+- Every agent connected to its projects stops working immediately.
 - Deleting the last workspace leaves you with none; todz offers to create one.
 
-To delete a project, right-click it in the sidebar and choose **Delete Project…**, then type its name. The Inbox cannot be deleted. The agents connected to the project stop working at once.
+To delete a project, right-click it in the sidebar, choose **Delete Project…** and type its name. The Inbox cannot be deleted.
 
 <Note>
   Each Mac drops the deleted data the next time it hears from the server.
