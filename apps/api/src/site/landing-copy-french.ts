@@ -16,7 +16,7 @@ export const LANDING_COPY_FRENCH: LandingCopy = {
     siteName: 'todz',
     title: 'todz : vos tâches, partagées avec vos agents',
     description:
-      'Une liste de tâches native pour Mac que Claude Code, Codex et Cursor font travailler par MCP. Barre des menus, widgets, synchronisation hors connexion.',
+      'Une liste de tâches native pour Mac que Claude Code, Claude.ai et Codex font travailler par MCP. Barre des menus, widgets, synchronisation hors connexion.',
   },
   shell: {
     skipLink: 'Aller au contenu',
@@ -44,7 +44,7 @@ export const LANDING_COPY_FRENCH: LandingCopy = {
   hero: {
     eyebrow: 'macOS 14 ou ultérieur',
     title: 'Vos tâches, partagées avec vos agents.',
-    lead: 'Une liste de tâches native pour Mac que Claude Code, Codex et Cursor font travailler par MCP.',
+    lead: 'Une liste de tâches native pour Mac que Claude Code, Claude.ai et Codex font travailler par MCP.',
   },
   download: {
     button: 'Télécharger pour Mac',
@@ -143,7 +143,7 @@ export const LANDING_COPY_FRENCH: LandingCopy = {
     },
     agents: {
       title: 'Les agents ajoutent des tâches par MCP',
-      body: 'Claude Code, Codex et Cursor lisent, ajoutent et terminent vos tâches. Chaque modification dit qui l’a faite.',
+      body: 'Claude Code, Claude.ai et Codex lisent, ajoutent et terminent vos tâches. Chaque modification dit qui l’a faite.',
     },
     offline: {
       title: 'Fonctionne hors connexion, synchronise partout',
@@ -151,7 +151,7 @@ export const LANDING_COPY_FRENCH: LandingCopy = {
     },
     lock: {
       title: 'Des espaces de travail respectueux de votre vie privée',
-      body: 'Chaque espace de travail reste séparé sur votre écran et dans vos widgets. Touch ID protège chaque changement.',
+      body: 'Chaque espace de travail reste séparé sur votre écran et dans vos widgets. Touch ID peut protéger le passage aux autres.',
     },
   },
   howItWorks: {

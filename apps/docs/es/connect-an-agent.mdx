@@ -1,33 +1,15 @@
 ---
 title: Conectar un agente
-description: Inicia sesión en todz con Claude Code, Claude.ai o Codex mediante OAuth. Las claves de API se eliminaron.
+description: Añade todz a Claude Code, Claude.ai o Codex e inicia sesión con OAuth.
 ---
 
-El servidor MCP de todz en `https://api.todz.app/mcp` inicia la sesión de los clientes con MCP OAuth. Añade la URL a tu cliente. La primera llamada abre tu navegador y ahí apruebas la app. OAuth es la única forma de conectarse.
+Añade el servidor MCP de todz, `https://api.todz.app/mcp`, a tu cliente. La primera llamada abre tu navegador, donde inicias sesión y eliges a qué puede acceder el cliente. En tu propio servidor, usa su dirección. La pantalla **Conectar un agente** de la app para Mac muestra las mismas configuraciones, listas para copiar.
 
-Si ejecutas tu propio servidor, usa su URL en lugar de `https://api.todz.app/mcp`.
+<Note>
+  OAuth es la única forma de conectarse. Las claves de API se eliminaron el 2026-11-27: un cliente que todavía envía una recibe `401`. Quita su encabezado `Authorization` y conéctalo de nuevo como se explica abajo.
+</Note>
 
-## Cambio incompatible: las claves de API se eliminaron
-
-El 2026-11-27 todz eliminó las claves de API. Las claves de proyecto y las claves de propietario dejaron de funcionar, y el servidor borró todas las claves almacenadas. Un cliente que todavía envía una clave recibe `401` con una indicación hacia esta página.
-
-Para reconectar un agente que usaba una clave, ejecuta `claude mcp add --transport http todz https://api.todz.app/mcp` e inicia sesión, como se explica abajo. Quita el encabezado `Authorization` antiguo, y la variable `TODZ_API_KEY` si definiste una. La pantalla **Conectar un agente** de la app para Mac desaparece en la misma actualización.
-
-## Inicia sesión con OAuth
-
-1. Introduce tu correo de todz y supera la verificación.
-2. Abre el enlace de inicio de sesión del correo **en el mismo navegador**.
-3. Lee la pantalla de consentimiento: nombra la app y a dónde te devuelve.
-4. Marca a qué puede acceder la app: espacios de trabajo enteros, o solo algunos de sus proyectos, de cualquier espacio de trabajo. No viene nada preseleccionado, y una línea nombra lo que esa misma app ya tiene. O marca **Toda tu cuenta (ámbito de propietario)**, que advierte: "Puede leer y cambiar todas las tareas, y crear, renombrar y eliminar todos los espacios de trabajo y proyectos."
-5. Aprueba o deniega.
-
-Un proyecto da las herramientas de tareas, y los otros proyectos de su espacio de trabajo para `move` y `projects`. Varios proyectos o espacios de trabajo dan solo las herramientas de tareas, cada una con el id `project` tomado de `workspaces`, que lista solo lo que marcaste: un espacio de trabajo marcado cubre todos sus proyectos, también los nuevos, y un proyecto fuera de la selección responde como no encontrado. Un ámbito de propietario da las herramientas de la cuenta y las mismas herramientas de tareas para cada proyecto de la cuenta. El historial de una tarea nombra la app con el nombre con el que se registró. En **Ajustes** › **Apps conectadas** puedes reducir a qué accede una app, o revocarla. Consulta [Herramientas MCP](/es/mcp-tools).
-
-Los tokens de acceso duran una hora y se renuevan solos. Los tokens de actualización duran 30 días y rotan en cada uso; un reintento recibe un par nuevo hasta que se usa el token nuevo, y uno ya usado que vuelva después de eso desconecta la app. todz guarda los tokens solo como resúmenes (digests). El uso razonable y el límite de la nube se aplican a cada app conectada.
-
-Para desconectar una app, abre **Ajustes** › **Apps conectadas** en la app para Mac. La app se detiene al instante.
-
-Las direcciones de redirección deben ser `https` o una dirección de loopback (`127.0.0.1`, `localhost`, `[::1]`). Los esquemas personalizados se rechazan, como exige la especificación.
+## Añade el servidor
 
 ### Claude Code
 
@@ -35,7 +17,7 @@ Las direcciones de redirección deben ser `https` o una dirección de loopback (
 claude mcp add --transport http todz https://api.todz.app/mcp
 ```
 
-Luego ejecuta `/mcp` en Claude Code y elige todz para iniciar sesión. Claude Code abre el navegador.
+Luego ejecuta `/mcp` en Claude Code y elige todz para iniciar sesión.
 
 ### Claude.ai y Claude Desktop
 
@@ -58,4 +40,25 @@ codex mcp login todz
 
 ### Cursor
 
-Cursor inicia sesión en los servidores MCP con una dirección `cursor://`, que la especificación de MCP no permite y todz rechaza. Cursor no puede conectarse a todz hasta que inicie sesión con una dirección `https` o de loopback.
+Cursor inicia sesión en los servidores MCP con una dirección `cursor://`, que la especificación de MCP no permite y todz rechaza. Cursor no puede conectarse hasta que inicie sesión con una dirección `https` o de loopback.
+
+## Lo que apruebas
+
+1. Introduce tu correo de todz y abre el enlace de inicio de sesión del correo **en el mismo navegador**.
+2. La pantalla de consentimiento nombra la app y a dónde te devuelve.
+3. Marca a qué puede acceder la app: espacios de trabajo enteros o proyectos sueltos, de cualquier espacio de trabajo. No viene nada preseleccionado. **Toda tu cuenta (ámbito de propietario)** advierte: "Puede leer y cambiar todas las tareas, y crear, renombrar y eliminar todos los espacios de trabajo y proyectos."
+4. Aprueba o deniega.
+
+Lo que marcas decide las herramientas que recibe el agente:
+
+- **Un proyecto:** las herramientas de tareas de ese proyecto, más `projects` y `move` dentro de su espacio de trabajo.
+- **Varios proyectos o espacios de trabajo:** las herramientas de tareas de cada uno, y cada llamada indica su `project` tomado de `workspaces`. Un espacio de trabajo marcado cubre también sus proyectos nuevos; lo que queda fuera de la selección responde como no encontrado.
+- **Toda tu cuenta:** todas las herramientas, incluido crear, renombrar y eliminar espacios de trabajo y proyectos.
+
+El historial de una tarea nombra la app que la cambió. Todas las herramientas están en [Herramientas MCP](/es/mcp-tools).
+
+## Gestiona y desconecta
+
+**Ajustes** › **Apps conectadas** en la app para Mac lista cada app con a qué accede. **Limitar a…** reduce ese acceso, y **Desconectar** cierra su sesión al instante.
+
+Los tokens de acceso duran una hora y se renuevan solos; los tokens de actualización duran 30 días y rotan en cada uso. todz guarda los tokens solo como resúmenes (digests). Las direcciones de redirección deben ser `https` o de loopback (`127.0.0.1`, `localhost`, `[::1]`). El [uso razonable](/es/fair-use) se aplica a cada app conectada.

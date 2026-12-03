@@ -3,11 +3,11 @@ title: Espaces de travail
 description: Changez d’espace de travail, affichez-en plusieurs à la fois, reconfigurez les touches, renommez et supprimez.
 ---
 
-Un espace de travail contient les projets d’une entreprise et commence avec une Boîte de réception. Chaque espace de travail est isolé des autres.
+Un espace de travail contient les projets d’une entreprise ou d’un domaine et commence avec une Boîte de réception. Chaque espace de travail est isolé des autres.
 
 ## Changer
 
-Un simple clic sur un espace de travail dans le menu des espaces de travail de la fenêtre bascule vers lui et affiche cet espace de travail seul. Vous pouvez aussi utiliser les touches tant que todz est au premier plan :
+Un clic sur un espace de travail dans le menu des espaces de travail de la fenêtre bascule vers lui, et lui seul reste affiché. Tant que todz est au premier plan :
 
 | Touches | Action |
 | --- | --- |
@@ -15,55 +15,40 @@ Un simple clic sur un espace de travail dans le menu des espaces de travail de l
 | ⌃⌘[ | **Espace de travail précédent**, avec retour au dernier après le premier |
 | ⌃⌘] | **Espace de travail suivant**, avec retour au premier après le dernier |
 
-Un espace de travail au-delà du neuvième n’a pas de touche propre ; atteignez-le avec **Espace de travail précédent** et **Espace de travail suivant**. Les mêmes touches figurent dans le sous-menu **Changer avec Contrôle** du menu des espaces de travail. Les touches ⌘1 … ⌘9 de la liste restent comme elles sont.
+Un espace de travail au-delà du neuvième s’atteint avec **Espace de travail précédent** et **Espace de travail suivant**. Les mêmes touches figurent dans le sous-menu **Changer avec Contrôle** du menu des espaces de travail.
+
+<Note>
+  ⌃1–⌃9 peuvent entrer en conflit avec les touches Passer au bureau de Mission Control. Si les deux sont activées, le système l’emporte ; désactivez-les dans Réglages Système.
+</Note>
 
 ## Changer depuis n’importe quelle app
 
-**Changer depuis n’importe quelle app** est désactivé par défaut, si bien que les touches ci-dessus restent aux apps que vous utilisez. Activez-le dans **Raccourcis des espaces de travail** dans todz › Réglages, et les espaces de travail 1 … 9 se changent depuis n’importe quelle app avec ⌃⌥⌘1 … ⌃⌥⌘9. Cela ne demande aucune autorisation supplémentaire.
+**Changer depuis n’importe quelle app** dans todz › Réglages › **Raccourcis des espaces de travail** est désactivé par défaut. Activé, ⌃⌥⌘1 … ⌃⌥⌘9 basculent vers les espaces de travail 1 … 9 depuis n’importe quelle app, sans autorisation supplémentaire.
 
-- Appuyez sur **Enregistrer** sur la ligne d’un espace de travail, puis sur les nouvelles touches ; Échap annule (**Annuler**).
-- Maintenez deux touches parmi ⌃, ⌥ ou ⌘ avec la touche, sinon todz la refuse. Les touches qu’un autre espace de travail ou l’une des touches internes à l’app ci-dessus utilise déjà sont refusées.
-- Une ligne que vous n’avez jamais modifiée suit les valeurs par défaut.
-- todz ne voit pas les raccourcis des autres apps. Il enregistre chaque touche de façon exclusive : si une autre app détient déjà cette touche de façon exclusive, la ligne affiche **Utilisé par une autre app** et todz ne l’enregistre pas. Si une autre app utilise la même touche de façon ordinaire, les deux peuvent répondre, choisissez donc des touches que les autres apps n’utilisent pas ; la valeur par défaut ⌃⌥⌘ évite les plus courantes.
-- Espace de travail précédent et Espace de travail suivant, ainsi que les touches internes à l’app ci-dessus, ne peuvent pas être changés dans cette version ; leur reconfiguration reviendra dans une version ultérieure.
-
-<Note>
-  Les touches internes ⌃1–⌃9 peuvent entrer en conflit avec les touches Passer au bureau de Mission Control tant que todz est au premier plan. Si les deux sont activées, le système l’emporte ; désactivez-les dans Réglages Système.
-</Note>
+- Pour en reconfigurer un, appuyez sur **Enregistrer** sur sa ligne, puis sur les nouvelles touches ; Échap garde les anciennes.
+- Une touche demande deux parmi ⌃, ⌥ ou ⌘. todz refuse les touches qu’un autre espace de travail ou une touche interne à l’app utilise déjà.
+- todz ne voit pas les raccourcis des autres apps. Si une autre app détient une touche de façon exclusive, la ligne affiche **Utilisé par une autre app** ; si elle l’utilise de façon ordinaire, les deux peuvent répondre, choisissez donc des touches que les autres apps n’utilisent pas.
+- **Espace de travail précédent**, **Espace de travail suivant** et les touches internes à l’app ne peuvent pas encore être changés.
 
 ## Afficher plusieurs espaces de travail
 
-Afficher plusieurs espaces de travail est un choix explicite. ⌘-clic sur un espace de travail dans le menu des espaces de travail, ou utilisez son sous-menu **Afficher aussi**, pour l’ajouter à l’affichage ou l’en retirer ; une coche marque chaque espace de travail affiché. **Tous les espaces de travail** est proposé dès que plus d’un espace de travail est visible. todz mémorise le choix sur ce Mac.
+⌘-clic sur un espace de travail dans le menu des espaces de travail, ou utilisez **Afficher aussi**, pour l’ajouter à l’affichage ou l’en retirer ; une coche marque chacun de ceux affichés. **Tous les espaces de travail** les affiche tous, y compris ceux que vous créez plus tard. todz mémorise le choix sur ce Mac.
 
-- **Tous les espaces de travail** inclut un espace de travail que vous créez plus tard. Un ensemble que vous avez choisi à la main ne grandit jamais tout seul.
-- Désactiver le dernier espace de travail choisi ne change rien.
-- Un espace de travail qui disparaît quitte la sélection.
-- Une touche d’espace de travail ou le sélecteur du premier lancement sélectionne exactement un espace de travail.
+Avec deux espaces de travail ou plus affichés, Aujourd’hui, À venir, Boîte de réception et Terminé forment une seule liste sur l’ensemble, et la barre des menus, le panneau et les widgets montrent la même union. Chaque ligne est étiquetée avec son espace de travail avant son projet, comme dans `Acme · Launch`.
 
-Avec deux espaces de travail ou plus affichés, Aujourd’hui, À venir, Boîte de réception et Terminé forment une seule liste triée sur l’ensemble. Le compteur de la barre des menus, le panneau, les widgets, la clôture de la journée, le coup d’œil du matin et le ruban montrent la même union.
+L’ajout rapide demande alors d’abord l’espace de travail › projet, comme dans [Ajouter plusieurs tâches](/fr/add-many-tasks). Une tâche ajoutée depuis Raccourcis va dans la Boîte de réception de l’espace de travail principal : celui qui était affiché avant, tant qu’il l’est encore, sinon le premier de la liste.
 
-Chaque ligne est étiquetée avec son espace de travail avant son projet, comme dans `Acme · Launch`. Avec un seul espace de travail affiché, rien n’est étiqueté. Un widget dessine la même étiquette, et cocher une tâche dans un widget la termine dans son propre espace de travail.
-
-## Où va une nouvelle tâche
-
-Dans l’union, une tâche que vous ajoutez sans nommer de projet (depuis la barre des menus, un raccourci ou la clôture de la journée) va dans la Boîte de réception de l’espace de travail principal : celui qui était affiché avant s’il l’est encore, sinon le premier de la liste. Un nouveau projet et les touches de **Connecter un agent** vont aussi dans l’espace de travail principal. Modifier une tâche écrit toujours dans le projet auquel elle appartient.
-
-## Exiger Touch ID pour changer d’espace de travail
-
-todz › Réglages › Confidentialité et mises à jour propose **Exiger Touch ID pour changer d’espace de travail**, désactivé par défaut. Tant qu’il est activé, une session déverrouillée sélectionne librement un, plusieurs ou tous les espaces de travail. Quand la session se verrouille, l’ensemble sélectionné à cet instant reste visible et tout le reste est masqué. Changer à l’intérieur de cet ensemble ou en retirer un espace de travail ne demande jamais rien ; sortir de cet ensemble, avec **Changer d’espace de travail…** (⌘K) ou en ajoutant, basculant vers ou sélectionnant **Tous les espaces de travail**, demande Touch ID ou le mot de passe de votre Mac. Avec le réglage désactivé, rien ne demande. Voir [Confidentialité des espaces de travail](/fr/workspace-privacy) pour savoir où les autres espaces de travail restent masqués, quand il se verrouille de nouveau et ce qu’il ne protège pas.
+Pour masquer les autres espaces de travail derrière Touch ID, voir [Confidentialité des espaces de travail](/fr/workspace-privacy).
 
 ## Supprimer et renommer
 
-Pour renommer un espace de travail, choisissez **Renommer l’espace de travail…** dans le menu des espaces de travail, ou utilisez todz › Réglages › Espaces de travail. Le nom suit les règles d’un nouveau nom : de 1 à 80 caractères, sans caractères de contrôle, sans espaces autour.
+**Renommer l’espace de travail…** et **Supprimer l’espace de travail…** se trouvent dans le menu des espaces de travail et dans todz › Réglages › Espaces de travail. Un nom compte de 1 à 80 caractères. Pour supprimer, saisissez le nom de l’espace de travail pour confirmer :
 
-Pour supprimer un espace de travail, choisissez **Supprimer l’espace de travail…** dans le menu des espaces de travail, ou utilisez todz › Réglages › Espaces de travail. Saisissez le nom de l’espace de travail pour confirmer.
-
-- Ses projets et leurs données sont supprimés aussitôt et ne peuvent pas être restaurés.
+- Ses projets, ses tâches et sa Boîte de réception sont supprimés aussitôt et ne peuvent pas être restaurés.
 - Tout agent connecté à ses projets cesse de fonctionner immédiatement.
-- La Boîte de réception est supprimée avec lui.
 - Supprimer le dernier espace de travail ne vous en laisse aucun ; todz propose d’en créer un.
 
-Pour supprimer un projet, faites un clic droit dessus dans la barre latérale et choisissez **Supprimer le projet…**, puis saisissez son nom. La Boîte de réception ne peut pas être supprimée. Les agents connectés au projet cessent de fonctionner aussitôt.
+Pour supprimer un projet, faites un clic droit dessus dans la barre latérale, choisissez **Supprimer le projet…** et saisissez son nom. La Boîte de réception ne peut pas être supprimée.
 
 <Note>
   Chaque Mac abandonne les données supprimées la prochaine fois qu’il a des nouvelles du serveur.

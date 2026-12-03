@@ -1,0 +1,8 @@
+# 0150. Updates and Uninstall fold into Install on Mac, and the tour shows Settings in two shots
+
+- Status: Accepted (the loop's call)
+- Date: 2026-12-03
+- Deciders: Claude (the build loop's call, under the owner's order of 2026-12-03: "atualiza as docs… muitos screenshots atrasados… coisas na docs, no site, que daria pra reformular ou remover… já faz tudo aí")
+- Inspired by: [0085](0085-the-readme-is-a-six-shot-showcase-and-the-docs-hold-the-tour.md), [0059](0059-the-docs-are-a-mintlify-site-on-docs-todz-app-built-from-apps-docs-and-the-self-host-guide-moves-into-it.md)
+
+The loop's call: the eight-line Updates page and the ten-line Uninstall page become sections 4 and 6 of Install on Mac, the one page about the app's life on a Mac, and `docs.json` redirects `/updates` and `/uninstall` (to their anchors in English, to the page in each of the nine language folders) so no published link breaks; a repository-shape test pins that every redirect leaves a path that is no page for one that is, and that both removed pages redirect in every language. The tour stops showing Settings row by row: one General and Proactive shot and one Workspace shortcuts and Server shot carry the screen, a list names what each section holds, and the popover keeps a dark variant only for Today, so fourteen shots that repeated a row or an appearance leave `apps/docs/images` instead of being retaken. Rejected: keeping both pages (two sidebar entries a reader opens for one paragraph each), folding Uninstall into Troubleshooting (removing the app is not a fault), and retaking every Settings row (each new Settings row would add another shot to keep current). Reopen it if updates grow settings of their own or Settings gains a section the two shots cannot hold.
