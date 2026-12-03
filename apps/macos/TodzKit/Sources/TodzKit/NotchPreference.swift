@@ -13,7 +13,7 @@ public struct NotchPreference {
     }
 
     public static func registerDefaults(in defaults: UserDefaults) {
-        defaults.register(defaults: [isOnStorageKey: isOnByDefault])
+        defaults.register(defaults: [isOnStorageKey: isOnByDefault, showsEarsStorageKey: showsEarsByDefault])
     }
 
     public var isOn: Bool {
@@ -21,6 +21,6 @@ public struct NotchPreference {
     }
 
     public var showsEars: Bool {
-        false
+        isOn && domain.value(forKey: Self.showsEarsStorageKey) as? Bool == true
     }
 }
