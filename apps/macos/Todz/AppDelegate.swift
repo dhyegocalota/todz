@@ -114,6 +114,7 @@ private let cacheFolderName = "Cache"
         workspaceShortcuts.start()
         workspaceLockMonitor.start()
         notch.start()
+        statusBarAppearance.start()
         reminderScheduler.start()
         observeWidgetRequests()
         observeDayChanges()
