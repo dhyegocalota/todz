@@ -26,7 +26,7 @@ export const LANDING_SHOTS: Record<LandingShot, ShotFile> = {
   [LandingShot.Window]: shotOf({
     path: '/landing/mac-app-shell/04-inspector-notes-and-history.png',
     width: 1600,
-    height: 1014,
+    height: 1013,
     crop: null,
     webpWidths: [760, 1520],
   }),
@@ -40,7 +40,7 @@ export const LANDING_SHOTS: Record<LandingShot, ShotFile> = {
   [LandingShot.Popover]: shotOf({
     path: '/landing/menu-bar/01-today-popover.png',
     width: 800,
-    height: 808,
+    height: 999,
     crop: null,
     webpWidths: [311, 622],
   }),
@@ -54,14 +54,14 @@ export const LANDING_SHOTS: Record<LandingShot, ShotFile> = {
   [LandingShot.AgentTasks]: shotOf({
     path: '/landing/mac-sync/01-agent-add-live.png',
     width: 1600,
-    height: 1014,
-    crop: { x: 322, y: 150, width: 838, height: 364 },
+    height: 1013,
+    crop: { x: 322, y: 150, width: 775, height: 364 },
     webpWidths: [828, 1600],
   }),
   [LandingShot.WorkspaceLock]: shotOf({
     path: '/landing/mac-sync/01-agent-add-live.png',
     width: 1600,
-    height: 1014,
+    height: 1013,
     crop: { x: 12, y: 20, width: 838, height: 364 },
     webpWidths: [828, 1600],
   }),
