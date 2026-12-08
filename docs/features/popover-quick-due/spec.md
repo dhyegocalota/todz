@@ -22,7 +22,7 @@ From the menu bar popover or the notch, a task's date cannot be moved: the conte
 
 ## Design
 
-`DueDateChoice` (TodzKit) is an enum of `today`, `tomorrow` and `nextWeek` with `dueDate(today:)`: today, today plus one, and the first Monday after today. `TaskDueDateMenu` (app, `Shared/`) renders the submenu from `DueDateChoice.allCases` and calls `AppModel.updateDueDate(task:dueDate:)`; `TaskScheduleMenus` places it first, so the popover, the window's context menu and the Task menu all get it. `MenuBarRow` swaps its double-tap from `open` to `reveal`.
+`DueDateChoice` (TodzKit) is an enum of `today`, `tomorrow` and `nextWeek` with `dueDate(today:)`: today, today plus one, and the first Monday after today. `TaskScheduleMenus` (app, `Shared/`) renders the submenu first, from `DueDateChoice.allCases`, and calls `AppModel.updateDueDate(task:dueDate:)` with the date worked out at the click, so the popover, the window's context menu and the Task menu all get it. `MenuBarRow` swaps its double-tap from `open` to `reveal`.
 
 ### Data flow
 

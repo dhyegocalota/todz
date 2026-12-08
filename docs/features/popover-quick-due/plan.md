@@ -6,9 +6,9 @@
 
 ## Steps
 
-- [ ] **Step 1:** red tests for `DueDateChoice` with a stub that throws; then the green model.
-- [ ] **Step 2:** `TaskDueDateMenu` in `Shared/`, placed first in `TaskScheduleMenus`, with "Due date" and "Next week" in the String Catalog in ten languages.
-- [ ] **Step 3:** the popover row's double-click reveals the task in the window.
+- [x] **Step 1:** red tests for `DueDateChoice` with a stub that throws; then the green model.
+- [x] **Step 2:** ~~`TaskDueDateMenu` in `Shared/`~~ (written inside `TaskScheduleMenus`, as Due time and Remind me are), placed first in `TaskScheduleMenus`, with "Due date" and "Next week" in the String Catalog in ten languages.
+- [x] **Step 3:** the popover row's double-click reveals the task in the window.
 - [ ] **Step 4:** the README, the docs pages in ten languages and the 0.4.1 release notes; the app build, the tester briefing and the PR.
 
 ## Failure modes
