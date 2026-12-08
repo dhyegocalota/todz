@@ -13,6 +13,14 @@ public enum DueDateChoice: CaseIterable, Sendable {
         return DueTimeChoices.defaultTime
     }
 
+    public func dueTime(keeping currentTime: WallTime?) -> WallTime? {
+        fatalError("dueTime(keeping:) is not implemented")
+    }
+
+    public func isCurrent(dueDate currentDate: CalendarDate?, dueTime currentTime: WallTime?, today: CalendarDate) -> Bool {
+        fatalError("isCurrent is not implemented")
+    }
+
     public func dueDate(today: CalendarDate) -> CalendarDate {
         switch self {
         case .today: today

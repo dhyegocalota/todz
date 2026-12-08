@@ -4,6 +4,8 @@ import Testing
 private let wednesday = CalendarDate(year: 2026, month: 12, day: 9)
 private let monday = CalendarDate(year: 2026, month: 12, day: 7)
 private let sunday = CalendarDate(year: 2026, month: 12, day: 13)
+private let thursday = CalendarDate(year: 2026, month: 12, day: 10)
+private let halfPastTwo = WallTime(hour: 14, minute: 30)
 
 @Suite struct DueDateChoiceTests {
     @Test func theChoicesAreTodayTomorrowTomorrowMorningAndNextWeekInThatOrder() {
@@ -17,6 +19,16 @@ private let sunday = CalendarDate(year: 2026, month: 12, day: 13)
 
     @Test func theOtherChoicesKeepTheTaskTime() {
         #expect([DueDateChoice.today, .tomorrow, .nextWeek].allSatisfy { $0.dueTime == nil })
+        #expect(DueDateChoice.tomorrow.dueTime(keeping: halfPastTwo) == halfPastTwo)
+        #expect(DueDateChoice.nextWeek.dueTime(keeping: nil) == nil)
+        #expect(DueDateChoice.tomorrowMorning.dueTime(keeping: halfPastTwo) == DueTimeChoices.defaultTime)
+    }
+
+    @Test func aChoiceIsCurrentWhenItWouldChangeNothing() {
+        #expect(DueDateChoice.today.isCurrent(dueDate: wednesday, dueTime: halfPastTwo, today: wednesday))
+        #expect(!DueDateChoice.today.isCurrent(dueDate: nil, dueTime: nil, today: wednesday))
+        #expect(!DueDateChoice.tomorrowMorning.isCurrent(dueDate: thursday, dueTime: halfPastTwo, today: wednesday))
+        #expect(DueDateChoice.tomorrowMorning.isCurrent(dueDate: thursday, dueTime: DueTimeChoices.defaultTime, today: wednesday))
     }
 
     @Test func fromAWednesdayTheyAreTodayThursdayAndTheComingMonday() {
