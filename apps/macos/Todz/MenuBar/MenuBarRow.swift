@@ -37,7 +37,7 @@ struct MenuBarRow: View {
             .padding(.horizontal)
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
-            .onTapGesture(count: 2, perform: open)
+            .onTapGesture(count: 2, perform: reveal)
             .simultaneousGesture(TapGesture().onEnded(focusRow))
             .focusable()
             .focused(focus, equals: .row(task.key))
