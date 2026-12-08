@@ -14,11 +14,14 @@ public enum DueDateChoice: CaseIterable, Sendable {
     }
 
     public func dueTime(keeping currentTime: WallTime?) -> WallTime? {
-        fatalError("dueTime(keeping:) is not implemented")
+        guard let dueTime else { return currentTime }
+        return dueTime
     }
 
     public func isCurrent(dueDate currentDate: CalendarDate?, dueTime currentTime: WallTime?, today: CalendarDate) -> Bool {
-        fatalError("isCurrent is not implemented")
+        let isSameDate = dueDate(today: today) == currentDate
+        let isSameTime = dueTime(keeping: currentTime) == currentTime
+        return isSameDate && isSameTime
     }
 
     public func dueDate(today: CalendarDate) -> CalendarDate {
