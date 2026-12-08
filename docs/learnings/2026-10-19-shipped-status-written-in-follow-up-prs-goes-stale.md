@@ -4,6 +4,7 @@
 - Revisited: 2026-10-19 — promoted to HARNESS §7 → Status and `apps/server/src/repository-shape/feature-status.test.ts`
 - Revisited: 2026-11-04 — ported with the harness from [superdoc-collab](https://github.com/dhyegocalota/superdoc-collab); the paths under Inspired by and Anchor name that repository
 - Revisited: 2026-11-23 — carried into this repository with the harness; still true
+- Revisited: 2026-12-08 — still true; popover quick due writes In review and Shipped on its own branch
 
 ## Signal
 

@@ -6,17 +6,17 @@ private let dueSymbol = "calendar"
 struct DueDateChip: View {
     let task: BoardTask
     @Environment(AppModel.self) private var model
-    @State private var pickedDate: Date?
+    @State private var isPicking = false
 
     var body: some View {
-        Button(action: open) {
+        Button { isPicking = true } label: {
             ChipLabel(symbol: dueSymbol, text: text)
                 .foregroundStyle(isOverdue ? AnyShapeStyle(Color.red) : AnyShapeStyle(.foreground))
                 .chip()
         }
         .buttonStyle(.plain)
-        .popover(isPresented: isPresented) {
-            DueDatePopover(task: task, pickedDate: pickedDate, pick: pick, clear: clear)
+        .popover(isPresented: $isPicking) {
+            DuePicker(task: task, model: model) { isPicking = false }
         }
         .accessibilityLabel(InspectorCopy.due)
         .accessibilityValue(text)
@@ -34,36 +34,5 @@ struct DueDateChip: View {
 
     private var isOverdue: Bool {
         phrase?.isOverdue == true
-    }
-
-    private var isPresented: Binding<Bool> {
-        Binding {
-            pickedDate != nil
-        } set: { isShown in
-            guard !isShown else { return }
-            pickedDate = nil
-        }
-    }
-
-    private func open() {
-        guard let dueDate = task.task.dueDate else {
-            pickedDate = model.today.start(in: model.timeZone)
-            return
-        }
-        pickedDate = dueDate.start(in: model.timeZone)
-    }
-
-    private func pick(_ date: Date) {
-        save(dueDate: CalendarDate.today(in: model.timeZone, at: date))
-    }
-
-    private func clear() {
-        save(dueDate: nil)
-    }
-
-    private func save(dueDate: CalendarDate?) {
-        pickedDate = nil
-        guard dueDate != task.task.dueDate else { return }
-        Task { await model.updateDueDate(task: task.key, dueDate: dueDate) }
     }
 }

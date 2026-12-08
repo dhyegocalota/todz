@@ -59,11 +59,30 @@ extension AppModel {
     }
 
     public func updateDueDate(task key: TaskKey, dueDate: CalendarDate?) async {
+        let shown = board.applying(outbox).task(projectIdentifier: key.projectIdentifier, number: key.number)
         enqueue(.field(key, .dueDate(dueDate)))
+        let isDateCleared = dueDate == nil
+        guard isDateCleared, let shown else { return }
+        if shown.dueTime != nil {
+            enqueue(.field(key, .dueTime(nil)))
+        }
+        guard !shown.reminders.isEmpty else { return }
+        enqueue(.field(key, .reminders([])))
     }
 
     public func updateDueTime(task key: TaskKey, dueTime: WallTime?) async {
         enqueue(.field(key, .dueTime(dueTime)))
+    }
+
+    public func updateDue(task key: TaskKey, dueDate: CalendarDate, dueTime: WallTime?) async {
+        let shown = board.applying(outbox).task(projectIdentifier: key.projectIdentifier, number: key.number)
+        let isNewDate = dueDate != shown?.dueDate
+        let isNewTime = dueTime != shown?.dueTime
+        if isNewDate {
+            await updateDueDate(task: key, dueDate: dueDate)
+        }
+        guard isNewTime else { return }
+        await updateDueTime(task: key, dueTime: dueTime)
     }
 
     // NB ADR 0144: notification permission is asked when the owner sets a reminder in the app, never before.

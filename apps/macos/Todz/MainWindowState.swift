@@ -9,6 +9,7 @@ private let tomorrowOffset = 1
     var isInspectorPresented = true
     var sheet: NameSheetKind?
     var deletion: DeletionKind?
+    var duePickerTask: TaskKey?
     var focusRequest: MainWindowFocus?
     var isConfirmingSignOut = false
     var lingers = CompletionLingers()
@@ -69,6 +70,11 @@ private let tomorrowOffset = 1
     func requestDeletion(task key: TaskKey, model: AppModel) {
         guard let task = model.boardTask(key) else { return }
         TaskDeletionPrompt.confirm(task, model: model)
+    }
+
+    func pickDue(task key: TaskKey) {
+        duePickerTask = key
+        isMainWindowRequested = true
     }
 
     func openInPlace(task key: TaskKey) {

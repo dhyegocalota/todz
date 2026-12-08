@@ -1,6 +1,7 @@
 # A SwiftUI window crashes with EXC_BREAKPOINT when an inspector opens, or clips its sidebar at the minimum size
 - Date: 2026-11-24
 - Inspired by: `mac-app-shell` tester pass 2 (the crash after `d80830f`), fix `44e110b`
+- Revisited: 2026-12-08 — still true; the popover quick due sheet left the window minimum alone
 
 ## Signal
 The app stops with `EXC_BREAKPOINT (SIGTRAP)`, an `NSException` from `-[NSWindow(NSDisplayCycle) _postWindowNeedsUpdateConstraints]` under `NSHostingView.invalidateSafeAreaCornerInsets`, when a column such as the inspector is shown in a window narrower than the new minimum. Or, with a fixed `frame(minWidth:)` on the `NavigationSplitView`, the window shrinks below what the columns need, and the sidebar's content is cut off on its leading edge.

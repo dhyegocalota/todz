@@ -15,7 +15,6 @@ struct MenuBarRow: View {
     @Environment(MainWindowState.self) private var windowState
     @Environment(MenuBarPanel.self) private var panel
     @Environment(DayCloseCoordinator.self) private var dayClose
-    @Environment(\.openWindow) private var openWindow
     @State private var isHovered = false
 
     var body: some View {
@@ -37,7 +36,7 @@ struct MenuBarRow: View {
             .padding(.horizontal)
             .contentShape(Rectangle())
             .onHover { isHovered = $0 }
-            .onTapGesture(count: 2, perform: open)
+            .onTapGesture(count: 2, perform: reveal)
             .simultaneousGesture(TapGesture().onEnded(focusRow))
             .focusable()
             .focused(focus, equals: .row(task.key))
@@ -82,7 +81,7 @@ struct MenuBarRow: View {
                 Button(TaskActionCopy.copyAsMarkdown) { Pasteboard.copy(markdown: TaskMarkdown.of(task)) }
                 Button(TaskActionCopy.duplicate, action: duplicate)
                 Button(TaskActionCopy.openInTodz, action: reveal)
-                TaskScheduleMenus(task: task, model: model)
+                TaskScheduleMenus(task: task, model: model, pickCustomDue: pickCustomDue)
                 Divider()
                 Button(MainWindowCopy.deleteTask) { TaskDeletionPrompt.confirm(task, model: model) }
             }
@@ -213,6 +212,12 @@ struct MenuBarRow: View {
     private func reveal() {
         model.reveal(task: task.key, in: item)
         windowState.isInspectorPresented = true
-        panel.openMainWindow(openWindow)
+        panel.close()
+        windowState.isMainWindowRequested = true
+    }
+
+    private func pickCustomDue() {
+        reveal()
+        windowState.pickDue(task: task.key)
     }
 }

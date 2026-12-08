@@ -7,11 +7,15 @@ enum ReminderCopy {
     static var done: String { Localized.text("Done") }
     static var snooze: String { Localized.text("Snooze 10 minutes") }
 
+    static func dayAtTime(day: String, time: String) -> String {
+        Localized.text("\(day) at \(time)")
+    }
+
     static func notificationBody(due: DuePhrase) -> String {
         let day = due.day.map { TaskRowCopy.dayText($0, today: due.today) }
         let time = due.time.map(DayFormat.time)
         switch (day, time) {
-        case let (day?, time?): return Localized.text("\(day) at \(time)")
+        case let (day?, time?): return dayAtTime(day: day, time: time)
         case let (day?, nil): return day
         case let (nil, time?): return time
         case (nil, nil): preconditionFailure(emptyDueFailure)
