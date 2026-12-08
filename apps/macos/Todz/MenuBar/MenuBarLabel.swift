@@ -56,6 +56,7 @@ struct MenuBarLabel: View {
             .onChange(of: windowState.isMainWindowRequested) { _, isRequested in
                 guard isRequested else { return }
                 windowState.isMainWindowRequested = false
+                NSApp.activateForAnOpeningWindow()
                 openWindow.mainWindow()
             }
             .onChange(of: model.linkRevealCount) {
