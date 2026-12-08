@@ -2,6 +2,8 @@ import Foundation
 import TodzKit
 
 private let baseURLKey = "TodzAPIBaseURL"
+private let preferencesFolderName = "Preferences"
+private let libraryFolderName = "Library"
 
 enum AppConfiguration {
     static var defaultURL: ServerAddress {
@@ -35,6 +37,19 @@ enum AppConfiguration {
         } catch {
             fatalError("The app's Application Support folder cannot be opened: \(error.localizedDescription)")
         }
+    }
+
+    static var preferenceArchives: [PreferenceArchive] {
+        let folder = sessionFolder.appending(path: preferencesFolderName)
+        let appLibrary = FileManager.default.homeDirectoryForCurrentUser.appending(path: libraryFolderName)
+        guard let groupFolder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: Localized.groupName) else {
+            fatalError("The App Group \(Localized.groupName) has no container")
+        }
+        let groupLibrary = groupFolder.appending(path: libraryFolderName)
+        return [
+            PreferenceArchive(defaults: .standard, domainName: defaultsDomain, folder: folder, systemFolder: appLibrary.appending(path: preferencesFolderName)),
+            PreferenceArchive(defaults: Localized.groupDefaults, domainName: Localized.groupName, folder: folder, systemFolder: groupLibrary.appending(path: preferencesFolderName)),
+        ]
     }
 
     static var launchBreadcrumbs: LaunchBreadcrumbs {

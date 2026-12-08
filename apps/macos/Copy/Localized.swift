@@ -22,10 +22,15 @@ enum Localized {
         Locale(identifier: language.rawValue)
     }
 
-    static var groupDefaults: UserDefaults {
+    static var groupName: String {
         guard let group = Bundle.main.object(forInfoDictionaryKey: appGroupKey) as? String else {
             fatalError("\(appGroupKey) is missing from the Info.plist")
         }
+        return group
+    }
+
+    static var groupDefaults: UserDefaults {
+        let group = groupName
         guard let defaults = UserDefaults(suiteName: group) else {
             fatalError("The App Group \(group) has no defaults")
         }

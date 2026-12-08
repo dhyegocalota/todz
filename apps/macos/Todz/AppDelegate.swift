@@ -6,6 +6,7 @@ import WidgetKit
 private let cacheFolderName = "Cache"
 
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
+    let preferenceKeeper = PreferenceKeeper(archives: AppConfiguration.preferenceArchives)
     let model = AppModel(
         defaultURL: AppConfiguration.defaultURL,
         preference: ServerPreference(defaults: .standard, domainName: AppConfiguration.defaultsDomain),
@@ -108,6 +109,7 @@ private let cacheFolderName = "Cache"
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        preferenceKeeper.start()
         languageModel.applyAppearance()
         PerfProbe.shared?.start(model: model)
         decideLaunchSurfaceStart(notification)
@@ -170,6 +172,7 @@ private let cacheFolderName = "Cache"
         workspaceShortcuts.stop()
         model.prepareWidgetsForTermination()
         model.flushCache()
+        preferenceKeeper.saveNow()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

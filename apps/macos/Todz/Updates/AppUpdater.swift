@@ -7,7 +7,8 @@ import TodzKit
     private(set) var canCheckForUpdates = false
     private(set) var automaticallyUpdates = false
     private(set) var updatedToVersion: String?
-    private let reminders = UpdateReminders()
+    private let windowFront = UpdateWindowFront()
+    private let reminders: UpdateReminders
     private let controller: SPUStandardUpdaterController
     private var observations: [NSKeyValueObservation] = []
 
@@ -15,6 +16,7 @@ import TodzKit
     init?(bundle: Bundle) {
         guard let info = bundle.infoDictionary, UpdateFeed(info: info) != nil else { return nil }
         guard let currentVersion = AppVersion.of(info: info) else { return nil }
+        reminders = UpdateReminders(windowFront: windowFront)
         controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: reminders)
         controller.updater.userAgentString = UpdateUserAgent.text(
             appVersion: currentVersion,
@@ -43,6 +45,7 @@ import TodzKit
     }
 
     func checkForUpdates() {
+        windowFront.begin()
         controller.checkForUpdates(nil)
     }
 
