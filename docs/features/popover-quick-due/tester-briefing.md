@@ -1,20 +1,19 @@
 # Tester briefing: Popover quick due
 
-What changed:
-- `DueDateChoice` (TodzKit): today, tomorrow and the coming Monday from the owner's today.
-- `TaskScheduleMenus` gained a **Due date** submenu above Due time: Today, Tomorrow, Next week, a divider, No date. The entry equal to the current date is disabled; No date is disabled without a date. It shows in the popover's and the notch's row context menu, the window's context menu and the Task menu.
-- `MenuBarRow`: a double-click reveals the task in the window (inspector shown) instead of opening it in place. Return and the VoiceOver default action still open in place.
+What changed (second build, after the owner asked for one Slack-like picker):
+- `DueDateChoice` (TodzKit): today, tomorrow, tomorrow at 09:00 and the coming Monday; a preset without a time keeps the task's time; `isCurrent` says when a preset would change nothing.
+- `AppModel.updateDue(task:dueDate:dueTime:)`: writes the date, then the time, each only when it changes.
+- Every task menu (popover, notch, window, Task menu) has one **Due date** submenu: Today, Tomorrow, Tomorrow at 09:00, Next week, Custom…, Remove time, No date. The separate Due time submenu is gone.
+- `DuePicker`: the presets as rows with their day and a check on the current one, a calendar, Add time or a time field with Remove time, No date, Cancel, Save. The inspector's due chip shows it in a popover; Custom… shows it as a sheet on the main window (from the popover or the notch it first opens the window on the task).
+- `MenuBarRow`: a double-click reveals the task in the window. The window is now asked for through `MainWindowState.isMainWindowRequested`, which the menu bar label opens (the Dock-click path), instead of the SwiftUI environment action, so the notch can open it too. Return and the VoiceOver default action still open in place.
 
-Red first: `4e02c082` adds `DueDateChoiceTests` and a stub; the run stopped with `Fatal error: dueDate is not implemented` (the order test is a pin). Green in `93f7cdd0`.
+Red first:
+- 4e02c082 `DueDateChoiceTests` stopped with `Fatal error: dueDate is not implemented` (green 93f7cdd0).
+- 6e52954c stopped with `Fatal error: dueTime is not implemented` and `Fatal error: updateDue is not implemented` (green e066f861).
+- 200d3cb1 stopped with `Fatal error: dueTime(keeping:) is not implemented` and `Fatal error: isCurrent is not implemented` (green 312439d6).
 
-Proof in hand: `bash scripts/verify-macos.sh` (2305 Swift tests green, Debug build succeeded) and `pnpm run test:unit` in `tools/repository-shape` (677 green, every catalog key in ten languages).
+Proof in hand: `bash scripts/verify-macos.sh` at ab7a9c01: 2312 Swift tests green, Debug build succeeded; `pnpm run test:unit` in `tools/repository-shape`: 677 green.
 
-Hypotheses to check on the Debug build (bundle `dev.todz.Todz.debug`, from `apps/macos/build`):
-- Due date → Tomorrow on a Today row removes it from Today and adds it to This week.
-- Today is disabled for a task due today; No date is disabled for a task with no date.
-- Next week sets the coming Monday, as the inspector shows.
-- A double-click on a popover row closes the popover and opens the window on that task with the inspector.
-- A single click only focuses; Return opens in place.
-- The notch hosts the same view, so the same gestures work there when the switch is on and a notch display is attached.
+Hypotheses to check on the Debug build (bundle `dev.todz.Todz.debug`, from `apps/macos/build`, built with `MARKETING_VERSION=0.4.1` so the local server accepts it): every Walk box in `test-plan.md`.
 
-Known limits: the notch needs a display with a notch.
+Known limits: this Mac has no notch display today; the menu bar panel cannot host a calendar, so Custom… goes through the window.
