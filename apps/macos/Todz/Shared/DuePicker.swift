@@ -23,15 +23,18 @@ struct DuePicker: View {
             Text(ReminderChipCopy.dueDate)
                 .font(.headline)
             ForEach(DueDateChoice.allCases, id: \.self) { choice in
-                DuePresetRow(title: ReminderChipCopy.name(of: choice), detail: detail(of: choice), isCurrent: isCurrent(choice)) { apply(choice) }
+                DuePresetRow(title: ReminderChipCopy.name(of: choice), detail: detail(of: choice), isCurrent: isCurrent(choice), isMarked: choice == markedChoice) { apply(choice) }
             }
             Divider()
             Text(ReminderChipCopy.custom)
                 .font(.headline)
-            DatePicker(ReminderChipCopy.dueDate, selection: $pickedDay, displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .labelsHidden()
-            timeLine
+            HStack(alignment: .top, spacing: ComfortMetrics.Spacing.large) {
+                DatePicker(ReminderChipCopy.dueDate, selection: $pickedDay, displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                timeColumn
+            }
+            .frame(maxWidth: .infinity)
             Divider()
             HStack {
                 FormButton(title: MenuBarCopy.noDate, busyTitle: nil, kind: .quiet, isBusy: false, disabledReason: nil, action: clear)
@@ -47,8 +50,8 @@ struct DuePicker: View {
         .frame(width: FormMetrics.sheetMinimumWidth)
     }
 
-    @ViewBuilder private var timeLine: some View {
-        HStack {
+    @ViewBuilder private var timeColumn: some View {
+        VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.small) {
             if isTimed {
                 DatePicker(ReminderChipCopy.dueTime, selection: $pickedTime, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.stepperField)
@@ -73,7 +76,11 @@ struct DuePicker: View {
     }
 
     private func detail(of choice: DueDateChoice) -> String {
-        DayFormat.weekdayAndDay(day: choice.dueDate(today: model.today), timeZone: model.timeZone)
+        DayFormat.shortWeekdayAndDay(day: choice.dueDate(today: model.today), timeZone: model.timeZone)
+    }
+
+    private var markedChoice: DueDateChoice? {
+        DueDateChoice.marked(dueDate: task.task.dueDate, dueTime: task.task.dueTime, today: model.today)
     }
 
     private func isCurrent(_ choice: DueDateChoice) -> Bool {

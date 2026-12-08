@@ -7,6 +7,7 @@ struct DuePresetRow: View {
     let title: String
     let detail: String
     let isCurrent: Bool
+    let isMarked: Bool
     let action: () -> Void
     @State private var isHovered = false
 
@@ -20,7 +21,7 @@ struct DuePresetRow: View {
                     .monospacedDigit()
                 Image(systemName: currentSymbol)
                     .foregroundStyle(.tint)
-                    .opacity(isCurrent ? 1 : 0)
+                    .opacity(isMarked ? 1 : 0)
             }
             .padding(.horizontal, ComfortMetrics.Spacing.small)
             .frame(minHeight: ComfortMetrics.HitTarget.window)
