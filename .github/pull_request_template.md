@@ -45,6 +45,14 @@ flowchart LR
 
 <!-- docs/learnings/ files recorded or revisited by this change, or "nothing learned". -->
 
+## Docs sweep
+
+<!-- The table `/docs-sweep` prints: one row per uncompiled surface (READMEs, agent guide, docs in ten languages, screenshots, website, runbooks, release notes), each `yes` with the paths it updated or `no` with why the diff leaves it true. -->
+
+| Surface | Affected | Action |
+|---|---|---|
+| | | |
+
 ## Not changing
 
 <!-- What a reader might expect here and deliberately is not. -->
