@@ -2,7 +2,6 @@ import SwiftUI
 import TodzKit
 
 private let boxSpacing: CGFloat = 10
-private let boxWidth: CGFloat = 40
 private let boxHeight: CGFloat = 48
 private let invalidHold: Duration = .milliseconds(1200)
 
@@ -31,7 +30,7 @@ struct CodeField: View {
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
         }
-        .fixedSize()
+        .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
         .todzShake(trigger: failureCount)
@@ -44,7 +43,8 @@ struct CodeField: View {
             ForEach(0..<CodeEntry.length, id: \.self) { index in
                 Text(entry.digit(at: index).map(String.init) ?? "")
                     .font(.title2.monospacedDigit())
-                    .frame(width: boxWidth, height: boxHeight)
+                    .frame(height: boxHeight)
+                    .frame(maxWidth: .infinity)
                     .modifier(FieldChrome(state: state(of: index)))
             }
         }

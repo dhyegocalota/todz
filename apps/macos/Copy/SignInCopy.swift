@@ -28,6 +28,7 @@ enum SignInCopy {
     static var codeLabel: String { Localized.text("Sign-in code") }
     static var codeHint: String { Localized.text("Enter the six digits from the email we sent you.") }
     static var resendCode: String { Localized.text("Resend code") }
+    static var pasteCode: String { Localized.text("Paste code") }
     static var codeRejected: String { Localized.text("That code didn't work. Check it, or ask for a new one.") }
     static var codeLockedBare: String { Localized.text("Too many tries. Use the link in the email or ask for a new code.") }
     static var useDifferentEmail: String { Localized.text("Use a Different Email") }
