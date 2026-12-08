@@ -13,6 +13,7 @@ The surface is native macOS: no browser, so no Playwright. The walk runs on a De
 - [ ] `DueDateChoiceTests` — input: tomorrow morning from a Wednesday; expected: Thursday at 09:00
 - [ ] `DueDateChoiceTests` — input: Tomorrow and Next week on a task at 14:30, Tomorrow at 09:00 on the same task; expected: 14:30 kept, then 09:00; red-first at 200d3cb1 (`dueTime(keeping:) is not implemented`)
 - [ ] `DueDateChoiceTests` — input: Today on a task due today at 14:30, on a task with no date; Tomorrow at 09:00 on tomorrow 14:30 and on tomorrow 09:00; expected: current, not current, not current, current; red-first at 200d3cb1 (`isCurrent is not implemented`)
+- [ ] `DueDateChoiceTests` — input: a task due tomorrow at 09:00, tomorrow at 14:30, tomorrow on a Sunday (also next week), no date; expected: Tomorrow at 09:00, Tomorrow, Tomorrow, none marked; red-first at 950cd137 (`marked is not implemented`)
 - [ ] `AppModelTests+Due` — input: a dated task with no time saved as tomorrow at 09:00; expected: two writes, the date then the time; red-first at 6e52954c (`updateDue is not implemented`)
 - [ ] `AppModelTests+Due` — input: the same date with a new time; a new date with the same time; the same date and time; expected: one time write; one date write; no write
 
@@ -24,7 +25,7 @@ The surface is native macOS: no browser, so no Playwright. The walk runs on a De
 ## Renders (offscreen, in process)
 
 - [ ] The picker, task due today, light and dark; expected: four preset rows with their day, a check on Today, a calendar, Add time, No date, Cancel and Save, nothing clipped
-- [ ] The picker, task due tomorrow at 09:00; expected: the check on Tomorrow at 09:00, the time field with Remove time
+- [ ] The picker, task due tomorrow at 09:00; expected: one check, on Tomorrow at 09:00 (Tomorrow disabled without a check), the time field with Remove time beside the calendar
 - [ ] The picker in pt-BR; expected: every label translated, nothing truncated
 
 ## Walk (Debug build)
