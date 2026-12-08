@@ -44,6 +44,8 @@ const SIGN_IN_UNAVAILABLE = { error: 'sign_in_unavailable' };
 const RETRY_AFTER_HEADER = 'Retry-After';
 const WRONG_CODE = '000000';
 const SIGN_IN_TURNSTILE_TOKEN = TURNSTILE_TOKEN_OF_ACTION[TurnstileAction.SignIn];
+const LINK_TURNSTILE_TOKEN = TURNSTILE_TOKEN_OF_ACTION[TurnstileAction.RequestLink];
+const SIGN_IN_REFUSED = { error: 'sign_in_refused' };
 const SIX_DIGITS = /^[0-9]{6}$/;
 const HEXADECIMAL_DIGEST_PATTERN = /^[0-9a-f]{64}$/;
 const SessionSchema = z.object({ session_token: z.string(), owner: z.object({ id: z.string() }) });
@@ -340,7 +342,7 @@ describe('the code limiter per client address', () => {
       verifier: generateCredentialSecret(),
       workerEnv,
       origin: PUBLIC_HTTPS_ORIGIN,
-      turnstileToken: SIGN_IN_TURNSTILE_TOKEN,
+      turnstileToken: LINK_TURNSTILE_TOKEN,
       headers: { 'CF-Connecting-IP': REFUSED_CLIENT },
     });
     expect([answer.status, await answer.json(), answer.headers.get(RETRY_AFTER_HEADER)]).toEqual([TOO_MANY_STATUS, CODE_LOCKED, '60']);
@@ -355,10 +357,37 @@ describe('the code limiter per client address', () => {
       verifier: generateCredentialSecret(),
       workerEnv,
       origin: PUBLIC_HTTPS_ORIGIN,
-      turnstileToken: SIGN_IN_TURNSTILE_TOKEN,
+      turnstileToken: LINK_TURNSTILE_TOKEN,
       headers: { 'CF-Connecting-IP': REFUSED_CLIENT },
     });
     expect([answer.status, await answer.json()]).toEqual([UNAVAILABLE_STATUS, SIGN_IN_UNAVAILABLE]);
+  });
+
+  test('a code typed under the app link challenge signs in on a guarded host', async () => {
+    const { email, code, verifier } = await askedLink();
+    const answer = await redeemCode({
+      email,
+      code,
+      verifier,
+      workerEnv: emailEnv(guardedSettings()),
+      origin: PUBLIC_HTTPS_ORIGIN,
+      turnstileToken: LINK_TURNSTILE_TOKEN,
+    });
+    expect(answer.status).toBe(CREATED_STATUS);
+  });
+
+  test('a code with a sign_in token is refused before the code is spent', async () => {
+    const { email, code, verifier } = await askedLink();
+    const answer = await redeemCode({
+      email,
+      code,
+      verifier,
+      workerEnv: emailEnv(guardedSettings()),
+      origin: PUBLIC_HTTPS_ORIGIN,
+      turnstileToken: SIGN_IN_TURNSTILE_TOKEN,
+    });
+    expect([answer.status, await answer.json()]).toEqual([TOO_MANY_STATUS, SIGN_IN_REFUSED]);
+    expect((await codeRow(email)).consumed_at).toBeNull();
   });
 
   test('a link sign-in does not touch the code limiter', async () => {

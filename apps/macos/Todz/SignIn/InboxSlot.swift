@@ -16,6 +16,7 @@ struct InboxSlot: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             CodeField(entry: $entry, failureCount: model.codeFailureCount, isBusy: model.isSubmittingCode, isAutofocused: !isServerFormOpen, onComplete: submit)
+            FormButton(title: SignInCopy.pasteCode, busyTitle: nil, kind: .secondary, isBusy: model.isSubmittingCode, disabledReason: nil, isFullWidth: true, action: pasteCode)
             ChallengeView()
             resendButton
             FormButton(title: SignInCopy.useDifferentEmail, busyTitle: nil, kind: .quiet, isBusy: false, disabledReason: nil, action: model.useDifferentEmail)
@@ -63,6 +64,12 @@ struct InboxSlot: View {
             return
         }
         Task { await model.signIn(code: code) }
+    }
+
+    private func pasteCode() {
+        guard let pasted = NSPasteboard.general.string(forType: .string) else { return }
+        guard let code = entry.edit(to: pasted) else { return }
+        submit(code)
     }
 
     private func sendHeldCode() {

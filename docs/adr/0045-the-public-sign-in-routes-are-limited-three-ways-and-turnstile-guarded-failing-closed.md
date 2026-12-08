@@ -47,3 +47,7 @@ On 2026-11-24 the token listed the account's Turnstile widgets and was refused `
 ## Revisit when
 
 Sign-in gains a second public route, the owner moves to a WAF plan, or Turnstile's per-widget limits bite.
+
+## Amendment, 2026-12-08 (the code sign-in fix)
+
+- **§2:** `POST /owner/sessions` with an `email_code` accepts the action `request_link`, not `sign_in`: the app types the code on the inbox screen under the same `GET /sign-in/challenge` widget that requests the link ([ADR 0046](0046-the-app-solves-the-challenge-in-a-web-view-and-the-link-page-solves-it-for-the-sign-in.md) §1), and that widget mints `request_link` tokens. With `sign_in`, every code from the app was refused as `429 sign_in_refused` ("Too many tries"). A link sign-in keeps `sign_in`. Each token is still spent once by Cloudflare, so a token that asked for a link cannot also redeem a code.

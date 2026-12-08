@@ -19,7 +19,7 @@ import { openOwnerSession } from './owner-sessions';
 import { signUpRefusalOf } from './sign-up-limiter';
 import { type SignInChallenge, signInChallengeOf } from './sign-in-challenge';
 import { globalLimitRefusal } from './sign-in-limiter';
-import { credentialOf, subjectOf } from './sign-in-credential';
+import { SignInCredentialKind, credentialOf, subjectOf } from './sign-in-credential';
 import { publicOriginOf } from './sign-in-links';
 import { SignInProviderKind, signInKindForRequest } from './sign-in-provider';
 import { canonicalTimeZone } from './time-zone';
@@ -42,9 +42,19 @@ const UNCHALLENGED: SignInChallenge = {
   },
 };
 
-const CHALLENGE_OF_KIND: Record<SignInProviderKind, (context: { request: Request; env: Env }) => SignInChallenge | null> = {
-  [SignInProviderKind.Fake]: () => UNCHALLENGED,
-  [SignInProviderKind.Email]: ({ request, env }) => signInChallengeOf({ request, env, action: TurnstileAction.SignIn }),
+type CredentialChallenges = Record<SignInCredentialKind, SignInChallenge>;
+
+// NB ADR 0045: the app types a code under its link challenge, so a code sign-in spends a request_link token and a link sign-in a sign_in token.
+function emailChallengesOf({ request, env }: { request: Request; env: Env }): CredentialChallenges | null {
+  const tokenChallenge = signInChallengeOf({ request, env, action: TurnstileAction.SignIn });
+  const codeChallenge = signInChallengeOf({ request, env, action: TurnstileAction.RequestLink });
+  if (tokenChallenge === null || codeChallenge === null) return null;
+  return { [SignInCredentialKind.Token]: tokenChallenge, [SignInCredentialKind.Code]: codeChallenge };
+}
+
+const CHALLENGES_OF_KIND: Record<SignInProviderKind, (context: { request: Request; env: Env }) => CredentialChallenges | null> = {
+  [SignInProviderKind.Fake]: () => ({ [SignInCredentialKind.Token]: UNCHALLENGED, [SignInCredentialKind.Code]: UNCHALLENGED }),
+  [SignInProviderKind.Email]: emailChallengesOf,
 };
 
 type OwnerIdentity = { directory: D1Database; kind: SignInProviderKind; subject: string };
@@ -155,8 +165,8 @@ async function sendWelcome({
 export async function signIn({ request, env, now, executionContext }: OwnerContext): Promise<Response> {
   const kind = signInKindForRequest({ env, request });
   if (kind === null) return errorResponse(OwnerErrorCode.SignInUnavailable);
-  const challenge = CHALLENGE_OF_KIND[kind]({ request, env });
-  if (challenge === null) return errorResponse(OwnerErrorCode.SignInUnavailable);
+  const challenges = CHALLENGES_OF_KIND[kind]({ request, env });
+  if (challenges === null) return errorResponse(OwnerErrorCode.SignInUnavailable);
   const body = await parsedPublicBody({ request, schema: SignInBodySchema });
   if (body === null) return errorResponse(OwnerErrorCode.InvalidRequest);
   const timeZone = canonicalTimeZone(body.time_zone);
@@ -165,7 +175,7 @@ export async function signIn({ request, env, now, executionContext }: OwnerConte
   if (credential === null) return errorResponse(OwnerErrorCode.InvalidRequest);
   const isMalformedVerifier = body.link_verifier !== undefined && !LINK_VERIFIER_PATTERN.test(body.link_verifier);
   if (isMalformedVerifier) return errorResponse(OwnerErrorCode.IdentityRejected);
-  const challengeRefusal = await challenge.refusalOf(body.turnstile_token);
+  const challengeRefusal = await challenges[credential.kind].refusalOf(body.turnstile_token);
   if (challengeRefusal !== null) return challengeRefusal;
   const globalRefusal = await globalLimitRefusal({ request, env, route: OwnerRoute.SignIn });
   if (globalRefusal !== null) return globalRefusal;
