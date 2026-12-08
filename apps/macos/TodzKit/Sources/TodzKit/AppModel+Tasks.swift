@@ -67,7 +67,14 @@ extension AppModel {
     }
 
     public func updateDue(task key: TaskKey, dueDate: CalendarDate, dueTime: WallTime?) async {
-        fatalError("updateDue is not implemented")
+        let shown = board.applying(outbox).task(projectIdentifier: key.projectIdentifier, number: key.number)
+        let isNewDate = dueDate != shown?.dueDate
+        let isNewTime = dueTime != shown?.dueTime
+        if isNewDate {
+            await updateDueDate(task: key, dueDate: dueDate)
+        }
+        guard isNewTime else { return }
+        await updateDueTime(task: key, dueTime: dueTime)
     }
 
     // NB ADR 0144: notification permission is asked when the owner sets a reminder in the app, never before.

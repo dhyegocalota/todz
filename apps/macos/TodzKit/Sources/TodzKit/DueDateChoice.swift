@@ -9,7 +9,8 @@ public enum DueDateChoice: CaseIterable, Sendable {
     case nextWeek
 
     public var dueTime: WallTime? {
-        fatalError("dueTime is not implemented")
+        guard self == .tomorrowMorning else { return nil }
+        return DueTimeChoices.defaultTime
     }
 
     public func dueDate(today: CalendarDate) -> CalendarDate {
