@@ -24,6 +24,10 @@ public enum DueDateChoice: CaseIterable, Sendable {
         return isSameDate && isSameTime
     }
 
+    public static func marked(dueDate currentDate: CalendarDate?, dueTime currentTime: WallTime?, today: CalendarDate) -> DueDateChoice? {
+        fatalError("marked is not implemented")
+    }
+
     public func dueDate(today: CalendarDate) -> CalendarDate {
         switch self {
         case .today: today

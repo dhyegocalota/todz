@@ -24,6 +24,13 @@ private let halfPastTwo = WallTime(hour: 14, minute: 30)
         #expect(DueDateChoice.tomorrowMorning.dueTime(keeping: halfPastTwo) == DueTimeChoices.defaultTime)
     }
 
+    @Test func oneChoiceIsMarkedAndTheOneNamingTheTimeWins() {
+        #expect(DueDateChoice.marked(dueDate: thursday, dueTime: DueTimeChoices.defaultTime, today: wednesday) == .tomorrowMorning)
+        #expect(DueDateChoice.marked(dueDate: thursday, dueTime: halfPastTwo, today: wednesday) == .tomorrow)
+        #expect(DueDateChoice.marked(dueDate: DueDateChoice.tomorrow.dueDate(today: sunday), dueTime: nil, today: sunday) == .tomorrow)
+        #expect(DueDateChoice.marked(dueDate: nil, dueTime: nil, today: wednesday) == nil)
+    }
+
     @Test func aChoiceIsCurrentWhenItWouldChangeNothing() {
         #expect(DueDateChoice.today.isCurrent(dueDate: wednesday, dueTime: halfPastTwo, today: wednesday))
         #expect(!DueDateChoice.today.isCurrent(dueDate: nil, dueTime: nil, today: wednesday))
