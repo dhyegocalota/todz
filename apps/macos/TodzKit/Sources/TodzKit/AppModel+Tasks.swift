@@ -59,7 +59,15 @@ extension AppModel {
     }
 
     public func updateDueDate(task key: TaskKey, dueDate: CalendarDate?) async {
+        let shown = board.applying(outbox).task(projectIdentifier: key.projectIdentifier, number: key.number)
         enqueue(.field(key, .dueDate(dueDate)))
+        let isDateCleared = dueDate == nil
+        guard isDateCleared, let shown else { return }
+        if shown.dueTime != nil {
+            enqueue(.field(key, .dueTime(nil)))
+        }
+        guard !shown.reminders.isEmpty else { return }
+        enqueue(.field(key, .reminders([])))
     }
 
     public func updateDueTime(task key: TaskKey, dueTime: WallTime?) async {
