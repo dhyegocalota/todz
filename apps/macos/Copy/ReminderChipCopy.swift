@@ -1,4 +1,8 @@
+import TodzKit
+
 enum ReminderChipCopy {
+    static var dueDate: String { Localized.text("Due date") }
+    static var nextWeek: String { Localized.text("Next week") }
     static var addTime: String { Localized.text("Add time") }
     static var removeTime: String { Localized.text("Remove time") }
     static var reminder: String { Localized.text("Reminder") }
@@ -10,4 +14,12 @@ enum ReminderChipCopy {
     static var notificationsOff: String { Localized.text("Notifications are off for todz.") }
     static var openSystemSettings: String { Localized.text("Open System Settings") }
     static var reminderSet: String { Localized.text("Reminder set") }
+
+    static func name(of choice: DueDateChoice) -> String {
+        switch choice {
+        case .today: MainWindowCopy.today
+        case .tomorrow: MainWindowCopy.tomorrow
+        case .nextWeek: nextWeek
+        }
+    }
 }
