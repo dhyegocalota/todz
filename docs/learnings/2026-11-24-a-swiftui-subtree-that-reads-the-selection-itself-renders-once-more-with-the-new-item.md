@@ -2,6 +2,7 @@
 
 - Date: 2026-11-24
 - Inspired by: `connect-an-agent` tester run 1 at 4755ea5 (defect D1), fixes c94fad2 and 4cbd412
+- Revisited: 2026-12-08 — still true; the due picker sheet in `MainWindow` takes its task from the sheet's own key, never from the selection
 
 ## Signal
 
