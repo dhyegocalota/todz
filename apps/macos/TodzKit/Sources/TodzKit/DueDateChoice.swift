@@ -25,7 +25,9 @@ public enum DueDateChoice: CaseIterable, Sendable {
     }
 
     public static func marked(dueDate currentDate: CalendarDate?, dueTime currentTime: WallTime?, today: CalendarDate) -> DueDateChoice? {
-        fatalError("marked is not implemented")
+        let current = allCases.filter { $0.isCurrent(dueDate: currentDate, dueTime: currentTime, today: today) }
+        guard let timed = current.first(where: { $0.dueTime != nil }) else { return current.first }
+        return timed
     }
 
     public func dueDate(today: CalendarDate) -> CalendarDate {
