@@ -1,9 +1,22 @@
+private let tomorrowOffset = 1
+private let nextWeekStart = RecurrenceWeekday.monday
+private let daysInWeek = RecurrenceWeekday.allCases.count
+
 public enum DueDateChoice: CaseIterable, Sendable {
     case today
     case tomorrow
     case nextWeek
 
     public func dueDate(today: CalendarDate) -> CalendarDate {
-        fatalError("dueDate is not implemented")
+        switch self {
+        case .today: today
+        case .tomorrow: today.adding(days: tomorrowOffset)
+        case .nextWeek: today.adding(days: Self.daysUntilNextWeek(from: today))
+        }
+    }
+
+    private static func daysUntilNextWeek(from today: CalendarDate) -> Int {
+        let daysPastStart = (today.weekday.calendarWeekday - nextWeekStart.calendarWeekday + daysInWeek) % daysInWeek
+        return daysInWeek - daysPastStart
     }
 }
