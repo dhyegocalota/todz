@@ -8,9 +8,8 @@ struct TaskScheduleMenus: View {
     var body: some View {
         Menu(ReminderChipCopy.dueDate) {
             ForEach(DueDateChoice.allCases, id: \.self) { choice in
-                let dueDate = choice.dueDate(today: model.today)
-                Button(ReminderChipCopy.name(of: choice)) { setDueDate(dueDate) }
-                    .disabled(task.task.dueDate == dueDate)
+                Button(ReminderChipCopy.name(of: choice)) { setDueDate(choice.dueDate(today: model.today)) }
+                    .disabled(task.task.dueDate == choice.dueDate(today: model.today))
             }
             Divider()
             Button(MenuBarCopy.noDate) { setDueDate(nil) }
