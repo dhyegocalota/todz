@@ -35,7 +35,7 @@ struct TaskMenuItems: View {
         }
         Divider()
         if let selectedBoardTask = model.selectedBoardTask {
-            TaskScheduleMenus(task: selectedBoardTask, model: model) { windowState.duePickerTask = selectedBoardTask.key }
+            TaskScheduleMenus(task: selectedBoardTask, model: model) { windowState.pickDue(task: selectedBoardTask.key) }
             Divider()
         }
         Button(MainWindowCopy.deleteTask) {

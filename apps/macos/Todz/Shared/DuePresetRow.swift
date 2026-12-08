@@ -31,6 +31,9 @@ struct DuePresetRow: View {
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
         .disabled(isCurrent)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
         .accessibilityValue(detail)
+        .accessibilityAddTraits(isMarked ? [.isButton, .isSelected] : .isButton)
     }
 }

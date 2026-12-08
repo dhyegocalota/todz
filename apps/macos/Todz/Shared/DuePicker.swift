@@ -22,12 +22,14 @@ struct DuePicker: View {
         VStack(alignment: .leading, spacing: ComfortMetrics.Spacing.small) {
             Text(ReminderChipCopy.dueDate)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             ForEach(DueDateChoice.allCases, id: \.self) { choice in
                 DuePresetRow(title: ReminderChipCopy.name(of: choice), detail: detail(of: choice), isCurrent: isCurrent(choice), isMarked: choice == markedChoice) { apply(choice) }
             }
             Divider()
             Text(ReminderChipCopy.custom)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             HStack(alignment: .top, spacing: ComfortMetrics.Spacing.large) {
                 DatePicker(ReminderChipCopy.dueDate, selection: $pickedDay, displayedComponents: .date)
                     .datePickerStyle(.graphical)
@@ -37,8 +39,9 @@ struct DuePicker: View {
             .frame(maxWidth: .infinity)
             Divider()
             HStack {
-                FormButton(title: MenuBarCopy.noDate, busyTitle: nil, kind: .quiet, isBusy: false, disabledReason: nil, action: clear)
-                    .disabled(task.task.dueDate == nil)
+                if task.task.dueDate != nil {
+                    FormButton(title: MenuBarCopy.noDate, busyTitle: nil, kind: .quiet, isBusy: false, disabledReason: nil, action: clear)
+                }
                 Spacer()
                 FormButton(title: SheetCopy.cancel, busyTitle: nil, kind: .cancel, isBusy: false, disabledReason: nil, action: done)
                     .keyboardShortcut(.cancelAction)

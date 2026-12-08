@@ -22,12 +22,8 @@ enum ReminderChipCopy {
         switch choice {
         case .today: MainWindowCopy.today
         case .tomorrow: MainWindowCopy.tomorrow
-        case .tomorrowMorning: dayAtTime(day: MainWindowCopy.tomorrow, time: DayFormat.time(DueTimeChoices.defaultTime))
+        case .tomorrowMorning: ReminderCopy.dayAtTime(day: MainWindowCopy.tomorrow, time: DayFormat.time(DueTimeChoices.defaultTime))
         case .nextWeek: nextWeek
         }
-    }
-
-    static func dayAtTime(day: String, time: String) -> String {
-        Localized.text("\(day) at \(time)")
     }
 }

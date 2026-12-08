@@ -218,6 +218,6 @@ struct MenuBarRow: View {
 
     private func pickCustomDue() {
         reveal()
-        windowState.duePickerTask = task.key
+        windowState.pickDue(task: task.key)
     }
 }

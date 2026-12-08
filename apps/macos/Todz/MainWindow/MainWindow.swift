@@ -51,24 +51,25 @@ struct MainWindow: View {
         .sheet(item: $windowState.deletion) { kind in
             DeleteConfirmSheet(kind: kind)
         }
-        .sheet(isPresented: isPickingDue) {
-            if let duePickerTask = windowState.duePickerTask, let boardTask = model.boardTask(duePickerTask) {
+        .sheet(item: $windowState.duePickerTask) { key in
+            if let boardTask = model.boardTask(key) {
                 DuePicker(task: boardTask, model: model) { windowState.duePickerTask = nil }
             }
-        }        .onChange(of: windowState.focusRequest) { _, request in
+        }
+        .onChange(of: isDuePickerTaskGone) { _, isGone in
+            guard isGone else { return }
+            windowState.duePickerTask = nil
+        }
+        .onChange(of: windowState.focusRequest) { _, request in
             guard let request else { return }
             windowState.focusRequest = nil
             Task { focus = request }
         }
     }
 
-    private var isPickingDue: Binding<Bool> {
-        Binding {
-            windowState.duePickerTask != nil
-        } set: { isShown in
-            guard !isShown else { return }
-            windowState.duePickerTask = nil
-        }
+    private var isDuePickerTaskGone: Bool {
+        guard let duePickerTask = windowState.duePickerTask else { return false }
+        return model.boardTask(duePickerTask) == nil
     }
 
     private var isOnKeyScreen: Bool {

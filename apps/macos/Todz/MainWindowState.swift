@@ -72,6 +72,11 @@ private let tomorrowOffset = 1
         TaskDeletionPrompt.confirm(task, model: model)
     }
 
+    func pickDue(task key: TaskKey) {
+        duePickerTask = key
+        isMainWindowRequested = true
+    }
+
     func openInPlace(task key: TaskKey) {
         expansion.apply(.opened(key))
         focusRequest = .expandedTitle
