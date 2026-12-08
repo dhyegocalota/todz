@@ -9,6 +9,7 @@ private let tomorrowOffset = 1
     var isInspectorPresented = true
     var sheet: NameSheetKind?
     var deletion: DeletionKind?
+    var duePickerTask: TaskKey?
     var focusRequest: MainWindowFocus?
     var isConfirmingSignOut = false
     var lingers = CompletionLingers()

@@ -4,26 +4,21 @@ import TodzKit
 struct TaskScheduleMenus: View {
     let task: BoardTask
     let model: AppModel
+    let pickCustomDue: () -> Void
 
     var body: some View {
         Menu(ReminderChipCopy.dueDate) {
             ForEach(DueDateChoice.allCases, id: \.self) { choice in
-                Button(ReminderChipCopy.name(of: choice)) { setDueDate(choice.dueDate(today: model.today)) }
-                    .disabled(task.task.dueDate == choice.dueDate(today: model.today))
+                Button(ReminderChipCopy.name(of: choice)) { apply(choice) }
+                    .disabled(choice.isCurrent(dueDate: task.task.dueDate, dueTime: task.task.dueTime, today: model.today))
             }
-            Divider()
-            Button(MenuBarCopy.noDate) { setDueDate(nil) }
-                .disabled(!hasDueDate)
-        }
-        Menu(ReminderChipCopy.dueTime) {
-            ForEach(DueTimeChoices.quickTimes, id: \.self) { dueTime in
-                Button(DayFormat.time(dueTime)) { setDueTime(dueTime) }
-            }
+            Button(ReminderChipCopy.customEllipsis, action: pickCustomDue)
             Divider()
             Button(ReminderChipCopy.removeTime) { setDueTime(nil) }
                 .disabled(task.task.dueTime == nil)
+            Button(MenuBarCopy.noDate) { setDueDate(nil) }
+                .disabled(!hasDueDate)
         }
-        .disabled(!hasDueDate)
         Menu(ReminderChipCopy.remindMe) {
             Button(ReminderChipCopy.none) { setReminders([]) }
             ForEach(ReminderPreset.presets(of: kind), id: \.self) { preset in
@@ -39,6 +34,12 @@ struct TaskScheduleMenus: View {
 
     private var kind: ReminderKind {
         task.task.dueTime == nil ? .allDay : .timed
+    }
+
+    private func apply(_ choice: DueDateChoice) {
+        let dueDate = choice.dueDate(today: model.today)
+        let dueTime = choice.dueTime(keeping: task.task.dueTime)
+        Task { await model.updateDue(task: task.key, dueDate: dueDate, dueTime: dueTime) }
     }
 
     private func setDueDate(_ dueDate: CalendarDate?) {

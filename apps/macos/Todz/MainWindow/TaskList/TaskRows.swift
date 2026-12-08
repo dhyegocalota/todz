@@ -83,7 +83,7 @@ struct TaskRows: View {
                     Button(TaskActionCopy.copyAsMarkdown) { copy(task: key) }
                     Button(TaskActionCopy.duplicate) { Task { await model.duplicate(task: key) } }
                     if let boardTask = model.boardTask(key) {
-                        TaskScheduleMenus(task: boardTask, model: model)
+                        TaskScheduleMenus(task: boardTask, model: model) { windowState.duePickerTask = key }
                     }
                     Divider()
                     Button(MainWindowCopy.deleteTask) { windowState.requestDeletion(task: key, model: model) }
