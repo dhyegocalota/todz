@@ -66,6 +66,10 @@ extension AppModel {
         enqueue(.field(key, .dueTime(dueTime)))
     }
 
+    public func updateDue(task key: TaskKey, dueDate: CalendarDate, dueTime: WallTime?) async {
+        fatalError("updateDue is not implemented")
+    }
+
     // NB ADR 0144: notification permission is asked when the owner sets a reminder in the app, never before.
     public func updateReminders(task key: TaskKey, reminders: [ReminderPreset]) async {
         enqueue(.field(key, .reminders(reminders)))

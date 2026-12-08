@@ -6,8 +6,17 @@ private let monday = CalendarDate(year: 2026, month: 12, day: 7)
 private let sunday = CalendarDate(year: 2026, month: 12, day: 13)
 
 @Suite struct DueDateChoiceTests {
-    @Test func theChoicesAreTodayTomorrowAndNextWeekInThatOrder() {
-        #expect(DueDateChoice.allCases == [.today, .tomorrow, .nextWeek])
+    @Test func theChoicesAreTodayTomorrowTomorrowMorningAndNextWeekInThatOrder() {
+        #expect(DueDateChoice.allCases == [.today, .tomorrow, .tomorrowMorning, .nextWeek])
+    }
+
+    @Test func tomorrowMorningIsTomorrowAtTheDefaultTime() {
+        #expect(DueDateChoice.tomorrowMorning.dueDate(today: wednesday) == DueDateChoice.tomorrow.dueDate(today: wednesday))
+        #expect(DueDateChoice.tomorrowMorning.dueTime == DueTimeChoices.defaultTime)
+    }
+
+    @Test func theOtherChoicesKeepTheTaskTime() {
+        #expect([DueDateChoice.today, .tomorrow, .nextWeek].allSatisfy { $0.dueTime == nil })
     }
 
     @Test func fromAWednesdayTheyAreTodayThursdayAndTheComingMonday() {

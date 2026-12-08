@@ -5,12 +5,17 @@ private let daysInWeek = RecurrenceWeekday.allCases.count
 public enum DueDateChoice: CaseIterable, Sendable {
     case today
     case tomorrow
+    case tomorrowMorning
     case nextWeek
+
+    public var dueTime: WallTime? {
+        fatalError("dueTime is not implemented")
+    }
 
     public func dueDate(today: CalendarDate) -> CalendarDate {
         switch self {
         case .today: today
-        case .tomorrow: today.adding(days: tomorrowOffset)
+        case .tomorrow, .tomorrowMorning: today.adding(days: tomorrowOffset)
         case .nextWeek: today.adding(days: Self.daysUntilNextWeek(from: today))
         }
     }
