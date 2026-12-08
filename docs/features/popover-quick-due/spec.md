@@ -1,6 +1,6 @@
 # Popover quick due
 
-**Status:** Building
+**Status:** In review
 **Tier:** 🟡 (a pure model and one combined write in TodzKit, one picker shared by the inspector and every task menu, one gesture changed in the popover; no server, no schema)
 **Owner approval:** approved 2026-12-08: "quero poder facilmente mover a data de um item a partir do botao direito no menubar ou a partir do notch com botao direito; tambem quero poder dar 2 cliques no item a partir do notch e menubar e abrir inteiro no app sacou? faz isso, publish, deploy tudo certinho", then the same day: "o due date + due time selector deveria ser unificado e more like slack app look-n-feel sabe? com pre-definidos, é facilk selecionar pre-selecionados, mas é facil tambem selecionar dia e horario custom." Every pick below is the loop's call.
 **ADRs:** [0152](../../adr/0152-a-popover-double-click-opens-the-task-in-the-window-and-every-task-menu-moves-its-due-date.md), amending [0135](../../adr/0135-a-double-click-opens-a-task-in-place-with-its-title-in-edit-mode.md) for the popover
